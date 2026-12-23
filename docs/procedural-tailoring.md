@@ -1,0 +1,529 @@
+# Procedural tailoring: anatomy, equipment and render cost
+
+Updated 2026-12-23. Experimental engineering plan and review record for Asset Generator
+and Equipment Studio. [MEC](modular-equipment-production.md) owns fitting and
+interoperability. The generator supplies construction, Studio assembles and
+tests, and the [native client](native-3d-runtime.md) consumes derived assets.
+The owner's current working limit is **7,500 submitted triangles per dressed
+character**. Visual acceptance, production promotion and deployment are separate.
+
+## Findings at `dcc77a0`
+
+* The evaluated hm08 mesh, joint frames, landmark and skinning correspondence
+  already exist. The measurement JSON is useful for authoring; live evaluated
+  skin triangles and weights are authoritative for fitting. Keep the canonical
+  mesh, morphs, original recipes and LAS66 bind data intact.
+* The revision 3 linen recipe mixes a 64-sided, 32-level enclosing shell with
+  absolute millimetre heights and two independently routed shortest-path
+  strips. The saved front view shows wavy straps, an abrupt armhole transition
+  and a rounded upper rim. A shortest path on triangulated skin can wander
+  sideways. Clearance alone cannot specify a seam, tension or silhouette.
+  A separate strip can move away from the bodice during deformation.
+* The shell costs 8,960 triangles; each closed 9 × 48 strip costs 1,724.
+  The 12,408-triangle garment alone exceeds the whole-character limit by
+  4,908. [Evidence](../art/preview/equipment-studio/README.md): rest zero
+  body pairs, walk 0.233 s 74 bodice / 0 straps, guard 74 bodice, attack
+  0.40 s 132 bodice / 31 right strap. These are triangle pairs at isolated
+  times. They measure neither exposed pixels nor penetration depth.
+* Slots and layer strings identify pieces. `compile_piece` originally received
+  only the body and one recipe. A label cannot describe the space already
+  occupied by another garment. The reversible preview mask is restricted to
+  recognized opaque coverage; ordinary GLB export preserves the full body.
+* The earlier fighter was 49,912 triangles including 13,316 equipment; its
+  960×720 single-client smoke at 60 FPS cannot establish 1080p/240 crowd cost.
+  Existing Studio reduction experiments include QEM and clustering, with known
+  defects. Validate the derived asset separately, including ears and fingers.
+
+## Responsibilities and sequence
+
+1. **Anatomical templates.** Keep schema-v1 components and low-level operations.
+   Add compact design controls referring to anatomical regions. Resolve heights
+   relative to fitted joints. Use constrained torso contours and smooth shoulder
+   sections with common seam vertices. Bridge concavities where fabric spans the
+   skin; model garment ease separately from mandatory clearance. Reserve more
+   loops for the shoulder crest, bust, openings and bends. First test a single
+   sleeveless tunic (500–800 triangles), then changed morphology, then layers.
+   [Lower-body patterns](#anatomical-trousers-and-boots) extend this to trousers
+   and boots. Extend later to sleeves, gloves, structured collars and hanging
+   panels with explicit support ranges. No universal projection for loose cloth.
+2. **Binding and safety.** Transfer normalized strongest-four LAS66 weights
+   for flexible pieces from surface correspondence. Preserve seam continuity.
+   Rigid pieces follow a single joint; segmented plates need individual pivots
+   and allowed overlap bands. Use auxiliary bones only where preview and export
+   can both deform them. Reject invalid fit before replacing a good assembly.
+   Run full sampled clip sweeps separately from cheap interactive snapshots.
+   Record the worst frame, affected pieces and raw body/inter-layer pairs.
+   Extend with depth, exposed area and pose correctives at shoulders/hips as
+   evidence warrants. Frames between samples and transitions require review.
+3. **Layers.** Resolve skin → linen → gambeson → mail → rigid protection →
+   accessories by region. Use actual underlying fitted surfaces or conservative
+   bounds and verify against geometry. Refit affected outer pieces transactionally
+   on geometry or equip changes. Keep source JSON unchanged and independent;
+   dyes never move vertices. Distinguish hiding for inspection from unequipping.
+   Reject unsupported stacks. Later add bounded padding compression, sleeves,
+   cuff/gauntlet overlap and explicit compatibility exceptions.
+4. **Structured armor.** Begin with fitted rigid torso protection, preserve
+   silhouette through motion, then test articulated abdominal plates, shoulders
+   and bracers. Author hard edges, thickness where visible, and overlap stops.
+   Use textures for chain links, quilting, weave, rivets and embroidery unless
+   their outline is visible. Test layered and unlayered alternatives.
+5. **Rendering.** Fit at full resolution, generate low-density garment topology
+   directly, and derive the body against the remaining budget. Count all visible
+   primitives including head, eyes, hair, clothing, armor and worn accessories.
+   Report separate weapons/shields in total scene cost. Retain original indices;
+   omit only proven opaque coverage with safety bands at neckline, slits,
+   armholes, cuffs and hem. Inspect mask-off, mask-on and unequip. Alpha alone
+   saves no triangles. Validate each LOD independently; proposed distance targets
+   4,000 / 2,000 / 750 require visual testing. Never reduce meshes in the tick.
+6. **Runtime.** Use the existing GLB/Vulkan path, shared skeleton, GPU skinning,
+   real lighting and depth. Perform construction, fitting, reduction and clip
+   sweeps offline or on equipment changes. Profile before introducing batching,
+   atlas/material consolidation, instancing, culling, distance-based animation
+   rates or caching. Compare 0/1/20/40/100/200 visible actors with different
+   animation phases at fixed 1080p settings, moving camera, mixed distances,
+   close clusters and paired light/dark scenes. Report CPU/GPU frame times,
+   p95/p99, draws, triangles, render vertices, passes, residency and load stalls.
+   240 Hz gives 4.167 ms for the entire frame. 40 × 7,500 = 300,000 triangles
+   before additional passes. Neither this arithmetic nor a capped run proves FPS.
+
+## Acceptance checklist
+
+Compare with the same character, camera and clip. Inspect front, side, back,
+wireframe, shoulders, hem and openings in motion. Check deterministic output,
+normalized weights, rest intersections, inversion, silhouette, edge separation,
+rigid distances, masked holes, imported shape changes, equip order, invalid
+edits, exact save/reload, and animated export parity. Start with the owner dark
+elf and neutral body, then thin/heavy, bust, waist, shoulder, height and race
+variants. Exercise idle, walk, guard and attack; add run, crouch, twisting,
+arm raises and joint extremes when supported. Record skipped inputs. Never
+trade visible clipping or holes for a smaller count. A passing budget check
+only admits a candidate for visual and runtime review.
+
+## Authoring and reproduction
+
+Use the consolidated Equipment Studio. Save any work before replacing a slot.
+The existing revision 3 tunic stays available for comparison. Click **Tailored
+linen**, inspect the JSON and **Apply & regenerate piece**. Repeat with
+**Gambeson**, **Mail**, **Articulated plate**, **Trousers** and **Boots** in separate slots. **Single
+plate** replaces the articulated piece in the same slot for comparison. These are fit studies
+using a shared pattern. The materials are simple PBR swatches. Editing the
+display layer string does not alter the physical order. The new JSON is a
+normal schema-v1 component and works with the existing recipe editor, CLI and
+authoring ZIP. Example complete recipe:
+
+```json
+{
+  "schema_version": 1, "id": "clothing.linen", "name": "Linen tunic",
+  "materials": {"cloth": {"color": [0.085, 0.09, 0.105], "rough": 0.91,
+                           "metal": 0, "double_sided": true}},
+  "equipment_rig": {"schema_version": 1, "contract": "las_equipment_rig_v1",
+                    "base_rig": "LAS Humanoid v1"},
+  "components": [{
+    "id": "linen", "material": "cloth",
+    "anchor": {"type":"anatomical_joint","joint":"mixamorig:Spine2",
+               "region":"torso","layer":"linen"},
+    "geometry": {"type": "tailored_torso", "layer": "linen",
+                 "clearance_mm": 3, "ease_mm": [7,4,4],
+                 "thickness_mm": 1.5, "strap_width_mm": 28},
+    "rig": {"mode":"inherited_body_weights"}
+  }]
+}
+```
+
+| Geometry field | Contract |
+|---|---|
+| `layer` | `linen`, `gambeson`, `mail`, `plate` in increasing order; at most one equipped pattern per physical layer. |
+| `clearance_mm` | 1–15. Minimum signed vertex clearance against skin after fitting. Also contributes to the offset from the adjacent inner layer. |
+| `ease_mm` | Three numbers in 0–30: hem, waist, bust. Interpolated along the torso. |
+| `thickness_mm` | 0.1–20. Adds occupied space; the visible fabric uses a single surface. Articulated plates also turn their edges inward by this distance. |
+| `strap_width_mm` | 18–42. Target across the shoulder; width blends into the sewn ends. The shorter rigid chest band omits straps. |
+| `plate_section` | Optional, only for `plate`. Use `chest` or `abdomen` with `articulated_rigid`. Omit for the original one-piece cuirass. |
+
+The flexible pattern uses inherited weights. The rigid fixture uses
+`{"mode":"rigid_single_joint","joint":"mixamorig:Spine2","driving_joint":"mixamorig:Spine2"}`.
+Construct in body space with no mirror, local transforms, frame, decorations,
+deformations or separate fitting override. Use independent components for trim.
+Supply a live evaluated body. A measurements-only invocation cannot fit this
+pattern. Standalone generator validation fits to skin; Equipment Studio handles
+the stack. The original pattern JSON stays unchanged through refits.
+
+The kernel samples horizontal skin sections with heights relative to hips
+and shoulders, fits convex supports along 32 directions, relaxes eleven vertical
+intervals, shapes the openings, and constructs two shoulder arches from
+sagittal sections. Each arch uses 18 spans and shares the torso seam vertices.
+The 704 torso triangles plus two 36-triangle straps give 776. The rigid band
+uses six intervals (384 triangles). Sparse face and edge probes supplement vertex
+projection and the triangle intersection test. These are finite samples,
+not a guaranteed continuous minimum distance. A compatible next layer
+uses corresponding inner vertices and outward normals. Reject crossed layers
+and reversed correspondence at rest. At the armhole, a narrow facing tapers
+up to 90% of the added flexible layer's bulk while retaining the clearance
+term. Width and ease are targets; the occupied surface of a lower layer takes
+precedence. UVs mirror front/back and over the crest for repeating swatches;
+unique emblems will need separate UV islands. Other operations remain independently
+editable; arbitrary shell/loft pieces and trim do not participate in automatic
+layer fitting.
+
+* `POST /api/equipment-studio/pieces/apply` returns `rebuilt_slots`. Affected
+   outer patterns refit in physical order within each region even if the assembly JSON was
+  stored in another order. Failed edits keep the prior assembly. Hiding a piece
+  preserves its physical space. Unequipping or removing it releases the space.
+* **Check all clip samples** downloads `GET /api/equipment-studio/sweep`.
+  Inspect frame time, body roles, counts and up to 64 affected face IDs per
+  contact. It checks the full authoring body, visible inter-slot pairs and
+  distinct articulated plate sections in the same slot. It excludes imported
+  optional parts, other same-slot collisions and time between
+  recorded frames. The ordinary report retains fast single-frame checks.
+* **Export budgeted GLB** calls `GET /api/equipment-studio/export?budget=7500`.
+  Comparison limits: `5000`, `4000`. Visible generated pieces and configured
+  modular parts (even hair absent from the fitting preview) reserve their
+   actual counts after removing the middle six bands of each flexible torso pattern
+   hidden by another visible flexible torso pattern (384 triangles per covered
+  piece). Rigid plate never authorizes omission of fabric. Keep the hem,
+  armholes and straps. Reduce the remaining body via constrained QEM, using the
+   central flexible torso coverage, enclosed lower skin and existing part masks.
+   Recheck reduced body vs tailored garments at rest. Reject over-budget artifacts with HTTP 422.
+  Check `X-Dressed-Triangles` and `X-Body-Triangles`. The ordinary export
+  remains available at original resolution. Regenerate after an equipment
+  change. A lower tier can fail if protected detail cannot be reduced enough.
+  The GLB stores the breakdown at `asset.extras.generated_equipment_bridge.budget`.
+  Its motion summary checks the skinned reduced body against the submitted
+  generated equipment. Use the full sweep for contacts between pieces.
+   When flexible contacts occur in motion, trace involved reduced
+   body vertices to their source clusters, lock those original skin points and
+  simplify once more within the same budget. Use the retry only if it passes
+  rest validation, reduces the flexible contact total and increases neither
+  rest nor aggregate sampled contacts. The original candidate remains available
+  if the second pass fails. `initial_flexible_pairs` and `final_flexible_pairs`
+  are sums across all samples. `locked_source_vertices` counts extra locks on
+  the chosen candidate. Rigid pieces and unrelated shells do not trigger locks.
+* The canonical body, source JSON and existing GLB route remain intact.
+  Studio sweep and budget reduction are explicit offline operations; they
+  can hold the editing session while running. No fitting runs per game frame.
+
+```sh
+scripts/cargo-cache.sh linux-x86_64-dev test -p character-studio --test surface_tunic -- --nocapture
+scripts/cargo-cache.sh linux-x86_64-dev run -q -p character-studio --bin assetgen -- validate tools/character-studio/assets/equipment_studio/fixtures/tailored_linen.json --preset dark_elf_female
+```
+
+## Results and review gates
+
+2026-12-22, `checkpoint-procedural-tailoring-2026-12-22`, starting at
+`dcc77a0`. [Studio captures](../art/preview/equipment-studio/tailoring.jpg)
+and [GLB and motion results](../art/preview/equipment-studio/tailoring_smoke.json).
+The four independent [fixtures](../tools/character-studio/assets/equipment_studio/fixtures/)
+are first-party engineering inputs. No imported cloth library or simulation.
+The existing owner character, skeletal data, animations and fighter recipes
+are unchanged. The previews show the authoring body; the GLB numbers below
+come from counting indices on the separately exported derivative.
+
+**Construction.** The flexible piece fell from 12,408 to 776 triangles
+(93.7% fewer), with 452 shared vertices. A first 712-triangle version passed
+rest but contacted the upper arms in walk and attack. Moving the neckline
+without another loop cut across the bust even with clear vertices. Holding
+the bust loop, tightening the shoulder paths, lowering the armholes and
+tapering the added padding at their edges eliminated the measured flexible
+contacts. The side view still shows a gap at the front neckline and shoulder.
+The hem and straps have no modeled edge thickness. Inspect those details,
+the low armhole and the mirrored UVs before investing in material work.
+
+**Authoring sweep, owner dark elf.** Peak triangle pairs at stored samples,
+including body and all visible cross-slot combinations with masks off:
+
+| Configuration | Idle (2) | Walk (30) | Guard (2) | Attack (31) |
+|---|---:|---:|---:|---:|
+| Linen | 0 | 0 | 0 | 0 |
+| Linen + gambeson + mail | 0 | 0 | 0 | 0 |
+| Plus rigid plate | 0 | 218 | 290 | 504 |
+
+All four pieces fit together at rest. The peak attack at 0.60 s includes
+90 plate/body, 99 plate/linen, 148 plate/padding and 167 plate/mail pairs.
+The torso twists relative to Spine2 and the arm enters the upper edge.
+**Single plate fails the motion gate.** The articulated variant below targets
+0.60 s, walk 0.767 s and guard 0 s. Inflating the whole plate to encompass
+the motion would undermine a close fit. A clean sweep still leaves interpolation,
+transitions, other poses and self-intersection untested.
+
+**Budgeted derivatives.** Every successful sample used the existing 66-joint
+rig and four clips. Only submitted triangles count. The body column includes
+the head and visible facial geometry. The default owner config has no hair.
+
+| Export | Body | Hair | Generated equipment | Total |
+|---|---:|---:|---:|---:|
+| Linen, 7,500 | 6,723 | 0 | 776 | 7,499 |
+| Linen, 5,000 comparison | 4,223 | 0 | 776 | 4,999 |
+| Linen, 4,000 comparison | 3,223 | 0 | 776 | 3,999 |
+| Linen + gambeson + mail | 5,939 | 0 | 1,560 | 7,499 |
+| Four torso layers | 5,555 | 0 | 1,944 | 7,499 |
+| Linen + fighter trousers and boots | 2,651 | 768 | 4,080 | 7,499 |
+| Four layers + lighter trousers and boots | 2,995 | 768 | 3,736 | 7,499 |
+
+The reduced linen body had zero measured contacts at 7,500. For all three
+flexible layers, the first pass had 28 pairs over the sweep and a peak of
+six in attack. Preserving 68 source points in the second pass removed all
+28 while retaining the same count of 7,499 triangles. At 5,000, preserving
+94 points removed all 158 sampled linen pairs. At 4,000 the retry with
+70 points reduced 306 pairs to eight, with a peak of two in attack.
+Four layers omitted 711 source body faces and 768 covered fabric triangles;
+the reduced body alone hit the plate in attack (peak 58). The rigid plate
+still crosses the fabric; changing the body topology cannot resolve that.
+Review every derivative independently for holes, face and hand detail, normals,
+skin deformation and opening edges. Triangle limits cannot certify any of these.
+
+The five browser exports also passed binary checks for index bounds, finite
+positions, unit normals, joint range and normalized nonnegative weights.
+Counting each position accessor once gave 9,935 / 7,823 / 6,586 render
+vertices for the three linen tiers, 10,210 for the flexible stack and
+10,120 for the four-layer torso.
+UV splits and retained vertices in masked pieces still cost memory. Measure
+vertex traffic and draw calls before assuming proportional speedups. Compact
+unreferenced vertices and evaluate UV seam reduction as separate follow-ups
+if profiling shows they matter.
+
+For the two dressed accounting checks, enable `short_swept` and its mask.
+The final row modifies only in-memory copies of `fighter.trousers.json` and
+`fighter.boots.json`: set every component to 12 sides and 5 levels. This
+reduces their cost from 1,256 + 2,048 to 480 + 1,312. Keeping both original
+recipes with all four layers left just 1,484 body triangles available and
+was rejected for reduced skin crossing linen. The original trousers/boots
+had 8/104 raw body pairs at rest; the lighter variants had 8/112. These
+legacy lower-body shells need separate fitting work. Against the reduced body,
+generated gear in the two dressed exports had 70 and 79 pairs at rest and
+peaks of 302 and 289 in walk. With less budget left for body detail, even
+the flexible torso can clip: the two dressed exports accumulated 462 and
+eight flexible pairs across the sweep. For the first, a retry increased
+rest intersections with the tunic and was discarded. No outfit is approved.
+
+**Other builds and regressions.** The documented example and four fixtures
+passed standalone CLI validation on the default body and `dark_elf_female`,
+`dark_elf_male`, `human_female`, `human_male` with zero degenerate or zero-UV-area
+triangles, nonmanifold edges or winding conflicts. Tests refit the entire
+stack after changing owner height/weight from 0.68/0.17 to 0.50/0.40.
+They cover reversed assembly order, exact source preservation, removal,
+hide/equip, invalid edits, duplicate layers, selective rebuilds, budget
+rejection and actual GLB index counts. Extreme morphs remain unqualified.
+The browser smoke used a temporary loopback Studio on 8788; the existing
+session on 8787 kept the same character and pieces. Native crowd performance
+remains unmeasured: another game occupied the GPU. No runtime LOD, client,
+gameplay or live deployment changes.
+
+## Articulated plate experiment
+
+2026-12-23, `checkpoint-articulated-plate-2026-12-23`, starting at `2ee0801`.
+[Editable recipe](../tools/character-studio/assets/equipment_studio/fixtures/articulated_plate.json)
+· [Studio views](../art/preview/equipment-studio/articulated_plate.jpg)
+· [Export and sweep data](../art/preview/equipment-studio/articulated_plate_smoke.json).
+
+The single plate rotates with `mixamorig:Spine2` even at the waist.
+Measuring the animated mail vertices in each candidate joint's local frame
+showed less movement near the waist on `Spine` and around the ribs on
+`Spine1`. The new recipe uses two `articulated_rigid` components in one
+physical slot. Each vertex has exactly one joint at weight 1. No new bones,
+corrective poses or per-frame fitting. JSON selects each joint and sets
+clearance (14 mm chest, 10 mm abdomen), thickness (2 mm) and ease.
+
+The generator cuts front and back panels from the common torso grid, retaining
+the inner layer's vertex correspondence. The chest extends 45% of a row below
+the waist seam. Local flare, a tapered rear abdominal lip and a narrower back
+near the shoulder blades allow the two joints to rotate independently. These
+shape allowances are experimental constants in `tailoring.rs`. Open sides
+leave the mail exposed for arm movement. A shared inward rim gives the
+outline visible thickness without a second full inside surface. The 282
+chest and 176 abdominal triangles include 204 rim triangles. The earlier
+single shell stays at 384. No plate hides fabric or skin for budgeting.
+
+Each section must clear the body and all lower layers. Duplicate sections,
+mixing a whole plate with a section, a non-plate section, a wrong binding
+mode or sections intersecting at rest reject the edit. The animation sweep
+also tests the pair inside the plate slot. This matters: the initial split
+cleared walk but still had 12 pairs in guard between the plates and 116
+total pairs at the worst attack sample. A later iteration cleared the
+reduced body while still crossing mail on the back. Checking only body
+collisions would have missed both problems.
+
+**Measured motion.** Each row uses 2 idle, 30 walk, 2 guard and 31 attack
+samples, with body masks off. The first four numeric columns count the peak
+of all intersecting pairs per clip. The last counts the peak involving
+either articulated section across all samples. The owner's customized
+dark elf and the catalog preset with the same name are different builds.
+
+| Four-layer build | Idle | Walk | Guard | Attack | Plate peak |
+|---|---:|---:|---:|---:|---:|
+| Owner dark elf | 0 | 0 | 0 | 0 | 0 |
+| `dark_elf_female`, `human_female` (each) | 0 | 66 | 0 | 27 | 0 |
+| `dark_elf_male`, `human_male` (each) | 0 | 15 | 0 | 55 | 0 |
+
+The remaining preset contacts are between flexible clothing and skin. The
+same-slot regression deliberately rebinds the chest to `Spine2` and detects
+plate collisions. All five standalone CLI validation contexts listed above
+passed with zero nonfinite, degenerate, zero UV area, nonmanifold or winding
+defects. The 102 boundary edges are the open inside of the turned rims.
+
+**Export.** Chromium applied the four recipes and exported the owner body
+on a temporary development instance (8788), with zero browser errors. Actual
+GLB index counts: 5,481 body + 392 linen + 392 gambeson + 776 mail + 282
+chest + 176 abdomen = **7,499**. Locking 94 source vertices removed 220
+flexible contacts; the reduced body cleared all equipment at rest and across
+the sweep. The GLB retained 66 joints and four clips. Reconstructing joint
+transforms from the GLB and comparing every posed plate edge length with
+its bind length gave maximum drift under 0.000012 mm in 65 samples.
+
+With `short_swept` and the lighter trousers and boots described above,
+the regression counts 2,921 body + 768 hair + 3,810 gear = **7,499**.
+This remains an accounting example: 79 reduced body/gear pairs at rest,
+284 peak in walk, 92 guard and 103 attack. The retry reduced cumulative
+flexible torso pairs from 508 to 24. It cannot fix the lower-body fit.
+
+**Review gates.** The side view shows a sizable gap behind the shoulder,
+open flanks and no visible connection between front and back. The plates
+can look suspended. Compare fasteners, curved returns, back contour and
+coverage against the arm path. Check subframes, transitions, masked skin,
+the reduced silhouette and additional builds. The adjustable JSON fixture
+and six review views are reusable evidence; regenerate the GLB as needed.
+The release Studio, gameplay, client and live server remain unchanged.
+
+**Checkpoint validation.** 380 workspace tests passed, 2 ignored; strict
+Clippy, formatting, eight zones, fixture hashes and changed links passed.
+The local uncommitted `collections.json` had five collections, which failed
+the independent catalog test expecting one. The full run used the committed
+registry in a private mount namespace. All five `surface_tunic` tests also
+passed with the local registry. Managed build cache: about 31 GiB, previously
+30 GiB. No native crowd benchmark was run.
+
+## Anatomical trousers and boots
+
+2026-12-23, `checkpoint-anatomical-lower-2026-12-23`, starting at `0593853`.
+[Trousers](../tools/character-studio/assets/equipment_studio/fixtures/tailored_trousers.json)
+and [boots](../tools/character-studio/assets/equipment_studio/fixtures/tailored_boots.json)
+are independently editable first-party engineering fixtures. Apply either
+first. `tailored_lower` requires evaluated skin and inherited weights. Its
+geometry object for trousers is:
+
+```json
+{"type":"tailored_lower","layer":"trousers","clearance_mm":2,
+ "ease_mm":[3,6,1],"thickness_mm":1}
+```
+
+`layer` selects `trousers` or `boots`. All dimensions are millimetres:
+clearance 1–10, thickness 0.1–6 and three ease values 0–20, interpolated from
+bottom through middle to top. Thickness adds space to a single surface.
+The leather example uses 2 clearance, 3 thickness and `[5,5,3]` ease.
+The same body-space restrictions as flexible torso patterns apply.
+Neither operation alters measurement-only fighter recipes.
+
+**Construction.** Intersect evaluated skin at heights relative to hip, knee
+and ankle joints. A midline slice locates the crotch. Each contour samples
+support planes around an ellipse and distributes vertices along radial rays.
+Edge and face probes correct chords cutting through the skin. The five
+24-point pelvis rings join two legs of thirteen 16-point rings each. Three
+additional vertices bridge the midline. Both sides share this saddle and
+split its combined thigh influence equally to avoid snapping to whichever
+leg happened to be nearest. A dense front strip follows the kneecap;
+longer panels behind the knee span the fold. Extra room at the seat tapers
+before the waist. A deeper saddle improved some stock fits but reintroduced
+thigh crossings on the owner build. The current drop is 6.5% of hip-to-knee
+height. The profile constants in `tailoring/lower.rs` remain experimental.
+
+Each boot connects a foot outline, instep and calf without a separate
+floating shaft. The toe box uses the low foot's projected footprint;
+transverse sole strips bend near the toe joint. A fan triangulated from
+the arch produced 69 raw walk pairs against feet and toes. The new strips
+removed those contacts. The sole extends below bare foot level by clearance
+plus thickness. Check floor placement separately. Mirrored UVs support
+repeating surfaces; there is no authored seam or hardware detail.
+
+**Assembly and export.** Changing equipped trousers regenerates the boots
+around the actual trouser sections. Hiding preserves their occupancy.
+Unequipping or removing trousers fits boots against skin. Torso geometry
+is independent. Rest validation checks containment and triangle crossings
+at boot cuffs and under the shirt, rejecting an incompatible edit before
+committing the assembly. The offline body mask casts horizontal rays and
+requires all three skin vertices inside one garment. It retains a 20 mm
+band at open edges and all lower garment faces. The canonical body and
+full-resolution export remain complete. Lower clothing contacts trigger
+QEM locks on pelvis, thigh, shin, foot and toe skin. Finger contacts still
+count, but locking finger geometry cannot correct the incoming arm path.
+`cumulative_pairs_by_mesh` in each reduced clip separates the contributions.
+
+**Reading the sweep.** `hand_hip_pairs` compares the original posed hands
+and fingers against pelvis and thigh faces, classified by the dominant
+joint at all three vertices. `peak_hand_hip_pairs` summarizes each clip.
+These pairs are separate from equipment totals. They help identify a
+source animation problem without suppressing any clothing contacts.
+The sweep still excludes general self-collisions, including folds within
+one trouser mesh, and samples only the stored poses.
+
+**Measurements.** [Studio views](../art/preview/equipment-studio/anatomical_lower.jpg)
+and [sweeps, fixture hashes and GLB results](../art/preview/equipment-studio/anatomical_lower_smoke.json).
+Each row includes linen, gambeson, mail and articulated plate. Columns show
+peak intersecting triangle pairs per clip with masks off. The final two
+columns isolate the lower garments and the bare hand/hip diagnostic.
+
+| Authoring build | Idle | Walk | Guard | Attack | Lower peak | Hand/hip peak |
+|---|---:|---:|---:|---:|---:|---:|
+| Owner with original fighter trousers and boots | 531 | 955 | 575 | 578 | 955 | unmeasured |
+| Owner with fitted lower pieces | 0 | 78 | 0 | 0 | 78 | 94 |
+| `dark_elf_female`, `human_female` each | 0 | 237 | 0 | 27 | 171 | 120 |
+| `dark_elf_male`, `human_male` each | 0 | 56 | 0 | 55 | 56 | 0 |
+
+Original lower pieces cost 3,304 triangles. The fitted pair costs **1,756**
+(1,024 trousers, 732 boots), a 47% reduction. All fitted assemblies clear
+rest. Across all five builds and 65 poses each, boots and inter-piece
+pairs were zero. On the owner, only the left hand and thumb hit trousers.
+The four affected walk samples all have hand/hip overlap on the source body:
+
+| Time (s) | Hand/hip pairs | Hand/trouser pairs |
+|---|---:|---:|
+| 0.100 | 31 | 47 |
+| 0.133 | 34 | 62 |
+| 0.433 | 94 | 78 |
+| 0.467 | 93 | 57 |
+
+Stock builds still have inner thigh contacts,
+plus hand contacts on the female builds. A walk peak of 56 on the stock
+male builds with zero hand/hip pairs shows why arm correction alone will
+leave work at the inseam.
+
+| Reduced build | Body | Hair | Gear | Total | Walk peak | Attack peak |
+|---|---:|---:|---:|---:|---:|---:|
+| Owner | 3,726 | 0 | 3,774 | 7,500 | 35 | 0 |
+| Owner with `short_swept` | 2,958 | 768 | 3,774 | 7,500 | 32 | 0 |
+| Female presets each | 3,725 | 0 | 3,774 | 7,499 | 103 | 21 |
+| Male presets each | 3,725 | 0 | 3,774 | 7,499 | 15 | 55 |
+
+The owner mask omits 7,532 source faces before simplification. Reduced
+counts compare submitted body to gear. Rest, idle and guard were
+zero on all six exports. With hair, locking 123 source vertices reduced
+cumulative flexible contacts from 268 to 106; all remaining pairs involved
+trousers in walk. Without hair, 94 locks reduced 336 to 116, also confined
+to trousers in walk. The covered inner thighs disappear from the reduced
+body, so a lower count there cannot certify authoring fit. Hair counts
+toward geometry cost but is outside the contact sweep. The ordinary
+Equipment Studio export retains all 27,596 body and 4,542 equipment
+triangles (32,138 total); it omitted modular hair even when configured.
+Use the budgeted route for dressed accounting. Direct GLB checks
+verified index counts and bounds, finite positions, unit normals, normalized
+nonnegative weights, 66 joints and four clips. Both standalone fixtures
+passed on the default and all four presets with zero nonfinite, degenerate,
+zero-UV-area, nonmanifold or winding defects. The 56/32 open edges correspond
+to the waist and leg openings / boot cuffs.
+
+**Next gates.** Compare an isolated walk correction for hand clearance with
+the original clip, keeping the skeleton and source animation intact. Test
+adaptive inner thigh spacing on the four stock builds with the full skin
+visible. Inspect the sharp crease at the saddle, boot toe and cuff shapes,
+sole contact with the floor, fabric at openings, reduced hands and faces,
+interpolated poses and transitions. These fixtures use plain color swatches.
+They have no visual approval or measured native crowd performance.
+
+**Checkpoint validation.** 382 workspace tests passed, 2 ignored. Strict
+Clippy, formatting, eight zones, the fixture hashes and changed links passed.
+The workspace run used the committed collection and texture registries in a
+private mount namespace, leaving local art changes in place. All six
+`surface_tunic` tests also passed with the local registries. Two unrelated
+Studio HTTP tests timed out on a busy first run; both passed individually
+and in the final suite with eight test threads. Chromium on isolated loopback
+applied six recipes, exported the GLB and completed the sweep with no browser
+errors. A second capture took longer than the harness's ten-second browser
+shutdown deadline after saving results; the temporary processes exited.
+The release Studio stayed running. Managed build cache: approximately 31 GiB.

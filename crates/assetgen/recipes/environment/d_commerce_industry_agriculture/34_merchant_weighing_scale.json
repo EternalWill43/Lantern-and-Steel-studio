@@ -1,0 +1,687 @@
+{
+  "schema_version": 1,
+  "id": "env.commerce_storage.merchant_weighing_scale",
+  "name": "Merchant weighing scale",
+  "category": "environment.commerce_storage",
+  "revision": 1,
+  "description": "Freestanding bronze-and-timber balance scale: stepped turned column with bronze collars, two mirrored beam arms with gilded finial, central pointer, and two shallow bronze pans suspended on triple blackened-iron chains. Arm reach and pan radius are parameterised.",
+  "measurements": "",
+  "parameters": {
+    "post_height": {
+      "label": "Post height",
+      "type": "number",
+      "description": "Height of the turned column and balance beam above the floor.",
+      "min": 1320,
+      "max": 1760,
+      "step": 20,
+      "default": 1520,
+      "unit": "mm"
+    },
+    "arm_reach": {
+      "label": "Beam arm reach",
+      "type": "number",
+      "description": "Horizontal distance from the central pivot to each beam tip and pan centre.",
+      "min": 450,
+      "max": 680,
+      "step": 10,
+      "default": 560,
+      "unit": "mm"
+    },
+    "pan_radius": {
+      "label": "Pan radius",
+      "type": "number",
+      "description": "Radius of each shallow bronze weighing pan.",
+      "min": 150,
+      "max": 240,
+      "step": 5,
+      "default": 190,
+      "unit": "mm"
+    },
+    "brass_color": {
+      "label": "Brass colour",
+      "type": "color",
+      "description": "Linear RGB colour of the balance beam, pivot, pans and collars.",
+      "default": [
+        0.4,
+        0.255,
+        0.105
+      ]
+    },
+    "timber_color": {
+      "label": "Timber colour",
+      "type": "color",
+      "description": "Linear RGB colour of the base and turned column.",
+      "default": [
+        0.065,
+        0.045,
+        0.03
+      ]
+    },
+    "iron_color": {
+      "label": "Ironwork colour",
+      "type": "color",
+      "description": "Linear RGB colour of the suspension chains and poise weights.",
+      "default": [
+        0.055,
+        0.06,
+        0.072
+      ]
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "aged_bronze": {
+      "color": "$brass_color",
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    },
+    "fungal_timber_dark": {
+      "color": "$timber_color",
+      "metal": 0.0,
+      "rough": 0.74,
+      "double_sided": true
+    },
+    "black_iron": {
+      "color": "$iron_color",
+      "metal": 0.86,
+      "rough": 0.52,
+      "double_sided": true,
+      "texture_set": "black_iron_tex"
+    },
+    "gold_accent": {
+      "color": [
+        0.6,
+        0.45,
+        0.18
+      ],
+      "metal": 0.9,
+      "rough": 0.38,
+      "double_sided": true
+    }
+  },
+  "texture_sets": {
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 445,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    },
+    "black_iron_tex": {
+      "pattern": "blackened_steel",
+      "size": 128,
+      "seed": 459,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.55
+    }
+  },
+  "components": [
+    {
+      "id": "base_foot",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": 14,
+        "levels": 2,
+        "caps": true,
+        "sections": [
+          [
+            0,
+            320,
+            320,
+            320,
+            0,
+            2
+          ],
+          [
+            26,
+            320,
+            320,
+            320,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "base_plinth",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "loft",
+        "sides": 14,
+        "levels": 6,
+        "caps": true,
+        "sections": [
+          [
+            0,
+            298,
+            298,
+            298,
+            0,
+            2
+          ],
+          [
+            64,
+            330,
+            330,
+            330,
+            0,
+            2
+          ],
+          [
+            126,
+            268,
+            268,
+            268,
+            0,
+            2
+          ],
+          [
+            178,
+            184,
+            184,
+            184,
+            0,
+            2
+          ],
+          [
+            216,
+            112,
+            112,
+            112,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "base_collar",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": 14,
+        "levels": 2,
+        "caps": true,
+        "sections": [
+          [
+            196,
+            138,
+            138,
+            138,
+            0,
+            2
+          ],
+          [
+            238,
+            138,
+            138,
+            138,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "column",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "loft",
+        "sides": 12,
+        "levels": 16,
+        "caps": true,
+        "sections": [
+          [
+            220,
+            86,
+            86,
+            86,
+            0,
+            2
+          ],
+          [
+            430,
+            62,
+            62,
+            62,
+            0,
+            2
+          ],
+          [
+            570,
+            86,
+            86,
+            86,
+            0,
+            2
+          ],
+          [
+            680,
+            54,
+            54,
+            54,
+            0,
+            2
+          ],
+          [
+            920,
+            48,
+            48,
+            48,
+            0,
+            2
+          ],
+          [
+            1140,
+            70,
+            70,
+            70,
+            0,
+            2
+          ],
+          [
+            "$post_height",
+            52,
+            52,
+            52,
+            0,
+            2
+          ]
+        ],
+        "folds": [
+          [
+            5,
+            0.025,
+            0,
+            60,
+            0.12,
+            0.88
+          ]
+        ]
+      }
+    },
+    {
+      "id": "column_collar_low",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": 12,
+        "levels": 2,
+        "caps": true,
+        "sections": [
+          [
+            548,
+            94,
+            94,
+            94,
+            0,
+            2
+          ],
+          [
+            592,
+            94,
+            94,
+            94,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "column_collar_high",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": 12,
+        "levels": 2,
+        "caps": true,
+        "sections": [
+          [
+            1108,
+            74,
+            74,
+            74,
+            0,
+            2
+          ],
+          [
+            1152,
+            74,
+            74,
+            74,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "beam_R",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": 30,
+        "sides": 8,
+        "path": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            "$arm_reach",
+            0,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$post_height",
+          0
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "beam_L"
+      }
+    },
+    {
+      "id": "beam_pivot",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 72,
+        "seg": 10,
+        "rings": 5,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$post_height",
+          0
+        ]
+      }
+    },
+    {
+      "id": "beam_finial",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "sphere",
+        "radius": 44,
+        "seg": 8,
+        "rings": 5,
+        "position": [
+          0,
+          118,
+          0
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$post_height",
+          0
+        ]
+      }
+    },
+    {
+      "id": "beam_pointer",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 14,
+        "sides": 6,
+        "path": [
+          [
+            0,
+            -52,
+            0
+          ],
+          [
+            0,
+            -226,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$post_height",
+          0
+        ]
+      }
+    },
+    {
+      "id": "beam_scale_tick",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": 12,
+        "sides": 6,
+        "path": [
+          [
+            -84,
+            -190,
+            0
+          ],
+          [
+            84,
+            -190,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$post_height",
+          0
+        ]
+      }
+    },
+    {
+      "id": "chain_center_R",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 9,
+        "sides": 5,
+        "path": [
+          [
+            0,
+            -4,
+            0
+          ],
+          [
+            0,
+            -628,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          "$arm_reach",
+          "$post_height",
+          0
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "chain_center_L"
+      }
+    },
+    {
+      "id": "chain_side_front_R",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 9,
+        "sides": 5,
+        "path": [
+          [
+            0,
+            -4,
+            0
+          ],
+          [
+            0,
+            -628,
+            "$pan_radius"
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          "$arm_reach",
+          "$post_height",
+          0
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "chain_side_front_L"
+      }
+    },
+    {
+      "id": "chain_side_back_R",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 9,
+        "sides": 5,
+        "path": [
+          [
+            0,
+            -4,
+            0
+          ],
+          [
+            0,
+            -628,
+            "$pan_radius"
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          "$arm_reach",
+          "$post_height",
+          0
+        ],
+        "rotation_euler_deg": [
+          0,
+          180,
+          0
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "chain_side_back_L"
+      }
+    },
+    {
+      "id": "pan_R",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": 16,
+        "levels": 6,
+        "caps": true,
+        "sections": [
+          [
+            -692,
+            0.3,
+            0.3,
+            0.3,
+            0,
+            2
+          ],
+          [
+            -672,
+            0.64,
+            0.64,
+            0.64,
+            0,
+            2
+          ],
+          [
+            -648,
+            0.9,
+            0.9,
+            0.9,
+            0,
+            2
+          ],
+          [
+            -632,
+            1.0,
+            1.0,
+            1.0,
+            0,
+            2
+          ],
+          [
+            -618,
+            1.07,
+            1.07,
+            1.07,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          "$arm_reach",
+          "$post_height",
+          0
+        ],
+        "scale": [
+          "$pan_radius",
+          1,
+          "$pan_radius"
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "pan_L"
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 34,
+    "category_code": "D",
+    "category_label": "Commerce, storage, industry and agriculture",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "floor",
+      "origin": "base_center_floor_y0",
+      "front": "+Z"
+    }
+  }
+}

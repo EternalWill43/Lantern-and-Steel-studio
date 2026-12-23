@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custom Models — LAS Character Studio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/custom-models.css">
+</head>
+<body class="studio-body custom-body">
+  <div id="app" class="custom-app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark custom-brand">CM</span>
+        <div>
+          <h1>Custom Models</h1>
+          <p>Experimental static-FBX autorig · shared 66-joint LAS Humanoid v1</p>
+        </div>
+      </div>
+      <div class="custom-top-actions">
+        <a class="btn" href="/">Character Studio</a>
+        <a class="btn" href="/animation-studio">Animation Studio</a>
+        <a class="btn" href="/asset-generator">Asset Generator</a>
+      </div>
+    </header>
+    <div class="custom-workspace">
+      <aside class="custom-left">
+        <div class="panel-head"><div><h2>Autorig &amp; model test</h2><p class="panel-sub">Not production art or artist weighting</p></div></div>
+        <div class="panel-scroll">
+          <section class="panel-section">
+            <h3>Import static FBX</h3>
+            <div class="custom-import">
+              <input id="custom-file" type="file" accept=".fbx,application/octet-stream" hidden>
+              <button id="custom-import-btn" class="btn primary small" type="button">Import FBX…</button>
+              <button id="custom-reload-btn" class="btn small" type="button">Refresh store</button>
+            </div>
+            <p class="hint">Expects one upright T-pose mesh with embedded textures. Parsed in Rust; original FBX is not copied. Derived model/textures persist under the local custom-model store.</p>
+            <div id="custom-import-status" class="hint"></div>
+            <div id="custom-import-error" class="custom-error"></div>
+          </section>
+          <section class="panel-section">
+            <h3>Models</h3>
+            <div id="custom-model-list"></div>
+          </section>
+          <section class="panel-section">
+            <h3>Autorig report</h3>
+            <div id="custom-model-title" class="hint">No model selected.</div>
+            <div id="custom-model-stats" class="custom-stats"></div>
+            <details class="rig-gap-6"><summary>Weight / junction diagnostics</summary><pre id="custom-model-raw" class="hint mono custom-raw"></pre></details>
+            <div id="custom-model-warnings" class="custom-warning"></div>
+          </section>
+          <section class="panel-section">
+            <h3>Animation test</h3>
+            <label class="field-label" for="custom-clip">Clip</label>
+            <select id="custom-clip" class="text-input"></select>
+            <label class="field-label rig-gap-6" for="custom-variant">Variant</label>
+            <select id="custom-variant" class="text-input"></select>
+            <div class="session-buttons rig-gap-6">
+              <button id="custom-play-btn" class="btn primary small" type="button">Play</button>
+              <button id="custom-pause-btn" class="btn small" type="button">Pause</button>
+              <button id="custom-reset-btn" class="btn small" type="button">Bind pose</button>
+            </div>
+            <label class="field-label rig-gap-6">Speed <span id="custom-speed-label" class="mono">1.00×</span></label>
+            <input id="custom-speed" type="range" min="0.1" max="2" step="0.05" value="1">
+          </section>
+          <section class="panel-section">
+            <h3>Manual joint test</h3>
+            <label class="field-label" for="custom-joint-select">Joint</label>
+            <select id="custom-joint-select" class="text-input custom-joint-select"></select>
+            <div class="custom-joint-controls">
+              <label for="custom-rot-x">Local X°</label><input id="custom-rot-x" type="range" min="-180" max="180" step="1" value="0"><output id="custom-rot-x-val">0</output>
+              <label for="custom-rot-y">Local Y°</label><input id="custom-rot-y" type="range" min="-60" max="60" step="1" value="0"><output id="custom-rot-y-val">0</output>
+              <label for="custom-rot-z">Local Z°</label><input id="custom-rot-z" type="range" min="-180" max="180" step="1" value="0"><output id="custom-rot-z-val">0</output>
+            </div>
+            <button id="custom-reset-joint-btn" class="btn small rig-gap-6" type="button">Reset manual rotations</button>
+            <p class="hint">Manual rotations are extra local deltas layered on the selected clip.</p>
+          </section>
+        </div>
+      </aside>
+      <main class="custom-main">
+        <div class="custom-viewport" id="custom-viewport">
+          <div class="custom-overlay-top">
+            <button class="btn small" type="button" data-camera-view="front">Front</button>
+            <button class="btn small" type="button" data-camera-view="three">3/4</button>
+            <button class="btn small" type="button" data-camera-view="side">Side</button>
+            <button class="btn small" type="button" data-camera-view="back">Back</button>
+            <span class="divider"></span>
+            <label class="inline-check tight"><input id="custom-show-skeleton" type="checkbox" checked> Skeleton</label>
+            <label class="inline-check tight"><input id="custom-show-wire" type="checkbox"> Wireframe</label>
+            <label class="inline-check tight"><input id="custom-show-texture" type="checkbox" checked> Texture</label>
+          </div>
+          <div id="custom-viewport-empty" class="custom-badge">Import or select an FBX model to begin.</div>
+          <div id="custom-webgl-error" class="webgl-error" hidden></div>
+        </div>
+        <div class="custom-timeline">
+          <div class="custom-timeline-head">
+            <div><strong>Timeline</strong> <span id="custom-time-label" class="mono">bind · 0.000 / 0.000 s</span></div>
+            <div id="custom-play-status" class="hint mono">paused</div>
+          </div>
+          <input id="custom-timeline" type="range" min="0" max="1" step="0.001" value="0">
+          <div id="custom-status" class="hint mono"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div id="studio-toast" class="toast" hidden></div>
+  <script src="/vendor/three.min.js"></script>
+  <script src="/custom-models.js"></script>
+</body>
+</html>

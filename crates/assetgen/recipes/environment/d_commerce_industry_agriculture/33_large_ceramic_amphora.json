@@ -1,0 +1,662 @@
+{
+  "schema_version": 1,
+  "id": "env.commerce_storage.large_ceramic_amphora",
+  "name": "Large ceramic amphora",
+  "category": "environment.commerce_storage",
+  "revision": 1,
+  "description": "Tall wheel-thrown storage amphora in unglazed terracotta with a swelling belly, narrow neck, flared lip, sealed glazed stopper, glossy glazed bands at foot, lower belly, upper shoulder and lip, eight bronze belly bosses and two looping ceramic handles with bronze rivet bosses. Bands, bosses, handles, lip and stopper all scale together with belly and height parameters.",
+  "measurements": "",
+  "parameters": {
+    "height_scale": {
+      "label": "Height scale",
+      "type": "number",
+      "description": "Vertical scale of the complete amphora.",
+      "min": 0.85,
+      "max": 1.2,
+      "step": 0.05,
+      "default": 1.0
+    },
+    "belly_scale": {
+      "label": "Belly scale",
+      "type": "number",
+      "description": "Horizontal scale of the body, bands and handles.",
+      "min": 0.85,
+      "max": 1.2,
+      "step": 0.05,
+      "default": 1.0
+    },
+    "handle_radius": {
+      "label": "Handle section radius",
+      "type": "number",
+      "description": "Section radius of the two looping ceramic handles.",
+      "min": 24,
+      "max": 46,
+      "step": 2,
+      "default": 34,
+      "unit": "mm"
+    },
+    "detail": {
+      "label": "Radial detail",
+      "type": "integer",
+      "description": "Radial segment count of the body, bands and lip.",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    "clay_color": {
+      "label": "Clay colour",
+      "type": "color",
+      "description": "Linear RGB colour of the unglazed terracotta body and handles.",
+      "default": [
+        0.36,
+        0.235,
+        0.155
+      ]
+    },
+    "glaze_color": {
+      "label": "Glaze colour",
+      "type": "color",
+      "description": "Linear RGB colour of the glazed bands, lip and foot ring.",
+      "default": [
+        0.23,
+        0.07,
+        0.05
+      ]
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "unglazed_ceramic": {
+      "color": "$clay_color",
+      "metal": 0.0,
+      "rough": 0.78,
+      "double_sided": true
+    },
+    "glazed_ceramic": {
+      "color": "$glaze_color",
+      "metal": 0.0,
+      "rough": 0.24,
+      "double_sided": true,
+      "coat": 0.25
+    },
+    "aged_bronze": {
+      "color": [
+        0.4,
+        0.255,
+        0.105
+      ],
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    }
+  },
+  "texture_sets": {
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 446,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    }
+  },
+  "components": [
+    {
+      "id": "amphora_body",
+      "material": "unglazed_ceramic",
+      "geometry": {
+        "type": "loft",
+        "sides": "$detail",
+        "levels": 18,
+        "caps": true,
+        "sections": [
+          [
+            0,
+            158,
+            158,
+            158,
+            0,
+            2
+          ],
+          [
+            44,
+            178,
+            178,
+            178,
+            0,
+            2
+          ],
+          [
+            96,
+            150,
+            150,
+            150,
+            0,
+            2
+          ],
+          [
+            176,
+            248,
+            248,
+            248,
+            0,
+            2
+          ],
+          [
+            360,
+            334,
+            334,
+            334,
+            0,
+            2
+          ],
+          [
+            540,
+            362,
+            362,
+            362,
+            0,
+            2
+          ],
+          [
+            720,
+            334,
+            334,
+            334,
+            0,
+            2
+          ],
+          [
+            860,
+            262,
+            262,
+            262,
+            0,
+            2
+          ],
+          [
+            980,
+            168,
+            168,
+            168,
+            0,
+            2
+          ],
+          [
+            1060,
+            108,
+            108,
+            108,
+            0,
+            2
+          ],
+          [
+            1120,
+            112,
+            112,
+            112,
+            0,
+            2
+          ],
+          [
+            1180,
+            142,
+            142,
+            142,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$belly_scale",
+          "$height_scale",
+          "$belly_scale"
+        ]
+      }
+    },
+    {
+      "id": "glaze_band_lower",
+      "material": "glazed_ceramic",
+      "geometry": {
+        "type": "loft",
+        "sides": "$detail",
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            338,
+            334,
+            334,
+            334,
+            0,
+            2
+          ],
+          [
+            380,
+            342,
+            342,
+            342,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$belly_scale",
+          "$height_scale",
+          "$belly_scale"
+        ]
+      }
+    },
+    {
+      "id": "glaze_band_upper",
+      "material": "glazed_ceramic",
+      "geometry": {
+        "type": "loft",
+        "sides": "$detail",
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            800,
+            304,
+            304,
+            304,
+            0,
+            2
+          ],
+          [
+            840,
+            286,
+            286,
+            286,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$belly_scale",
+          "$height_scale",
+          "$belly_scale"
+        ]
+      }
+    },
+    {
+      "id": "glaze_lip",
+      "material": "glazed_ceramic",
+      "geometry": {
+        "type": "loft",
+        "sides": "$detail",
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            1088,
+            150,
+            150,
+            150,
+            0,
+            2
+          ],
+          [
+            1128,
+            152,
+            152,
+            152,
+            0,
+            2
+          ],
+          [
+            1168,
+            142,
+            142,
+            142,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$belly_scale",
+          "$height_scale",
+          "$belly_scale"
+        ]
+      }
+    },
+    {
+      "id": "glaze_foot",
+      "material": "glazed_ceramic",
+      "geometry": {
+        "type": "loft",
+        "sides": "$detail",
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            22,
+            170,
+            170,
+            170,
+            0,
+            2
+          ],
+          [
+            62,
+            174,
+            174,
+            174,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$belly_scale",
+          "$height_scale",
+          "$belly_scale"
+        ]
+      }
+    },
+    {
+      "id": "mouth_stopper",
+      "material": "glazed_ceramic",
+      "geometry": {
+        "type": "sphere",
+        "radius": 70,
+        "seg": 10,
+        "rings": 5,
+        "position": [
+          0,
+          1180,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$belly_scale",
+          "$height_scale",
+          "$belly_scale"
+        ]
+      }
+    },
+    {
+      "id": "belly_boss_0",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 24,
+        "seg": 6,
+        "rings": 4,
+        "position": [
+          332.6,
+          548,
+          137.8
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$belly_scale",
+          "$height_scale",
+          "$belly_scale"
+        ]
+      }
+    },
+    {
+      "id": "belly_boss_1",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 24,
+        "seg": 6,
+        "rings": 4,
+        "position": [
+          137.8,
+          548,
+          332.6
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$belly_scale",
+          "$height_scale",
+          "$belly_scale"
+        ]
+      }
+    },
+    {
+      "id": "belly_boss_2",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 24,
+        "seg": 6,
+        "rings": 4,
+        "position": [
+          -137.8,
+          548,
+          332.6
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$belly_scale",
+          "$height_scale",
+          "$belly_scale"
+        ]
+      }
+    },
+    {
+      "id": "belly_boss_3",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 24,
+        "seg": 6,
+        "rings": 4,
+        "position": [
+          -332.6,
+          548,
+          137.8
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$belly_scale",
+          "$height_scale",
+          "$belly_scale"
+        ]
+      }
+    },
+    {
+      "id": "belly_boss_4",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 24,
+        "seg": 6,
+        "rings": 4,
+        "position": [
+          -332.6,
+          548,
+          -137.8
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$belly_scale",
+          "$height_scale",
+          "$belly_scale"
+        ]
+      }
+    },
+    {
+      "id": "belly_boss_5",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 24,
+        "seg": 6,
+        "rings": 4,
+        "position": [
+          -137.8,
+          548,
+          -332.6
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$belly_scale",
+          "$height_scale",
+          "$belly_scale"
+        ]
+      }
+    },
+    {
+      "id": "belly_boss_6",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 24,
+        "seg": 6,
+        "rings": 4,
+        "position": [
+          137.8,
+          548,
+          -332.6
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$belly_scale",
+          "$height_scale",
+          "$belly_scale"
+        ]
+      }
+    },
+    {
+      "id": "belly_boss_7",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 24,
+        "seg": 6,
+        "rings": 4,
+        "position": [
+          332.6,
+          548,
+          -137.8
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$belly_scale",
+          "$height_scale",
+          "$belly_scale"
+        ]
+      }
+    },
+    {
+      "id": "handle_R",
+      "material": "unglazed_ceramic",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$handle_radius",
+        "sides": 8,
+        "path": [
+          [
+            146,
+            1030,
+            0
+          ],
+          [
+            296,
+            1050,
+            0
+          ],
+          [
+            390,
+            952,
+            0
+          ],
+          [
+            384,
+            806,
+            0
+          ],
+          [
+            318,
+            710,
+            0
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 38,
+            "seg": 6,
+            "rings": 4,
+            "position": [
+              140,
+              1028,
+              0
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 38,
+            "seg": 6,
+            "rings": 4,
+            "position": [
+              314,
+              704,
+              0
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "mirror": {
+        "axis": "x",
+        "as_id": "handle_L"
+      },
+      "transform": {
+        "scale": [
+          "$belly_scale",
+          "$height_scale",
+          "$belly_scale"
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 33,
+    "category_code": "D",
+    "category_label": "Commerce, storage, industry and agriculture",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "floor",
+      "origin": "base_center_floor_y0"
+    }
+  }
+}

@@ -1,0 +1,2390 @@
+{
+  "schema_version": 1,
+  "id": "env.religious_scholarly.scroll_storage_rack",
+  "name": "Scroll storage rack",
+  "category": "environment.religious_scholarly",
+  "revision": 1,
+  "description": "Gothic pigeonhole scroll rack with a banded timber plinth, iron-strapped side posts, four iron-lipped shelves forming nine open cubbies with dark dividers and rounded front studs, dark back panel and overhanging cornice with bronze bosses. Two capped parchment scrolls with dark core holes and hanging ribbon tails rest in every cubby. Width, height and scroll radius are adjustable.",
+  "measurements": "",
+  "parameters": {
+    "width_scale": {
+      "label": "Width scale",
+      "type": "number",
+      "description": "Width scale of the complete scroll rack, cubbies and scrolls.",
+      "min": 0.88,
+      "max": 1.12,
+      "step": 0.04,
+      "default": 1.0
+    },
+    "height_scale": {
+      "label": "Height scale",
+      "type": "number",
+      "description": "Height scale of the posts, shelves, cubbies and scroll stacks.",
+      "min": 0.88,
+      "max": 1.12,
+      "step": 0.04,
+      "default": 1.0
+    },
+    "scroll_radius": {
+      "label": "Scroll radius",
+      "type": "number",
+      "description": "Radius of every rolled parchment scroll stored in the cubbies.",
+      "min": 80,
+      "max": 90,
+      "step": 1,
+      "default": 84,
+      "unit": "mm"
+    },
+    "timber_color": {
+      "label": "Timber colour",
+      "type": "color",
+      "description": "Linear RGB colour of the posts, shelves, dividers and cornice.",
+      "default": [
+        0.13,
+        0.09,
+        0.058
+      ]
+    },
+    "ribbon_color": {
+      "label": "Ribbon colour",
+      "type": "color",
+      "description": "Linear RGB colour of the woven ribbon tails hanging from the scrolls.",
+      "default": [
+        0.225,
+        0.032,
+        0.045
+      ]
+    },
+    "iron_color": {
+      "label": "Ironwork colour",
+      "type": "color",
+      "description": "Linear RGB colour of the shelf lips, post straps and base band.",
+      "default": [
+        0.055,
+        0.06,
+        0.072
+      ]
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "fungal_timber": {
+      "color": "$timber_color",
+      "metal": 0.0,
+      "rough": 0.72,
+      "double_sided": true
+    },
+    "fungal_timber_dark": {
+      "color": [
+        0.065,
+        0.045,
+        0.03
+      ],
+      "metal": 0.0,
+      "rough": 0.74,
+      "double_sided": true
+    },
+    "parchment_warm": {
+      "color": [
+        0.55,
+        0.43,
+        0.27
+      ],
+      "metal": 0.0,
+      "rough": 0.86,
+      "double_sided": true
+    },
+    "parchment": {
+      "color": [
+        0.6,
+        0.5,
+        0.34
+      ],
+      "metal": 0.0,
+      "rough": 0.84,
+      "double_sided": true
+    },
+    "burgundy_fabric": {
+      "color": "$ribbon_color",
+      "metal": 0.0,
+      "rough": 0.82,
+      "double_sided": true,
+      "texture_set": "burgundy_fabric_tex"
+    },
+    "ink": {
+      "color": [
+        0.018,
+        0.014,
+        0.012
+      ],
+      "metal": 0.0,
+      "rough": 0.86,
+      "double_sided": true
+    },
+    "aged_bronze": {
+      "color": [
+        0.4,
+        0.255,
+        0.105
+      ],
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    },
+    "black_iron": {
+      "color": "$iron_color",
+      "metal": 0.86,
+      "rough": 0.52,
+      "double_sided": true,
+      "texture_set": "black_iron_tex"
+    }
+  },
+  "texture_sets": {
+    "burgundy_fabric_tex": {
+      "pattern": "weave",
+      "size": 128,
+      "seed": 629,
+      "repeat": [
+        4.0,
+        4.0
+      ],
+      "relief": 0.5
+    },
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 643,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    },
+    "black_iron_tex": {
+      "pattern": "blackened_steel",
+      "size": 128,
+      "seed": 650,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.55
+    }
+  },
+  "components": [
+    {
+      "id": "plinth",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1640,
+          110,
+          560
+        ],
+        "pos": [
+          0,
+          55,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "plinth_band",
+      "material": "black_iron",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1652,
+          26,
+          568
+        ],
+        "pos": [
+          0,
+          46,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "back_panel",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1460,
+          1500,
+          34
+        ],
+        "pos": [
+          0,
+          880,
+          -238
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "top_cornice",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1700,
+          110,
+          580
+        ],
+        "pos": [
+          0,
+          1715,
+          0
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              1716,
+              20,
+              590
+            ],
+            "pos": [
+              0,
+              1762,
+              0
+            ]
+          },
+          "material": "black_iron"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 30,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              -560,
+              1715,
+              292
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 36,
+            "seg": 8,
+            "rings": 5,
+            "position": [
+              0,
+              1715,
+              292
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 30,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              560,
+              1715,
+              292
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "top_cornice_cap",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1320,
+          56,
+          460
+        ],
+        "pos": [
+          0,
+          1796,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "side_post_R",
+      "material": "fungal_timber",
+      "geometry": {
+        "type": "box",
+        "size": [
+          92,
+          1568,
+          500
+        ],
+        "pos": [
+          742,
+          882,
+          0
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              98,
+              42,
+              508
+            ],
+            "pos": [
+              742,
+              340,
+              0
+            ]
+          },
+          "material": "black_iron"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              98,
+              42,
+              508
+            ],
+            "pos": [
+              742,
+              1460,
+              0
+            ]
+          },
+          "material": "black_iron"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 18,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              790,
+              340,
+              0
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 18,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              790,
+              1460,
+              0
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "mirror": {
+        "axis": "x",
+        "as_id": "side_post_L"
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "shelf_0",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1480,
+          56,
+          470
+        ],
+        "pos": [
+          0,
+          140,
+          0
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              1482,
+              18,
+              16
+            ],
+            "pos": [
+              0,
+              140,
+              240
+            ]
+          },
+          "material": "black_iron"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              1482,
+              18,
+              16
+            ],
+            "pos": [
+              0,
+              140,
+              -240
+            ]
+          },
+          "material": "black_iron"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "shelf_1",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1480,
+          56,
+          470
+        ],
+        "pos": [
+          0,
+          640,
+          0
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              1482,
+              18,
+              16
+            ],
+            "pos": [
+              0,
+              640,
+              240
+            ]
+          },
+          "material": "black_iron"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              1482,
+              18,
+              16
+            ],
+            "pos": [
+              0,
+              640,
+              -240
+            ]
+          },
+          "material": "black_iron"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "shelf_2",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1480,
+          56,
+          470
+        ],
+        "pos": [
+          0,
+          1140,
+          0
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              1482,
+              18,
+              16
+            ],
+            "pos": [
+              0,
+              1140,
+              240
+            ]
+          },
+          "material": "black_iron"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              1482,
+              18,
+              16
+            ],
+            "pos": [
+              0,
+              1140,
+              -240
+            ]
+          },
+          "material": "black_iron"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "shelf_3",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1480,
+          56,
+          470
+        ],
+        "pos": [
+          0,
+          1640,
+          0
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              1482,
+              18,
+              16
+            ],
+            "pos": [
+              0,
+              1640,
+              240
+            ]
+          },
+          "material": "black_iron"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              1482,
+              18,
+              16
+            ],
+            "pos": [
+              0,
+              1640,
+              -240
+            ]
+          },
+          "material": "black_iron"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "divider_0",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "box",
+        "size": [
+          44,
+          1436,
+          466
+        ],
+        "pos": [
+          -232,
+          882,
+          0
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 20,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -232,
+              168,
+              240
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 20,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -232,
+              612,
+              240
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 20,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -232,
+              1112,
+              240
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 20,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -232,
+              1612,
+              240
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "divider_1",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "box",
+        "size": [
+          44,
+          1436,
+          466
+        ],
+        "pos": [
+          232,
+          882,
+          0
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 20,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              232,
+              168,
+              240
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 20,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              232,
+              612,
+              240
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 20,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              232,
+              1112,
+              240
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 20,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              232,
+              1612,
+              240
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "scroll_0_0_L",
+      "material": "parchment",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$scroll_radius",
+        "sides": 8,
+        "path": [
+          [
+            0,
+            0,
+            -180
+          ],
+          [
+            0,
+            0,
+            180
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          -558.0,
+          252,
+          -6
+        ],
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 23,
+            "sides": 8,
+            "path": [
+              [
+                0,
+                0,
+                178
+              ],
+              [
+                0,
+                0,
+                186
+              ]
+            ]
+          },
+          "material": "ink"
+        },
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 7,
+            "sides": 4,
+            "path": [
+              [
+                0,
+                -40,
+                172
+              ],
+              [
+                0,
+                -92,
+                190
+              ],
+              [
+                0,
+                -132,
+                194
+              ],
+              [
+                0,
+                -160,
+                184
+              ]
+            ]
+          },
+          "material": "burgundy_fabric"
+        }
+      ]
+    },
+    {
+      "id": "scroll_0_0_R",
+      "material": "parchment",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$scroll_radius",
+        "sides": 8,
+        "path": [
+          [
+            0,
+            0,
+            -180
+          ],
+          [
+            0,
+            0,
+            180
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          -370.0,
+          252,
+          -6
+        ],
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 23,
+            "sides": 8,
+            "path": [
+              [
+                0,
+                0,
+                178
+              ],
+              [
+                0,
+                0,
+                186
+              ]
+            ]
+          },
+          "material": "ink"
+        },
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 7,
+            "sides": 4,
+            "path": [
+              [
+                0,
+                -40,
+                172
+              ],
+              [
+                0,
+                -92,
+                190
+              ],
+              [
+                0,
+                -132,
+                194
+              ],
+              [
+                0,
+                -160,
+                184
+              ]
+            ]
+          },
+          "material": "burgundy_fabric"
+        }
+      ]
+    },
+    {
+      "id": "scroll_0_1_L",
+      "material": "parchment_warm",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$scroll_radius",
+        "sides": 8,
+        "path": [
+          [
+            0,
+            0,
+            -180
+          ],
+          [
+            0,
+            0,
+            180
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          -94.0,
+          252,
+          -6
+        ],
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 23,
+            "sides": 8,
+            "path": [
+              [
+                0,
+                0,
+                178
+              ],
+              [
+                0,
+                0,
+                186
+              ]
+            ]
+          },
+          "material": "ink"
+        },
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 7,
+            "sides": 4,
+            "path": [
+              [
+                0,
+                -40,
+                172
+              ],
+              [
+                0,
+                -92,
+                190
+              ],
+              [
+                0,
+                -132,
+                194
+              ],
+              [
+                0,
+                -160,
+                184
+              ]
+            ]
+          },
+          "material": "burgundy_fabric"
+        }
+      ]
+    },
+    {
+      "id": "scroll_0_1_R",
+      "material": "parchment_warm",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$scroll_radius",
+        "sides": 8,
+        "path": [
+          [
+            0,
+            0,
+            -180
+          ],
+          [
+            0,
+            0,
+            180
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          94.0,
+          252,
+          -6
+        ],
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 23,
+            "sides": 8,
+            "path": [
+              [
+                0,
+                0,
+                178
+              ],
+              [
+                0,
+                0,
+                186
+              ]
+            ]
+          },
+          "material": "ink"
+        },
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 7,
+            "sides": 4,
+            "path": [
+              [
+                0,
+                -40,
+                172
+              ],
+              [
+                0,
+                -92,
+                190
+              ],
+              [
+                0,
+                -132,
+                194
+              ],
+              [
+                0,
+                -160,
+                184
+              ]
+            ]
+          },
+          "material": "burgundy_fabric"
+        }
+      ]
+    },
+    {
+      "id": "scroll_0_2_L",
+      "material": "parchment",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$scroll_radius",
+        "sides": 8,
+        "path": [
+          [
+            0,
+            0,
+            -180
+          ],
+          [
+            0,
+            0,
+            180
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          370.0,
+          252,
+          -6
+        ],
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 23,
+            "sides": 8,
+            "path": [
+              [
+                0,
+                0,
+                178
+              ],
+              [
+                0,
+                0,
+                186
+              ]
+            ]
+          },
+          "material": "ink"
+        },
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 7,
+            "sides": 4,
+            "path": [
+              [
+                0,
+                -40,
+                172
+              ],
+              [
+                0,
+                -92,
+                190
+              ],
+              [
+                0,
+                -132,
+                194
+              ],
+              [
+                0,
+                -160,
+                184
+              ]
+            ]
+          },
+          "material": "burgundy_fabric"
+        }
+      ]
+    },
+    {
+      "id": "scroll_0_2_R",
+      "material": "parchment",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$scroll_radius",
+        "sides": 8,
+        "path": [
+          [
+            0,
+            0,
+            -180
+          ],
+          [
+            0,
+            0,
+            180
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          558.0,
+          252,
+          -6
+        ],
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 23,
+            "sides": 8,
+            "path": [
+              [
+                0,
+                0,
+                178
+              ],
+              [
+                0,
+                0,
+                186
+              ]
+            ]
+          },
+          "material": "ink"
+        },
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 7,
+            "sides": 4,
+            "path": [
+              [
+                0,
+                -40,
+                172
+              ],
+              [
+                0,
+                -92,
+                190
+              ],
+              [
+                0,
+                -132,
+                194
+              ],
+              [
+                0,
+                -160,
+                184
+              ]
+            ]
+          },
+          "material": "burgundy_fabric"
+        }
+      ]
+    },
+    {
+      "id": "scroll_1_0_L",
+      "material": "parchment_warm",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$scroll_radius",
+        "sides": 8,
+        "path": [
+          [
+            0,
+            0,
+            -180
+          ],
+          [
+            0,
+            0,
+            180
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          -558.0,
+          752,
+          -6
+        ],
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 23,
+            "sides": 8,
+            "path": [
+              [
+                0,
+                0,
+                178
+              ],
+              [
+                0,
+                0,
+                186
+              ]
+            ]
+          },
+          "material": "ink"
+        },
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 7,
+            "sides": 4,
+            "path": [
+              [
+                0,
+                -40,
+                172
+              ],
+              [
+                0,
+                -92,
+                190
+              ],
+              [
+                0,
+                -132,
+                194
+              ],
+              [
+                0,
+                -160,
+                184
+              ]
+            ]
+          },
+          "material": "burgundy_fabric"
+        }
+      ]
+    },
+    {
+      "id": "scroll_1_0_R",
+      "material": "parchment_warm",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$scroll_radius",
+        "sides": 8,
+        "path": [
+          [
+            0,
+            0,
+            -180
+          ],
+          [
+            0,
+            0,
+            180
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          -370.0,
+          752,
+          -6
+        ],
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 23,
+            "sides": 8,
+            "path": [
+              [
+                0,
+                0,
+                178
+              ],
+              [
+                0,
+                0,
+                186
+              ]
+            ]
+          },
+          "material": "ink"
+        },
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 7,
+            "sides": 4,
+            "path": [
+              [
+                0,
+                -40,
+                172
+              ],
+              [
+                0,
+                -92,
+                190
+              ],
+              [
+                0,
+                -132,
+                194
+              ],
+              [
+                0,
+                -160,
+                184
+              ]
+            ]
+          },
+          "material": "burgundy_fabric"
+        }
+      ]
+    },
+    {
+      "id": "scroll_1_1_L",
+      "material": "parchment",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$scroll_radius",
+        "sides": 8,
+        "path": [
+          [
+            0,
+            0,
+            -180
+          ],
+          [
+            0,
+            0,
+            180
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          -94.0,
+          752,
+          -6
+        ],
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 23,
+            "sides": 8,
+            "path": [
+              [
+                0,
+                0,
+                178
+              ],
+              [
+                0,
+                0,
+                186
+              ]
+            ]
+          },
+          "material": "ink"
+        },
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 7,
+            "sides": 4,
+            "path": [
+              [
+                0,
+                -40,
+                172
+              ],
+              [
+                0,
+                -92,
+                190
+              ],
+              [
+                0,
+                -132,
+                194
+              ],
+              [
+                0,
+                -160,
+                184
+              ]
+            ]
+          },
+          "material": "burgundy_fabric"
+        }
+      ]
+    },
+    {
+      "id": "scroll_1_1_R",
+      "material": "parchment",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$scroll_radius",
+        "sides": 8,
+        "path": [
+          [
+            0,
+            0,
+            -180
+          ],
+          [
+            0,
+            0,
+            180
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          94.0,
+          752,
+          -6
+        ],
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 23,
+            "sides": 8,
+            "path": [
+              [
+                0,
+                0,
+                178
+              ],
+              [
+                0,
+                0,
+                186
+              ]
+            ]
+          },
+          "material": "ink"
+        },
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 7,
+            "sides": 4,
+            "path": [
+              [
+                0,
+                -40,
+                172
+              ],
+              [
+                0,
+                -92,
+                190
+              ],
+              [
+                0,
+                -132,
+                194
+              ],
+              [
+                0,
+                -160,
+                184
+              ]
+            ]
+          },
+          "material": "burgundy_fabric"
+        }
+      ]
+    },
+    {
+      "id": "scroll_1_2_L",
+      "material": "parchment_warm",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$scroll_radius",
+        "sides": 8,
+        "path": [
+          [
+            0,
+            0,
+            -180
+          ],
+          [
+            0,
+            0,
+            180
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          370.0,
+          752,
+          -6
+        ],
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 23,
+            "sides": 8,
+            "path": [
+              [
+                0,
+                0,
+                178
+              ],
+              [
+                0,
+                0,
+                186
+              ]
+            ]
+          },
+          "material": "ink"
+        },
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 7,
+            "sides": 4,
+            "path": [
+              [
+                0,
+                -40,
+                172
+              ],
+              [
+                0,
+                -92,
+                190
+              ],
+              [
+                0,
+                -132,
+                194
+              ],
+              [
+                0,
+                -160,
+                184
+              ]
+            ]
+          },
+          "material": "burgundy_fabric"
+        }
+      ]
+    },
+    {
+      "id": "scroll_1_2_R",
+      "material": "parchment_warm",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$scroll_radius",
+        "sides": 8,
+        "path": [
+          [
+            0,
+            0,
+            -180
+          ],
+          [
+            0,
+            0,
+            180
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          558.0,
+          752,
+          -6
+        ],
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 23,
+            "sides": 8,
+            "path": [
+              [
+                0,
+                0,
+                178
+              ],
+              [
+                0,
+                0,
+                186
+              ]
+            ]
+          },
+          "material": "ink"
+        },
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 7,
+            "sides": 4,
+            "path": [
+              [
+                0,
+                -40,
+                172
+              ],
+              [
+                0,
+                -92,
+                190
+              ],
+              [
+                0,
+                -132,
+                194
+              ],
+              [
+                0,
+                -160,
+                184
+              ]
+            ]
+          },
+          "material": "burgundy_fabric"
+        }
+      ]
+    },
+    {
+      "id": "scroll_2_0_L",
+      "material": "parchment",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$scroll_radius",
+        "sides": 8,
+        "path": [
+          [
+            0,
+            0,
+            -180
+          ],
+          [
+            0,
+            0,
+            180
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          -558.0,
+          1252,
+          -6
+        ],
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 23,
+            "sides": 8,
+            "path": [
+              [
+                0,
+                0,
+                178
+              ],
+              [
+                0,
+                0,
+                186
+              ]
+            ]
+          },
+          "material": "ink"
+        },
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 7,
+            "sides": 4,
+            "path": [
+              [
+                0,
+                -40,
+                172
+              ],
+              [
+                0,
+                -92,
+                190
+              ],
+              [
+                0,
+                -132,
+                194
+              ],
+              [
+                0,
+                -160,
+                184
+              ]
+            ]
+          },
+          "material": "burgundy_fabric"
+        }
+      ]
+    },
+    {
+      "id": "scroll_2_0_R",
+      "material": "parchment",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$scroll_radius",
+        "sides": 8,
+        "path": [
+          [
+            0,
+            0,
+            -180
+          ],
+          [
+            0,
+            0,
+            180
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          -370.0,
+          1252,
+          -6
+        ],
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 23,
+            "sides": 8,
+            "path": [
+              [
+                0,
+                0,
+                178
+              ],
+              [
+                0,
+                0,
+                186
+              ]
+            ]
+          },
+          "material": "ink"
+        },
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 7,
+            "sides": 4,
+            "path": [
+              [
+                0,
+                -40,
+                172
+              ],
+              [
+                0,
+                -92,
+                190
+              ],
+              [
+                0,
+                -132,
+                194
+              ],
+              [
+                0,
+                -160,
+                184
+              ]
+            ]
+          },
+          "material": "burgundy_fabric"
+        }
+      ]
+    },
+    {
+      "id": "scroll_2_1_L",
+      "material": "parchment_warm",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$scroll_radius",
+        "sides": 8,
+        "path": [
+          [
+            0,
+            0,
+            -180
+          ],
+          [
+            0,
+            0,
+            180
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          -94.0,
+          1252,
+          -6
+        ],
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 23,
+            "sides": 8,
+            "path": [
+              [
+                0,
+                0,
+                178
+              ],
+              [
+                0,
+                0,
+                186
+              ]
+            ]
+          },
+          "material": "ink"
+        },
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 7,
+            "sides": 4,
+            "path": [
+              [
+                0,
+                -40,
+                172
+              ],
+              [
+                0,
+                -92,
+                190
+              ],
+              [
+                0,
+                -132,
+                194
+              ],
+              [
+                0,
+                -160,
+                184
+              ]
+            ]
+          },
+          "material": "burgundy_fabric"
+        }
+      ]
+    },
+    {
+      "id": "scroll_2_1_R",
+      "material": "parchment_warm",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$scroll_radius",
+        "sides": 8,
+        "path": [
+          [
+            0,
+            0,
+            -180
+          ],
+          [
+            0,
+            0,
+            180
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          94.0,
+          1252,
+          -6
+        ],
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 23,
+            "sides": 8,
+            "path": [
+              [
+                0,
+                0,
+                178
+              ],
+              [
+                0,
+                0,
+                186
+              ]
+            ]
+          },
+          "material": "ink"
+        },
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 7,
+            "sides": 4,
+            "path": [
+              [
+                0,
+                -40,
+                172
+              ],
+              [
+                0,
+                -92,
+                190
+              ],
+              [
+                0,
+                -132,
+                194
+              ],
+              [
+                0,
+                -160,
+                184
+              ]
+            ]
+          },
+          "material": "burgundy_fabric"
+        }
+      ]
+    },
+    {
+      "id": "scroll_2_2_L",
+      "material": "parchment",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$scroll_radius",
+        "sides": 8,
+        "path": [
+          [
+            0,
+            0,
+            -180
+          ],
+          [
+            0,
+            0,
+            180
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          370.0,
+          1252,
+          -6
+        ],
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 23,
+            "sides": 8,
+            "path": [
+              [
+                0,
+                0,
+                178
+              ],
+              [
+                0,
+                0,
+                186
+              ]
+            ]
+          },
+          "material": "ink"
+        },
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 7,
+            "sides": 4,
+            "path": [
+              [
+                0,
+                -40,
+                172
+              ],
+              [
+                0,
+                -92,
+                190
+              ],
+              [
+                0,
+                -132,
+                194
+              ],
+              [
+                0,
+                -160,
+                184
+              ]
+            ]
+          },
+          "material": "burgundy_fabric"
+        }
+      ]
+    },
+    {
+      "id": "scroll_2_2_R",
+      "material": "parchment",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$scroll_radius",
+        "sides": 8,
+        "path": [
+          [
+            0,
+            0,
+            -180
+          ],
+          [
+            0,
+            0,
+            180
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          558.0,
+          1252,
+          -6
+        ],
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 23,
+            "sides": 8,
+            "path": [
+              [
+                0,
+                0,
+                178
+              ],
+              [
+                0,
+                0,
+                186
+              ]
+            ]
+          },
+          "material": "ink"
+        },
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 7,
+            "sides": 4,
+            "path": [
+              [
+                0,
+                -40,
+                172
+              ],
+              [
+                0,
+                -92,
+                190
+              ],
+              [
+                0,
+                -132,
+                194
+              ],
+              [
+                0,
+                -160,
+                184
+              ]
+            ]
+          },
+          "material": "burgundy_fabric"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 46,
+    "category_code": "E",
+    "category_label": "Religious, scholarly and civic",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "floor",
+      "origin": "base_center_floor_y0",
+      "front": "+Z"
+    },
+    "scholarly": true
+  }
+}

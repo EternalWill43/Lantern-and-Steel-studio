@@ -1,0 +1,763 @@
+{
+  "schema_version": 1,
+  "id": "env.furniture.rectangular_dining_table",
+  "name": "Rectangular dining table",
+  "category": "environment.furniture",
+  "revision": 1,
+  "description": "Long rectangular feasting table with chamfered superellipse top, dark timber inlay runner with bronze edge lines and corner studs, four stout round legs with bronze ferrules and joint bosses, rounded apron rails and an H-stretcher.",
+  "measurements": "",
+  "parameters": {
+    "leg_height": {
+      "label": "Frame height",
+      "type": "number",
+      "description": "Height from the floor to the underside of the tabletop.",
+      "min": 640,
+      "max": 760,
+      "step": 6,
+      "default": 708,
+      "unit": "mm"
+    },
+    "top_thickness": {
+      "label": "Tabletop thickness",
+      "type": "number",
+      "description": "Thickness of the chamfered timber tabletop.",
+      "min": 48,
+      "max": 100,
+      "step": 2,
+      "default": 72,
+      "unit": "mm"
+    },
+    "length_scale": {
+      "label": "Length scale",
+      "type": "number",
+      "description": "Lengthwise scale of the complete table.",
+      "min": 0.85,
+      "max": 1.2,
+      "step": 0.05,
+      "default": 1.0
+    },
+    "width_scale": {
+      "label": "Width scale",
+      "type": "number",
+      "description": "Crosswise scale of the complete table.",
+      "min": 0.85,
+      "max": 1.2,
+      "step": 0.05,
+      "default": 1.0
+    },
+    "rail_radius": {
+      "label": "Apron rail radius",
+      "type": "number",
+      "description": "Radius of the rounded timber apron rails below the top.",
+      "min": 24,
+      "max": 46,
+      "step": 2,
+      "default": 34,
+      "unit": "mm"
+    },
+    "timber_color": {
+      "label": "Timber colour",
+      "type": "color",
+      "description": "Linear RGB colour of the tabletop.",
+      "default": [
+        0.13,
+        0.09,
+        0.058
+      ]
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "fungal_timber": {
+      "color": "$timber_color",
+      "metal": 0.0,
+      "rough": 0.72,
+      "double_sided": true
+    },
+    "fungal_timber_dark": {
+      "color": [
+        0.065,
+        0.045,
+        0.03
+      ],
+      "metal": 0.0,
+      "rough": 0.74,
+      "double_sided": true
+    },
+    "aged_bronze": {
+      "color": [
+        0.4,
+        0.255,
+        0.105
+      ],
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    }
+  },
+  "texture_sets": {
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 316,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    }
+  },
+  "components": [
+    {
+      "id": "tabletop",
+      "material": "fungal_timber",
+      "geometry": {
+        "type": "loft",
+        "sides": 16,
+        "levels": 6,
+        "caps": true,
+        "sections": [
+          [
+            0,
+            1020,
+            440,
+            440,
+            0,
+            8
+          ],
+          [
+            18,
+            1090,
+            495,
+            495,
+            0,
+            8
+          ],
+          [
+            "$top_thickness",
+            1100,
+            500,
+            500,
+            0,
+            8
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$leg_height",
+          0
+        ],
+        "scale": [
+          "$length_scale",
+          1,
+          "$width_scale"
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              1500,
+              6,
+              240
+            ],
+            "pos": [
+              0,
+              "$top_thickness",
+              0
+            ]
+          },
+          "material": "fungal_timber_dark"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              1500,
+              4,
+              16
+            ],
+            "pos": [
+              0,
+              "$top_thickness",
+              150
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              1500,
+              4,
+              16
+            ],
+            "pos": [
+              0,
+              "$top_thickness",
+              -150
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              1030,
+              "$top_thickness",
+              450
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -1030,
+              "$top_thickness",
+              450
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              1030,
+              "$top_thickness",
+              -450
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -1030,
+              "$top_thickness",
+              -450
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ]
+    },
+    {
+      "id": "leg_-940_-400",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 44,
+        "sides": 10,
+        "path": [
+          [
+            -940,
+            0,
+            -400
+          ],
+          [
+            -940,
+            "$leg_height",
+            -400
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$length_scale",
+          1,
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "foot_cap_-940_-400",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": 50,
+        "sides": 10,
+        "path": [
+          [
+            -940,
+            0,
+            -400
+          ],
+          [
+            -940,
+            88,
+            -400
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$length_scale",
+          1,
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "leg_joint_boss_-940_-400",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 48,
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          -940,
+          "$leg_height",
+          -400
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$length_scale",
+          1,
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "leg_-940_400",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 44,
+        "sides": 10,
+        "path": [
+          [
+            -940,
+            0,
+            400
+          ],
+          [
+            -940,
+            "$leg_height",
+            400
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$length_scale",
+          1,
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "foot_cap_-940_400",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": 50,
+        "sides": 10,
+        "path": [
+          [
+            -940,
+            0,
+            400
+          ],
+          [
+            -940,
+            88,
+            400
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$length_scale",
+          1,
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "leg_joint_boss_-940_400",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 48,
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          -940,
+          "$leg_height",
+          400
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$length_scale",
+          1,
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "leg_940_-400",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 44,
+        "sides": 10,
+        "path": [
+          [
+            940,
+            0,
+            -400
+          ],
+          [
+            940,
+            "$leg_height",
+            -400
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$length_scale",
+          1,
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "foot_cap_940_-400",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": 50,
+        "sides": 10,
+        "path": [
+          [
+            940,
+            0,
+            -400
+          ],
+          [
+            940,
+            88,
+            -400
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$length_scale",
+          1,
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "leg_joint_boss_940_-400",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 48,
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          940,
+          "$leg_height",
+          -400
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$length_scale",
+          1,
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "leg_940_400",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 44,
+        "sides": 10,
+        "path": [
+          [
+            940,
+            0,
+            400
+          ],
+          [
+            940,
+            "$leg_height",
+            400
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$length_scale",
+          1,
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "foot_cap_940_400",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": 50,
+        "sides": 10,
+        "path": [
+          [
+            940,
+            0,
+            400
+          ],
+          [
+            940,
+            88,
+            400
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$length_scale",
+          1,
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "leg_joint_boss_940_400",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 48,
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          940,
+          "$leg_height",
+          400
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$length_scale",
+          1,
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "apron_front_back_-400",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$rail_radius",
+        "sides": 8,
+        "path": [
+          [
+            -940,
+            "$leg_height",
+            -400
+          ],
+          [
+            940,
+            "$leg_height",
+            -400
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$length_scale",
+          1,
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "apron_front_back_400",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$rail_radius",
+        "sides": 8,
+        "path": [
+          [
+            -940,
+            "$leg_height",
+            400
+          ],
+          [
+            940,
+            "$leg_height",
+            400
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$length_scale",
+          1,
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "apron_side_-940",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$rail_radius",
+        "sides": 8,
+        "path": [
+          [
+            -940,
+            "$leg_height",
+            -400
+          ],
+          [
+            -940,
+            "$leg_height",
+            400
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$length_scale",
+          1,
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "apron_side_940",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$rail_radius",
+        "sides": 8,
+        "path": [
+          [
+            940,
+            "$leg_height",
+            -400
+          ],
+          [
+            940,
+            "$leg_height",
+            400
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$length_scale",
+          1,
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "stretcher_long",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 26,
+        "sides": 6,
+        "path": [
+          [
+            -940,
+            220,
+            0
+          ],
+          [
+            940,
+            220,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$length_scale",
+          1,
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "stretcher_cross",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 22,
+        "sides": 6,
+        "path": [
+          [
+            0,
+            220,
+            -400
+          ],
+          [
+            0,
+            220,
+            400
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$length_scale",
+          1,
+          "$width_scale"
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 23,
+    "category_code": "C",
+    "category_label": "Furniture and interiors",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "floor",
+      "origin": "base_center_floor_y0",
+      "front": "+Z"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "recipe": "art/preview/character-studio/cs06r/dark_elf_corrected.json",
+  "particle_count": 221,
+  "triangle_count": 384,
+  "loaded_status": "Cloth: READY \u2014 DYNAMIC \u00b7 settled frame \u00b7 0.90 s",
+  "loaded_dyn_status": "Secondary: READY \u2014 DYNAMIC \u00b7 pouch \u00b7 clip prepared \u00b7 ready for play/scrub",
+  "rest_solver_max_diff_m": 0,
+  "rest_static_compare_max_diff_m": 0,
+  "rest_dynamic_vs_static_m": 0.0699620395898819,
+  "playing_status": "Cloth: READY \u2014 DYNAMIC \u00b7 playing with animation \u00b7 synced 0.20 s",
+  "playing_dyn_status": "Secondary: READY \u2014 DYNAMIC \u00b7 pouch \u00b7 playing \u00b7 synced 0.19 s",
+  "playing_time_s": 0.18673333299105938,
+  "scrub_time_s": 0.5,
+  "scrub_status": "Cloth: READY \u2014 DYNAMIC \u00b7 paused \u00b7 synced 0.50 s",
+  "clip_solver_interpolation_max_diff_m": 0,
+  "dyn_static_compare_delta_m": 0.2598111629486084,
+  "wind_delta_at_t050_m": 0.08380307257175446,
+  "crouch_status": "Cloth: READY \u2014 DYNAMIC \u00b7 settled frame \u00b7 0.90 s",
+  "crouch_cloth_ms": 276.566028,
+  "motion_delta_cloak_m": 0.10950668156147003,
+  "views": [
+    "back",
+    "side",
+    "threeq",
+    "front"
+  ],
+  "shots_prefix": "art/lab/character-studio/out/cs06r/cloth_review",
+  "errors": []
+}

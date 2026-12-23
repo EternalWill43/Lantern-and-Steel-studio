@@ -1,0 +1,481 @@
+{
+  "asset_pack": "hm08-mpfb2.0.18-8e761e6624b8",
+  "detail": {
+    "custom/elf-ear-point:left": 1.0,
+    "custom/elf-ear-point:right": 1.0,
+    "head/head-diamond": 0.55,
+    "head/head-scale-horiz-decr-incr": -0.18,
+    "head/head-fat-decr-incr": -0.32,
+    "head/head-invertedtriangular": 0.22,
+    "forehead/forehead-temple-decr-incr": -0.23,
+    "chin/chin-width-decr-incr": 0.14,
+    "chin/chin-prominent-decr-incr": 0.28,
+    "chin/chin-bones-decr-incr": 0.31,
+    "eyebrows/eyebrows-angle-down-up": 0.35,
+    "eyebrows/eyebrows-trans-down-up": -0.24,
+    "eyebrows/eyebrows-trans-backward-forward": 0.22,
+    "nose/nose-scale-horiz-decr-incr": -0.29,
+    "nose/nose-greek-decr-incr": 0.35,
+    "nose/nose-point-down-up": -0.27,
+    "nose/nose-hump-decr-incr": 0.3,
+    "mouth/mouth-angles-down-up": -0.25,
+    "mouth/mouth-scale-horiz-decr-incr": 0.13,
+    "mouth/mouth-upperlip-volume-decr-incr": 0.08,
+    "mouth/mouth-scale-vert-decr-incr": 0.06,
+    "neck/neck-scale-horiz-decr-incr": 0.21,
+    "neck/neck-scale-vert-decr-incr": 0.12,
+    "torso/torso-vshape-decr-incr": 0.33,
+    "torso/measure-shoulder-dist-decr-incr": 0.19,
+    "torso/torso-muscle-dorsi-decr-incr": 0.28,
+    "stomach/stomach-tone-decr-incr": 0.4,
+    "asym/asym-brown-1-l-r": 0.23,
+    "ears/ear-wing-decr-incr:left": 0.34,
+    "ears/ear-wing-decr-incr:right": 0.34,
+    "ears/ear-lobe-decr-incr:left": -0.37,
+    "ears/ear-lobe-decr-incr:right": -0.37,
+    "ears/ear-scale-vert-decr-incr:left": 0.4,
+    "ears/ear-scale-vert-decr-incr:right": 0.4,
+    "ears/ear-shape-pointed-triangle:left": -0.37,
+    "ears/ear-shape-pointed-triangle:right": -0.37,
+    "eyes/eye-corner2-down-up:left": 0.42,
+    "eyes/eye-corner2-down-up:right": 0.42,
+    "eyes/eye-height2-decr-incr:left": -0.23,
+    "eyes/eye-height2-decr-incr:right": -0.23,
+    "eyes/eye-eyefold-angle-down-up:left": 0.32,
+    "eyes/eye-eyefold-angle-down-up:right": 0.32,
+    "eyes/eye-scale-decr-incr:left": 0.09,
+    "eyes/eye-scale-decr-incr:right": 0.09,
+    "cheek/cheek-bones-decr-incr:left": 0.77,
+    "cheek/cheek-bones-decr-incr:right": 0.77,
+    "cheek/cheek-volume-decr-incr:left": -0.48,
+    "cheek/cheek-volume-decr-incr:right": -0.48,
+    "cheek/cheek-trans-down-up:left": 0.28,
+    "cheek/cheek-trans-down-up:right": 0.28,
+    "arms/upperarm-shoulder-muscle-decr-incr:left": 0.27,
+    "arms/upperarm-shoulder-muscle-decr-incr:right": 0.27,
+    "arms/lowerarm-muscle-decr-incr:left": 0.26,
+    "arms/lowerarm-muscle-decr-incr:right": 0.26,
+    "legs/lowerleg-muscle-decr-incr:left": 0.31,
+    "legs/lowerleg-muscle-decr-incr:right": 0.31
+  },
+  "macro": {
+    "age": 0.55,
+    "cupsize": 0.34,
+    "firmness": 0.5,
+    "gender": 1,
+    "height": 0.57,
+    "muscle": 0.83,
+    "proportions": 0.68,
+    "race": {
+      "african": 0.3333333333333333,
+      "asian": 0.3333333333333333,
+      "caucasian": 0.3333333333333333
+    },
+    "weight": 0.49
+  },
+  "materials": {
+    "eyes_srgb": "#FFEBDA",
+    "look": "deep",
+    "skin_srgb": "#84879C"
+  },
+  "name": "Watch \u00b7 male neutral \u00b7 masks off",
+  "parts": {
+    "ash_swept": {
+      "version": 1,
+      "visible": true,
+      "tint": "#ECE4D5",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": false,
+      "fit_profile": "ash_swept.exposed.v1"
+    },
+    "watch_sword": {
+      "version": 1,
+      "visible": true,
+      "tint": "#FFFFFF",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": false,
+      "attachment_mode": "hand_gripped",
+      "finger_closure": 1.0,
+      "grip_mode": "manual",
+      "grip_manual_pose": {
+        "version": 1,
+        "joint_rotations_deg": {
+          "mixamorig:RightHand": [
+            2,
+            0,
+            8
+          ],
+          "mixamorig:RightHandIndex1": [
+            74,
+            0,
+            0
+          ],
+          "mixamorig:RightHandIndex2": [
+            26,
+            0,
+            0
+          ],
+          "mixamorig:RightHandIndex3": [
+            33,
+            0,
+            0
+          ],
+          "mixamorig:RightHandMiddle1": [
+            70,
+            0,
+            0
+          ],
+          "mixamorig:RightHandMiddle2": [
+            35,
+            0,
+            0
+          ],
+          "mixamorig:RightHandMiddle3": [
+            36,
+            0,
+            0
+          ],
+          "mixamorig:RightHandRing1": [
+            71,
+            0,
+            0
+          ],
+          "mixamorig:RightHandRing2": [
+            28,
+            0,
+            0
+          ],
+          "mixamorig:RightHandRing3": [
+            37,
+            0,
+            0
+          ],
+          "mixamorig:RightHandPinky1": [
+            62,
+            0,
+            0
+          ],
+          "mixamorig:RightHandPinky2": [
+            24,
+            0,
+            0
+          ],
+          "mixamorig:RightHandPinky3": [
+            32,
+            0,
+            0
+          ],
+          "mixamorig:RightHandThumb1": [
+            26,
+            -17,
+            25
+          ],
+          "mixamorig:RightHandThumb2": [
+            45,
+            0,
+            8
+          ],
+          "mixamorig:RightHandThumb3": [
+            38,
+            0,
+            2
+          ]
+        }
+      },
+      "adjustment": {
+        "offset_m": [
+          0,
+          0,
+          -0.006
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    "watch_shield": {
+      "version": 1,
+      "visible": true,
+      "tint": "#FFFFFF",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": false,
+      "attachment_mode": "forearm_strapped",
+      "finger_closure": 1.0,
+      "grip_mode": "manual",
+      "grip_manual_pose": {
+        "version": 1,
+        "joint_rotations_deg": {
+          "mixamorig:LeftHand": [
+            -6,
+            0,
+            -3
+          ],
+          "mixamorig:LeftHandIndex1": [
+            63,
+            0,
+            0
+          ],
+          "mixamorig:LeftHandIndex2": [
+            32,
+            0,
+            0
+          ],
+          "mixamorig:LeftHandIndex3": [
+            44,
+            0,
+            0
+          ],
+          "mixamorig:LeftHandMiddle1": [
+            64,
+            0,
+            0
+          ],
+          "mixamorig:LeftHandMiddle2": [
+            36,
+            0,
+            0
+          ],
+          "mixamorig:LeftHandMiddle3": [
+            48,
+            0,
+            0
+          ],
+          "mixamorig:LeftHandRing1": [
+            60,
+            0,
+            0
+          ],
+          "mixamorig:LeftHandRing2": [
+            31,
+            0,
+            0
+          ],
+          "mixamorig:LeftHandRing3": [
+            45,
+            0,
+            0
+          ],
+          "mixamorig:LeftHandPinky1": [
+            43,
+            0,
+            0
+          ],
+          "mixamorig:LeftHandPinky2": [
+            28,
+            0,
+            0
+          ],
+          "mixamorig:LeftHandPinky3": [
+            38,
+            0,
+            0
+          ],
+          "mixamorig:LeftHandThumb1": [
+            24,
+            17,
+            -25
+          ],
+          "mixamorig:LeftHandThumb2": [
+            40,
+            0,
+            -11
+          ],
+          "mixamorig:LeftHandThumb3": [
+            49,
+            0,
+            -8
+          ]
+        }
+      }
+    },
+    "watch_gambeson": {
+      "version": 1,
+      "visible": true,
+      "tint": "#FFFFFF",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": false
+    },
+    "watch_hose": {
+      "version": 1,
+      "visible": true,
+      "tint": "#939DAA",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": false
+    },
+    "watch_gloves": {
+      "version": 1,
+      "visible": true,
+      "tint": "#AB9786",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": false
+    },
+    "watch_cuirass": {
+      "version": 1,
+      "visible": true,
+      "tint": "#FFFFFF",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": false
+    },
+    "watch_belt": {
+      "version": 1,
+      "visible": true,
+      "tint": "#FFFFFF",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": false
+    },
+    "watch_pauldron_L": {
+      "version": 1,
+      "visible": true,
+      "tint": "#FFFFFF",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": false
+    },
+    "watch_bracer_L": {
+      "version": 1,
+      "visible": true,
+      "tint": "#FFFFFF",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": false
+    },
+    "watch_greave_L": {
+      "version": 1,
+      "visible": true,
+      "tint": "#FFFFFF",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": false
+    },
+    "watch_boot_L": {
+      "version": 1,
+      "visible": true,
+      "tint": "#FFFFFF",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": false
+    },
+    "watch_pauldron_R": {
+      "version": 1,
+      "visible": true,
+      "tint": "#FFFFFF",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": false
+    },
+    "watch_bracer_R": {
+      "version": 1,
+      "visible": true,
+      "tint": "#FFFFFF",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": false
+    },
+    "watch_greave_R": {
+      "version": 1,
+      "visible": true,
+      "tint": "#FFFFFF",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": false
+    },
+    "watch_boot_R": {
+      "version": 1,
+      "visible": true,
+      "tint": "#FFFFFF",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": false
+    }
+  },
+  "preset": null,
+  "rig": {
+    "rig_id": "las_mixamo_female_v1",
+    "pose": {}
+  },
+  "schema_version": 1,
+  "topology_sha256": "276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087",
+  "dynamics": {
+    "enabled": false,
+    "stiffness": 0.72,
+    "damping": 5.0,
+    "gravity": 9.81,
+    "wind": [
+      0.8,
+      0,
+      0
+    ],
+    "collisions": true,
+    "iterations": 6,
+    "substeps": 1,
+    "mass_kg": 0.25,
+    "collision_radius_m": 0.018,
+    "max_bend_rad": 1.35,
+    "chains": [
+      "belt_pouch"
+    ]
+  },
+  "cloth": {
+    "enabled": false,
+    "profile": "wool",
+    "density_g_m2": 260.0,
+    "stretch_stiffness": 0.92,
+    "bend_stiffness": 0.55,
+    "damping": 3.5,
+    "gravity": 9.81,
+    "wind": [
+      1.2,
+      0,
+      0
+    ],
+    "wind_response": 1.0,
+    "friction": 0.55,
+    "thickness_m": 0.006,
+    "iterations": 8,
+    "substeps": 2,
+    "collisions": true
+  }
+}

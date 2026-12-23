@@ -1,0 +1,5 @@
+name watch_gambeson
+diffuseTexture watch.jpg
+roughness 0.92
+metallic 0
+backfaceCull False

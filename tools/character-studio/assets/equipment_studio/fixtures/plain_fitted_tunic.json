@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "id": "fixture.plain_tunic",
+  "name": "Plain fitted tunic (engineering fixture)",
+  "category": "clothing",
+  "revision": 1,
+  "description": "Plain sleeveless torso tunic engineering fixture fitted with torso_enclosing to the selected character. Not production art.",
+  "measurements": "hm08_canonical_v1",
+  "parameters": {
+    "fit_ease": {
+      "type": "number",
+      "label": "Fit ease (mm)",
+      "default": 8.0,
+      "min": 1.0,
+      "max": 30.0,
+      "step": 0.5,
+      "unit": "mm"
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "cloth_dye": {
+      "color": [
+        0.16,
+        0.2,
+        0.32
+      ],
+      "metal": 0.0,
+      "rough": 0.7,
+      "double_sided": true,
+      "texture_set": "plain_weave",
+      "dye_channel": 0
+    }
+  },
+  "texture_sets": {
+    "plain_weave": {
+      "pattern": "weave",
+      "size": 96,
+      "seed": 17,
+      "repeat": [
+        4.0,
+        4.0
+      ],
+      "base_color": [
+        0.82,
+        0.82,
+        0.82
+      ],
+      "secondary_color": [
+        0.65,
+        0.65,
+        0.65
+      ],
+      "roughness": 0.7,
+      "metallic": 0.0,
+      "relief": 0.7
+    }
+  },
+  "equipment_rig": {
+    "schema_version": 1,
+    "contract": "las_equipment_rig_v1",
+    "base_rig": "LAS Humanoid v1",
+    "auxiliary_chains": [],
+    "attachment_sockets": [],
+    "notes": "Plain engineering fixture; canonical LAS66 weights only."
+  },
+  "components": [
+    {
+      "id": "tunic_body",
+      "material": "cloth_dye",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "torso",
+        "layer": "underlayer",
+        "deform_mode": "flexible_candidate",
+        "notes": "Plain fitted engineering fixture"
+      },
+      "rig": {
+        "mode": "flexible_weighted",
+        "deform_regions": [
+          {
+            "joint": "mixamorig:Hips",
+            "y_min": null,
+            "y_max": 1055,
+            "weight": 1.0
+          },
+          {
+            "joint": "mixamorig:Spine",
+            "y_min": 1010,
+            "y_max": 1180,
+            "weight": 1.0
+          },
+          {
+            "joint": "mixamorig:Spine1",
+            "y_min": 1080,
+            "y_max": 1300,
+            "weight": 1.0
+          },
+          {
+            "joint": "mixamorig:Spine2",
+            "y_min": 1230,
+            "y_max": 1550,
+            "weight": 1.0
+          }
+        ]
+      },
+      "geometry": {
+        "type": "loft",
+        "sides": 24,
+        "levels": 10,
+        "caps": false,
+        "sections": {
+          "op": "torso_enclosing",
+          "ys": [
+            900,
+            940,
+            980,
+            1020,
+            1060,
+            1100,
+            1140,
+            1180,
+            1220,
+            1260,
+            1300,
+            1330
+          ],
+          "margin": "$fit_ease",
+          "power": 2.5,
+          "band": 14.0,
+          "xlim": 175.0,
+          "extra_margin_above_y": null,
+          "extra_margin": 0.0,
+          "prepend": [],
+          "append": []
+        },
+        "folds": [
+          [
+            8,
+            0.01,
+            15,
+            0,
+            0.4,
+            0.9
+          ]
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "role": "equipment_studio_engineering_fixture",
+    "editable": true,
+    "notes": "Plain engineering fixture, not artistic acceptance."
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "id": "fighter.trousers",
+  "name": "Dark Elf Fighter \u2014 fitted trousers",
+  "category": "equipment",
+  "revision": 1,
+  "description": "Fitted trouser pelvis, thigh and calf shells built from selected-character torso/limb measurements via torso_shell/limb_shell; cloth uses dye channel 0 without regenerating geometry.",
+  "measurements": "hm08_canonical_v1",
+  "parameters": {
+    "fit_ease": {
+      "type": "number",
+      "label": "Trouser ease (mm)",
+      "default": 6.0,
+      "min": 1.0,
+      "max": 20.0,
+      "step": 0.25,
+      "unit": "mm"
+    },
+    "waist_ease": {
+      "type": "number",
+      "label": "Trouser waist ease (mm)",
+      "default": 4.0,
+      "min": 1.0,
+      "max": 20.0,
+      "step": 0.25,
+      "unit": "mm"
+    },
+    "calf_ease": {
+      "type": "number",
+      "label": "Trouser calf ease (mm)",
+      "default": 8.0,
+      "min": 1.0,
+      "max": 20.0,
+      "step": 0.25,
+      "unit": "mm"
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "cloth_dye": {
+      "color": [
+        0.055,
+        0.065,
+        0.12
+      ],
+      "metal": 0.0,
+      "rough": 0.68,
+      "double_sided": true,
+      "texture_set": "cloth_neutral",
+      "dye_channel": 0
+    }
+  },
+  "texture_sets": {
+    "cloth_neutral": {
+      "pattern": "weave",
+      "size": 128,
+      "seed": 11,
+      "repeat": [
+        4.0,
+        4.0
+      ],
+      "base_color": [
+        0.82,
+        0.82,
+        0.82
+      ],
+      "secondary_color": [
+        0.64,
+        0.64,
+        0.64
+      ],
+      "roughness": 0.68,
+      "metallic": 0.0,
+      "relief": 0.8
+    }
+  },
+  "equipment_rig": {
+    "schema_version": 1,
+    "contract": "las_equipment_rig_v1",
+    "base_rig": "LAS Humanoid v1",
+    "auxiliary_chains": [],
+    "attachment_sockets": [],
+    "notes": "Canonical LAS66 equipment weights and recipe-declared attachment sockets."
+  },
+  "components": [
+    {
+      "id": "trouser_pelvis",
+      "material": "cloth_dye",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Hips",
+        "region": "trouser_pelvis",
+        "layer": "underlayer",
+        "deform_mode": "flexible_candidate",
+        "notes": "experimental dark elf fighter MEC-compatible attachment"
+      },
+      "rig": {
+        "mode": "flexible_weighted",
+        "deform_regions": [
+          {
+            "joint": "mixamorig:Hips",
+            "weight": 1.0,
+            "y_min": 0,
+            "y_max": 2000,
+            "region": "pelvis"
+          }
+        ]
+      },
+      "geometry": {
+        "type": "loft",
+        "sides": 24,
+        "levels": 10,
+        "caps": false,
+        "sections": {
+          "op": "torso_enclosing",
+          "ys": [
+            850,
+            870,
+            895,
+            925,
+            960,
+            995,
+            1025,
+            1050
+          ],
+          "margin": "$fit_ease",
+          "power": 2.35,
+          "band": 14.0,
+          "xlim": 185.0,
+          "extra_margin_above_y": 970.0,
+          "extra_margin": 2.0,
+          "prepend": [],
+          "append": []
+        }
+      }
+    },
+    {
+      "id": "trouser_leg_L",
+      "material": "cloth_dye",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftUpLeg",
+        "region": "trouser_leg",
+        "layer": "underlayer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "experimental dark elf fighter MEC-compatible attachment"
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "trouser_leg_R"
+      },
+      "frame": {
+        "source": "limb_frame",
+        "proximal": "mixamorig:LeftUpLeg",
+        "distal": "mixamorig:LeftLeg",
+        "out_vec": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin_shift": 0.0,
+        "ez_shift": 0.0
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:LeftUpLeg",
+        "driving_joint": "mixamorig:LeftUpLeg",
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -25,
+          70
+        ],
+        "overlap_band_mm": 8.0
+      },
+      "geometry": {
+        "type": "loft",
+        "sides": 18,
+        "levels": 8,
+        "caps": false,
+        "sections": {
+          "op": "limb_shell",
+          "limb": "thigh_L",
+          "t_min": 0.25,
+          "t_max": 1.0,
+          "ease": "$fit_ease"
+        }
+      }
+    },
+    {
+      "id": "trouser_calf_L",
+      "material": "cloth_dye",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftLeg",
+        "region": "trouser_calf",
+        "layer": "underlayer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "experimental dark elf fighter MEC-compatible attachment"
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "trouser_calf_R"
+      },
+      "frame": {
+        "source": "limb_frame",
+        "proximal": "mixamorig:LeftLeg",
+        "distal": "mixamorig:LeftFoot",
+        "out_vec": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin_shift": 0.0,
+        "ez_shift": 0.0
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:LeftLeg",
+        "driving_joint": "mixamorig:LeftLeg",
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -15,
+          50
+        ],
+        "overlap_band_mm": 6.0
+      },
+      "geometry": {
+        "type": "loft",
+        "sides": 16,
+        "levels": 6,
+        "caps": false,
+        "sections": {
+          "op": "limb_shell",
+          "limb": "shin_L",
+          "t_min": 0.04,
+          "t_max": 0.64,
+          "ease": "$calf_ease"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "role": "dark_elf_fighter_demo",
+    "editable": true,
+    "notes": "Generated by the native Rust Asset Generator from this editable JSON recipe; GLB is a derived artifact. Cloth material dye channel 0; neutral weave texture multiplies material base-color factor."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "recipe": "art/preview/character-studio/f4/secondary_recipe.json",
+  "loaded_status": "Secondary: READY — DYNAMIC · ponytail + pouch · clip prepared · ready for play/scrub",
+  "loaded_frames": 31,
+  "loaded_diagnostics": "Rust 120 Hz · 118 steps · swept_ponytail + belt_pouch · max length error 3.828 mm (final 0.983 mm) · collision events 1789 (max 18.88 mm) · bend excess 0.305 rad · 66 base joints + 10 extension · 414.2 ms · clip-synced (applies on play / scrub) · live solver not in standard GLB",
+  "playing_time_s": 0.6352333330119211,
+  "playing_status": "Secondary: READY — DYNAMIC · ponytail + pouch · playing · synced 0.64 s",
+  "motion_delta_ponytail_m": 0.19797146320343018,
+  "motion_delta_pouch_m": 0.23559802770614624,
+  "paused_time_s": 0.10186666601192154,
+  "displayed_vs_interpolated_rust_max_m": {
+    "ponytail": 5.937544766965175e-8,
+    "pouch": 5.5977750657021375e-8
+  },
+  "static_compare_delta_m": {
+    "ponytail": 0.07459640019806102,
+    "pouch": 0.12864065170288086
+  },
+  "static_compare_status": "Secondary: STATIC COMPARISON · static skinned-only comparison",
+  "f6_missing_chain_error": {
+    "status": "error",
+    "label": "Secondary: ERROR · configured chain part(s) not visible/equipped: swept_ponytail",
+    "diagnostics": "Secondary error: configured chain part(s) not visible/equipped: swept_ponytail. Equip the configured chain parts or change Chains."
+  },
+  "errors": []
+}

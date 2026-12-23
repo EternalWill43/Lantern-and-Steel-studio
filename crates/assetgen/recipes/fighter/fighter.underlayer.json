@@ -1,0 +1,619 @@
+{
+  "schema_version": 1,
+  "id": "fighter.underlayer",
+  "name": "Dark Elf Fighter \u2014 chainmail underlayer",
+  "category": "equipment",
+  "revision": 1,
+  "description": "Fitted chainmail tunic and short sleeves under the cuirass; body and limb rings are fitted to the selected character measurements via torso_shell/limb_shell.",
+  "measurements": "hm08_canonical_v1",
+  "parameters": {
+    "fit_ease": {
+      "type": "number",
+      "label": "Torso underlayer ease (mm)",
+      "default": 10.0,
+      "min": 1.0,
+      "max": 25.0,
+      "step": 0.25,
+      "unit": "mm"
+    },
+    "waist_ease": {
+      "type": "number",
+      "label": "Waist underlayer ease (mm)",
+      "default": 3.5,
+      "min": 1.0,
+      "max": 25.0,
+      "step": 0.25,
+      "unit": "mm"
+    },
+    "sleeve_ease": {
+      "type": "number",
+      "label": "Sleeve underlayer ease (mm)",
+      "default": 10.0,
+      "min": 1.0,
+      "max": 20.0,
+      "step": 0.25,
+      "unit": "mm"
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "chainmail": {
+      "color": [
+        0.3,
+        0.32,
+        0.35
+      ],
+      "metal": 0.86,
+      "rough": 0.42,
+      "double_sided": true,
+      "texture_set": "mail_rings"
+    },
+    "chainmail_dark": {
+      "color": [
+        0.13,
+        0.14,
+        0.16
+      ],
+      "metal": 0.82,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "mail_dark"
+    },
+    "cloth_dye": {
+      "color": [
+        0.055,
+        0.065,
+        0.12
+      ],
+      "metal": 0.0,
+      "rough": 0.68,
+      "double_sided": true,
+      "texture_set": "cloth_neutral",
+      "dye_channel": 0
+    },
+    "chainmail_mantle": {
+      "color": [
+        0.3,
+        0.32,
+        0.35
+      ],
+      "metal": 0.86,
+      "rough": 0.42,
+      "double_sided": true,
+      "texture_set": "mail_mantle"
+    }
+  },
+  "texture_sets": {
+    "mail_rings": {
+      "pattern": "mail",
+      "size": 128,
+      "seed": 29,
+      "repeat": [
+        4.0,
+        4.0
+      ],
+      "roughness": 0.42,
+      "metallic": 0.86,
+      "relief": 1.0
+    },
+    "mail_dark": {
+      "pattern": "mail",
+      "size": 128,
+      "seed": 37,
+      "repeat": [
+        4.0,
+        4.0
+      ],
+      "roughness": 0.46,
+      "metallic": 0.82,
+      "relief": 1.0
+    },
+    "cloth_neutral": {
+      "pattern": "weave",
+      "size": 128,
+      "seed": 11,
+      "repeat": [
+        4.0,
+        4.0
+      ],
+      "base_color": [
+        0.82,
+        0.82,
+        0.82
+      ],
+      "secondary_color": [
+        0.64,
+        0.64,
+        0.64
+      ],
+      "roughness": 0.68,
+      "metallic": 0.0,
+      "relief": 0.8
+    },
+    "mail_mantle": {
+      "pattern": "mail",
+      "size": 128,
+      "seed": 29,
+      "repeat": [
+        4.0,
+        18.0
+      ],
+      "roughness": 0.42,
+      "metallic": 0.86,
+      "relief": 1.0
+    }
+  },
+  "equipment_rig": {
+    "schema_version": 1,
+    "contract": "las_equipment_rig_v1",
+    "base_rig": "LAS Humanoid v1",
+    "auxiliary_chains": [],
+    "attachment_sockets": [],
+    "notes": "Canonical LAS66 equipment weights and recipe-declared attachment sockets."
+  },
+  "components": [
+    {
+      "id": "chainmail_torso",
+      "material": "cloth_dye",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "underlayer_torso",
+        "layer": "underlayer",
+        "deform_mode": "flexible_candidate",
+        "notes": "experimental dark elf fighter MEC-compatible attachment"
+      },
+      "rig": {
+        "mode": "flexible_weighted",
+        "deform_regions": [
+          {
+            "joint": "mixamorig:Hips",
+            "y_min": null,
+            "y_max": 1055,
+            "weight": 1.0
+          },
+          {
+            "joint": "mixamorig:Spine",
+            "y_min": 1010,
+            "y_max": 1180,
+            "weight": 1.0
+          },
+          {
+            "joint": "mixamorig:Spine1",
+            "y_min": 1080,
+            "y_max": 1300,
+            "weight": 1.0
+          },
+          {
+            "joint": "mixamorig:Spine2",
+            "y_min": 1230,
+            "y_max": 1550,
+            "weight": 1.0
+          }
+        ]
+      },
+      "geometry": {
+        "type": "loft",
+        "sides": 24,
+        "levels": 10,
+        "caps": false,
+        "sections": {
+          "op": "torso_enclosing",
+          "ys": [
+            880,
+            910,
+            945,
+            980,
+            1015,
+            1050,
+            1085,
+            1120,
+            1160,
+            1200,
+            1240,
+            1280,
+            1310,
+            1335
+          ],
+          "margin": "$fit_ease",
+          "power": 2.6,
+          "band": 14.0,
+          "xlim": 175.0,
+          "extra_margin_above_y": 1210.0,
+          "extra_margin": 3.0,
+          "prepend": [],
+          "append": []
+        },
+        "folds": [
+          [
+            8,
+            0.012,
+            15,
+            0,
+            0.45,
+            0.85
+          ]
+        ],
+        "top": [
+          [
+            0,
+            1338
+          ],
+          [
+            30,
+            1334
+          ],
+          [
+            55,
+            1300
+          ],
+          [
+            75,
+            1248
+          ],
+          [
+            90,
+            1208
+          ],
+          [
+            105,
+            1248
+          ],
+          [
+            125,
+            1300
+          ],
+          [
+            150,
+            1334
+          ],
+          [
+            180,
+            1338
+          ],
+          [
+            210,
+            1334
+          ],
+          [
+            235,
+            1300
+          ],
+          [
+            255,
+            1248
+          ],
+          [
+            270,
+            1208
+          ],
+          [
+            285,
+            1248
+          ],
+          [
+            305,
+            1300
+          ],
+          [
+            330,
+            1334
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chainmail_sleeve_L",
+      "material": "chainmail",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftArm",
+        "region": "underlayer_sleeve",
+        "layer": "underlayer",
+        "deform_mode": "flexible_candidate",
+        "notes": "experimental dark elf fighter MEC-compatible attachment"
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "chainmail_sleeve_R"
+      },
+      "frame": {
+        "source": "limb_frame",
+        "proximal": "mixamorig:LeftArm",
+        "distal": "mixamorig:LeftForeArm",
+        "out_vec": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin_shift": 0.0,
+        "ez_shift": 0.0
+      },
+      "rig": {
+        "mode": "flexible_weighted",
+        "deform_regions": [
+          {
+            "joint": "mixamorig:LeftArm",
+            "weight": 1.0,
+            "y_min": 0,
+            "y_max": 1500,
+            "region": "upper_arm"
+          }
+        ]
+      },
+      "geometry": {
+        "type": "loft",
+        "sides": 20,
+        "levels": 8,
+        "caps": false,
+        "sections": {
+          "op": "limb_shell",
+          "limb": "upper_arm_L",
+          "t_min": 0.35,
+          "t_max": 0.72,
+          "ease": "$sleeve_ease"
+        }
+      }
+    },
+    {
+      "id": "chainmail_mantle",
+      "material": "chainmail_mantle",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "chainmail_mantle",
+        "layer": "underlayer",
+        "deform_mode": "flexible_candidate",
+        "notes": "measured chainmail shoulder mantle fitted to selected state"
+      },
+      "rig": {
+        "mode": "flexible_weighted",
+        "deform_regions": [
+          {
+            "joint": "mixamorig:Spine2",
+            "y_min": 1200,
+            "y_max": 1500,
+            "weight": 1.0
+          },
+          {
+            "joint": "mixamorig:Neck",
+            "y_min": 1200,
+            "y_max": 1500,
+            "weight": 0.06
+          },
+          {
+            "joint": "mixamorig:LeftShoulder",
+            "y_min": 1200,
+            "y_max": 1500,
+            "weight": 0.35,
+            "x_min": 80,
+            "x_max": 400
+          },
+          {
+            "joint": "mixamorig:LeftShoulder",
+            "y_min": 1200,
+            "y_max": 1500,
+            "weight": 0.45,
+            "x_min": 115,
+            "x_max": 400
+          },
+          {
+            "joint": "mixamorig:LeftShoulder",
+            "y_min": 1200,
+            "y_max": 1500,
+            "weight": 0.55,
+            "x_min": 145,
+            "x_max": 400
+          },
+          {
+            "joint": "mixamorig:LeftArm",
+            "y_min": 1200,
+            "y_max": 1500,
+            "weight": 0.5,
+            "x_min": 145,
+            "x_max": 400
+          },
+          {
+            "joint": "mixamorig:LeftArm",
+            "y_min": 1200,
+            "y_max": 1500,
+            "weight": 1.5,
+            "x_min": 160,
+            "x_max": 400
+          },
+          {
+            "joint": "mixamorig:LeftArm",
+            "y_min": 1200,
+            "y_max": 1500,
+            "weight": 4.0,
+            "x_min": 180,
+            "x_max": 400
+          },
+          {
+            "joint": "mixamorig:LeftArm",
+            "y_min": 1200,
+            "y_max": 1500,
+            "weight": 8.0,
+            "x_min": 200,
+            "x_max": 400
+          },
+          {
+            "joint": "mixamorig:LeftArm",
+            "y_min": 1200,
+            "y_max": 1500,
+            "weight": 4.0,
+            "x_min": 220,
+            "x_max": 400
+          },
+          {
+            "joint": "mixamorig:RightShoulder",
+            "y_min": 1200,
+            "y_max": 1500,
+            "weight": 0.35,
+            "x_min": -400,
+            "x_max": -80
+          },
+          {
+            "joint": "mixamorig:RightShoulder",
+            "y_min": 1200,
+            "y_max": 1500,
+            "weight": 0.45,
+            "x_min": -400,
+            "x_max": -115
+          },
+          {
+            "joint": "mixamorig:RightShoulder",
+            "y_min": 1200,
+            "y_max": 1500,
+            "weight": 0.55,
+            "x_min": -400,
+            "x_max": -145
+          },
+          {
+            "joint": "mixamorig:RightArm",
+            "y_min": 1200,
+            "y_max": 1500,
+            "weight": 0.5,
+            "x_min": -400,
+            "x_max": -145
+          },
+          {
+            "joint": "mixamorig:RightArm",
+            "y_min": 1200,
+            "y_max": 1500,
+            "weight": 1.5,
+            "x_min": -400,
+            "x_max": -160
+          },
+          {
+            "joint": "mixamorig:RightArm",
+            "y_min": 1200,
+            "y_max": 1500,
+            "weight": 4.0,
+            "x_min": -400,
+            "x_max": -180
+          },
+          {
+            "joint": "mixamorig:RightArm",
+            "y_min": 1200,
+            "y_max": 1500,
+            "weight": 8.0,
+            "x_min": -400,
+            "x_max": -200
+          },
+          {
+            "joint": "mixamorig:RightArm",
+            "y_min": 1200,
+            "y_max": 1500,
+            "weight": 4.0,
+            "x_min": -400,
+            "x_max": -220
+          }
+        ]
+      },
+      "geometry": {
+        "type": "loft",
+        "sides": 28,
+        "levels": 10,
+        "caps": false,
+        "sections": {
+          "op": "torso_enclosing",
+          "ys": [
+            1240,
+            1265,
+            1290,
+            1310,
+            1330,
+            1350,
+            1370,
+            1390,
+            1408,
+            1424,
+            1436,
+            1444
+          ],
+          "margin": 30.0,
+          "power": 2.9,
+          "band": 12.0,
+          "xlim": 340.0,
+          "extra_margin_above_y": null,
+          "extra_margin": 0.0,
+          "prepend": [],
+          "append": []
+        },
+        "bottom": [
+          [
+            0,
+            1330
+          ],
+          [
+            30,
+            1322
+          ],
+          [
+            55,
+            1290
+          ],
+          [
+            75,
+            1260
+          ],
+          [
+            90,
+            1245
+          ],
+          [
+            105,
+            1260
+          ],
+          [
+            125,
+            1290
+          ],
+          [
+            150,
+            1322
+          ],
+          [
+            180,
+            1330
+          ],
+          [
+            210,
+            1322
+          ],
+          [
+            235,
+            1290
+          ],
+          [
+            255,
+            1260
+          ],
+          [
+            270,
+            1245
+          ],
+          [
+            285,
+            1260
+          ],
+          [
+            305,
+            1290
+          ],
+          [
+            330,
+            1322
+          ]
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "role": "dark_elf_fighter_demo",
+    "editable": true,
+    "notes": "Generated by the native Rust Asset Generator from this editable JSON recipe; GLB is a derived artifact. "
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "watch_advance": {
+    "samples": 25,
+    "max_planted_ankle_step_m": 4.20934145542537e-16,
+    "sole_z_m": [
+      -2.406537857879698e-09,
+      -2.4065371917458833e-09
+    ],
+    "shield_height_and_forward": [
+      [
+        1.3458267819459373,
+        0.984987330500052
+      ],
+      [
+        1.3458267819459373,
+        0.984987330500052
+      ],
+      [
+        1.3458267819459373,
+        0.984987330500052
+      ]
+    ],
+    "blade_tip_max_forward_m": 0.6529570235848212
+  },
+  "watch_block": {
+    "samples": 49,
+    "max_planted_ankle_step_m": 6.616372694756687e-16,
+    "sole_z_m": [
+      -2.406537857879698e-09,
+      -2.4065371917458833e-09
+    ],
+    "shield_height_and_forward": [
+      [
+        1.1942415799227466,
+        0.9011667417418386
+      ],
+      [
+        1.3568267819459374,
+        0.984987330500052
+      ],
+      [
+        1.1942415799227466,
+        0.9011667417418386
+      ]
+    ],
+    "blade_tip_max_forward_m": 0.7835731714531045
+  },
+  "watch_cut": {
+    "samples": 34,
+    "max_planted_ankle_step_m": 5.967852167788757e-16,
+    "sole_z_m": [
+      -2.406537857879698e-09,
+      -2.4065371917458833e-09
+    ],
+    "shield_height_and_forward": [
+      [
+        1.1942415799227466,
+        0.9011667417418386
+      ],
+      [
+        1.1624503708352465,
+        0.9011667417418384
+      ],
+      [
+        1.1942415799227466,
+        0.9011667417418386
+      ]
+    ],
+    "blade_tip_max_forward_m": 1.261132512564638
+  },
+  "watch_idle": {
+    "samples": 61,
+    "max_planted_ankle_step_m": 5.417672226377439e-16,
+    "sole_z_m": [
+      -2.406537857879698e-09,
+      -2.4065371917458833e-09
+    ],
+    "shield_height_and_forward": [
+      [
+        1.1942415799227466,
+        0.9011667417418386
+      ],
+      [
+        1.1942415799227466,
+        0.9011667417418386
+      ],
+      [
+        1.1942415799227466,
+        0.9011667417418386
+      ]
+    ],
+    "blade_tip_max_forward_m": 0.7937999348510625
+  },
+  "watch_march": {
+    "samples": 25,
+    "max_planted_ankle_step_m": 4.20934145542537e-16,
+    "sole_z_m": [
+      -2.406537857879698e-09,
+      -2.4065371917458833e-09
+    ],
+    "shield_height_and_forward": [
+      [
+        1.1832415799227465,
+        0.9011667417418386
+      ],
+      [
+        1.1832415799227465,
+        0.9011667417418386
+      ],
+      [
+        1.1832415799227465,
+        0.9011667417418386
+      ]
+    ],
+    "blade_tip_max_forward_m": 0.7937999348510625
+  },
+  "combat": {
+    "active_window_semantics": "half_open_start_inclusive_end_exclusive",
+    "attack_id": "attack_watch_cut",
+    "budget_exhausted_windows": [],
+    "canceled": false,
+    "collision_eligible": true,
+    "contacts": [
+      {
+        "attack_time_s": 0.5602921805850755,
+        "contact_key": "attack_instance_preview|target_mannequin_v1",
+        "event_mode": "swept",
+        "normal": [
+          -0.2540917355114064,
+          0.745630822978205,
+          -0.6160130402594138
+        ],
+        "one_shot": false,
+        "outcome": "hit",
+        "penetration_m": 6.690276121990024e-08,
+        "position": [
+          0.03049099976164941,
+          1.0305243261849961,
+          1.653921544224643
+        ],
+        "shape_id": "sword_blade_capsule",
+        "source_time_s": 0.5602921805850755,
+        "target_id": "target_mannequin_v1",
+        "target_role": "hurtbox",
+        "target_shape_id": "target_head_sphere",
+        "window_id": "active_strike"
+      }
+    ],
+    "duplicate_contacts_suppressed": 17,
+    "incomplete": false,
+    "instance_id": "attack_instance_preview",
+    "instant_shapes": [],
+    "ledger_keys": [
+      "attack_instance_preview|target_mannequin_v1"
+    ],
+    "max_substeps": 512,
+    "miss": false,
+    "presentation_fps_ignored": null,
+    "previously_hit_suppressed": 0,
+    "queries": 290,
+    "reference": {
+      "accuracy": {
+        "max_rotation_per_step_deg": 3.75,
+        "max_substeps": 4096,
+        "max_time_step_s": 0.00625,
+        "sample_spacing_m": 0.003125
+      },
+      "agreement": true,
+      "contact_presence_match": true,
+      "contacts": 1,
+      "max_contact_position_delta_m": 1.695288327496769e-07,
+      "max_contact_time_delta_s": 4.2385525977906013e-08,
+      "outcome_match": true,
+      "queries": 179,
+      "samples_evaluated": 69,
+      "solve_ms": 1.869805,
+      "subdivision_budget_exhausted": false
+    },
+    "refinement_samples": 14,
+    "result_status": "complete",
+    "samples_evaluated": 106,
+    "sampling_independent_of_render_fps": true,
+    "solve_ms": 3.330599,
+    "subdivision_budget_exhausted": false,
+    "substeps_evaluated": 91,
+    "target_mannequin_id": "target_mannequin_v1",
+    "uncertain": false,
+    "warnings": [],
+    "windows": [
+      {
+        "attack_end_s": 0.7,
+        "attack_start_s": 0.4,
+        "budget_exhausted": false,
+        "contacts": 1,
+        "id": "active_strike",
+        "queries": 290,
+        "samples": 106
+      }
+    ]
+  }
+}

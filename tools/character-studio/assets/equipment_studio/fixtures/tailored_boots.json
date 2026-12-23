@@ -1,0 +1,11 @@
+{
+  "schema_version":1, "id":"footwear.tailored_boots", "name":"Fitted leather boots", "revision":1,
+  "materials":{"leather":{"color":[0.12,0.064,0.039],"rough":0.6,"metal":0,"double_sided":true,"dye_channel":1}},
+  "equipment_rig":{"schema_version":1,"contract":"las_equipment_rig_v1","base_rig":"LAS Humanoid v1"},
+  "components":[{
+    "id":"boots","material":"leather",
+    "anchor":{"type":"anatomical_joint","joint":"mixamorig:LeftFoot","region":"feet","layer":"outer"},
+    "geometry":{"type":"tailored_lower","layer":"boots","clearance_mm":2,"ease_mm":[5,5,3],"thickness_mm":3},
+    "rig":{"mode":"inherited_body_weights"}
+  }]
+}

@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animation Studio — LAS Character Studio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/studio.css">
+</head>
+<body class="studio-body">
+  <div id="studio-app">
+    <header class="topbar studio-topbar">
+      <div class="brand">
+        <span class="brand-mark">AS</span>
+        <div>
+          <h1>Animation Studio</h1>
+          <p>Layered locomotion + independent upper-body actions · local Rust/JS reference evaluator</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <label class="preset-select-wrap">Body
+          <select id="studio-body-preset" aria-label="Body preset"></select>
+        </label>
+        <span class="divider"></span>
+        <button id="studio-play-btn" class="btn primary" type="button">Play</button>
+        <button id="studio-pause-btn" class="btn" type="button">Pause</button>
+        <button id="studio-reset-btn" class="btn" type="button">Reset timeline</button>
+        <label class="inline-check tight"><input id="studio-loop" type="checkbox" checked> Loop</label>
+        <label class="studio-speed">Speed <span id="studio-speed-label">1.00×</span>
+          <input id="studio-speed" type="range" min="0.1" max="2" step="0.05" value="1">
+        </label>
+        <a class="btn" href="/asset-generator" title="Deterministic procedural equipment Asset Generator (experimental)">Asset Generator</a>
+        <a class="btn" href="/equipment-studio" title="Interactive character equipment authoring studio">Equipment Studio</a>
+        <a class="btn" href="/custom-models" title="Experimental static-FBX autorig testing page">Custom Models</a>
+        <a class="btn" href="/" title="Back to Character Studio">Character Studio</a>
+      </div>
+    </header>
+
+    <main class="studio-workspace">
+      <aside class="panel studio-left">
+        <div class="panel-head">
+          <div>
+            <h2>Layered animation</h2>
+            <p class="panel-sub">Deterministic timeline, masks, priorities and claims</p>
+          </div>
+        </div>
+        <div class="panel-scroll">
+          <section class="panel-section" id="studio-locomotion-section">
+            <h3>1 · Full-body directional locomotion</h3>
+            <label class="field-label" for="loco-family">Locomotion family</label>
+            <select id="loco-family" class="text-input"></select>
+            <label class="field-label rig-gap-6" for="loco-mode">Directional clip set</label>
+            <select id="loco-mode" class="text-input">
+              <option value="four_cardinal">4 cardinal clips (forward/right/back/left)</option>
+              <option value="eight_directional">8 directional clips (45° sectors, full 360°)</option>
+            </select>
+            <p class="hint" id="loco-set-status"></p>
+            <div class="movement-input-grid rig-gap-6">
+              <div class="dial-wrap">
+                <div id="movement-dial" class="movement-dial" role="slider" aria-label="Actor-local movement direction" aria-valuemin="0" aria-valuemax="360" tabindex="0" title="Drag to set actor-local movement direction (0° forward, 90° right)">
+                  <div class="dial-compass n">FWD</div><div class="dial-compass e">R</div><div class="dial-compass s">BACK</div><div class="dial-compass w">L</div>
+                  <div id="movement-dial-arrow" class="movement-dial-arrow"></div>
+                  <div class="movement-dial-hub"></div>
+                </div>
+                <div class="hint mono" id="movement-dir-readout">0° forward</div>
+              </div>
+              <div class="movement-inputs">
+                <label class="field-label" for="movement-direction">Direction (deg, 0=forward, 90=right)</label>
+                <input id="movement-direction" class="text-input" type="number" min="0" max="360" step="1" value="0">
+                <label class="field-label rig-gap-6" for="movement-speed">Movement speed <span id="movement-speed-label">1.20 m/s</span></label>
+                <input id="movement-speed" type="range" min="0" max="2.5" step="0.05" value="1.2">
+                <label class="field-label rig-gap-6" for="direction-transition-ms">Direction transition (animation only) <span id="direction-transition-ms-label">100 ms</span></label>
+                <input id="direction-transition-ms" type="range" min="0" max="300" step="10" value="100">
+              </div>
+            </div>
+            <p class="hint" id="loco-status"></p>
+            <details class="studio-details">
+              <summary>Diagnostics: directional weights, phase &amp; velocity readouts</summary>
+              <div id="loco-velocity" class="hint mono rig-gap-6"></div>
+              <div id="loco-weapons" class="hint mono"></div>
+              <div id="loco-weights" class="hint mono rig-gap-6"></div>
+              <div id="loco-phase" class="hint mono"></div>
+            </details>
+            <p class="hint">Movement input is actual actor-local velocity (vx right, vy forward), independent of keyboard, camera orientation and gaze/attention targets. Derived directional cycles for the old containment families are validation placeholders, not finished combat animations. <strong>Shielded combat (authored)</strong> is an original four-direction authored set (forward/backward/left/right strafe) with forward combat facing and planted-foot contacts; the transition slider crossfades directional poses without resetting gait phase.</p>
+          </section>
+
+          <section class="panel-section" id="studio-actions-section">
+            <h3>2 · Upper-body actions</h3>
+            <div id="studio-event-cards"></div>
+            <div class="session-buttons rig-gap-6">
+              <span class="hint">Trigger at playhead:</span>
+              <button class="btn small" type="button" data-trigger-event="gesture">Gesture</button>
+              <button class="btn small" type="button" data-trigger-event="shield_guard">Shield guard</button>
+            </div>
+            <p class="hint">Each action runs on its own clock; triggering, interrupting or ending it never resets the locomotion clock.</p>
+          </section>
+
+          <section class="panel-section" id="studio-masks-section">
+            <h3>3 · Masks &amp; priorities</h3>
+            <label class="field-label" for="event-select">Edit layer</label>
+            <select id="event-select" class="text-input"></select>
+            <div class="studio-grid-2 rig-gap-6">
+              <div><label class="field-label" for="event-priority">Priority</label><input id="event-priority" class="text-input" type="number" step="1"></div>
+              <div><label class="field-label" for="event-order">Order (tie)</label><input id="event-order" class="text-input" type="number" step="1"></div>
+              <div><label class="field-label" for="event-mode">Blend mode</label><select id="event-mode" class="text-input"><option value="override">Override</option><option value="additive">Additive</option></select></div>
+              <div><label class="field-label" for="event-weight">Weight <span id="event-weight-label">1.00</span></label><input id="event-weight" type="range" min="0" max="1" step="0.01" value="1"></div>
+              <div><label class="field-label" for="event-blend-in">Blend in (s)</label><input id="event-blend-in" class="text-input" type="number" min="0" max="2" step="0.05"></div>
+              <div><label class="field-label" for="event-blend-out">Blend out (s)</label><input id="event-blend-out" class="text-input" type="number" min="0" max="2" step="0.05"></div>
+            </div>
+            <label class="inline-check tight rig-gap-6"><input id="event-allow-constraints" type="checkbox"> Allow constraints on claimed joints</label>
+            <div class="field-label rig-gap-7">Per-bone influence mask</div>
+            <div class="session-buttons rig-gap-6">
+              <button class="btn tiny" type="button" id="mask-upper-body-btn">Upper-body preset</button>
+              <button class="btn tiny" type="button" id="mask-clear-btn">Clear mask</button>
+              <button class="btn tiny" type="button" id="mask-arm-btn">Selected arm chain</button>
+            </div>
+            <input id="mask-filter" class="text-input rig-gap-6" type="search" placeholder="Filter bones…">
+            <div id="mask-rows" class="studio-mask-rows rig-gap-6"></div>
+          </section>
+
+          <section class="panel-section" id="studio-inspect-section">
+            <h3>4 · Bone selection &amp; pose inspection</h3>
+            <label class="field-label" for="studio-joint-select">Joint</label>
+            <select id="studio-joint-select" class="text-input"></select>
+            <div id="studio-joint-inspector" class="hint mono rig-gap-6"></div>
+            <div class="rig-visibility-grid rig-gap-6">
+              <label class="inline-check tight"><input id="studio-show-skeleton" type="checkbox"> Skeleton</label>
+              <label class="inline-check tight"><input id="studio-show-shield" type="checkbox" checked> Shield proxy</label>
+              <label class="inline-check tight"><input id="studio-show-sword" type="checkbox" checked> Sword proxy</label>
+            </div>
+          </section>
+
+          <section class="panel-section" id="studio-equipment-section">
+            <h3>5 · Equipment and procedural proxy</h3>
+            <div id="studio-part-list" class="controls-list compact"></div>
+            <p class="hint">Existing experimental/engineering parts are optional; the shield is a simple procedural disc attached to <code>socket_shield.L</code>.</p>
+          </section>
+
+          <section class="panel-section" id="studio-attention-section">
+            <h3>6 · Actor facing, attention, focus &amp; hand contact IK</h3>
+            <div class="field-label rig-gap-7"><strong>Independent actor facing (separate from anatomical rotations)</strong></div>
+            <label class="inline-check tight"><input id="actor-facing-enabled" type="checkbox" checked> Enable independent actor facing layer</label>
+            <label class="field-label rig-gap-6" for="actor-facing-mode">Facing behavior</label>
+            <select id="actor-facing-mode" class="text-input">
+              <option value="target_facing">Target-facing (default interactive combat; WASD stays actor-relative)</option>
+              <option value="gaze_only">Gaze only (attention only; actor facing unchanged)</option>
+              <option value="travel_facing">Travel-facing (orient toward world movement; gaze stays independent)</option>
+            </select>
+            <div class="studio-grid-3 rig-gap-6">
+              <div><label class="field-label" for="actor-facing-target-x">Body target X (world)</label><input id="actor-facing-target-x" class="text-input" type="number" step="0.05"></div>
+              <div><label class="field-label" for="actor-facing-target-y">Body target Y (world)</label><input id="actor-facing-target-y" class="text-input" type="number" step="0.05"></div>
+              <div><label class="field-label" for="actor-facing-target-z">Body target Z (world)</label><input id="actor-facing-target-z" class="text-input" type="number" step="0.05"></div>
+            </div>
+            <label class="inline-check tight rig-gap-6"><input id="shared-target-enabled" type="checkbox"> Shared target convenience (mirror body / gaze / shield / weapon targets)</label>
+            <div class="studio-grid-3 rig-gap-6">
+              <div><label class="field-label" for="shared-target-x">Shared X</label><input id="shared-target-x" class="text-input" type="number" step="0.05"></div>
+              <div><label class="field-label" for="shared-target-y">Shared Y</label><input id="shared-target-y" class="text-input" type="number" step="0.05"></div>
+              <div><label class="field-label" for="shared-target-z">Shared Z</label><input id="shared-target-z" class="text-input" type="number" step="0.05"></div>
+            </div>
+            <div class="studio-grid-2 rig-gap-6">
+              <div><label class="field-label" for="actor-turn-style">Turning style</label><select id="actor-turn-style" class="text-input">
+                <option value="immediate">Immediate (player-like yaw)</option>
+                <option value="smooth">Smooth (NPC rate-limited, phase-preserving)</option>
+              </select></div>
+              <div><label class="field-label" for="actor-turn-rate">Max turn rate <span id="actor-turn-rate-label">360 °/s</span></label><input id="actor-turn-rate" type="range" min="30" max="720" step="15" value="360"></div>
+            </div>
+            <div id="actor-facing-status" class="hint mono rig-gap-6"></div>
+            <p class="hint">Blue arrow = <strong>actor facing</strong> (+Y actor forward) · green arrow = <strong>world movement direction</strong> · orange ray = <strong>gaze</strong> from head to gaze target. Body, gaze, shield and weapon-hand targets are independent world points; optional shared-target mirrors them. Target-facing keeps WASD actor-relative; travel-facing turns the actor toward world movement while gaze remains independent; smooth turn rate-limits shortest-arc yaw across frames without resetting gait phase.</p>
+            <div class="field-label rig-gap-7"><strong>Procedural attention (gaze; independent of body facing)</strong></div>
+            <div class="inline-check">
+              <input id="attention-enabled" type="checkbox" checked>
+              <label for="attention-enabled">Enable procedural attention</label>
+            </div>
+            <label class="field-label" for="attention-profile">Profile</label>
+            <select id="attention-profile" class="text-input">
+              <option value="upper_body">Upper body (spine/neck/head)</option>
+              <option value="head_neck">Head + neck</option>
+              <option value="eyes_only">Eyes only (unavailable: no eye bones)</option>
+            </select>
+            <div class="studio-grid-3 rig-gap-6">
+              <div><label class="field-label" for="attention-target-x">Target X</label><input id="attention-target-x" class="text-input" type="number" step="0.05"></div>
+              <div><label class="field-label" for="attention-target-y">Target Y (forward)</label><input id="attention-target-y" class="text-input" type="number" step="0.05"></div>
+              <div><label class="field-label" for="attention-target-z">Target Z (up)</label><input id="attention-target-z" class="text-input" type="number" step="0.05"></div>
+            </div>
+            <div class="session-buttons rig-gap-6">
+              <button class="btn tiny" type="button" data-attention-preset="front">Front</button>
+              <button class="btn tiny" type="button" data-attention-preset="right">Right</button>
+              <button class="btn tiny" type="button" data-attention-preset="left">Left</button>
+              <button class="btn tiny" type="button" data-attention-preset="above">Above</button>
+              <button class="btn tiny" type="button" data-attention-preset="behind">Behind</button>
+              <button class="btn tiny" type="button" id="attention-reset-btn">Reset</button>
+            </div>
+            <p class="hint">Drag the orange target gizmo in the viewport or use the X/Y/Z fields. Depth/position is independent of the camera/orbit point.</p>
+            <label class="inline-check tight rig-gap-6"><input id="attention-auto-orbit" type="checkbox"> Deterministic moving target (auto orbit)</label>
+            <label class="field-label rig-gap-6" for="attention-delay">Reaction delay <span id="attention-delay-label">0.15 s</span></label>
+            <input id="attention-delay" type="range" min="0" max="1" step="0.05" value="0.15">
+            <p class="hint">Orange solid gizmo = <strong>interactive gaze target (drag)</strong>; orange is not a bone or proxy.</p>
+            <div id="attention-status" class="hint mono rig-gap-6"></div>
+            <details class="studio-details">
+              <summary>Advanced attention: orbit, smoothing, dead zone, cone &amp; limits</summary>
+              <label class="field-label rig-gap-6" for="attention-orbit-radius">Orbit radius <span id="attention-orbit-radius-label">0.30 m</span></label>
+              <input id="attention-orbit-radius" type="range" min="0.05" max="0.8" step="0.05" value="0.3">
+              <label class="field-label rig-gap-6" for="attention-orbit-period">Orbit period <span id="attention-orbit-period-label">4.0 s</span></label>
+              <input id="attention-orbit-period" type="range" min="1" max="8" step="0.5" value="4">
+              <label class="field-label rig-gap-6" for="attention-smoothing">Target smoothing τ <span id="attention-smoothing-label">0.18 s</span></label>
+              <input id="attention-smoothing" type="range" min="0" max="0.6" step="0.02" value="0.18">
+              <p class="hint">Deterministic lookback average (pure timeline function; scrub/replay identical), active on moving targets.</p>
+              <div class="studio-grid-2 rig-gap-6">
+                <div><label class="field-label" for="attention-deadzone">Dead zone (deg)</label><input id="attention-deadzone" class="text-input" type="number" min="0" max="30" step="0.5"></div>
+                <div><label class="field-label" for="attention-cone">Cone half-angle (deg)</label><input id="attention-cone" class="text-input" type="number" min="5" max="179" step="1"></div>
+                <div><label class="field-label" for="attention-max-yaw">Max yaw (deg)</label><input id="attention-max-yaw" class="text-input" type="number" min="0" max="120" step="1"></div>
+                <div><label class="field-label" for="attention-max-pitch">Max pitch (deg)</label><input id="attention-max-pitch" class="text-input" type="number" min="0" max="90" step="1"></div>
+              </div>
+            </details>
+
+            <div class="field-label rig-gap-7"><strong>Weapon-hand contact IK (independent target)</strong></div>
+            <label class="inline-check tight"><input id="ik-enabled" type="checkbox"> Enable right-hand contact IK</label>
+            <label class="field-label rig-gap-6" for="ik-target-mode">Weapon target mode</label>
+            <select id="ik-target-mode" class="text-input">
+              <option value="head_relative">Head-relative offset (moves with head)</option>
+              <option value="world">World position (independent gizmo)</option>
+            </select>
+            <div class="studio-grid-3 rig-gap-6">
+              <div><label class="field-label" for="ik-offset-x">Anchor X</label><input id="ik-offset-x" class="text-input" type="number" step="0.01"></div>
+              <div><label class="field-label" for="ik-offset-y">Anchor Y</label><input id="ik-offset-y" class="text-input" type="number" step="0.01"></div>
+              <div><label class="field-label" for="ik-offset-z">Anchor Z</label><input id="ik-offset-z" class="text-input" type="number" step="0.01"></div>
+            </div>
+            <div class="studio-grid-3 rig-gap-6">
+              <div><label class="field-label" for="ik-world-x">World X</label><input id="ik-world-x" class="text-input" type="number" step="0.02"></div>
+              <div><label class="field-label" for="ik-world-y">World Y</label><input id="ik-world-y" class="text-input" type="number" step="0.02"></div>
+              <div><label class="field-label" for="ik-world-z">World Z</label><input id="ik-world-z" class="text-input" type="number" step="0.02"></div>
+            </div>
+            <div id="ik-status" class="hint mono rig-gap-6"></div>
+            <details class="studio-details">
+              <summary>Advanced contact IK: weight, anchor offset, wrist orientation &amp; limits</summary>
+              <label class="field-label rig-gap-6" for="ik-weight">IK weight <span id="ik-weight-label">1.00</span></label>
+              <input id="ik-weight" type="range" min="0" max="1" step="0.05" value="1">
+              <label class="inline-check tight rig-gap-6"><input id="ik-orientation-enabled" type="checkbox"> Control wrist orientation (world)</label>
+              <div class="studio-grid-3 rig-gap-6">
+                <div><label class="field-label" for="ik-orient-rx">Wrist X°</label><input id="ik-orient-rx" class="text-input" type="number" step="1"></div>
+                <div><label class="field-label" for="ik-orient-ry">Wrist Y°</label><input id="ik-orient-ry" class="text-input" type="number" step="1"></div>
+                <div><label class="field-label" for="ik-orient-rz">Wrist Z°</label><input id="ik-orient-rz" class="text-input" type="number" step="1"></div>
+              </div>
+              <label class="field-label rig-gap-6" for="ik-max-rot">Max rotation° <span id="ik-max-rot-label">180</span></label>
+              <input id="ik-max-rot" type="range" min="0" max="180" step="5" value="180">
+            </details>
+            <p class="hint">Hand-relative contact IK: the head-relative anchor follows the composed Head pose; World mode uses an independent draggable target that stays fixed in world space while the actor turns. IK is blocked when any solved arm bone is claimed by an active layer unless that layer allows constraints.</p>
+
+            <div class="field-label rig-gap-7"><strong>Independent shield-hand target (left arm IK)</strong></div>
+            <label class="inline-check tight"><input id="shield-target-enabled" type="checkbox"> Enable independent shield target</label>
+            <label class="field-label rig-gap-6" for="shield-target-mode">Target mode</label>
+            <select id="shield-target-mode" class="text-input">
+              <option value="world">World position (independent gizmo)</option>
+              <option value="head_relative">Head-relative offset</option>
+            </select>
+            <div class="studio-grid-3 rig-gap-6">
+              <div><label class="field-label" for="shield-target-x">Shield X</label><input id="shield-target-x" class="text-input" type="number" step="0.02"></div>
+              <div><label class="field-label" for="shield-target-y">Shield Y</label><input id="shield-target-y" class="text-input" type="number" step="0.02"></div>
+              <div><label class="field-label" for="shield-target-z">Shield Z</label><input id="shield-target-z" class="text-input" type="number" step="0.02"></div>
+            </div>
+            <label class="field-label rig-gap-6" for="shield-target-weight">Shield target weight <span id="shield-target-weight-label">1.00</span></label>
+            <input id="shield-target-weight" type="range" min="0" max="1" step="0.05" value="1">
+            <label class="inline-check tight rig-gap-6"><input id="shield-facing-enabled" type="checkbox"> Orient shield blocking face toward target</label>
+            <div class="studio-grid-3 rig-gap-6">
+              <div><label class="field-label" for="shield-facing-x">Facing X</label><input id="shield-facing-x" class="text-input" type="number" step="0.02"></div>
+              <div><label class="field-label" for="shield-facing-y">Facing Y</label><input id="shield-facing-y" class="text-input" type="number" step="0.02"></div>
+              <div><label class="field-label" for="shield-facing-z">Facing Z</label><input id="shield-facing-z" class="text-input" type="number" step="0.02"></div>
+            </div>
+            <p class="hint">Teal solid gizmo = <strong>interactive left-arm shield target (drag)</strong>; shield blocking face is socket Z.</p>
+            <div id="shield-target-status" class="hint mono rig-gap-6"></div>
+            <details class="studio-details">
+              <summary>Advanced shield target: max rotation</summary>
+              <label class="field-label rig-gap-6" for="shield-max-rot">Max shield rotation° <span id="shield-max-rot-label">90</span></label>
+              <input id="shield-max-rot" type="range" min="0" max="180" step="5" value="90">
+            </details>
+            <p class="hint">Gaze, right-hand contact IK and shield-hand target are independent tracks. Drag the teal cube gizmo to move the shield-hand target; claims block the left arm unless allowed.</p>
+          </section>
+
+          <section class="panel-section" id="studio-authoring-section">
+            <h3>7 · Manual animation authoring</h3>
+            <p class="hint">Author original clips only. Imported/source animations are never modified; saves go to a separate local authored-clip store.</p>
+            <div class="studio-grid-2 rig-gap-6">
+              <div><label class="field-label" for="authoring-clip">Authored clip</label><select id="authoring-clip" class="text-input"></select></div>
+              <div><label class="field-label">Preview</label><label class="inline-check tight"><input id="authoring-preview-toggle" type="checkbox"> Authoring preview layer</label></div>
+            </div>
+            <p class="hint" id="authoring-status"></p>
+            <div class="session-buttons rig-gap-6">
+              <button class="btn small" type="button" id="authoring-save-btn">Save clip</button>
+              <button class="btn small" type="button" id="authoring-reload-btn">Reload saved</button>
+              <button class="btn small" type="button" id="authoring-undo-btn">Undo</button>
+              <button class="btn small" type="button" id="authoring-redo-btn">Redo</button>
+            </div>
+            <div class="field-label rig-gap-7">Timeline: authored keyframes vs interpolated samples</div>
+            <div id="authoring-key-strip" class="key-strip" role="list" aria-label="Authored keyframes and interpolated frame samples"></div>
+            <div id="authoring-frame-summary" class="hint mono rig-gap-6"></div>
+            <label class="field-label rig-gap-6" for="authoring-frame">Frame <span id="authoring-frame-label">0 / 30</span></label>
+            <input id="authoring-frame" type="range" min="0" max="30" step="1" value="0">
+            <div class="session-buttons rig-gap-6">
+              <button class="btn tiny" type="button" id="authoring-prev-frame">◀ Step</button>
+              <button class="btn tiny" type="button" id="authoring-next-frame">Step ▶</button>
+              <button class="btn tiny" type="button" id="authoring-insert-key">Insert key</button>
+              <button class="btn tiny" type="button" id="authoring-replace-key">Replace key</button>
+              <button class="btn tiny" type="button" id="authoring-duplicate-key">Duplicate key</button>
+              <button class="btn tiny" type="button" id="authoring-delete-key">Delete key</button>
+            </div>
+            <div class="studio-grid-2 rig-gap-6">
+              <div><label class="field-label" for="authoring-keyframe">Keyframe (gold markers only)</label><select id="authoring-keyframe" class="text-input"></select></div>
+              <div><label class="field-label" for="authoring-interpolation">Interpolation</label>
+                <select id="authoring-interpolation" class="text-input">
+                  <option value="linear">Linear</option>
+                  <option value="smoothstep">Smoothstep</option>
+                  <option value="step">Step</option>
+                </select>
+              </div>
+            </div>
+            <label class="field-label rig-gap-6" for="authoring-key-label">Keyframe label</label>
+            <input id="authoring-key-label" class="text-input" type="text">
+            <div class="field-label rig-gap-7">Direct bone selection</div>
+            <div class="session-buttons rig-gap-6" id="authoring-quick-bones">
+              <button class="btn tiny" type="button" data-authoring-bone="mixamorig:LeftArm">L Shoulder</button>
+              <button class="btn tiny" type="button" data-authoring-bone="mixamorig:LeftForeArm">L Elbow</button>
+              <button class="btn tiny" type="button" data-authoring-bone="mixamorig:LeftHand">L Wrist</button>
+              <button class="btn tiny" type="button" data-authoring-bone="mixamorig:RightArm">R Shoulder</button>
+              <button class="btn tiny" type="button" data-authoring-bone="mixamorig:RightForeArm">R Elbow</button>
+              <button class="btn tiny" type="button" data-authoring-bone="mixamorig:RightHand">R Wrist</button>
+            </div>
+            <div class="session-buttons rig-gap-6" id="authoring-region-buttons">
+              <button class="btn tiny" type="button" data-authoring-region="full">Full body</button>
+              <button class="btn tiny" type="button" data-authoring-region="head">Head / neck</button>
+              <button class="btn tiny" type="button" data-authoring-region="torso">Torso</button>
+              <button class="btn tiny" type="button" data-authoring-region="left_arm">Left arm</button>
+              <button class="btn tiny" type="button" data-authoring-region="right_arm">Right arm</button>
+              <button class="btn tiny" type="button" data-authoring-region="left_hand">Left hand</button>
+              <button class="btn tiny" type="button" data-authoring-region="right_hand">Right hand</button>
+              <button class="btn tiny" type="button" data-authoring-region="left_leg">Left leg</button>
+              <button class="btn tiny" type="button" data-authoring-region="right_leg">Right leg</button>
+            </div>
+            <p class="hint">Click a colored joint handle in the viewport (shoulders, elbows, wrists and major joints), use quick bone buttons, or choose a region. FK edits auto-key: on an existing key they replace it; on an interpolated frame they insert a new key. Yellow ring = selected bone marker (info only).</p>
+            <div class="studio-grid-3 rig-gap-6">
+              <div><label class="field-label" for="authoring-fk-x">FK X°</label><input id="authoring-fk-x" class="text-input" type="number" step="1"><input id="authoring-fk-x-range" type="range" min="-180" max="180" step="1"></div>
+              <div><label class="field-label" for="authoring-fk-y">FK Y°</label><input id="authoring-fk-y" class="text-input" type="number" step="1"><input id="authoring-fk-y-range" type="range" min="-180" max="180" step="1"></div>
+              <div><label class="field-label" for="authoring-fk-z">FK Z°</label><input id="authoring-fk-z" class="text-input" type="number" step="1"><input id="authoring-fk-z-range" type="range" min="-180" max="180" step="1"></div>
+            </div>
+            <div id="authoring-fk-status" class="hint mono rig-gap-6"></div>
+
+            <div class="field-label rig-gap-7">IK target (viewport gizmos &amp; fields)</div>
+            <label class="field-label" for="authoring-target">Target</label>
+            <select id="authoring-target" class="text-input">
+              <option value="right_hand">Right hand / sword wrist (magenta gizmo · DRAG)</option>
+              <option value="left_shield">Left shield forearm (teal gizmo · DRAG)</option>
+            </select>
+            <label class="inline-check tight rig-gap-6"><input id="authoring-target-enabled" type="checkbox"> Target enabled at keyframe</label>
+            <div class="studio-grid-3 rig-gap-6">
+              <div><label class="field-label" for="authoring-target-x">Target X</label><input id="authoring-target-x" class="text-input" type="number" step="0.02"></div>
+              <div><label class="field-label" for="authoring-target-y">Target Y</label><input id="authoring-target-y" class="text-input" type="number" step="0.02"></div>
+              <div><label class="field-label" for="authoring-target-z">Target Z</label><input id="authoring-target-z" class="text-input" type="number" step="0.02"></div>
+            </div>
+            <p class="hint">Magenta = right-hand wrist target; teal = left shield target; both are <strong>interactive (drag)</strong>. Orange = gaze target. Yellow ring = informational selected-bone marker. Dashed labels never drag.</p>
+            <details class="studio-details">
+              <summary>Advanced authored IK: orientation, shield facing, weight &amp; limits</summary>
+              <div class="studio-grid-3 rig-gap-6">
+                <div><label class="field-label" for="authoring-target-rx">Orient X°</label><input id="authoring-target-rx" class="text-input" type="number" step="1"></div>
+                <div><label class="field-label" for="authoring-target-ry">Orient Y°</label><input id="authoring-target-ry" class="text-input" type="number" step="1"></div>
+                <div><label class="field-label" for="authoring-target-rz">Orient Z°</label><input id="authoring-target-rz" class="text-input" type="number" step="1"></div>
+              </div>
+              <div class="studio-grid-3 rig-gap-6">
+                <div><label class="field-label" for="authoring-target-fx">Facing X</label><input id="authoring-target-fx" class="text-input" type="number" step="0.02"></div>
+                <div><label class="field-label" for="authoring-target-fy">Facing Y</label><input id="authoring-target-fy" class="text-input" type="number" step="0.02"></div>
+                <div><label class="field-label" for="authoring-target-fz">Facing Z</label><input id="authoring-target-fz" class="text-input" type="number" step="0.02"></div>
+              </div>
+              <div class="studio-grid-2 rig-gap-6">
+                <div><label class="field-label" for="authoring-target-weight">Weight <span id="authoring-target-weight-label">1.00</span></label><input id="authoring-target-weight" type="range" min="0" max="1" step="0.05" value="1"></div>
+                <div><label class="field-label" for="authoring-target-maxrot">Max rotation°</label><input id="authoring-target-maxrot" class="text-input" type="number" min="0" max="180" step="1"></div>
+              </div>
+            </details>
+            <details class="studio-details">
+              <summary>Advanced: manual keyframe foot-contact markers &amp; diagnostics</summary>
+              <div class="rig-visibility-grid rig-gap-6">
+                <label class="inline-check tight"><input id="authoring-contact-left" type="checkbox"> Left planted</label>
+                <label class="inline-check tight"><input id="authoring-contact-right" type="checkbox"> Right planted</label>
+              </div>
+              <label class="field-label rig-gap-6" for="authoring-contact-ground">Ground Z (m)</label>
+              <input id="authoring-contact-ground" class="text-input" type="number" step="0.01" value="0">
+              <div class="session-buttons rig-gap-6">
+                <button class="btn tiny" type="button" id="authoring-anchor-left">Anchor left toe</button>
+                <button class="btn tiny" type="button" id="authoring-anchor-right">Anchor right toe</button>
+                <button class="btn tiny" type="button" id="authoring-clear-anchors">Clear anchors</button>
+              </div>
+              <p class="hint">Keyframed manual contacts use claim-aware Hips grounding + optional leg-IK anchor lock; root and gait phase are preserved.</p>
+              <div id="authoring-target-status" class="hint mono rig-gap-6"></div>
+            </details>
+          </section>
+
+          <section class="panel-section" id="studio-equipment-pose-section">
+            <h3>8 · Equipment grip, shield facing &amp; contact correction</h3>
+            <label class="inline-check tight rig-gap-6"><input id="equipment-shield-facing-enabled" type="checkbox"> Shield blocking face faces target (socket Z)</label>
+            <div class="studio-grid-3 rig-gap-6">
+              <div><label class="field-label" for="equipment-facing-x">Facing X</label><input id="equipment-facing-x" class="text-input" type="number" step="0.02"></div>
+              <div><label class="field-label" for="equipment-facing-y">Facing Y</label><input id="equipment-facing-y" class="text-input" type="number" step="0.02"></div>
+              <div><label class="field-label" for="equipment-facing-z">Facing Z</label><input id="equipment-facing-z" class="text-input" type="number" step="0.02"></div>
+            </div>
+            <div id="equipment-status" class="hint mono rig-gap-6"></div>
+            <details class="studio-details">
+              <summary>Advanced: equipment grip transforms (procedural sword &amp; shield proxies)</summary>
+              <label class="field-label" for="equipment-sword-tx">Sword grip translation X / Y / Z (m)</label>
+              <div class="studio-grid-3 rig-gap-6">
+                <input id="equipment-sword-tx" class="text-input" type="number" step="0.01">
+                <input id="equipment-sword-ty" class="text-input" type="number" step="0.01">
+                <input id="equipment-sword-tz" class="text-input" type="number" step="0.01">
+              </div>
+              <label class="field-label rig-gap-6" for="equipment-sword-rx">Sword grip rotation X / Y / Z (deg)</label>
+              <div class="studio-grid-3 rig-gap-6">
+                <input id="equipment-sword-rx" class="text-input" type="number" step="1">
+                <input id="equipment-sword-ry" class="text-input" type="number" step="1">
+                <input id="equipment-sword-rz" class="text-input" type="number" step="1">
+              </div>
+              <label class="field-label rig-gap-6" for="equipment-shield-tx">Shield grip translation X / Y / Z (m)</label>
+              <div class="studio-grid-3 rig-gap-6">
+                <input id="equipment-shield-tx" class="text-input" type="number" step="0.01">
+                <input id="equipment-shield-ty" class="text-input" type="number" step="0.01">
+                <input id="equipment-shield-tz" class="text-input" type="number" step="0.01">
+              </div>
+              <label class="field-label rig-gap-6" for="equipment-shield-rx">Shield grip rotation X / Y / Z (deg)</label>
+              <div class="studio-grid-3 rig-gap-6">
+                <input id="equipment-shield-rx" class="text-input" type="number" step="1">
+                <input id="equipment-shield-ry" class="text-input" type="number" step="1">
+                <input id="equipment-shield-rz" class="text-input" type="number" step="1">
+              </div>
+            </details>
+
+            <div class="field-label rig-gap-7"><strong>Timeline contact-correction markers</strong></div>
+            <label class="inline-check tight"><input id="contact-correction-enabled" type="checkbox"> Enable contact correction</label>
+            <div class="studio-grid-3 rig-gap-6">
+              <div><label class="field-label" for="contact-marker-foot">Marker foot</label><select id="contact-marker-foot" class="text-input"><option value="left">Left</option><option value="right">Right</option></select></div>
+              <div><label class="field-label" for="contact-marker-duration">Duration (s)</label><input id="contact-marker-duration" class="text-input" type="number" min="0.02" max="4" step="0.02" value="0.25"></div>
+              <div><label class="field-label" for="contact-marker-anchor">Anchor</label><select id="contact-marker-anchor" class="text-input"><option value="none">Vertical only</option><option value="capture">Capture toe at playhead</option></select></div>
+            </div>
+            <div class="session-buttons rig-gap-6">
+              <button class="btn tiny" type="button" id="contact-add-marker">Add marker at playhead</button>
+              <button class="btn tiny" type="button" id="contact-clear-markers">Clear timeline markers</button>
+            </div>
+            <div id="contact-marker-list" class="hint mono rig-gap-6"></div>
+            <details class="studio-details">
+              <summary>Advanced contact correction: limits, ground plane &amp; diagnostics</summary>
+              <div class="studio-grid-3 rig-gap-6">
+                <div><label class="field-label" for="contact-ground-z">Ground Z</label><input id="contact-ground-z" class="text-input" type="number" step="0.01" value="0"></div>
+                <div><label class="field-label" for="contact-max-v">Max vertical (m)</label><input id="contact-max-v" class="text-input" type="number" step="0.01" value="0.15"></div>
+                <div><label class="field-label" for="contact-max-h">Max horizontal (m)</label><input id="contact-max-h" class="text-input" type="number" step="0.01" value="0.25"></div>
+              </div>
+              <div id="contact-status" class="hint mono rig-gap-6"></div>
+            </details>
+          </section>
+
+          <section class="panel-section" id="studio-attack-section">
+            <h3>9 · Combat Authoring — CA1 attack timing &amp; events</h3>
+            <p class="hint">CA1 retimes attack playback, windows and events through one piecewise-linear map without changing source keyframes. Collision shape/sweep fields are persisted as a CA2 data interface only; no hit detection, damage or GAS runs here.</p>
+            <div class="studio-grid-2 rig-gap-6">
+              <div><label class="field-label" for="attack-definition">Attack definition (versioned)</label><select id="attack-definition" class="text-input"></select></div>
+              <div><label class="field-label">Preview</label><label class="inline-check tight"><input id="attack-preview-toggle" type="checkbox"> Attack timeline preview</label></div>
+            </div>
+            <p class="hint" id="attack-status"></p>
+            <div class="session-buttons rig-gap-6">
+              <button class="btn small" type="button" id="attack-save-btn">Save attack definition</button>
+              <button class="btn small" type="button" id="attack-reload-btn">Reload saved</button>
+              <button class="btn small" type="button" id="attack-reset-example-btn">Reset CA1 1.1→1.0 example</button>
+            </div>
+            <div class="session-buttons rig-gap-6">
+              <button class="btn small primary" type="button" id="attack-play-btn">Play attack</button>
+              <button class="btn small" type="button" id="attack-pause-btn">Pause</button>
+              <button class="btn tiny" type="button" id="attack-prev-frame">◀ Frame</button>
+              <button class="btn tiny" type="button" id="attack-next-frame">Frame ▶</button>
+              <button class="btn small" type="button" id="attack-cancel-btn">Cancel attack</button>
+            </div>
+            <div class="studio-grid-3 rig-gap-6">
+              <div><label class="field-label" for="attack-windup-duration">Windup duration (s)</label><input id="attack-windup-duration" class="text-input" type="number" min="0.05" step="0.01"></div>
+              <div><label class="field-label" for="attack-strike-duration">Strike duration (s)</label><input id="attack-strike-duration" class="text-input" type="number" min="0.05" step="0.01"></div>
+              <div><label class="field-label" for="attack-recovery-duration">Recovery duration (s)</label><input id="attack-recovery-duration" class="text-input" type="number" min="0" step="0.01"></div>
+            </div>
+            <div class="session-buttons rig-gap-6">
+              <button class="btn tiny" type="button" id="attack-add-recovery-btn">Add recovery phase</button>
+              <span class="hint" id="attack-example-note"></span>
+            </div>
+            <p class="hint mono" id="attack-validation"></p>
+            <label class="field-label rig-gap-6" for="attack-time-range">Attack time <span id="attack-time-label">0.000 / 1.000 s</span></label>
+            <input id="attack-time-range" type="range" min="0" max="1" step="0.033333" value="0">
+            <div id="attack-display" class="hint mono rig-gap-6"></div>
+            <div id="attack-segment-summary" class="hint mono rig-gap-6"></div>
+            <div id="attack-timeline" class="attack-timeline"></div>
+            <div class="field-label rig-gap-7">Retiming markers (source → retimed attack)</div>
+            <div id="attack-markers" class="attack-rows"></div>
+            <div class="session-buttons rig-gap-6">
+              <button class="btn tiny" type="button" id="attack-add-marker-btn">Add marker at playhead</button>
+            </div>
+            <div class="field-label rig-gap-7">Active attack windows (editable source anchors)</div>
+            <div id="attack-active-windows" class="attack-rows"></div>
+            <button class="btn tiny" type="button" id="attack-add-active-btn">Add active window</button>
+            <div class="field-label rig-gap-7">One-shot impact event markers</div>
+            <div id="attack-impact-events" class="attack-rows"></div>
+            <button class="btn tiny" type="button" id="attack-add-impact-btn">Add impact marker</button>
+            <div class="field-label rig-gap-7">Sound event markers</div>
+            <div id="attack-sound-events" class="attack-rows"></div>
+            <button class="btn tiny" type="button" id="attack-add-sound-btn">Add sound marker</button>
+            <div class="field-label rig-gap-7">Cancel &amp; recovery window definitions</div>
+            <div id="attack-cancel-windows" class="attack-rows"></div>
+            <button class="btn tiny" type="button" id="attack-add-cancel-btn">Add cancel window</button>
+            <div id="attack-recovery-windows" class="attack-rows"></div>
+            <button class="btn tiny" type="button" id="attack-add-recovery-window-btn">Add recovery window</button>
+            <details class="studio-details">
+              <summary>CA1 attack diagnostics: collision shape metadata &amp; sweep settings</summary>
+              <div id="attack-ca2-interface" class="hint mono rig-gap-6"></div>
+            </details>
+            <details class="studio-details">
+              <summary>Diagnostics: attack metadata, event log &amp; versioning</summary>
+              <div id="attack-diagnostics" class="hint mono rig-gap-6"></div>
+              <div id="attack-event-log" class="hint mono rig-gap-6"></div>
+            </details>
+          </section>
+
+          <section class="panel-section" id="studio-collision-section">
+            <h3>10 · Combat Authoring — CA2 collision shapes, sweep &amp; target mannequin</h3>
+            <p class="hint">Offline adaptive sweep experiment over the final composed FK/IK + equipment sockets. Not production hit detection, damage or GAS. Active windows are half-open [start,end); sweep boundaries use exact endpoint poses.</p>
+            <p class="hint" id="collision-status"></p>
+            <div class="session-buttons rig-gap-6">
+              <button class="btn small primary" type="button" id="collision-eval-btn">Evaluate sweep</button>
+              <button class="btn small" type="button" id="collision-repeat-btn">Repeat same instance (hit ledger)</button>
+              <label class="inline-check tight"><input id="collision-auto-toggle" type="checkbox"> Auto-evaluate</label>
+              <label class="inline-check tight"><input id="collision-reference-toggle" type="checkbox"> Compare dense reference (8×)</label>
+            </div>
+            <div class="field-label rig-gap-7">Demo scenario</div>
+            <div class="studio-grid-2 rig-gap-6">
+              <select id="collision-scenario" class="text-input">
+                <option value="contact">Successful sword contact</option>
+                <option value="reach_miss">Miss — insufficient reach</option>
+                <option value="crouch_miss">Pass over crouching target</option>
+                <option value="shield_block">Shield interception (block)</option>
+                <option value="moving_target">Moving target interaction</option>
+                <option value="narrow_fast">Fast swing vs narrow target</option>
+                <option value="instant_impact">One-shot impact volume</option>
+                <option value="repeated_hit">Repeated-hit prevention</option>
+              </select>
+              <button class="btn small" type="button" id="collision-apply-scenario-btn">Apply scenario</button>
+            </div>
+            <div class="collision-overlay-row">
+              <label class="inline-check tight"><input id="collision-overlay-shapes" type="checkbox" checked> Shapes</label>
+              <label class="inline-check tight"><input id="collision-overlay-ghosts" type="checkbox" checked> Samples/ghosts</label>
+              <label class="inline-check tight"><input id="collision-overlay-paths" type="checkbox" checked> Sweep paths</label>
+              <label class="inline-check tight"><input id="collision-overlay-contacts" type="checkbox" checked> Contact points</label>
+              <label class="inline-check tight"><input id="collision-overlay-target" type="checkbox" checked> Target</label>
+            </div>
+
+            <details class="studio-details" open>
+              <summary>Target mannequin (procedural proxy — not production art)</summary>
+              <div class="studio-grid-3 rig-gap-6">
+                <div><label class="field-label" for="collision-target-x">Target X (m)</label><input id="collision-target-x" class="text-input" data-collision-target-field="position_x" type="number" step="0.05"></div>
+                <div><label class="field-label" for="collision-target-y">Target Y / forward (m)</label><input id="collision-target-y" class="text-input" data-collision-target-field="position_y" type="number" step="0.05"></div>
+                <div><label class="field-label" for="collision-target-z">Target Z / up (m)</label><input id="collision-target-z" class="text-input" data-collision-target-field="position_z" type="number" step="0.05"></div>
+              </div>
+              <div class="studio-grid-3 rig-gap-6">
+                <div><label class="field-label" for="collision-target-yaw">Orientation yaw°</label><input id="collision-target-yaw" class="text-input" data-collision-target-field="yaw_deg" type="number" step="5"></div>
+                <div><label class="field-label" for="collision-target-height">Height scale</label><input id="collision-target-height" class="text-input" data-collision-target-field="height_scale" type="number" min="0.25" max="3" step="0.05"></div>
+                <div><label class="field-label" for="collision-target-width">Width scale</label><input id="collision-target-width" class="text-input" data-collision-target-field="width_scale" type="number" min="0.25" max="3" step="0.05"></div>
+              </div>
+              <div class="studio-grid-3 rig-gap-6">
+                <div><label class="field-label" for="collision-target-vx">Target velocity X m/s</label><input id="collision-target-vx" class="text-input" data-collision-target-field="velocity_x" type="number" step="0.1"></div>
+                <div><label class="field-label" for="collision-target-vy">Target velocity Y m/s</label><input id="collision-target-vy" class="text-input" data-collision-target-field="velocity_y" type="number" step="0.1"></div>
+                <div><label class="field-label">Shield</label><label class="inline-check tight"><input id="collision-target-shield" data-collision-target-field="shield_blocking" type="checkbox"> Target shield blocking</label></div>
+              </div>
+              <label class="field-label rig-gap-6" for="collision-target-crouch">Crouch <span id="collision-target-crouch-label">0.00</span></label>
+              <input id="collision-target-crouch" data-collision-target-field="crouch" type="range" min="0" max="1" step="0.05" value="0">
+            </details>
+
+            <div class="field-label rig-gap-7">Collision shapes (sphere / capsule / oriented box)</div>
+            <div class="session-buttons rig-gap-6">
+              <button class="btn tiny" type="button" id="collision-add-sphere-btn">+ Sphere (one-shot)</button>
+              <button class="btn tiny" type="button" id="collision-add-capsule-btn">+ Capsule</button>
+              <button class="btn tiny" type="button" id="collision-add-box-btn">+ Oriented box</button>
+            </div>
+            <div id="collision-shape-list" class="collision-shape-list"></div>
+
+            <details class="studio-details" open>
+              <summary>Sweep accuracy &amp; outcome</summary>
+              <div class="studio-grid-3 rig-gap-6">
+                <div><label class="field-label" for="collision-sample-spacing">Sample spacing (m)</label><input id="collision-sample-spacing" class="text-input" data-collision-accuracy-field="sample_spacing_m" type="number" min="0.005" max="1" step="0.005"></div>
+                <div><label class="field-label" for="collision-max-rotation">Max rotation°/step</label><input id="collision-max-rotation" class="text-input" data-collision-accuracy-field="max_rotation_per_step_deg" type="number" min="1" max="180" step="1"></div>
+                <div><label class="field-label" for="collision-max-substeps">Max substeps/window</label><input id="collision-max-substeps" class="text-input" data-collision-accuracy-field="max_substeps" type="number" min="1" max="4096" step="1"></div>
+                <div><label class="field-label" for="collision-max-time">Max time interval (s)</label><input id="collision-max-time" class="text-input" data-collision-accuracy-field="max_time_step_s" type="number" min="0.001" max="1" step="0.005"></div>
+              </div>
+              <p class="hint mono" id="collision-summary"></p>
+              <p class="hint mono" id="collision-contacts"></p>
+              <p class="hint mono" id="collision-reference"></p>
+            </details>
+            <details class="studio-details">
+              <summary>CA2 diagnostics: window counts, instant shapes, sample paths &amp; ledger</summary>
+              <div id="collision-diagnostics" class="hint mono rig-gap-6"></div>
+            </details>
+          </section>
+
+
+          <section class="panel-section" id="studio-interactive-section">
+            <h3>11 · Combat Authoring — CA3 integrated interactive preview</h3>
+            <p class="hint">Offline interactive preview reusing layered locomotion, attention/IK, equipment sockets and collision visualization. Not production combat, damage or GAS. Attack phases, claims, cancellation and recovery stay explicit; no per-frame HTTP.</p>
+            <div class="session-buttons rig-gap-6">
+              <button class="btn small primary" type="button" id="interactive-toggle-btn">Enter interactive preview</button>
+              <button class="btn small" type="button" id="interactive-attack-btn">Sword attack (Space)</button>
+              <button class="btn small" type="button" id="interactive-shield-btn">Shield raise/hold/lower (F)</button>
+              <button class="btn small" type="button" id="interactive-cancel-btn">Cancel / recover (X)</button>
+            </div>
+            <p class="hint mono rig-gap-6" id="interactive-status">Interactive preview inactive</p>
+            <div class="session-buttons rig-gap-6">
+              <button class="btn tiny" type="button" id="interactive-sweep-btn">Analyze full attack sweep (async)</button>
+              <span class="hint">Current-frame volumes update locally; full sweep / dense reference only on demand.</span>
+            </div>
+            <details class="studio-details" open>
+              <summary>Interactive preview controls (WASD · mouse · targets · target mannequin)</summary>
+              <p class="hint">WASD = target-facing actor-local locomotion (travel-facing on world movement in travel mode) · Mouse over viewport aims selected target · Space = attack · F = shield guard · X = cancel/release into locomotion · drag solid viewport gizmos for independent targets.</p>
+              <div class="studio-grid-3 rig-gap-6">
+                <div><label class="field-label" for="interactive-family">Locomotion family</label><select id="interactive-family" class="text-input"></select></div>
+                <div><label class="field-label" for="interactive-mode">Loco clip set</label><select id="interactive-mode" class="text-input"><option value="four_cardinal">4 cardinal</option><option value="eight_directional">8 directional</option></select></div>
+                <div><label class="field-label" for="interactive-mouse-target">Mouse controls</label><select id="interactive-mouse-target" class="text-input"><option value="gaze">Gaze / focus target</option><option value="shield">Shield-hand target</option><option value="weapon">Weapon-hand target</option></select></div>
+              </div>
+              <div class="studio-grid-2 rig-gap-6">
+                <div><label class="field-label" for="interactive-policy">Attack movement policy</label><select id="interactive-policy" class="text-input"><option value="full_body_override">Full-body override (immobile during attack)</option><option value="upper_body_with_locomotion">Upper body attack + locomotion allowed</option></select></div>
+                <div><label class="field-label" for="interactive-root-policy">Root-motion policy</label><select id="interactive-root-policy" class="text-input"><option value="preserve_source">Preserve source root</option><option value="in_place">In-place (strip root translation)</option></select></div>
+              </div>
+              <div class="studio-grid-2 rig-gap-6">
+                <div><label class="field-label" for="interactive-transition-ms">Direction transition (animation only) <span id="interactive-transition-ms-label">100 ms</span></label><input id="interactive-transition-ms" type="range" min="0" max="300" step="10" value="100"></div>
+                <div><label class="field-label" for="interactive-speed">Movement speed at authored stride <span id="interactive-speed-label">0.80 m/s</span></label><input id="interactive-speed" type="range" min="0.2" max="2.0" step="0.05" value="0.8"></div>
+              </div>
+              <div class="studio-grid-3 rig-gap-6">
+                <div><label class="field-label" for="interactive-facing-enabled">Actor facing</label><label class="inline-check tight"><input id="interactive-facing-enabled" type="checkbox" checked> Enable actor facing</label></div>
+                <div><label class="field-label" for="interactive-facing-mode">Facing behavior</label><select id="interactive-facing-mode" class="text-input">
+                  <option value="target_facing">Target-facing (default)</option>
+                  <option value="gaze_only">Gaze only</option>
+                  <option value="travel_facing">Travel-facing</option>
+                </select></div>
+                <div><label class="field-label" for="interactive-turn-style">Turning style</label><select id="interactive-turn-style" class="text-input">
+                  <option value="immediate">Immediate (player)</option>
+                  <option value="smooth">Smooth (NPC)</option>
+                </select></div>
+              </div>
+              <p class="hint">Body-facing target follows the target mannequin in interactive preview by default; edit independent targets in section 6. Indicators: blue = actor facing, green = world movement direction, orange = gaze ray.</p>
+              <div class="collision-overlay-row">
+                <label class="inline-check tight"><input id="interactive-target-gaze" type="checkbox" checked> Gaze target</label>
+                <label class="inline-check tight"><input id="interactive-target-shield" type="checkbox"> Shield target</label>
+                <label class="inline-check tight"><input id="interactive-target-weapon" type="checkbox"> Weapon target</label>
+                <label class="inline-check tight"><input id="interactive-overlay-shapes" type="checkbox" checked> Current shapes</label>
+                <label class="inline-check tight"><input id="interactive-overlay-target" type="checkbox" checked> Target mannequin</label>
+              </div>
+              <div class="studio-grid-3 rig-gap-6">
+                <div><label class="field-label" for="interactive-target-x">Target X (m)</label><input id="interactive-target-x" class="text-input" data-interactive-target-field="position_x" type="number" step="0.05"></div>
+                <div><label class="field-label" for="interactive-target-y">Target Y / forward (m)</label><input id="interactive-target-y" class="text-input" data-interactive-target-field="position_y" type="number" step="0.05"></div>
+                <div><label class="field-label" for="interactive-target-yaw">Target yaw°</label><input id="interactive-target-yaw" class="text-input" data-interactive-target-field="yaw_deg" type="number" step="5"></div>
+              </div>
+              <div class="studio-grid-3 rig-gap-6">
+                <div><label class="field-label" for="interactive-target-vx">Target vx m/s</label><input id="interactive-target-vx" class="text-input" data-interactive-target-field="velocity_x" type="number" step="0.1"></div>
+                <div><label class="field-label" for="interactive-target-vy">Target vy m/s</label><input id="interactive-target-vy" class="text-input" data-interactive-target-field="velocity_y" type="number" step="0.1"></div>
+                <div><label class="field-label" for="interactive-target-crouch">Target crouch <span id="interactive-target-crouch-label">0.00</span></label><input id="interactive-target-crouch" data-interactive-target-field="crouch" type="range" min="0" max="1" step="0.05" value="0"></div>
+              </div>
+            </details>
+          </section>
+
+          <section class="panel-section" id="studio-export-section">
+            <h3>12 · Combat Authoring — CA3 reproducible export</h3>
+            <p class="hint">Deterministic JSON export of the retimed composed animation and separate versioned attack definition: layers/claims/constraints, equipment/socket transforms, collision windows/shapes, impact/sound markers, rig/source fingerprints and explicit root-motion policy. Source clips remain immutable.</p>
+            <div class="studio-grid-3 rig-gap-6">
+              <div><label class="field-label" for="export-sample-fps">Sample FPS</label><input id="export-sample-fps" class="text-input" type="number" min="1" max="120" step="1" value="30"></div>
+              <div><label class="field-label" for="export-root-policy">Root-motion policy</label><select id="export-root-policy" class="text-input"><option value="preserve_source">Preserve source root</option><option value="in_place">In-place (strip root translation)</option></select></div>
+              <div><label class="field-label">Options</label><div class="inline-check tight"><input id="export-include-collision" type="checkbox" checked> Include collision outcomes</div><div class="inline-check tight"><input id="export-compare-reference" type="checkbox"> Dense reference</div></div>
+            </div>
+            <div class="session-buttons rig-gap-6">
+              <button class="btn small primary" type="button" id="export-bundle-btn">Export bundle JSON</button>
+              <button class="btn small" type="button" id="export-composed-btn">Export composed animation</button>
+              <button class="btn small" type="button" id="export-attack-btn">Export attack definition</button>
+            </div>
+            <p class="hint mono rig-gap-6" id="export-status">Export ready · deterministic gon.combat_authoring_export.v1</p>
+          </section>
+
+          <section class="panel-section" id="studio-perf-section">
+            <h3>Performance instrumentation</h3>
+            <div id="studio-perf-table" class="hint mono"></div>
+            <p class="hint" id="studio-perf-note">Separate stages updated every frame locally; no per-frame HTTP.</p>
+          </section>
+        </div>
+      </aside>
+
+      <section class="studio-stage">
+        <div class="studio-stage-top">
+          <div class="view-buttons" role="group" aria-label="Studio camera views">
+            <button class="btn small" data-studio-view="front" type="button">Front</button>
+            <button class="btn small" data-studio-view="threeq" type="button">3/4</button>
+            <button class="btn small" data-studio-view="side" type="button">Side</button>
+            <button class="btn small" data-studio-view="back" type="button">Back</button>
+            <span class="bar-divider"></span>
+            <button class="btn small" id="studio-frame-btn" type="button">Frame body</button>
+          </div>
+          <div id="studio-live-badge" class="hint mono">initializing…</div>
+        </div>
+        <div id="studio-viewport" class="studio-viewport">
+          <div id="studio-gizmo-label-layer" class="gizmo-label-layer" aria-hidden="true">
+            <span id="gizmo-label-gaze" class="gizmo-label interactive gaze" hidden>Gaze target · DRAG</span>
+            <span id="gizmo-label-shield" class="gizmo-label interactive shield" hidden>Shield target · DRAG</span>
+            <span id="gizmo-label-wrist" class="gizmo-label interactive wrist" hidden>Wrist target · DRAG</span>
+            <span id="gizmo-label-joint" class="gizmo-label info joint" hidden>Selected bone · INFO</span>
+            <span id="gizmo-label-sword" class="gizmo-label info proxy" hidden>Sword proxy · INFO</span>
+            <span id="gizmo-label-actor-facing" class="gizmo-label info actor-facing" hidden>Actor facing · INFO</span>
+            <span id="gizmo-label-movement" class="gizmo-label info movement" hidden>World movement · INFO</span>
+            <span id="gizmo-label-gaze-direction" class="gizmo-label info gaze-dir" hidden>Gaze ray · INFO</span>
+          </div>
+        </div>
+        <div class="studio-viewport-hint">Left-drag orbit · Right/Shift-drag pan · Wheel zoom · <strong>Solid labels = interactive gizmos you can drag</strong> · <em>Dashed labels = informational markers</em> · Timeline scrubbing is deterministic</div>
+        <div id="studio-webgl-error" class="webgl-error" hidden></div>
+        <div class="studio-timeline-panel">
+          <div class="studio-timeline-head">
+            <div><strong>Timeline</strong> <span id="studio-time-label" class="mono">0.000 / 4.000 s</span></div>
+            <div class="hint" id="studio-phase-label"></div>
+            <div class="session-buttons">
+              <button class="btn tiny" type="button" id="studio-scrub-back-btn">−0.25 s</button>
+              <button class="btn tiny" type="button" id="studio-scrub-fwd-btn">+0.25 s</button>
+            </div>
+          </div>
+          <input id="studio-timeline-range" type="range" min="0" max="4" step="0.001" value="0">
+          <div id="studio-timeline-tracks" class="studio-tracks"></div>
+          <div id="studio-timeline-status" class="hint mono"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="studio-toast" class="toast" hidden></div>
+  <script src="/vendor/three.min.js"></script>
+  <script src="/pose-compose.js"></script>
+  <script src="/pigment.js"></script>
+  <script src="/animation-studio.js"></script>
+</body>
+</html>

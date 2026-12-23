@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "part_id": "harvested_platinum_bob",
+  "revision": 1,
+  "display_name": "Harvested platinum bob hairstyle (local pilot)",
+  "category": "hair",
+  "slots": [
+    "hair"
+  ],
+  "asset_pack": "hm08-mpfb2.0.18-8e761e6624b8",
+  "topology_sha256": "276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087",
+  "commercial_status": "experimental",
+  "commercial_notes": "Locally generated donor hair from Qwen-Image 2.1 + Pixal3D multi-view pilot; local evaluation only until commercial-use rights are verified.",
+  "rigid_joint": "mixamorig:Head",
+  "license": "LOCAL-EVALUATION-ONLY",
+  "source": "Generated donor head/hairstyle via local Qwen-Image 2.1 + Pixal3D multi-view experiment (art/lab/generated-asset-harvesting/hair_pilot); source donor preserved locally, derived hair shell only.",
+  "source_asset": "generated_hair_pilot_platinum_bob",
+  "derivation_script": "art/lab/generated-asset-harvesting/hair_pilot/extract_hair.py",
+  "source_hashes": {
+    "donor_glb_sha256": "f469e14783d6a06916ca23e4347a4b2061633a30432b896ff8c1af220683e394",
+    "donor_texture_sha256": "a16dc373c78352ad9ff91d6551de7a947e7f34898fbd163172d6728d5c1ecc5a",
+    "canonical_reference": "Character Studio /api/evaluate human_female neutral rest"
+  },
+  "mhclo": "harvested_platinum_bob.mhclo",
+  "material": "harvested_platinum_bob.mhmat",
+  "default_tint": "#C9B79C",
+  "notes": "Experimental harvested hair pilot: extracted hair shell from locally generated donor, MHCLO correspondence anchored to canonical scalp vertices under rigid Head bone attachment; no secondary hair motion/collision yet."
+}

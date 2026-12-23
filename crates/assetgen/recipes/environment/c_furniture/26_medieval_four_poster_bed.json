@@ -1,0 +1,1938 @@
+{
+  "schema_version": 1,
+  "id": "env.furniture.medieval_four_poster_bed",
+  "name": "Medieval four-poster bed",
+  "category": "environment.furniture",
+  "revision": 1,
+  "description": "Grand four-poster bed: four dark-timber posts with bronze finials and collars, corner braces, side and end rails, shaped footboard and tall pointed headboard with bronze bosses and gilt finial, canopy rails with scalloped woven valances on all four sides and gathered head curtains, linen mattress and pillows, and a burgundy blanket with folded hem and side drapes.",
+  "measurements": "",
+  "parameters": {
+    "width_scale": {
+      "label": "Width scale",
+      "type": "number",
+      "description": "Width scale of posts, frame, canopy and bedding.",
+      "min": 0.9,
+      "max": 1.12,
+      "step": 0.04,
+      "default": 1.0
+    },
+    "length_scale": {
+      "label": "Length scale",
+      "type": "number",
+      "description": "Length scale of posts, frame, canopy and bedding.",
+      "min": 0.9,
+      "max": 1.1,
+      "step": 0.04,
+      "default": 1.0
+    },
+    "post_height": {
+      "label": "Canopy height",
+      "type": "number",
+      "description": "Height of the four posts and canopy rails above the floor.",
+      "min": 2050,
+      "max": 2450,
+      "step": 20,
+      "default": 2250,
+      "unit": "mm"
+    },
+    "headboard_height": {
+      "label": "Headboard apex height",
+      "type": "number",
+      "description": "Height of the pointed headboard apex above the floor.",
+      "min": 1200,
+      "max": 1600,
+      "step": 20,
+      "default": 1450,
+      "unit": "mm"
+    },
+    "timber_color": {
+      "label": "Timber colour",
+      "type": "color",
+      "description": "Linear RGB colour of the bed frame and posts.",
+      "default": [
+        0.065,
+        0.045,
+        0.03
+      ]
+    },
+    "fabric_color": {
+      "label": "Fabric colour",
+      "type": "color",
+      "description": "Linear RGB colour of the canopy valances, curtains and blanket.",
+      "default": [
+        0.225,
+        0.032,
+        0.045
+      ]
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "fungal_timber_dark": {
+      "color": "$timber_color",
+      "metal": 0.0,
+      "rough": 0.74,
+      "double_sided": true
+    },
+    "fungal_timber": {
+      "color": [
+        0.13,
+        0.09,
+        0.058
+      ],
+      "metal": 0.0,
+      "rough": 0.72,
+      "double_sided": true
+    },
+    "burgundy_fabric": {
+      "color": "$fabric_color",
+      "metal": 0.0,
+      "rough": 0.82,
+      "double_sided": true,
+      "texture_set": "burgundy_fabric_tex"
+    },
+    "linen_fabric": {
+      "color": [
+        0.38,
+        0.34,
+        0.27
+      ],
+      "metal": 0.0,
+      "rough": 0.86,
+      "double_sided": true,
+      "texture_set": "linen_fabric_tex"
+    },
+    "aged_bronze": {
+      "color": [
+        0.4,
+        0.255,
+        0.105
+      ],
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    },
+    "gold_accent": {
+      "color": [
+        0.6,
+        0.45,
+        0.18
+      ],
+      "metal": 0.9,
+      "rough": 0.38,
+      "double_sided": true
+    }
+  },
+  "texture_sets": {
+    "burgundy_fabric_tex": {
+      "pattern": "weave",
+      "size": 128,
+      "seed": 355,
+      "repeat": [
+        4.0,
+        4.0
+      ],
+      "relief": 0.5
+    },
+    "linen_fabric_tex": {
+      "pattern": "weave",
+      "size": 128,
+      "seed": 362,
+      "repeat": [
+        4.0,
+        4.0
+      ],
+      "relief": 0.45
+    },
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 369,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    }
+  },
+  "components": [
+    {
+      "id": "post_1_1",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 54,
+        "sides": 10,
+        "path": [
+          [
+            820,
+            0,
+            1070
+          ],
+          [
+            820,
+            "$post_height",
+            1070
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 72,
+            "seg": 8,
+            "rings": 5,
+            "position": [
+              820,
+              "$post_height",
+              1070
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 64,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              820,
+              124,
+              1070
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "corner_brace_1_1",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 26,
+        "sides": 6,
+        "path": [
+          [
+            820,
+            -520,
+            1070
+          ],
+          [
+            780,
+            -40,
+            1070
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$post_height",
+          0
+        ],
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "post_1_-1",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 54,
+        "sides": 10,
+        "path": [
+          [
+            820,
+            0,
+            -1070
+          ],
+          [
+            820,
+            "$post_height",
+            -1070
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 72,
+            "seg": 8,
+            "rings": 5,
+            "position": [
+              820,
+              "$post_height",
+              -1070
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 64,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              820,
+              124,
+              -1070
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "corner_brace_1_-1",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 26,
+        "sides": 6,
+        "path": [
+          [
+            820,
+            -520,
+            -1070
+          ],
+          [
+            780,
+            -40,
+            -1070
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$post_height",
+          0
+        ],
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "post_-1_1",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 54,
+        "sides": 10,
+        "path": [
+          [
+            -820,
+            0,
+            1070
+          ],
+          [
+            -820,
+            "$post_height",
+            1070
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 72,
+            "seg": 8,
+            "rings": 5,
+            "position": [
+              -820,
+              "$post_height",
+              1070
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 64,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              -820,
+              124,
+              1070
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "corner_brace_-1_1",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 26,
+        "sides": 6,
+        "path": [
+          [
+            -820,
+            -520,
+            1070
+          ],
+          [
+            -780,
+            -40,
+            1070
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$post_height",
+          0
+        ],
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "post_-1_-1",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 54,
+        "sides": 10,
+        "path": [
+          [
+            -820,
+            0,
+            -1070
+          ],
+          [
+            -820,
+            "$post_height",
+            -1070
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 72,
+            "seg": 8,
+            "rings": 5,
+            "position": [
+              -820,
+              "$post_height",
+              -1070
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 64,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              -820,
+              124,
+              -1070
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "corner_brace_-1_-1",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 26,
+        "sides": 6,
+        "path": [
+          [
+            -820,
+            -520,
+            -1070
+          ],
+          [
+            -780,
+            -40,
+            -1070
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$post_height",
+          0
+        ],
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "side_rail_-1",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "box",
+        "size": [
+          100,
+          240,
+          2050
+        ],
+        "pos": [
+          -820,
+          430,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "side_rail_1",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "box",
+        "size": [
+          100,
+          240,
+          2050
+        ],
+        "pos": [
+          820,
+          430,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "end_rail_-1",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1600,
+          240,
+          100
+        ],
+        "pos": [
+          0,
+          430,
+          -1070
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "end_rail_1",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1600,
+          240,
+          100
+        ],
+        "pos": [
+          0,
+          430,
+          1070
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "footboard",
+      "material": "fungal_timber",
+      "geometry": {
+        "type": "loft",
+        "sides": 10,
+        "levels": 8,
+        "caps": true,
+        "sections": [
+          [
+            310,
+            780,
+            42,
+            42,
+            1070,
+            4
+          ],
+          [
+            700,
+            770,
+            45,
+            45,
+            1070,
+            4
+          ],
+          [
+            850,
+            300,
+            38,
+            38,
+            1070,
+            2
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 24,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -500,
+              430,
+              1118
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 24,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -250,
+              430,
+              1118
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 24,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              250,
+              430,
+              1118
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 24,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              500,
+              430,
+              1118
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 36,
+            "seg": 8,
+            "rings": 5,
+            "position": [
+              0,
+              660,
+              1116
+            ]
+          },
+          "material": "gold_accent"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "headboard",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "loft",
+        "sides": 12,
+        "levels": 14,
+        "caps": true,
+        "sections": [
+          [
+            540,
+            790,
+            46,
+            46,
+            -1070,
+            4
+          ],
+          [
+            780,
+            775,
+            50,
+            50,
+            -1070,
+            4
+          ],
+          [
+            1040,
+            660,
+            48,
+            48,
+            -1070,
+            4
+          ],
+          [
+            "$headboard_height",
+            120,
+            36,
+            36,
+            -1070,
+            2
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 48,
+            "seg": 8,
+            "rings": 5,
+            "position": [
+              0,
+              940,
+              -1018
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 34,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              -260,
+              860,
+              -1020
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 34,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              260,
+              860,
+              -1020
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 26,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -500,
+              660,
+              -1020
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 26,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              500,
+              660,
+              -1020
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "headboard_finial",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "sphere",
+        "radius": 56,
+        "seg": 8,
+        "rings": 5,
+        "position": [
+          0,
+          "$headboard_height",
+          -1070
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "canopy_rail_end_-1",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 40,
+        "sides": 8,
+        "path": [
+          [
+            -820,
+            "$post_height",
+            -1070
+          ],
+          [
+            820,
+            "$post_height",
+            -1070
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "canopy_rail_end_1",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 40,
+        "sides": 8,
+        "path": [
+          [
+            -820,
+            "$post_height",
+            1070
+          ],
+          [
+            820,
+            "$post_height",
+            1070
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "canopy_rail_side_-1",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 40,
+        "sides": 8,
+        "path": [
+          [
+            -820,
+            "$post_height",
+            -1070
+          ],
+          [
+            -820,
+            "$post_height",
+            1070
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "canopy_rail_side_1",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 40,
+        "sides": 8,
+        "path": [
+          [
+            820,
+            "$post_height",
+            -1070
+          ],
+          [
+            820,
+            "$post_height",
+            1070
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "valance_front",
+      "material": "burgundy_fabric",
+      "geometry": {
+        "type": "coons",
+        "bottom": [
+          [
+            -810,
+            -220,
+            1086
+          ],
+          [
+            -600,
+            -288,
+            1086
+          ],
+          [
+            -400,
+            -242,
+            1086
+          ],
+          [
+            -200,
+            -288,
+            1086
+          ],
+          [
+            0,
+            -232,
+            1086
+          ],
+          [
+            200,
+            -288,
+            1086
+          ],
+          [
+            400,
+            -242,
+            1086
+          ],
+          [
+            600,
+            -288,
+            1086
+          ],
+          [
+            810,
+            -220,
+            1086
+          ]
+        ],
+        "top": [
+          [
+            -810,
+            0,
+            1086
+          ],
+          [
+            -405,
+            0,
+            1086
+          ],
+          [
+            0,
+            0,
+            1086
+          ],
+          [
+            405,
+            0,
+            1086
+          ],
+          [
+            810,
+            0,
+            1086
+          ]
+        ],
+        "left": [
+          [
+            -810,
+            -220,
+            1086
+          ],
+          [
+            -810,
+            -110,
+            1086
+          ],
+          [
+            -810,
+            0,
+            1086
+          ]
+        ],
+        "right": [
+          [
+            810,
+            -220,
+            1086
+          ],
+          [
+            810,
+            -110,
+            1086
+          ],
+          [
+            810,
+            0,
+            1086
+          ]
+        ],
+        "columns": 14,
+        "rows": 4,
+        "thickness": 9,
+        "offset": 0.0
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$post_height",
+          0
+        ],
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "valance_back",
+      "material": "burgundy_fabric",
+      "geometry": {
+        "type": "coons",
+        "bottom": [
+          [
+            -810,
+            -220,
+            -1086
+          ],
+          [
+            -600,
+            -288,
+            -1086
+          ],
+          [
+            -400,
+            -242,
+            -1086
+          ],
+          [
+            -200,
+            -288,
+            -1086
+          ],
+          [
+            0,
+            -232,
+            -1086
+          ],
+          [
+            200,
+            -288,
+            -1086
+          ],
+          [
+            400,
+            -242,
+            -1086
+          ],
+          [
+            600,
+            -288,
+            -1086
+          ],
+          [
+            810,
+            -220,
+            -1086
+          ]
+        ],
+        "top": [
+          [
+            -810,
+            0,
+            -1086
+          ],
+          [
+            -405,
+            0,
+            -1086
+          ],
+          [
+            0,
+            0,
+            -1086
+          ],
+          [
+            405,
+            0,
+            -1086
+          ],
+          [
+            810,
+            0,
+            -1086
+          ]
+        ],
+        "left": [
+          [
+            -810,
+            -220,
+            -1086
+          ],
+          [
+            -810,
+            -110,
+            -1086
+          ],
+          [
+            -810,
+            0,
+            -1086
+          ]
+        ],
+        "right": [
+          [
+            810,
+            -220,
+            -1086
+          ],
+          [
+            810,
+            -110,
+            -1086
+          ],
+          [
+            810,
+            0,
+            -1086
+          ]
+        ],
+        "columns": 14,
+        "rows": 4,
+        "thickness": 9,
+        "offset": 0.0
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$post_height",
+          0
+        ],
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "valance_side_-1",
+      "material": "burgundy_fabric",
+      "geometry": {
+        "type": "coons",
+        "bottom": [
+          [
+            -1086,
+            -215,
+            -1020
+          ],
+          [
+            -1086,
+            -260,
+            -760
+          ],
+          [
+            -1086,
+            -225,
+            -510
+          ],
+          [
+            -1086,
+            -260,
+            -255
+          ],
+          [
+            -1086,
+            -215,
+            0
+          ],
+          [
+            -1086,
+            -260,
+            255
+          ],
+          [
+            -1086,
+            -225,
+            510
+          ],
+          [
+            -1086,
+            -260,
+            760
+          ],
+          [
+            -1086,
+            -215,
+            1020
+          ]
+        ],
+        "top": [
+          [
+            -1086,
+            0,
+            -1020
+          ],
+          [
+            -1086,
+            0,
+            -510
+          ],
+          [
+            -1086,
+            0,
+            0
+          ],
+          [
+            -1086,
+            0,
+            510
+          ],
+          [
+            -1086,
+            0,
+            1020
+          ]
+        ],
+        "left": [
+          [
+            -1086,
+            -215,
+            -1020
+          ],
+          [
+            -1086,
+            -108,
+            -1020
+          ],
+          [
+            -1086,
+            0,
+            -1020
+          ]
+        ],
+        "right": [
+          [
+            -1086,
+            -215,
+            1020
+          ],
+          [
+            -1086,
+            -108,
+            1020
+          ],
+          [
+            -1086,
+            0,
+            1020
+          ]
+        ],
+        "columns": 14,
+        "rows": 4,
+        "thickness": 9,
+        "offset": 0.0
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$post_height",
+          0
+        ],
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "valance_side_1",
+      "material": "burgundy_fabric",
+      "geometry": {
+        "type": "coons",
+        "bottom": [
+          [
+            1086,
+            -215,
+            -1020
+          ],
+          [
+            1086,
+            -260,
+            -760
+          ],
+          [
+            1086,
+            -225,
+            -510
+          ],
+          [
+            1086,
+            -260,
+            -255
+          ],
+          [
+            1086,
+            -215,
+            0
+          ],
+          [
+            1086,
+            -260,
+            255
+          ],
+          [
+            1086,
+            -225,
+            510
+          ],
+          [
+            1086,
+            -260,
+            760
+          ],
+          [
+            1086,
+            -215,
+            1020
+          ]
+        ],
+        "top": [
+          [
+            1086,
+            0,
+            -1020
+          ],
+          [
+            1086,
+            0,
+            -510
+          ],
+          [
+            1086,
+            0,
+            0
+          ],
+          [
+            1086,
+            0,
+            510
+          ],
+          [
+            1086,
+            0,
+            1020
+          ]
+        ],
+        "left": [
+          [
+            1086,
+            -215,
+            -1020
+          ],
+          [
+            1086,
+            -108,
+            -1020
+          ],
+          [
+            1086,
+            0,
+            -1020
+          ]
+        ],
+        "right": [
+          [
+            1086,
+            -215,
+            1020
+          ],
+          [
+            1086,
+            -108,
+            1020
+          ],
+          [
+            1086,
+            0,
+            1020
+          ]
+        ],
+        "columns": 14,
+        "rows": 4,
+        "thickness": 9,
+        "offset": 0.0
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$post_height",
+          0
+        ],
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "head_curtain_-1",
+      "material": "burgundy_fabric",
+      "geometry": {
+        "type": "coons",
+        "bottom": [
+          [
+            -838,
+            -1260,
+            -1000
+          ],
+          [
+            -838,
+            -1320,
+            -860
+          ],
+          [
+            -838,
+            -1210,
+            -700
+          ]
+        ],
+        "top": [
+          [
+            -838,
+            0,
+            -1050
+          ],
+          [
+            -838,
+            0,
+            -780
+          ],
+          [
+            -838,
+            0,
+            -520
+          ]
+        ],
+        "left": [
+          [
+            -838,
+            -1260,
+            -1000
+          ],
+          [
+            -838,
+            -840,
+            -1020
+          ],
+          [
+            -838,
+            -420,
+            -1035
+          ],
+          [
+            -838,
+            0,
+            -1050
+          ]
+        ],
+        "right": [
+          [
+            -838,
+            -1210,
+            -700
+          ],
+          [
+            -838,
+            -800,
+            -660
+          ],
+          [
+            -838,
+            -400,
+            -580
+          ],
+          [
+            -838,
+            0,
+            -520
+          ]
+        ],
+        "columns": 8,
+        "rows": 12,
+        "thickness": 10,
+        "offset": 0.0
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$post_height",
+          0
+        ],
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      },
+      "deformations": [
+        {
+          "op": "fold",
+          "y_min": -1360,
+          "y_max": -40,
+          "frequency": 2.2,
+          "amplitude": 26,
+          "phase_deg": 15,
+          "direction": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "head_curtain_1",
+      "material": "burgundy_fabric",
+      "geometry": {
+        "type": "coons",
+        "bottom": [
+          [
+            838,
+            -1260,
+            -1000
+          ],
+          [
+            838,
+            -1320,
+            -860
+          ],
+          [
+            838,
+            -1210,
+            -700
+          ]
+        ],
+        "top": [
+          [
+            838,
+            0,
+            -1050
+          ],
+          [
+            838,
+            0,
+            -780
+          ],
+          [
+            838,
+            0,
+            -520
+          ]
+        ],
+        "left": [
+          [
+            838,
+            -1260,
+            -1000
+          ],
+          [
+            838,
+            -840,
+            -1020
+          ],
+          [
+            838,
+            -420,
+            -1035
+          ],
+          [
+            838,
+            0,
+            -1050
+          ]
+        ],
+        "right": [
+          [
+            838,
+            -1210,
+            -700
+          ],
+          [
+            838,
+            -800,
+            -660
+          ],
+          [
+            838,
+            -400,
+            -580
+          ],
+          [
+            838,
+            0,
+            -520
+          ]
+        ],
+        "columns": 8,
+        "rows": 12,
+        "thickness": 10,
+        "offset": 0.0
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$post_height",
+          0
+        ],
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      },
+      "deformations": [
+        {
+          "op": "fold",
+          "y_min": -1360,
+          "y_max": -40,
+          "frequency": 2.2,
+          "amplitude": 26,
+          "phase_deg": 15,
+          "direction": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mattress",
+      "material": "linen_fabric",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1560,
+          180,
+          1980
+        ],
+        "pos": [
+          0,
+          530,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "blanket",
+      "material": "burgundy_fabric",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1580,
+          64,
+          1250
+        ],
+        "pos": [
+          0,
+          646,
+          380
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "blanket_hem",
+      "material": "burgundy_fabric",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1610,
+          92,
+          150
+        ],
+        "pos": [
+          0,
+          654,
+          -235
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "blanket_side_R",
+      "material": "burgundy_fabric",
+      "geometry": {
+        "type": "box",
+        "size": [
+          46,
+          290,
+          1200
+        ],
+        "pos": [
+          806,
+          574,
+          380
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "blanket_side_L",
+      "material": "burgundy_fabric",
+      "geometry": {
+        "type": "box",
+        "size": [
+          46,
+          290,
+          1200
+        ],
+        "pos": [
+          -806,
+          574,
+          380
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "pillow_R",
+      "material": "linen_fabric",
+      "geometry": {
+        "type": "loft",
+        "sides": 12,
+        "levels": 6,
+        "caps": true,
+        "sections": [
+          [
+            0,
+            290,
+            180,
+            180,
+            0,
+            3
+          ],
+          [
+            55,
+            330,
+            210,
+            210,
+            0,
+            3
+          ],
+          [
+            110,
+            290,
+            180,
+            180,
+            0,
+            3
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          360,
+          650,
+          -790
+        ],
+        "scale": [
+          "$width_scale",
+          1,
+          "$length_scale"
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "pillow_L"
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 26,
+    "category_code": "C",
+    "category_label": "Furniture and interiors",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "floor",
+      "origin": "base_center_floor_y0",
+      "front": "+Z"
+    },
+    "ornate": true
+  }
+}

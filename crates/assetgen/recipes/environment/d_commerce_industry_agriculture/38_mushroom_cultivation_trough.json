@@ -1,0 +1,1750 @@
+{
+  "schema_version": 1,
+  "id": "env.commerce_storage.mushroom_cultivation_trough",
+  "name": "Mushroom cultivation trough",
+  "category": "environment.commerce_storage",
+  "revision": 1,
+  "description": "Long plank-built cultivation trough on two dark skid rails with grooved timber walls, corner iron straps with bronze studs, drop handles at both ends, a mounded soil bed and twelve capped mushrooms in three staggered rows. Mushroom scale, stem radius and cap colour are adjustable.",
+  "measurements": "",
+  "parameters": {
+    "mushroom_scale": {
+      "label": "Mushroom scale",
+      "type": "number",
+      "description": "Uniform scale of every mushroom cap and stem.",
+      "min": 0.78,
+      "max": 1.25,
+      "step": 0.04,
+      "default": 1.0
+    },
+    "stem_radius": {
+      "label": "Stem radius",
+      "type": "number",
+      "description": "Radius of all mushroom stems.",
+      "min": 16,
+      "max": 32,
+      "step": 2,
+      "default": 24,
+      "unit": "mm"
+    },
+    "strap_width": {
+      "label": "Iron strap width",
+      "type": "number",
+      "description": "Width of the forged corner straps around the trough.",
+      "min": 44,
+      "max": 86,
+      "step": 4,
+      "default": 64,
+      "unit": "mm"
+    },
+    "timber_color": {
+      "label": "Timber colour",
+      "type": "color",
+      "description": "Linear RGB colour of the trough boards and skids.",
+      "default": [
+        0.13,
+        0.09,
+        0.058
+      ]
+    },
+    "soil_color": {
+      "label": "Soil colour",
+      "type": "color",
+      "description": "Linear RGB colour of the cultivation soil bed.",
+      "default": [
+        0.055,
+        0.04,
+        0.028
+      ]
+    },
+    "cap_color": {
+      "label": "Mushroom cap colour",
+      "type": "color",
+      "description": "Linear RGB colour of the mushroom caps.",
+      "default": [
+        0.42,
+        0.33,
+        0.23
+      ]
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "fungal_timber": {
+      "color": "$timber_color",
+      "metal": 0.0,
+      "rough": 0.72,
+      "double_sided": true
+    },
+    "fungal_timber_dark": {
+      "color": [
+        0.065,
+        0.045,
+        0.03
+      ],
+      "metal": 0.0,
+      "rough": 0.74,
+      "double_sided": true
+    },
+    "black_iron": {
+      "color": [
+        0.06,
+        0.065,
+        0.075
+      ],
+      "metal": 0.86,
+      "rough": 0.52,
+      "double_sided": true,
+      "texture_set": "black_iron_tex"
+    },
+    "aged_bronze": {
+      "color": [
+        0.4,
+        0.255,
+        0.105
+      ],
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    },
+    "soil": {
+      "color": "$soil_color",
+      "metal": 0.0,
+      "rough": 0.95,
+      "double_sided": true
+    },
+    "mushroom_cap": {
+      "color": "$cap_color",
+      "metal": 0.0,
+      "rough": 0.62,
+      "double_sided": true
+    },
+    "mushroom_stem": {
+      "color": [
+        0.46,
+        0.4,
+        0.32
+      ],
+      "metal": 0.0,
+      "rough": 0.75,
+      "double_sided": true
+    }
+  },
+  "texture_sets": {
+    "black_iron_tex": {
+      "pattern": "blackened_steel",
+      "size": 128,
+      "seed": 511,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.55
+    },
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 518,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    }
+  },
+  "components": [
+    {
+      "id": "skid_R",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1480,
+          84,
+          120
+        ],
+        "pos": [
+          0,
+          42,
+          230
+        ]
+      }
+    },
+    {
+      "id": "skid_L",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1480,
+          84,
+          120
+        ],
+        "pos": [
+          0,
+          42,
+          -230
+        ]
+      }
+    },
+    {
+      "id": "trough_floor",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1440,
+          96,
+          660
+        ],
+        "pos": [
+          0,
+          130,
+          0
+        ]
+      }
+    },
+    {
+      "id": "trough_wall_front",
+      "material": "fungal_timber",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1440,
+          340,
+          72
+        ],
+        "pos": [
+          0,
+          250,
+          294
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              1440,
+              18,
+              10
+            ],
+            "pos": [
+              0,
+              140,
+              334
+            ]
+          },
+          "material": "fungal_timber_dark"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              1440,
+              18,
+              10
+            ],
+            "pos": [
+              0,
+              250,
+              334
+            ]
+          },
+          "material": "fungal_timber_dark"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              1440,
+              18,
+              10
+            ],
+            "pos": [
+              0,
+              360,
+              334
+            ]
+          },
+          "material": "fungal_timber_dark"
+        }
+      ]
+    },
+    {
+      "id": "trough_wall_back",
+      "material": "fungal_timber",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1440,
+          340,
+          72
+        ],
+        "pos": [
+          0,
+          250,
+          -294
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              1440,
+              18,
+              10
+            ],
+            "pos": [
+              0,
+              140,
+              -334
+            ]
+          },
+          "material": "fungal_timber_dark"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              1440,
+              18,
+              10
+            ],
+            "pos": [
+              0,
+              250,
+              -334
+            ]
+          },
+          "material": "fungal_timber_dark"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              1440,
+              18,
+              10
+            ],
+            "pos": [
+              0,
+              360,
+              -334
+            ]
+          },
+          "material": "fungal_timber_dark"
+        }
+      ]
+    },
+    {
+      "id": "trough_wall_R",
+      "material": "fungal_timber",
+      "geometry": {
+        "type": "box",
+        "size": [
+          72,
+          340,
+          520
+        ],
+        "pos": [
+          684,
+          250,
+          0
+        ]
+      }
+    },
+    {
+      "id": "trough_wall_L",
+      "material": "fungal_timber",
+      "geometry": {
+        "type": "box",
+        "size": [
+          72,
+          340,
+          520
+        ],
+        "pos": [
+          -684,
+          250,
+          0
+        ]
+      }
+    },
+    {
+      "id": "soil_bed",
+      "material": "soil",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1300,
+          60,
+          520
+        ],
+        "pos": [
+          0,
+          360,
+          0
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 42,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              -520,
+              374,
+              190
+            ]
+          },
+          "material": "soil"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 46,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              -250,
+              376,
+              -170
+            ]
+          },
+          "material": "soil"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 44,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              180,
+              374,
+              170
+            ]
+          },
+          "material": "soil"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 40,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              520,
+              374,
+              -140
+            ]
+          },
+          "material": "soil"
+        }
+      ]
+    },
+    {
+      "id": "iron_strap_-1_-250",
+      "material": "black_iron",
+      "geometry": {
+        "type": "box",
+        "size": [
+          "$strap_width",
+          330,
+          16
+        ],
+        "pos": [
+          -500,
+          250,
+          -250
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 15,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -500,
+              350,
+              -260
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 15,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -500,
+              160,
+              -260
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ]
+    },
+    {
+      "id": "iron_strap_-1_250",
+      "material": "black_iron",
+      "geometry": {
+        "type": "box",
+        "size": [
+          "$strap_width",
+          330,
+          16
+        ],
+        "pos": [
+          -500,
+          250,
+          250
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 15,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -500,
+              350,
+              260
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 15,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -500,
+              160,
+              260
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ]
+    },
+    {
+      "id": "side_handle_-1",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": 22,
+        "sides": 8,
+        "path": [
+          [
+            -730,
+            310,
+            -130
+          ],
+          [
+            -802,
+            310,
+            -90
+          ],
+          [
+            -802,
+            310,
+            90
+          ],
+          [
+            -730,
+            310,
+            130
+          ]
+        ]
+      }
+    },
+    {
+      "id": "iron_strap_1_-250",
+      "material": "black_iron",
+      "geometry": {
+        "type": "box",
+        "size": [
+          "$strap_width",
+          330,
+          16
+        ],
+        "pos": [
+          500,
+          250,
+          -250
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 15,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              500,
+              350,
+              -260
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 15,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              500,
+              160,
+              -260
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ]
+    },
+    {
+      "id": "iron_strap_1_250",
+      "material": "black_iron",
+      "geometry": {
+        "type": "box",
+        "size": [
+          "$strap_width",
+          330,
+          16
+        ],
+        "pos": [
+          500,
+          250,
+          250
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 15,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              500,
+              350,
+              260
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 15,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              500,
+              160,
+              260
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ]
+    },
+    {
+      "id": "side_handle_1",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": 22,
+        "sides": 8,
+        "path": [
+          [
+            730,
+            310,
+            -130
+          ],
+          [
+            802,
+            310,
+            -90
+          ],
+          [
+            802,
+            310,
+            90
+          ],
+          [
+            730,
+            310,
+            130
+          ]
+        ]
+      }
+    },
+    {
+      "id": "mushroom_0_0",
+      "material": "mushroom_cap",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            96,
+            76,
+            76,
+            76,
+            0,
+            2
+          ],
+          [
+            118,
+            86,
+            86,
+            86,
+            0,
+            2
+          ],
+          [
+            146,
+            72,
+            72,
+            72,
+            0,
+            2
+          ],
+          [
+            168,
+            42,
+            42,
+            42,
+            0,
+            2
+          ],
+          [
+            182,
+            12,
+            12,
+            12,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          -480,
+          386,
+          -150
+        ],
+        "scale": [
+          "$mushroom_scale",
+          "$mushroom_scale",
+          "$mushroom_scale"
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": "$stem_radius",
+            "sides": 5,
+            "path": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                104,
+                0
+              ]
+            ]
+          },
+          "material": "mushroom_stem"
+        }
+      ]
+    },
+    {
+      "id": "mushroom_0_1",
+      "material": "mushroom_cap",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            96,
+            76,
+            76,
+            76,
+            0,
+            2
+          ],
+          [
+            118,
+            86,
+            86,
+            86,
+            0,
+            2
+          ],
+          [
+            146,
+            72,
+            72,
+            72,
+            0,
+            2
+          ],
+          [
+            168,
+            42,
+            42,
+            42,
+            0,
+            2
+          ],
+          [
+            182,
+            12,
+            12,
+            12,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          -160,
+          386,
+          -150
+        ],
+        "scale": [
+          "$mushroom_scale",
+          "$mushroom_scale",
+          "$mushroom_scale"
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": "$stem_radius",
+            "sides": 5,
+            "path": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                104,
+                0
+              ]
+            ]
+          },
+          "material": "mushroom_stem"
+        }
+      ]
+    },
+    {
+      "id": "mushroom_0_2",
+      "material": "mushroom_cap",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            96,
+            76,
+            76,
+            76,
+            0,
+            2
+          ],
+          [
+            118,
+            86,
+            86,
+            86,
+            0,
+            2
+          ],
+          [
+            146,
+            72,
+            72,
+            72,
+            0,
+            2
+          ],
+          [
+            168,
+            42,
+            42,
+            42,
+            0,
+            2
+          ],
+          [
+            182,
+            12,
+            12,
+            12,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          160,
+          386,
+          -150
+        ],
+        "scale": [
+          "$mushroom_scale",
+          "$mushroom_scale",
+          "$mushroom_scale"
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": "$stem_radius",
+            "sides": 5,
+            "path": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                104,
+                0
+              ]
+            ]
+          },
+          "material": "mushroom_stem"
+        }
+      ]
+    },
+    {
+      "id": "mushroom_0_3",
+      "material": "mushroom_cap",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            96,
+            76,
+            76,
+            76,
+            0,
+            2
+          ],
+          [
+            118,
+            86,
+            86,
+            86,
+            0,
+            2
+          ],
+          [
+            146,
+            72,
+            72,
+            72,
+            0,
+            2
+          ],
+          [
+            168,
+            42,
+            42,
+            42,
+            0,
+            2
+          ],
+          [
+            182,
+            12,
+            12,
+            12,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          480,
+          386,
+          -150
+        ],
+        "scale": [
+          "$mushroom_scale",
+          "$mushroom_scale",
+          "$mushroom_scale"
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": "$stem_radius",
+            "sides": 5,
+            "path": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                104,
+                0
+              ]
+            ]
+          },
+          "material": "mushroom_stem"
+        }
+      ]
+    },
+    {
+      "id": "mushroom_1_0",
+      "material": "mushroom_cap",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            96,
+            76,
+            76,
+            76,
+            0,
+            2
+          ],
+          [
+            118,
+            86,
+            86,
+            86,
+            0,
+            2
+          ],
+          [
+            146,
+            72,
+            72,
+            72,
+            0,
+            2
+          ],
+          [
+            168,
+            42,
+            42,
+            42,
+            0,
+            2
+          ],
+          [
+            182,
+            12,
+            12,
+            12,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          -480,
+          386,
+          0
+        ],
+        "scale": [
+          "$mushroom_scale",
+          "$mushroom_scale",
+          "$mushroom_scale"
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": "$stem_radius",
+            "sides": 5,
+            "path": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                104,
+                0
+              ]
+            ]
+          },
+          "material": "mushroom_stem"
+        }
+      ]
+    },
+    {
+      "id": "mushroom_1_1",
+      "material": "mushroom_cap",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            96,
+            76,
+            76,
+            76,
+            0,
+            2
+          ],
+          [
+            118,
+            86,
+            86,
+            86,
+            0,
+            2
+          ],
+          [
+            146,
+            72,
+            72,
+            72,
+            0,
+            2
+          ],
+          [
+            168,
+            42,
+            42,
+            42,
+            0,
+            2
+          ],
+          [
+            182,
+            12,
+            12,
+            12,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          -160,
+          386,
+          0
+        ],
+        "scale": [
+          "$mushroom_scale",
+          "$mushroom_scale",
+          "$mushroom_scale"
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": "$stem_radius",
+            "sides": 5,
+            "path": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                104,
+                0
+              ]
+            ]
+          },
+          "material": "mushroom_stem"
+        }
+      ]
+    },
+    {
+      "id": "mushroom_1_2",
+      "material": "mushroom_cap",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            96,
+            76,
+            76,
+            76,
+            0,
+            2
+          ],
+          [
+            118,
+            86,
+            86,
+            86,
+            0,
+            2
+          ],
+          [
+            146,
+            72,
+            72,
+            72,
+            0,
+            2
+          ],
+          [
+            168,
+            42,
+            42,
+            42,
+            0,
+            2
+          ],
+          [
+            182,
+            12,
+            12,
+            12,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          160,
+          386,
+          0
+        ],
+        "scale": [
+          "$mushroom_scale",
+          "$mushroom_scale",
+          "$mushroom_scale"
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": "$stem_radius",
+            "sides": 5,
+            "path": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                104,
+                0
+              ]
+            ]
+          },
+          "material": "mushroom_stem"
+        }
+      ]
+    },
+    {
+      "id": "mushroom_1_3",
+      "material": "mushroom_cap",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            96,
+            76,
+            76,
+            76,
+            0,
+            2
+          ],
+          [
+            118,
+            86,
+            86,
+            86,
+            0,
+            2
+          ],
+          [
+            146,
+            72,
+            72,
+            72,
+            0,
+            2
+          ],
+          [
+            168,
+            42,
+            42,
+            42,
+            0,
+            2
+          ],
+          [
+            182,
+            12,
+            12,
+            12,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          480,
+          386,
+          0
+        ],
+        "scale": [
+          "$mushroom_scale",
+          "$mushroom_scale",
+          "$mushroom_scale"
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": "$stem_radius",
+            "sides": 5,
+            "path": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                104,
+                0
+              ]
+            ]
+          },
+          "material": "mushroom_stem"
+        }
+      ]
+    },
+    {
+      "id": "mushroom_2_0",
+      "material": "mushroom_cap",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            96,
+            76,
+            76,
+            76,
+            0,
+            2
+          ],
+          [
+            118,
+            86,
+            86,
+            86,
+            0,
+            2
+          ],
+          [
+            146,
+            72,
+            72,
+            72,
+            0,
+            2
+          ],
+          [
+            168,
+            42,
+            42,
+            42,
+            0,
+            2
+          ],
+          [
+            182,
+            12,
+            12,
+            12,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          -480,
+          386,
+          150
+        ],
+        "scale": [
+          "$mushroom_scale",
+          "$mushroom_scale",
+          "$mushroom_scale"
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": "$stem_radius",
+            "sides": 5,
+            "path": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                104,
+                0
+              ]
+            ]
+          },
+          "material": "mushroom_stem"
+        }
+      ]
+    },
+    {
+      "id": "mushroom_2_1",
+      "material": "mushroom_cap",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            96,
+            76,
+            76,
+            76,
+            0,
+            2
+          ],
+          [
+            118,
+            86,
+            86,
+            86,
+            0,
+            2
+          ],
+          [
+            146,
+            72,
+            72,
+            72,
+            0,
+            2
+          ],
+          [
+            168,
+            42,
+            42,
+            42,
+            0,
+            2
+          ],
+          [
+            182,
+            12,
+            12,
+            12,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          -160,
+          386,
+          150
+        ],
+        "scale": [
+          "$mushroom_scale",
+          "$mushroom_scale",
+          "$mushroom_scale"
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": "$stem_radius",
+            "sides": 5,
+            "path": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                104,
+                0
+              ]
+            ]
+          },
+          "material": "mushroom_stem"
+        }
+      ]
+    },
+    {
+      "id": "mushroom_2_2",
+      "material": "mushroom_cap",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            96,
+            76,
+            76,
+            76,
+            0,
+            2
+          ],
+          [
+            118,
+            86,
+            86,
+            86,
+            0,
+            2
+          ],
+          [
+            146,
+            72,
+            72,
+            72,
+            0,
+            2
+          ],
+          [
+            168,
+            42,
+            42,
+            42,
+            0,
+            2
+          ],
+          [
+            182,
+            12,
+            12,
+            12,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          160,
+          386,
+          150
+        ],
+        "scale": [
+          "$mushroom_scale",
+          "$mushroom_scale",
+          "$mushroom_scale"
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": "$stem_radius",
+            "sides": 5,
+            "path": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                104,
+                0
+              ]
+            ]
+          },
+          "material": "mushroom_stem"
+        }
+      ]
+    },
+    {
+      "id": "mushroom_2_3",
+      "material": "mushroom_cap",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            96,
+            76,
+            76,
+            76,
+            0,
+            2
+          ],
+          [
+            118,
+            86,
+            86,
+            86,
+            0,
+            2
+          ],
+          [
+            146,
+            72,
+            72,
+            72,
+            0,
+            2
+          ],
+          [
+            168,
+            42,
+            42,
+            42,
+            0,
+            2
+          ],
+          [
+            182,
+            12,
+            12,
+            12,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          480,
+          386,
+          150
+        ],
+        "scale": [
+          "$mushroom_scale",
+          "$mushroom_scale",
+          "$mushroom_scale"
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": "$stem_radius",
+            "sides": 5,
+            "path": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                104,
+                0
+              ]
+            ]
+          },
+          "material": "mushroom_stem"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 38,
+    "category_code": "D",
+    "category_label": "Commerce, storage, industry and agriculture",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "floor",
+      "origin": "base_center_floor_y0",
+      "front": "+Z"
+    },
+    "agriculture": true
+  }
+}

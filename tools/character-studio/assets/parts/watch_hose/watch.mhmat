@@ -1,0 +1,5 @@
+name watch_hose
+diffuseTexture watch.jpg
+roughness 0.92
+metallic 0
+backfaceCull False

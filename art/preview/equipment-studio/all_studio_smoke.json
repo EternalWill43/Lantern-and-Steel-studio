@@ -1,0 +1,1267 @@
+{
+  "character_studio": {
+    "loaded": true,
+    "title": "Character Studio \u2014 LAS",
+    "presets": 4,
+    "has_canvas": true,
+    "errors": [],
+    "api": {
+      "/api/health": {
+        "status": 200,
+        "bytes": 3404
+      },
+      "/api/catalog": {
+        "status": 200,
+        "bytes": 100623
+      },
+      "/api/rig": {
+        "status": 200,
+        "bytes": 60109
+      },
+      "/api/animations": {
+        "status": 200,
+        "bytes": 7997
+      },
+      "/api/parts": {
+        "status": 200,
+        "bytes": 5177525
+      }
+    }
+  },
+  "animation_studio": {
+    "loaded": true,
+    "title": "Animation Studio \u2014 LAS Character Studio",
+    "has_canvas": true,
+    "body_text_has_title": true,
+    "errors": []
+  },
+  "asset_generator": {
+    "loaded": true,
+    "title": "Asset Generator \u2014 LAS Character Studio",
+    "templates": 6,
+    "errors": [],
+    "ui_template_generate_ok": true,
+    "recipe_status": "generator: las-assetgen-0.1.0 recipe: dress.kirtle rev 1 \u00b7 sha256 44ae9901bcc41f6a\u2026 measurements: hm08-mpfb2.0.18-8e761e6624b8 \u00b7 torso points 1435 \u00b7 topology 276d1527059b\u2026",
+    "api": {
+      "template": "dress.kirtle",
+      "validate_status": 200,
+      "generate_status": 200,
+      "export_status": 200,
+      "validate_ok": true,
+      "generate_ok": null,
+      "export_bytes": 1457396,
+      "export_gltf": true,
+      "export_content_type": "model/gltf-binary"
+    }
+  },
+  "fighter": {
+    "loaded": true,
+    "title": "Dark Elf Fighter \u2014 LAS Character Studio",
+    "errors": [],
+    "initial": {
+      "clip": "sword_guard",
+      "bones": 66,
+      "clips": [
+        "neutral_idle",
+        "walk",
+        "sword_guard",
+        "sword_attack"
+      ],
+      "mats": 22,
+      "dyed": 6
+    },
+    "walk_playback": {
+      "clip": "walk",
+      "t0": 0,
+      "t1": 0.6334,
+      "advanced": true
+    },
+    "attack_playback": {
+      "clip": "sword_attack",
+      "time": 0.26659999999999995,
+      "playing": true
+    },
+    "dye": {
+      "palette_changed": true,
+      "color_changed": true,
+      "href_changed": true,
+      "no_rebuild": true
+    },
+    "views": {
+      "clay": true,
+      "wire": true,
+      "grip_view": {
+        "view": "grip",
+        "dist": 0.52,
+        "err": 0
+      }
+    },
+    "export": {
+      "status": 200,
+      "bytes": 4823396,
+      "gltf": true,
+      "headers_palette": "0.4500,0.0700,0.0700;0.1300,0.0650,0.0320;0.1900,0.0220,0.0350"
+    }
+  },
+  "equipment_studio": {
+    "loaded": true,
+    "demo": "surface_conforming_dark_elf_linen_tunic",
+    "title": "Equipment Studio \u2014 LAS Character Studio",
+    "has_canvas": true,
+    "errors": [],
+    "expected_validation_rejection_logs": [
+      "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)",
+      "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)"
+    ],
+    "initial": {
+      "title": "Equipment Studio \u2014 LAS Character Studio",
+      "hasCanvas": true,
+      "pieces": [
+        "torso"
+      ],
+      "recipeId": "clothing.dark_elf.linen_bodice",
+      "recipeRevision": 3,
+      "bones": 66,
+      "clips": [
+        "neutral_idle",
+        "walk",
+        "sword_guard",
+        "sword_attack"
+      ],
+      "materials": 6,
+      "bodyTriangles": 27596,
+      "maskedTriangles": 1468,
+      "validation": {
+        "all_piece_recipes_valid": true,
+        "all_weights_normalized_max4": true,
+        "recipe_warnings": [
+          "clothing.dark_elf.linen_bodice: shoulder_strap_L: 220 zero-area UV triangles",
+          "clothing.dark_elf.linen_bodice: shoulder_strap_R: 220 zero-area UV triangles"
+        ],
+        "rig_id": "las_mixamo_female_v1",
+        "skeleton_joint_count": 66,
+        "unsupported_auxiliary_deformation_slots": []
+      },
+      "layers": [
+        "underlayer"
+      ],
+      "character": {
+        "name": "Dark elf female",
+        "config_hash": "e8a20eb9d3cfd525ed81a70e769b27a19780d9e9533642b9258c9af45fd294b5",
+        "body_hash": "03ac7afdcec59033fca6949ae01d8e2cbbdebce115d12ff04ab8bee04770deaf",
+        "body_surface_context": {
+          "asset_pack": "hm08-mpfb2.0.18-8e761e6624b8",
+          "body_hash": "03ac7afdcec59033fca6949ae01d8e2cbbdebce115d12ff04ab8bee04770deaf",
+          "canonical_vertex_count": 19158,
+          "joint_count": 66,
+          "landmark_count": 243,
+          "schema_version": 1,
+          "skin_triangle_count": 26756,
+          "source": "Character Studio evaluated body surface for selected state 'Dark elf female' (Dark elf female; skin triangles 26756, canonical weights 19158)",
+          "topology_sha256": "276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087",
+          "units": "mm"
+        }
+      },
+      "rests": [
+        {
+          "slot": "torso",
+          "pairs": 0,
+          "tris": 12408
+        }
+      ],
+      "strips": [
+        {
+          "id": "shoulder_strap_L",
+          "geometry_type": "surface_conforming_strip",
+          "body_aware": {
+            "body_hash": "03ac7afdcec59033fca6949ae01d8e2cbbdebce115d12ff04ab8bee04770deaf",
+            "body_topology_sha256": "276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087",
+            "clearance_mm": 3,
+            "columns": 9,
+            "inherit_skin_weights": true,
+            "landmarks": [
+              "left_upper_bust",
+              "left_shoulder_top",
+              "left_upper_back"
+            ],
+            "note": "Constructed against the evaluated selected-character skin surface: geodesic surface route, surface-projected width, outward normal offset and inherited LAS66 body skin weights.",
+            "operation": "surface_conforming_strip",
+            "resolved_anchors": [
+              {
+                "name": "left_upper_bust",
+                "resolved_mm": [
+                  88.27,
+                  1353.64,
+                  163.82
+                ]
+              },
+              {
+                "name": "left_shoulder_top",
+                "resolved_mm": [
+                  166.53,
+                  1516.77,
+                  22.07
+                ]
+              },
+              {
+                "name": "left_upper_back",
+                "resolved_mm": [
+                  83.17,
+                  1445.27,
+                  -69.83
+                ]
+              }
+            ],
+            "route_length_mm": 446.31,
+            "rows": 48,
+            "skin_surface_triangles": 26756,
+            "target": "evaluated_body",
+            "thickness_mm": 1.5,
+            "width_mm": 28
+          },
+          "fitting": {
+            "clearance_mm": 3,
+            "max_iterations": 4,
+            "meshes": [
+              {
+                "mesh": "shoulder_strap_L",
+                "report": {
+                  "after_capped": false,
+                  "before_capped": false,
+                  "body_intersection_pairs_after": 0,
+                  "body_intersection_pairs_before": 0,
+                  "clearance_mm": 3,
+                  "iterations_used": 2,
+                  "max_correction_mm": 0.1,
+                  "min_signed_clearance_after_mm": 3,
+                  "min_signed_clearance_before_mm": 2.9,
+                  "mode": "conform_clearance",
+                  "note": "Opt-in per-component body-clearance fitting: nearest body surface signed clearance projection, constrained smoothing with clearance re-projection, and post-pass BVH body/equipment intersection validation. Unresolved body intersections/below-clearance vertices fail generation for conform_clearance components.",
+                  "rejected": false,
+                  "smoothing_iterations": 2,
+                  "vertices_below_clearance_after": 0,
+                  "vertices_below_clearance_before": 651,
+                  "vertices_moved": 651
+                }
+              }
+            ],
+            "mode": "conform_clearance",
+            "rejected": false,
+            "smoothing_iterations": 2
+          },
+          "triangles": 1724
+        },
+        {
+          "id": "shoulder_strap_R",
+          "geometry_type": "surface_conforming_strip",
+          "body_aware": {
+            "body_hash": "03ac7afdcec59033fca6949ae01d8e2cbbdebce115d12ff04ab8bee04770deaf",
+            "body_topology_sha256": "276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087",
+            "clearance_mm": 3,
+            "columns": 9,
+            "inherit_skin_weights": true,
+            "landmarks": [
+              "right_upper_bust",
+              "right_shoulder_top",
+              "right_upper_back"
+            ],
+            "note": "Constructed against the evaluated selected-character skin surface: geodesic surface route, surface-projected width, outward normal offset and inherited LAS66 body skin weights.",
+            "operation": "surface_conforming_strip",
+            "resolved_anchors": [
+              {
+                "name": "right_upper_bust",
+                "resolved_mm": [
+                  -88.27,
+                  1353.64,
+                  163.82
+                ]
+              },
+              {
+                "name": "right_shoulder_top",
+                "resolved_mm": [
+                  -166.53,
+                  1516.77,
+                  22.07
+                ]
+              },
+              {
+                "name": "right_upper_back",
+                "resolved_mm": [
+                  -83.17,
+                  1445.27,
+                  -69.83
+                ]
+              }
+            ],
+            "route_length_mm": 446.31,
+            "rows": 48,
+            "skin_surface_triangles": 26756,
+            "target": "evaluated_body",
+            "thickness_mm": 1.5,
+            "width_mm": 28
+          },
+          "fitting": {
+            "clearance_mm": 3,
+            "max_iterations": 4,
+            "meshes": [
+              {
+                "mesh": "shoulder_strap_R",
+                "report": {
+                  "after_capped": false,
+                  "before_capped": false,
+                  "body_intersection_pairs_after": 0,
+                  "body_intersection_pairs_before": 0,
+                  "clearance_mm": 3,
+                  "iterations_used": 2,
+                  "max_correction_mm": 0.1,
+                  "min_signed_clearance_after_mm": 3,
+                  "min_signed_clearance_before_mm": 2.9,
+                  "mode": "conform_clearance",
+                  "note": "Opt-in per-component body-clearance fitting: nearest body surface signed clearance projection, constrained smoothing with clearance re-projection, and post-pass BVH body/equipment intersection validation. Unresolved body intersections/below-clearance vertices fail generation for conform_clearance components.",
+                  "rejected": false,
+                  "smoothing_iterations": 2,
+                  "vertices_below_clearance_after": 0,
+                  "vertices_below_clearance_before": 651,
+                  "vertices_moved": 651
+                }
+              }
+            ],
+            "mode": "conform_clearance",
+            "rejected": false,
+            "smoothing_iterations": 2
+          },
+          "triangles": 1724
+        }
+      ],
+      "fitting": [
+        {
+          "component": "shoulder_strap_L",
+          "report": {
+            "clearance_mm": 3,
+            "max_iterations": 4,
+            "meshes": [
+              {
+                "mesh": "shoulder_strap_L",
+                "report": {
+                  "after_capped": false,
+                  "before_capped": false,
+                  "body_intersection_pairs_after": 0,
+                  "body_intersection_pairs_before": 0,
+                  "clearance_mm": 3,
+                  "iterations_used": 2,
+                  "max_correction_mm": 0.1,
+                  "min_signed_clearance_after_mm": 3,
+                  "min_signed_clearance_before_mm": 2.9,
+                  "mode": "conform_clearance",
+                  "note": "Opt-in per-component body-clearance fitting: nearest body surface signed clearance projection, constrained smoothing with clearance re-projection, and post-pass BVH body/equipment intersection validation. Unresolved body intersections/below-clearance vertices fail generation for conform_clearance components.",
+                  "rejected": false,
+                  "smoothing_iterations": 2,
+                  "vertices_below_clearance_after": 0,
+                  "vertices_below_clearance_before": 651,
+                  "vertices_moved": 651
+                }
+              }
+            ],
+            "mode": "conform_clearance",
+            "rejected": false,
+            "smoothing_iterations": 2
+          }
+        },
+        {
+          "component": "shoulder_strap_R",
+          "report": {
+            "clearance_mm": 3,
+            "max_iterations": 4,
+            "meshes": [
+              {
+                "mesh": "shoulder_strap_R",
+                "report": {
+                  "after_capped": false,
+                  "before_capped": false,
+                  "body_intersection_pairs_after": 0,
+                  "body_intersection_pairs_before": 0,
+                  "clearance_mm": 3,
+                  "iterations_used": 2,
+                  "max_correction_mm": 0.1,
+                  "min_signed_clearance_after_mm": 3,
+                  "min_signed_clearance_before_mm": 2.9,
+                  "mode": "conform_clearance",
+                  "note": "Opt-in per-component body-clearance fitting: nearest body surface signed clearance projection, constrained smoothing with clearance re-projection, and post-pass BVH body/equipment intersection validation. Unresolved body intersections/below-clearance vertices fail generation for conform_clearance components.",
+                  "rejected": false,
+                  "smoothing_iterations": 2,
+                  "vertices_below_clearance_after": 0,
+                  "vertices_below_clearance_before": 651,
+                  "vertices_moved": 651
+                }
+              }
+            ],
+            "mode": "conform_clearance",
+            "rejected": false,
+            "smoothing_iterations": 2
+          }
+        }
+      ],
+      "validation_box": "validation: ok \u00b7 12408 triangles \u00b7 7418 vertices \u00b7 3 components \u00b7 3 meshes\nrig: las_equipment_rig_v1 \u00b7 canonical 66 \u00b7 auxiliary 0 \u00b7 weights normalized max4: yes\nbounds mm: -194.7, 998.8, -109.7, 194.7, 1529.9, 199.2\nfitting shoulder_strap_L [conform_clearance]: body/equip pairs 0 \u2192 0 \u00b7 min clearance 3 mm \u00b7 moved 651\nfitting shoulder_strap_R [conform_clearance]: body/equip pairs 0 \u2192 0 \u00b7 min clearance 3 mm \u00b7 moved 651\nsurface strip shoulder_strap_L: landmarks [left_upper_bust \u2192 left_shoulder_top \u2192 left_upper_back] \u00b7 width 28 mm \u00b7 clearance 3 mm \u00b7 thickness 1.5 mm \u00b7 body 03ac7afdcec5\u2026\nsurface strip shoulder_strap_R: landmarks [right_upper_bust \u2192 right_shoulder_top \u2192 right_upper_back] \u00b7 width 28 mm \u00b7 clearance 3 mm \u00b7 thickness 1.5 mm \u00b7 body 03ac7afdcec5\u2026\nwarnings: shoulder_strap_L: 220 zero-area UV triangles; shoulder_strap_R: 220 zero-area UV triangles"
+    },
+    "walk_playback": {
+      "clip": "walk",
+      "t0": 0,
+      "t1": 0.6,
+      "advanced": true
+    },
+    "views": {
+      "front": {
+        "yaw": 0,
+        "pitch": 0.04,
+        "dist": 3.85,
+        "target": [
+          -0.05,
+          0.9,
+          0
+        ]
+      },
+      "side": {
+        "yaw": 1.5707963267948966,
+        "pitch": 0.04,
+        "dist": 3.85,
+        "target": [
+          -0.05,
+          0.9,
+          0
+        ]
+      },
+      "rear": {
+        "yaw": 3.141592653589793,
+        "pitch": 0.04,
+        "dist": 3.85,
+        "target": [
+          -0.05,
+          0.9,
+          0
+        ]
+      },
+      "three": {
+        "yaw": 0.55,
+        "pitch": 0.1,
+        "dist": 3.95,
+        "target": [
+          -0.05,
+          0.9,
+          0
+        ]
+      },
+      "full": {
+        "yaw": 0.55,
+        "pitch": 0.1,
+        "dist": 3.95,
+        "target": [
+          -0.05,
+          0.9,
+          0
+        ]
+      }
+    },
+    "selected_closeup": {
+      "closeup": "selected",
+      "dist": 1.08,
+      "target": [
+        0,
+        1.2643498153226247,
+        0.044745734574739474
+      ]
+    },
+    "orbit_zoom": {
+      "before": {
+        "yaw": 0.55,
+        "dist": 1.08
+      },
+      "after": {
+        "yaw": -0.25,
+        "dist": 0.9578740716545301
+      },
+      "orbitChanged": true,
+      "zoomChanged": true
+    },
+    "modes": {
+      "clay": true,
+      "wire": true,
+      "body_mask": {
+        "base_index_count": 82788,
+        "on": {
+          "on": true,
+          "indexCount": 78384
+        },
+        "off": {
+          "on": false,
+          "indexCount": 82788
+        },
+        "reversible": true
+      }
+    },
+    "diagnostics": {
+      "toggles": {
+        "bones": true,
+        "pivots": true,
+        "attachments": true,
+        "clipping": true
+      },
+      "overlay_children": 162
+    },
+    "piece_edit": {
+      "before": {
+        "torso": "9e63b3bda8d92a1248262b69a15faf1a7575883fac52ebef783d8831f0a1d3a1",
+        "forearms": "8033b2978177cae03fbaeac042ed94a1eb9d6719fc657a7bee9518378e835811"
+      },
+      "after": {
+        "torso": "8904d0d60110ac1e5703d60f1b758d002832eb238559e7bbeb5b01adbc65d1c9",
+        "forearms": "8033b2978177cae03fbaeac042ed94a1eb9d6719fc657a7bee9518378e835811"
+      },
+      "torso_changed": true,
+      "forearms_unchanged": true,
+      "scene_slots": [
+        "forearms",
+        "torso"
+      ],
+      "new_clearance": [
+        [
+          4
+        ],
+        [
+          4
+        ]
+      ],
+      "new_pairs": [
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ]
+    },
+    "failed_piece_edit": {
+      "preserved_sha": true,
+      "preserved_revision": true,
+      "message": "Piece update rejected; previous successful piece/assembly preserved.\nrecipe text is not JSON: key must be a string at line 1 column 3",
+      "scene_intact": true
+    },
+    "material_override": {
+      "before": [
+        0.085,
+        0.09,
+        0.105
+      ],
+      "after": [
+        0.6038273388553378,
+        0.05780543019106723,
+        0.01599629336550963
+      ],
+      "changed": true,
+      "override_recorded": true,
+      "status": "Saved material overrides for torso (geometry not regenerated)."
+    },
+    "equip_hide": {
+      "hide": {
+        "hidden": true,
+        "groupVisible": false
+      },
+      "show": {
+        "hidden": false,
+        "groupVisible": true
+      },
+      "unequip": {
+        "equipped": false,
+        "group": false,
+        "torsoStillPresent": true
+      },
+      "requip": {
+        "equipped": true,
+        "group": true
+      }
+    },
+    "remove_restore": {
+      "after_remove": {
+        "pieces": [
+          "torso"
+        ],
+        "slots": [
+          "torso"
+        ]
+      },
+      "restored": {
+        "pieces": [
+          "torso",
+          "forearms"
+        ],
+        "torsoSha": "9e63b3bda8d92a1248262b69a15faf1a7575883fac52ebef783d8831f0a1d3a1",
+        "forearmsSha": "8033b2978177cae03fbaeac042ed94a1eb9d6719fc657a7bee9518378e835811",
+        "status": "4 saved assembly(ies) in art/lab/character-studio/out/equipment_studio/assemblies",
+        "torsoFitting": [
+          [
+            3
+          ],
+          [
+            3
+          ]
+        ]
+      },
+      "matches_baseline": true
+    },
+    "failed_character_import": {
+      "preserved_hash": true,
+      "pieces_still": [
+        "torso",
+        "forearms"
+      ],
+      "status": "Import rejected; previous session preserved: parse CharacterState config JSON: missing field `topology_sha256` at line 1 column 46"
+    },
+    "valid_character_drop": {
+      "status": "Imported 'Dark elf female' (0 optional part(s) ignored; rig config preserved: yes).",
+      "character": {
+        "name": "Dark elf female",
+        "config_hash": "e8a20eb9d3cfd525ed81a70e769b27a19780d9e9533642b9258c9af45fd294b5",
+        "rig_preserved": true
+      }
+    },
+    "final_default": {
+      "pieces": [
+        "torso"
+      ],
+      "recipe_id": "clothing.dark_elf.linen_bodice",
+      "revision": 3,
+      "rest_pairs": 0
+    },
+    "api": {
+      "anatomy": {
+        "status": 200,
+        "bytes": 2030492,
+        "schema": "las.equipment_studio.anatomy",
+        "joints": 66,
+        "content_disposition": "attachment; filename=\"anatomical_export.json\"",
+        "evaluated_body_surface_context": {
+          "body_hash": "03ac7afdcec59033fca6949ae01d8e2cbbdebce115d12ff04ab8bee04770deaf",
+          "canonical_vertex_count": 19158,
+          "joint_count": 66,
+          "note": "Surface-conforming construction (surface_conforming_strip) and component clearance fitting consume the live evaluated body-surface context (positions/normals/skin triangles/LAS66 weights). This anatomical JSON remains the versioned measurement/landmark summary; it is not a replacement for the body surface context.",
+          "schema_version": 1,
+          "skin_triangle_count": 26756
+        }
+      },
+      "anatomy_schema": {
+        "status": 200,
+        "schema": "las.equipment_studio.anatomy"
+      },
+      "report": {
+        "status": 200,
+        "schema": "las.equipment_studio.fit_validation_report",
+        "body_surface_context": {
+          "asset_pack": "hm08-mpfb2.0.18-8e761e6624b8",
+          "body_hash": "03ac7afdcec59033fca6949ae01d8e2cbbdebce115d12ff04ab8bee04770deaf",
+          "canonical_vertex_count": 19158,
+          "joint_count": 66,
+          "landmark_count": 243,
+          "schema_version": 1,
+          "skin_triangle_count": 26756,
+          "source": "Character Studio evaluated body surface for selected state 'Dark elf female' (Dark elf female; skin triangles 26756, canonical weights 19158)",
+          "topology_sha256": "276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087",
+          "units": "mm"
+        },
+        "rest_pairs": 0,
+        "rest_by_slot": [
+          {
+            "body_equipment_triangle_intersection_pairs": 0,
+            "by_component": [
+              {
+                "body_equipment_triangle_intersection_pairs": 0,
+                "capped": false,
+                "component_id": "bodice_body",
+                "equipment_triangles": 8960
+              },
+              {
+                "body_equipment_triangle_intersection_pairs": 0,
+                "capped": false,
+                "component_id": "shoulder_strap_L",
+                "equipment_triangles": 1724
+              },
+              {
+                "body_equipment_triangle_intersection_pairs": 0,
+                "capped": false,
+                "component_id": "shoulder_strap_R",
+                "equipment_triangles": 1724
+              }
+            ],
+            "capped": false,
+            "equipment_triangles": 12408,
+            "recipe_id": "clothing.dark_elf.linen_bodice",
+            "slot": "torso"
+          }
+        ],
+        "pose_samples": [
+          [
+            "neutral_idle",
+            0.0,
+            0,
+            [
+              {
+                "body_equipment_triangle_intersection_pairs": 0,
+                "by_component": [
+                  {
+                    "body_equipment_triangle_intersection_pairs": 0,
+                    "capped": false,
+                    "component_id": "bodice_body"
+                  },
+                  {
+                    "body_equipment_triangle_intersection_pairs": 0,
+                    "capped": false,
+                    "component_id": "shoulder_strap_L"
+                  },
+                  {
+                    "body_equipment_triangle_intersection_pairs": 0,
+                    "capped": false,
+                    "component_id": "shoulder_strap_R"
+                  }
+                ],
+                "capped": false,
+                "recipe_id": "clothing.dark_elf.linen_bodice",
+                "slot": "torso"
+              }
+            ]
+          ],
+          [
+            "walk",
+            0.233333333,
+            74,
+            [
+              {
+                "body_equipment_triangle_intersection_pairs": 74,
+                "by_component": [
+                  {
+                    "body_equipment_triangle_intersection_pairs": 74,
+                    "capped": false,
+                    "component_id": "bodice_body"
+                  },
+                  {
+                    "body_equipment_triangle_intersection_pairs": 0,
+                    "capped": false,
+                    "component_id": "shoulder_strap_L"
+                  },
+                  {
+                    "body_equipment_triangle_intersection_pairs": 0,
+                    "capped": false,
+                    "component_id": "shoulder_strap_R"
+                  }
+                ],
+                "capped": false,
+                "recipe_id": "clothing.dark_elf.linen_bodice",
+                "slot": "torso"
+              }
+            ]
+          ],
+          [
+            "sword_guard",
+            0.0,
+            74,
+            [
+              {
+                "body_equipment_triangle_intersection_pairs": 74,
+                "by_component": [
+                  {
+                    "body_equipment_triangle_intersection_pairs": 74,
+                    "capped": false,
+                    "component_id": "bodice_body"
+                  },
+                  {
+                    "body_equipment_triangle_intersection_pairs": 0,
+                    "capped": false,
+                    "component_id": "shoulder_strap_L"
+                  },
+                  {
+                    "body_equipment_triangle_intersection_pairs": 0,
+                    "capped": false,
+                    "component_id": "shoulder_strap_R"
+                  }
+                ],
+                "capped": false,
+                "recipe_id": "clothing.dark_elf.linen_bodice",
+                "slot": "torso"
+              }
+            ]
+          ],
+          [
+            "sword_attack",
+            0.4,
+            163,
+            [
+              {
+                "body_equipment_triangle_intersection_pairs": 163,
+                "by_component": [
+                  {
+                    "body_equipment_triangle_intersection_pairs": 132,
+                    "capped": false,
+                    "component_id": "bodice_body"
+                  },
+                  {
+                    "body_equipment_triangle_intersection_pairs": 0,
+                    "capped": false,
+                    "component_id": "shoulder_strap_L"
+                  },
+                  {
+                    "body_equipment_triangle_intersection_pairs": 31,
+                    "capped": false,
+                    "component_id": "shoulder_strap_R"
+                  }
+                ],
+                "capped": false,
+                "recipe_id": "clothing.dark_elf.linen_bodice",
+                "slot": "torso"
+              }
+            ]
+          ]
+        ],
+        "masked": 1468,
+        "glb_bytes": 1716484,
+        "glb_validation": {
+          "animation_count": 4,
+          "animation_names": [
+            "neutral_idle",
+            "walk",
+            "sword_guard",
+            "sword_attack"
+          ],
+          "material_count": 5,
+          "mesh_count": 4,
+          "node_count": 81,
+          "skin_count": 1,
+          "skin_joint_count": 66
+        },
+        "pieces": [
+          {
+            "slot": "torso",
+            "recipe_id": "clothing.dark_elf.linen_bodice",
+            "recipe_revision": 3,
+            "recipe_sha256": "9e63b3bda8d92a1248262b69a15faf1a7575883fac52ebef783d8831f0a1d3a1",
+            "validation": {
+              "body_context": {
+                "asset_pack": "hm08-mpfb2.0.18-8e761e6624b8",
+                "body_hash": "03ac7afdcec59033fca6949ae01d8e2cbbdebce115d12ff04ab8bee04770deaf",
+                "canonical_vertex_count": 19158,
+                "joint_count": 66,
+                "landmark_count": 243,
+                "schema_version": 1,
+                "skin_triangle_count": 26756,
+                "source": "Character Studio evaluated body surface for selected state 'Dark elf female' (Dark elf female; skin triangles 26756, canonical weights 19158)",
+                "topology_sha256": "276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087",
+                "units": "mm"
+              },
+              "boundary_edges": 1320,
+              "bounds_mm": [
+                -194.67755887253438,
+                998.8304703236529,
+                -109.67021834926669,
+                194.67755887253438,
+                1529.8691603215964,
+                199.16168749874564
+              ],
+              "component_outputs": [
+                {
+                  "anchor": {
+                    "deform_mode": "flexible_candidate",
+                    "interface_ids": [],
+                    "joint": "mixamorig:Spine2",
+                    "layer": "underlayer",
+                    "notes": "First fit review; open edges.",
+                    "region": "torso",
+                    "side": null,
+                    "type": "anatomical_joint"
+                  },
+                  "body_aware": null,
+                  "bounds_mm": [
+                    -194.67755887253438,
+                    998.8304703236529,
+                    -109.67021834926669,
+                    194.67755887253438,
+                    1401.9322471974817,
+                    199.16168749874564
+                  ],
+                  "fitting": null,
+                  "geometry_type": "shell",
+                  "id": "bodice_body",
+                  "layer": "underlayer",
+                  "material": "cloth_dye",
+                  "meshes": [
+                    "bodice_body"
+                  ],
+                  "mirrored_from": null,
+                  "region": "torso",
+                  "tags": [],
+                  "triangles": 8960,
+                  "vertices": 4810,
+                  "warnings": []
+                },
+                {
+                  "anchor": {
+                    "deform_mode": "flexible_candidate",
+                    "interface_ids": [],
+                    "joint": "mixamorig:Spine2",
+                    "layer": "underlayer",
+                    "notes": "Surface-conforming strap route over evaluated shoulder",
+                    "region": "torso",
+                    "side": null,
+                    "type": "anatomical_joint"
+                  },
+                  "body_aware": {
+                    "body_hash": "03ac7afdcec59033fca6949ae01d8e2cbbdebce115d12ff04ab8bee04770deaf",
+                    "body_topology_sha256": "276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087",
+                    "clearance_mm": 3.0,
+                    "columns": 9,
+                    "inherit_skin_weights": true,
+                    "landmarks": [
+                      "left_upper_bust",
+                      "left_shoulder_top",
+                      "left_upper_back"
+                    ],
+                    "note": "Constructed against the evaluated selected-character skin surface: geodesic surface route, surface-projected width, outward normal offset and inherited LAS66 body skin weights.",
+                    "operation": "surface_conforming_strip",
+                    "resolved_anchors": [
+                      {
+                        "name": "left_upper_bust",
+                        "resolved_mm": [
+                          88.27,
+                          1353.64,
+                          163.82
+                        ]
+                      },
+                      {
+                        "name": "left_shoulder_top",
+                        "resolved_mm": [
+                          166.53,
+                          1516.77,
+                          22.07
+                        ]
+                      },
+                      {
+                        "name": "left_upper_back",
+                        "resolved_mm": [
+                          83.17,
+                          1445.27,
+                          -69.83
+                        ]
+                      }
+                    ],
+                    "route_length_mm": 446.31,
+                    "rows": 48,
+                    "skin_surface_triangles": 26756,
+                    "target": "evaluated_body",
+                    "thickness_mm": 1.5,
+                    "width_mm": 28.0
+                  },
+                  "bounds_mm": [
+                    84.34387599604116,
+                    1350.712871727275,
+                    -72.84221373806852,
+                    168.7592165474453,
+                    1529.8479819118743,
+                    166.86281406915467
+                  ],
+                  "fitting": {
+                    "clearance_mm": 3.0,
+                    "max_iterations": 4,
+                    "meshes": [
+                      {
+                        "mesh": "shoulder_strap_L",
+                        "report": {
+                          "after_capped": false,
+                          "before_capped": false,
+                          "body_intersection_pairs_after": 0,
+                          "body_intersection_pairs_before": 0,
+                          "clearance_mm": 3.0,
+                          "iterations_used": 2,
+                          "max_correction_mm": 0.1,
+                          "min_signed_clearance_after_mm": 3.0,
+                          "min_signed_clearance_before_mm": 2.9,
+                          "mode": "conform_clearance",
+                          "note": "Opt-in per-component body-clearance fitting: nearest body surface signed clearance projection, constrained smoothing with clearance re-projection, and post-pass BVH body/equipment intersection validation. Unresolved body intersections/below-clearance vertices fail generation for conform_clearance components.",
+                          "rejected": false,
+                          "smoothing_iterations": 2,
+                          "vertices_below_clearance_after": 0,
+                          "vertices_below_clearance_before": 651,
+                          "vertices_moved": 651
+                        }
+                      }
+                    ],
+                    "mode": "conform_clearance",
+                    "rejected": false,
+                    "smoothing_iterations": 2
+                  },
+                  "geometry_type": "surface_conforming_strip",
+                  "id": "shoulder_strap_L",
+                  "layer": "underlayer",
+                  "material": "cloth_dye",
+                  "meshes": [
+                    "shoulder_strap_L"
+                  ],
+                  "mirrored_from": null,
+                  "region": "torso",
+                  "tags": [],
+                  "triangles": 1724,
+                  "vertices": 1304,
+                  "warnings": []
+                },
+                {
+                  "anchor": {
+                    "deform_mode": "flexible_candidate",
+                    "interface_ids": [],
+                    "joint": "mixamorig:Spine2",
+                    "layer": "underlayer",
+                    "notes": "Surface-conforming strap route over evaluated shoulder",
+                    "region": "torso",
+                    "side": null,
+                    "type": "anatomical_joint"
+                  },
+                  "body_aware": {
+                    "body_hash": "03ac7afdcec59033fca6949ae01d8e2cbbdebce115d12ff04ab8bee04770deaf",
+                    "body_topology_sha256": "276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087",
+                    "clearance_mm": 3.0,
+                    "columns": 9,
+                    "inherit_skin_weights": true,
+                    "landmarks": [
+                      "right_upper_bust",
+                      "right_shoulder_top",
+                      "right_upper_back"
+                    ],
+                    "note": "Constructed against the evaluated selected-character skin surface: geodesic surface route, surface-projected width, outward normal offset and inherited LAS66 body skin weights.",
+                    "operation": "surface_conforming_strip",
+                    "resolved_anchors": [
+                      {
+                        "name": "right_upper_bust",
+                        "resolved_mm": [
+                          -88.27,
+                          1353.64,
+                          163.82
+                        ]
+                      },
+                      {
+                        "name": "right_shoulder_top",
+                        "resolved_mm": [
+                          -166.53,
+                          1516.77,
+                          22.07
+                        ]
+                      },
+                      {
+                        "name": "right_upper_back",
+                        "resolved_mm": [
+                          -83.17,
+                          1445.27,
+                          -69.83
+                        ]
+                      }
+                    ],
+                    "route_length_mm": 446.31,
+                    "rows": 48,
+                    "skin_surface_triangles": 26756,
+                    "target": "evaluated_body",
+                    "thickness_mm": 1.5,
+                    "width_mm": 28.0
+                  },
+                  "bounds_mm": [
+                    -168.7592165474453,
+                    1350.7754384477964,
+                    -72.80413189354344,
+                    -84.32829449438103,
+                    1529.8691603215964,
+                    166.8412229402143
+                  ],
+                  "fitting": {
+                    "clearance_mm": 3.0,
+                    "max_iterations": 4,
+                    "meshes": [
+                      {
+                        "mesh": "shoulder_strap_R",
+                        "report": {
+                          "after_capped": false,
+                          "before_capped": false,
+                          "body_intersection_pairs_after": 0,
+                          "body_intersection_pairs_before": 0,
+                          "clearance_mm": 3.0,
+                          "iterations_used": 2,
+                          "max_correction_mm": 0.1,
+                          "min_signed_clearance_after_mm": 3.0,
+                          "min_signed_clearance_before_mm": 2.9,
+                          "mode": "conform_clearance",
+                          "note": "Opt-in per-component body-clearance fitting: nearest body surface signed clearance projection, constrained smoothing with clearance re-projection, and post-pass BVH body/equipment intersection validation. Unresolved body intersections/below-clearance vertices fail generation for conform_clearance components.",
+                          "rejected": false,
+                          "smoothing_iterations": 2,
+                          "vertices_below_clearance_after": 0,
+                          "vertices_below_clearance_before": 651,
+                          "vertices_moved": 651
+                        }
+                      }
+                    ],
+                    "mode": "conform_clearance",
+                    "rejected": false,
+                    "smoothing_iterations": 2
+                  },
+                  "geometry_type": "surface_conforming_strip",
+                  "id": "shoulder_strap_R",
+                  "layer": "underlayer",
+                  "material": "cloth_dye",
+                  "meshes": [
+                    "shoulder_strap_R"
+                  ],
+                  "mirrored_from": null,
+                  "region": "torso",
+                  "tags": [],
+                  "triangles": 1724,
+                  "vertices": 1304,
+                  "warnings": []
+                }
+              ],
+              "components": 3,
+              "degenerate_triangles": 0,
+              "diagnostics": [],
+              "diagnostics_phase": null,
+              "fitting": [
+                {
+                  "component": "shoulder_strap_L",
+                  "report": {
+                    "clearance_mm": 3.0,
+                    "max_iterations": 4,
+                    "meshes": [
+                      {
+                        "mesh": "shoulder_strap_L",
+                        "report": {
+                          "after_capped": false,
+                          "before_capped": false,
+                          "body_intersection_pairs_after": 0,
+                          "body_intersection_pairs_before": 0,
+                          "clearance_mm": 3.0,
+                          "iterations_used": 2,
+                          "max_correction_mm": 0.1,
+                          "min_signed_clearance_after_mm": 3.0,
+                          "min_signed_clearance_before_mm": 2.9,
+                          "mode": "conform_clearance",
+                          "note": "Opt-in per-component body-clearance fitting: nearest body surface signed clearance projection, constrained smoothing with clearance re-projection, and post-pass BVH body/equipment intersection validation. Unresolved body intersections/below-clearance vertices fail generation for conform_clearance components.",
+                          "rejected": false,
+                          "smoothing_iterations": 2,
+                          "vertices_below_clearance_after": 0,
+                          "vertices_below_clearance_before": 651,
+                          "vertices_moved": 651
+                        }
+                      }
+                    ],
+                    "mode": "conform_clearance",
+                    "rejected": false,
+                    "smoothing_iterations": 2
+                  }
+                },
+                {
+                  "component": "shoulder_strap_R",
+                  "report": {
+                    "clearance_mm": 3.0,
+                    "max_iterations": 4,
+                    "meshes": [
+                      {
+                        "mesh": "shoulder_strap_R",
+                        "report": {
+                          "after_capped": false,
+                          "before_capped": false,
+                          "body_intersection_pairs_after": 0,
+                          "body_intersection_pairs_before": 0,
+                          "clearance_mm": 3.0,
+                          "iterations_used": 2,
+                          "max_correction_mm": 0.1,
+                          "min_signed_clearance_after_mm": 3.0,
+                          "min_signed_clearance_before_mm": 2.9,
+                          "mode": "conform_clearance",
+                          "note": "Opt-in per-component body-clearance fitting: nearest body surface signed clearance projection, constrained smoothing with clearance re-projection, and post-pass BVH body/equipment intersection validation. Unresolved body intersections/below-clearance vertices fail generation for conform_clearance components.",
+                          "rejected": false,
+                          "smoothing_iterations": 2,
+                          "vertices_below_clearance_after": 0,
+                          "vertices_below_clearance_before": 651,
+                          "vertices_moved": 651
+                        }
+                      }
+                    ],
+                    "mode": "conform_clearance",
+                    "rejected": false,
+                    "smoothing_iterations": 2
+                  }
+                }
+              ],
+              "gates": {
+                "animation_validated": false,
+                "binding_validated": false,
+                "experimental": true,
+                "fit_validated": false,
+                "note": "Generated assets remain experimental until MEC fitting/masking/binding, animation, optimization and owner visual acceptance gates pass.",
+                "optimization_validated": false,
+                "owner_visual_acceptance": false
+              },
+              "generator_version": "las-assetgen-0.1.0",
+              "inherited_body_weight_meshes": [
+                "shoulder_strap_L",
+                "shoulder_strap_R"
+              ],
+              "materials": 1,
+              "meshes": 3,
+              "nonfinite": 0,
+              "nonmanifold_edges": 0,
+              "ok": true,
+              "recipe_id": "clothing.dark_elf.linen_bodice",
+              "recipe_revision": 3,
+              "recipe_sha256": "d8f8cd88b4141dceb19284d2614f5b21cc5fc08fdf496b74860aed04c4e353b2",
+              "source_recipe_sha256": "9e63b3bda8d92a1248262b69a15faf1a7575883fac52ebef783d8831f0a1d3a1",
+              "status": "experimental",
+              "texture_sets": [
+                {
+                  "base_color_sha256": "7fc9e07ce4551d3d3a18c85d134930dd9d0fd340117dbf8e9a28a157baf3e421",
+                  "metallic_roughness_sha256": "a806311e3725af1ee5dadf53185c4b3a06e723b5855d431524944478589c8c74",
+                  "name": "fine_linen",
+                  "normal_sha256": "88487d171c57bac6bbf928101d1decd17733644c4bd6748d2df292d363d1f075",
+                  "pattern": "weave",
+                  "repeat": [
+                    6.0,
+                    6.0
+                  ],
+                  "size": 256
+                }
+              ],
+              "triangles": 12408,
+              "uv_zero_area_triangles": 440,
+              "vertices": 7418,
+              "warnings": [
+                "shoulder_strap_L: 220 zero-area UV triangles",
+                "shoulder_strap_R: 220 zero-area UV triangles"
+              ],
+              "winding_conflicts": 653
+            }
+          }
+        ]
+      },
+      "glb": {
+        "status": 200,
+        "bytes": 1716484,
+        "magic": "glTF",
+        "content_type": "model/gltf-binary",
+        "pieces_header": "1",
+        "meshes_header": "3"
+      },
+      "bundle": {
+        "status": 200,
+        "bytes": 2334650,
+        "zip_magic": true,
+        "has_readme": true,
+        "has_anatomy": true,
+        "has_recipe": true,
+        "has_report": true,
+        "content_type": "application/zip"
+      },
+      "page": {
+        "status": 200,
+        "bytes": 12612,
+        "has_title": true
+      }
+    }
+  }
+}

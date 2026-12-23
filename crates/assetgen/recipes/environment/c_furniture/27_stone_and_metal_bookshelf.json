@@ -1,0 +1,1297 @@
+{
+  "schema_version": 1,
+  "id": "env.furniture.stone_and_metal_bookshelf",
+  "name": "Stone and metal bookshelf",
+  "category": "environment.furniture",
+  "revision": 1,
+  "description": "Heavy dark-stone and rough-stone bookshelf with carved side slabs, stone back and plinth, four timber shelves with bronze lips, bosses and assorted leather/parchment books, two riveted blackened-iron rack rails and a pointed Gothic pediment with bronze trim and finial.",
+  "measurements": "",
+  "parameters": {
+    "width_scale": {
+      "label": "Width scale",
+      "type": "number",
+      "description": "Width scale of the complete bookshelf.",
+      "min": 0.85,
+      "max": 1.15,
+      "step": 0.05,
+      "default": 1.0
+    },
+    "height_scale": {
+      "label": "Height scale",
+      "type": "number",
+      "description": "Vertical scale of the complete bookshelf and pediment.",
+      "min": 0.88,
+      "max": 1.12,
+      "step": 0.04,
+      "default": 1.0
+    },
+    "depth_scale": {
+      "label": "Depth scale",
+      "type": "number",
+      "description": "Depth scale of the complete bookshelf.",
+      "min": 0.85,
+      "max": 1.15,
+      "step": 0.05,
+      "default": 1.0
+    },
+    "stone_color": {
+      "label": "Stone colour",
+      "type": "color",
+      "description": "Linear RGB colour of the carved stone side slabs and back.",
+      "default": [
+        0.05,
+        0.052,
+        0.062
+      ]
+    },
+    "wood_color": {
+      "label": "Shelf timber colour",
+      "type": "color",
+      "description": "Linear RGB colour of the timber shelf boards.",
+      "default": [
+        0.13,
+        0.09,
+        0.058
+      ]
+    },
+    "metal_color": {
+      "label": "Metal trim colour",
+      "type": "color",
+      "description": "Linear RGB colour of the rack rails, shelving lips and bosses.",
+      "default": [
+        0.4,
+        0.255,
+        0.105
+      ]
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "dark_stone": {
+      "color": "$stone_color",
+      "metal": 0.0,
+      "rough": 0.66,
+      "double_sided": true
+    },
+    "rough_stone": {
+      "color": [
+        0.088,
+        0.086,
+        0.08
+      ],
+      "metal": 0.0,
+      "rough": 0.85,
+      "double_sided": true
+    },
+    "fungal_timber": {
+      "color": "$wood_color",
+      "metal": 0.0,
+      "rough": 0.72,
+      "double_sided": true
+    },
+    "fungal_timber_dark": {
+      "color": [
+        0.065,
+        0.045,
+        0.03
+      ],
+      "metal": 0.0,
+      "rough": 0.74,
+      "double_sided": true
+    },
+    "black_iron": {
+      "color": [
+        0.06,
+        0.065,
+        0.075
+      ],
+      "metal": 0.86,
+      "rough": 0.52,
+      "double_sided": true,
+      "texture_set": "black_iron_tex"
+    },
+    "aged_bronze": {
+      "color": "$metal_color",
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    },
+    "leather": {
+      "color": [
+        0.135,
+        0.068,
+        0.045
+      ],
+      "metal": 0.0,
+      "rough": 0.62,
+      "double_sided": true,
+      "texture_set": "leather_tex"
+    },
+    "parchment_warm": {
+      "color": [
+        0.55,
+        0.43,
+        0.27
+      ],
+      "metal": 0.0,
+      "rough": 0.86,
+      "double_sided": true
+    }
+  },
+  "texture_sets": {
+    "black_iron_tex": {
+      "pattern": "blackened_steel",
+      "size": 128,
+      "seed": 382,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.55
+    },
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 389,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    },
+    "leather_tex": {
+      "pattern": "leather",
+      "size": 128,
+      "seed": 396,
+      "repeat": [
+        3.0,
+        3.0
+      ],
+      "relief": 0.55
+    }
+  },
+  "components": [
+    {
+      "id": "plinth",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1720,
+          140,
+          540
+        ],
+        "pos": [
+          0,
+          70,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "side_slab_R",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          160,
+          1900,
+          470
+        ],
+        "pos": [
+          780,
+          1090,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "side_slab_L",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          160,
+          1900,
+          470
+        ],
+        "pos": [
+          -780,
+          1090,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "back_panel",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1400,
+          1900,
+          54
+        ],
+        "pos": [
+          0,
+          1090,
+          -222
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "top_cornice",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1840,
+          120,
+          560
+        ],
+        "pos": [
+          0,
+          2090,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "shelf_500",
+      "material": "fungal_timber",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1400,
+          64,
+          430
+        ],
+        "pos": [
+          0,
+          500,
+          10
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              1400,
+              10,
+              18
+            ],
+            "pos": [
+              0,
+              537,
+              234
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 15,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -670,
+              500,
+              236
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 15,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              670,
+              500,
+              236
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              74,
+              232,
+              165
+            ],
+            "pos": [
+              -565,
+              648.0,
+              120
+            ]
+          },
+          "material": "leather"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              62,
+              210,
+              165
+            ],
+            "pos": [
+              -485,
+              637.0,
+              120
+            ]
+          },
+          "material": "parchment_warm"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              82,
+              240,
+              165
+            ],
+            "pos": [
+              -416,
+              652.0,
+              120
+            ]
+          },
+          "material": "fungal_timber_dark"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              54,
+              190,
+              165
+            ],
+            "pos": [
+              -340,
+              627.0,
+              120
+            ]
+          },
+          "material": "leather"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              68,
+              216,
+              165
+            ],
+            "pos": [
+              -278,
+              640.0,
+              120
+            ]
+          },
+          "material": "parchment_warm"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "shelf_900",
+      "material": "fungal_timber",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1400,
+          64,
+          430
+        ],
+        "pos": [
+          0,
+          900,
+          10
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              1400,
+              10,
+              18
+            ],
+            "pos": [
+              0,
+              937,
+              234
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 15,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -670,
+              900,
+              236
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 15,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              670,
+              900,
+              236
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              72,
+              236,
+              165
+            ],
+            "pos": [
+              520,
+              1050.0,
+              120
+            ]
+          },
+          "material": "leather"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              58,
+              204,
+              165
+            ],
+            "pos": [
+              596,
+              1034.0,
+              120
+            ]
+          },
+          "material": "fungal_timber_dark"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              64,
+              220,
+              165
+            ],
+            "pos": [
+              662,
+              1042.0,
+              120
+            ]
+          },
+          "material": "parchment_warm"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "shelf_1300",
+      "material": "fungal_timber",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1400,
+          64,
+          430
+        ],
+        "pos": [
+          0,
+          1300,
+          10
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              1400,
+              10,
+              18
+            ],
+            "pos": [
+              0,
+              1337,
+              234
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 15,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -670,
+              1300,
+              236
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 15,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              670,
+              1300,
+              236
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              66,
+              214,
+              165
+            ],
+            "pos": [
+              -560,
+              1439.0,
+              120
+            ]
+          },
+          "material": "parchment_warm"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              78,
+              238,
+              165
+            ],
+            "pos": [
+              -486,
+              1451.0,
+              120
+            ]
+          },
+          "material": "leather"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              60,
+              198,
+              165
+            ],
+            "pos": [
+              -400,
+              1431.0,
+              120
+            ]
+          },
+          "material": "fungal_timber_dark"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "shelf_1690",
+      "material": "fungal_timber",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1400,
+          64,
+          430
+        ],
+        "pos": [
+          0,
+          1690,
+          10
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              1400,
+              10,
+              18
+            ],
+            "pos": [
+              0,
+              1727,
+              234
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 15,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -670,
+              1690,
+              236
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 15,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              670,
+              1690,
+              236
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              62,
+              205,
+              165
+            ],
+            "pos": [
+              340,
+              1824.5,
+              120
+            ]
+          },
+          "material": "leather"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              70,
+              224,
+              165
+            ],
+            "pos": [
+              420,
+              1834.0,
+              120
+            ]
+          },
+          "material": "parchment_warm"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "rack_rail_-1",
+      "material": "black_iron",
+      "geometry": {
+        "type": "box",
+        "size": [
+          34,
+          1760,
+          26
+        ],
+        "pos": [
+          -660,
+          1080,
+          238
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 14,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -660,
+              300,
+              252
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 14,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -660,
+              600,
+              252
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 14,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -660,
+              900,
+              252
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 14,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -660,
+              1200,
+              252
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 14,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -660,
+              1500,
+              252
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 14,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -660,
+              1800,
+              252
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "rack_rail_1",
+      "material": "black_iron",
+      "geometry": {
+        "type": "box",
+        "size": [
+          34,
+          1760,
+          26
+        ],
+        "pos": [
+          660,
+          1080,
+          238
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 14,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              660,
+              300,
+              252
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 14,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              660,
+              600,
+              252
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 14,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              660,
+              900,
+              252
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 14,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              660,
+              1200,
+              252
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 14,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              660,
+              1500,
+              252
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 14,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              660,
+              1800,
+              252
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "gothic_pediment",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "sweep",
+        "radius": 48,
+        "sides": 8,
+        "path": [
+          [
+            -430,
+            2070.0,
+            240
+          ],
+          [
+            -422.474,
+            2172.828,
+            240
+          ],
+          [
+            -400.058,
+            2273.465,
+            240
+          ],
+          [
+            -363.229,
+            2369.766,
+            240
+          ],
+          [
+            -312.771,
+            2459.679,
+            240
+          ],
+          [
+            -249.761,
+            2541.288,
+            240
+          ],
+          [
+            -175.54,
+            2612.853,
+            240
+          ],
+          [
+            -91.691,
+            2672.85,
+            240
+          ],
+          [
+            0.0,
+            2720.0,
+            240
+          ],
+          [
+            91.691,
+            2672.85,
+            240
+          ],
+          [
+            175.54,
+            2612.853,
+            240
+          ],
+          [
+            249.761,
+            2541.288,
+            240
+          ],
+          [
+            312.771,
+            2459.679,
+            240
+          ],
+          [
+            363.229,
+            2369.766,
+            240
+          ],
+          [
+            400.058,
+            2273.465,
+            240
+          ],
+          [
+            422.474,
+            2172.828,
+            240
+          ],
+          [
+            430,
+            2070.0,
+            240
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 30,
+            "seg": 6,
+            "rings": 4,
+            "position": [
+              -400.058,
+              2273.465,
+              250
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 30,
+            "seg": 6,
+            "rings": 4,
+            "position": [
+              -249.761,
+              2541.288,
+              250
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 30,
+            "seg": 6,
+            "rings": 4,
+            "position": [
+              249.761,
+              2541.288,
+              250
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 30,
+            "seg": 6,
+            "rings": 4,
+            "position": [
+              400.058,
+              2273.465,
+              250
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "pediment_inner_trim",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": 20,
+        "sides": 6,
+        "path": [
+          [
+            -350,
+            2075.0,
+            258
+          ],
+          [
+            -342.094,
+            2174.576,
+            258
+          ],
+          [
+            -318.574,
+            2271.658,
+            258
+          ],
+          [
+            -280.03,
+            2363.811,
+            258
+          ],
+          [
+            -227.426,
+            2448.728,
+            258
+          ],
+          [
+            -162.082,
+            2524.28,
+            258
+          ],
+          [
+            -85.635,
+            2588.574,
+            258
+          ],
+          [
+            0.0,
+            2640.0,
+            258
+          ],
+          [
+            85.635,
+            2588.574,
+            258
+          ],
+          [
+            162.082,
+            2524.28,
+            258
+          ],
+          [
+            227.426,
+            2448.728,
+            258
+          ],
+          [
+            280.03,
+            2363.811,
+            258
+          ],
+          [
+            318.574,
+            2271.658,
+            258
+          ],
+          [
+            342.094,
+            2174.576,
+            258
+          ],
+          [
+            350,
+            2075.0,
+            258
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "pediment_finial",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 56,
+        "seg": 8,
+        "rings": 5,
+        "position": [
+          0,
+          2800,
+          240
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 27,
+    "category_code": "C",
+    "category_label": "Furniture and interiors",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "floor",
+      "origin": "base_center_floor_y0",
+      "front": "+Z"
+    },
+    "ornate": true
+  }
+}

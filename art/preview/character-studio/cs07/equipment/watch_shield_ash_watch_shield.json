@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "preset_id": "watch_shield_ash_watch_shield",
+  "preset_revision": 1,
+  "name": "Ash Watch shield",
+  "description": "Shared item preset for Watch · ironbound kite (watch_shield v1); character tints/visibility and later edits stay in the recipe.",
+  "item": {
+    "equipment_id": "watch_shield",
+    "revision": 1,
+    "contract_version": 1,
+    "semantic": "shield"
+  },
+  "compatibility": {
+    "rig_id": "las_mixamo_female_v1",
+    "attachment_mode": "forearm_strapped",
+    "attachment_types": [
+      "forearm_strapped"
+    ],
+    "hand": "mixamorig:LeftHand",
+    "hand_compatibility": [
+      "mixamorig:LeftHand",
+      "mixamorig:LeftForeArm"
+    ],
+    "required_joints": [
+      "mixamorig:LeftHand",
+      "mixamorig:LeftHandIndex1",
+      "mixamorig:LeftHandIndex2",
+      "mixamorig:LeftHandIndex3",
+      "mixamorig:LeftHandMiddle1",
+      "mixamorig:LeftHandMiddle2",
+      "mixamorig:LeftHandMiddle3",
+      "mixamorig:LeftHandRing1",
+      "mixamorig:LeftHandRing2",
+      "mixamorig:LeftHandRing3",
+      "mixamorig:LeftHandPinky1",
+      "mixamorig:LeftHandPinky2",
+      "mixamorig:LeftHandPinky3",
+      "mixamorig:LeftHandThumb1",
+      "mixamorig:LeftHandThumb2",
+      "mixamorig:LeftHandThumb3"
+    ],
+    "notes": "LAS Humanoid v1 named joints; local transform / support offsets / hand angles are rig-local and transfer across compatible proportions."
+  },
+  "attachment": {
+    "adjustment": {
+      "offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": 1.0
+    },
+    "attachment_params": {
+      "version": 1,
+      "mode_offsets": {}
+    },
+    "grip_parameters": {
+      "version": 1,
+      "thumb_opposition": 1.0,
+      "handle_seat_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "finger_closure": 1.0
+  },
+  "grip": {
+    "mode": "manual",
+    "manual_pose": {
+      "version": 1,
+      "joint_rotations_deg": {
+        "mixamorig:LeftHand": [
+          -6.0,
+          0.0,
+          -3.0
+        ],
+        "mixamorig:LeftHandIndex1": [
+          63.0,
+          0.0,
+          0.0
+        ],
+        "mixamorig:LeftHandIndex2": [
+          32.0,
+          0.0,
+          0.0
+        ],
+        "mixamorig:LeftHandIndex3": [
+          44.0,
+          0.0,
+          0.0
+        ],
+        "mixamorig:LeftHandMiddle1": [
+          64.0,
+          0.0,
+          0.0
+        ],
+        "mixamorig:LeftHandMiddle2": [
+          36.0,
+          0.0,
+          0.0
+        ],
+        "mixamorig:LeftHandMiddle3": [
+          48.0,
+          0.0,
+          0.0
+        ],
+        "mixamorig:LeftHandPinky1": [
+          43.0,
+          0.0,
+          0.0
+        ],
+        "mixamorig:LeftHandPinky2": [
+          28.0,
+          0.0,
+          0.0
+        ],
+        "mixamorig:LeftHandPinky3": [
+          38.0,
+          0.0,
+          0.0
+        ],
+        "mixamorig:LeftHandRing1": [
+          60.0,
+          0.0,
+          0.0
+        ],
+        "mixamorig:LeftHandRing2": [
+          31.0,
+          0.0,
+          0.0
+        ],
+        "mixamorig:LeftHandRing3": [
+          45.0,
+          0.0,
+          0.0
+        ],
+        "mixamorig:LeftHandThumb1": [
+          24.0,
+          17.0,
+          -25.0
+        ],
+        "mixamorig:LeftHandThumb2": [
+          40.0,
+          0.0,
+          -11.0
+        ],
+        "mixamorig:LeftHandThumb3": [
+          49.0,
+          0.0,
+          -8.0
+        ]
+      }
+    },
+    "constraints": {
+      "offset_limit_m": 0.1,
+      "rotation_limit_deg": 180.0,
+      "support_offset_limit_m": 0.2,
+      "finger_closure_range": [
+        0.0,
+        1.0
+      ],
+      "hand": "mixamorig:LeftHand",
+      "allowed_joints": [
+        "mixamorig:LeftHand",
+        "mixamorig:LeftHandIndex1",
+        "mixamorig:LeftHandIndex2",
+        "mixamorig:LeftHandIndex3",
+        "mixamorig:LeftHandMiddle1",
+        "mixamorig:LeftHandMiddle2",
+        "mixamorig:LeftHandMiddle3",
+        "mixamorig:LeftHandRing1",
+        "mixamorig:LeftHandRing2",
+        "mixamorig:LeftHandRing3",
+        "mixamorig:LeftHandPinky1",
+        "mixamorig:LeftHandPinky2",
+        "mixamorig:LeftHandPinky3",
+        "mixamorig:LeftHandThumb1",
+        "mixamorig:LeftHandThumb2",
+        "mixamorig:LeftHandThumb3"
+      ],
+      "policy": "authored joints win over procedural and animation claims; anatomical limit warnings are reported and values are never silently clamped; manual overrides require grip_mode manual"
+    }
+  },
+  "source": "character_studio_ui"
+}

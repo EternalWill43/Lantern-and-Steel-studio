@@ -1,0 +1,3469 @@
+{
+  "before_baseline": "art/preview/character-studio/f6/dark_elf_complete.json",
+  "after_recipe": "art/preview/character-studio/cs06r/dark_elf_corrected.json",
+  "workloads": {
+    "rest": {
+      "before": {
+        "evaluation_ms": 9.317489,
+        "diagnose_wall_ms": 630.3,
+        "grip": {
+          "solver": null,
+          "applied": true,
+          "closure": 1.0,
+          "reachable": null,
+          "note": "sword_proxy finger closure 1.00, bound to mixamorig:RightHand",
+          "handle_center_hand_m": null,
+          "handle_axis_hand": null,
+          "handle_radius_m": null,
+          "handle_length_m": null,
+          "guard_pommel_clearance_m": null,
+          "fingers": null,
+          "thumb": null,
+          "unresolved": null
+        },
+        "sword_equipment": {
+          "attachment_mode": "hand_gripped",
+          "within_handle_zone": true,
+          "fingertip_handle_distance_min_m": 0.030292512065039412,
+          "fingertip_handle_distance_max_m": 0.05087939929132707,
+          "arm_anchor_distance_m": 0.9912335681113043,
+          "grip_mesh_contact": null
+        },
+        "wear_anchors": {},
+        "part_pair_intersections": [
+          {
+            "a": "cc0_elegant_blouse",
+            "b": "wrist_bracer",
+            "pairs": 621,
+            "kind": "equipment-clothing"
+          },
+          {
+            "a": "cc0_elegant_blouse",
+            "b": "shield_proxy",
+            "pairs": 19,
+            "kind": "equipment-clothing"
+          },
+          {
+            "a": "belt_pouch",
+            "b": "knee_cloak",
+            "pairs": 114,
+            "kind": "equipment-equipment"
+          }
+        ],
+        "body_part_contacts": [
+          {
+            "part_id": "cc0_elegant_blouse",
+            "sample_count": 5490,
+            "penetration_samples": 11,
+            "max_depth_m": 0.0024171941229098543,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "left"
+          },
+          {
+            "part_id": "short_swept",
+            "sample_count": 1268,
+            "penetration_samples": 308,
+            "max_depth_m": 0.013210224725630002,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "head"
+          },
+          {
+            "part_id": "sword_proxy",
+            "sample_count": 285,
+            "penetration_samples": 3,
+            "max_depth_m": 0.002798879191799864,
+            "ambiguous": 0,
+            "intended": true,
+            "region": "right"
+          }
+        ]
+      },
+      "after": {
+        "evaluation_ms": 15.782010999999999,
+        "diagnose_wall_ms": 646.0,
+        "grip": {
+          "solver": "anatomical_handle_v1",
+          "applied": true,
+          "closure": 1.0,
+          "reachable": true,
+          "note": "sword_proxy anatomical grip anatomical_handle_v1, closure 1.00, thumb opposition 1.00, handle \u00d834.0 mm \u00d7 184 mm; all digits in reach",
+          "handle_center_hand_m": [
+            0.00046032066677442057,
+            0.07680380249661856,
+            0.03443546424900967
+          ],
+          "handle_axis_hand": [
+            -1.0,
+            1.1102230246251565e-16,
+            0.0
+          ],
+          "handle_radius_m": 0.017,
+          "handle_length_m": 0.184,
+          "guard_pommel_clearance_m": [
+            0.0,
+            0.0583371521544295
+          ],
+          "fingers": [
+            {
+              "angles_deg": [
+                73.0,
+                15.0,
+                17.0
+              ],
+              "contact_joints": 2,
+              "cumulative_flexion_deg": 105.0,
+              "finger": "Index",
+              "joint_distances_m": [
+                0.03811149257544673,
+                0.029139587072126553,
+                0.03198116349221863
+              ],
+              "penetrating_joints": 0,
+              "reachable": true
+            },
+            {
+              "angles_deg": [
+                75.0,
+                17.0,
+                34.0
+              ],
+              "contact_joints": 2,
+              "cumulative_flexion_deg": 126.0,
+              "finger": "Middle",
+              "joint_distances_m": [
+                0.035956690150521387,
+                0.030392189890695094,
+                0.032188377347468745
+              ],
+              "penetrating_joints": 0,
+              "reachable": true
+            },
+            {
+              "angles_deg": [
+                70.0,
+                21.0,
+                20.0
+              ],
+              "contact_joints": 2,
+              "cumulative_flexion_deg": 111.0,
+              "finger": "Ring",
+              "joint_distances_m": [
+                0.03649187202654595,
+                0.028448649044609812,
+                0.032676963410658795
+              ],
+              "penetrating_joints": 0,
+              "reachable": true
+            },
+            {
+              "angles_deg": [
+                52.0,
+                16.0,
+                16.0
+              ],
+              "contact_joints": 2,
+              "cumulative_flexion_deg": 84.0,
+              "finger": "Pinky",
+              "joint_distances_m": [
+                0.0339793811424772,
+                0.029161582529395998,
+                0.031103906575373864
+              ],
+              "penetrating_joints": 0,
+              "reachable": true
+            }
+          ],
+          "thumb": {
+            "angles_deg": [
+              -7.0,
+              -6.0,
+              -27.0,
+              -12.0,
+              14.0
+            ],
+            "contact_joints": 3,
+            "joint_distances_m": [
+              0.03377704950153336,
+              0.02805003497993595,
+              0.03310042040709743
+            ],
+            "opposition": 1.0,
+            "penetrating_joints": 0,
+            "reachable": true
+          },
+          "unresolved": []
+        },
+        "sword_equipment": {
+          "attachment_mode": "hand_gripped",
+          "within_handle_zone": true,
+          "fingertip_handle_distance_min_m": 0.031103906575374127,
+          "fingertip_handle_distance_max_m": 0.033100420407097486,
+          "arm_anchor_distance_m": 0.9808451339339378,
+          "grip_mesh_contact": {
+            "compressed_or_folded_triangles": 10,
+            "grip_report": {
+              "applied": true,
+              "closure": 1.0,
+              "fingers": [
+                {
+                  "angles_deg": [
+                    73.0,
+                    15.0,
+                    17.0
+                  ],
+                  "contact_joints": 2,
+                  "cumulative_flexion_deg": 105.0,
+                  "finger": "Index",
+                  "joint_distances_m": [
+                    0.03811149257544673,
+                    0.029139587072126553,
+                    0.03198116349221863
+                  ],
+                  "penetrating_joints": 0,
+                  "reachable": true
+                },
+                {
+                  "angles_deg": [
+                    75.0,
+                    17.0,
+                    34.0
+                  ],
+                  "contact_joints": 2,
+                  "cumulative_flexion_deg": 126.0,
+                  "finger": "Middle",
+                  "joint_distances_m": [
+                    0.035956690150521387,
+                    0.030392189890695094,
+                    0.032188377347468745
+                  ],
+                  "penetrating_joints": 0,
+                  "reachable": true
+                },
+                {
+                  "angles_deg": [
+                    70.0,
+                    21.0,
+                    20.0
+                  ],
+                  "contact_joints": 2,
+                  "cumulative_flexion_deg": 111.0,
+                  "finger": "Ring",
+                  "joint_distances_m": [
+                    0.03649187202654595,
+                    0.028448649044609812,
+                    0.032676963410658795
+                  ],
+                  "penetrating_joints": 0,
+                  "reachable": true
+                },
+                {
+                  "angles_deg": [
+                    52.0,
+                    16.0,
+                    16.0
+                  ],
+                  "contact_joints": 2,
+                  "cumulative_flexion_deg": 84.0,
+                  "finger": "Pinky",
+                  "joint_distances_m": [
+                    0.0339793811424772,
+                    0.029161582529395998,
+                    0.031103906575373864
+                  ],
+                  "penetrating_joints": 0,
+                  "reachable": true
+                }
+              ],
+              "guard_pommel_clearance_m": [
+                0.0,
+                0.0583371521544295
+              ],
+              "hand": "mixamorig:RightHand",
+              "handle_axis_hand": [
+                -1.0,
+                1.1102230246251565e-16,
+                0.0
+              ],
+              "handle_center_hand_m": [
+                0.00046032066677442057,
+                0.07680380249661856,
+                0.03443546424900967
+              ],
+              "handle_length_m": 0.184,
+              "handle_radius_m": 0.017,
+              "joint_rotations_xyzw": {
+                "mixamorig:RightHandIndex1": [
+                  0.5948227867513413,
+                  0.0,
+                  0.0,
+                  0.8038568606172173
+                ],
+                "mixamorig:RightHandIndex2": [
+                  0.13052619222005157,
+                  0.0,
+                  0.0,
+                  0.9914448613738104
+                ],
+                "mixamorig:RightHandIndex3": [
+                  0.14780941112961063,
+                  0.0,
+                  0.0,
+                  0.9890158633619168
+                ],
+                "mixamorig:RightHandMiddle1": [
+                  0.6087614290087207,
+                  0.0,
+                  0.0,
+                  0.7933533402912352
+                ],
+                "mixamorig:RightHandMiddle2": [
+                  0.14780941112961063,
+                  0.0,
+                  0.0,
+                  0.9890158633619168
+                ],
+                "mixamorig:RightHandMiddle3": [
+                  0.29237170472273677,
+                  0.0,
+                  0.0,
+                  0.9563047559630354
+                ],
+                "mixamorig:RightHandPinky1": [
+                  0.4383711467890774,
+                  0.0,
+                  0.0,
+                  0.898794046299167
+                ],
+                "mixamorig:RightHandPinky2": [
+                  0.13917310096006544,
+                  0.0,
+                  0.0,
+                  0.9902680687415704
+                ],
+                "mixamorig:RightHandPinky3": [
+                  0.13917310096006544,
+                  0.0,
+                  0.0,
+                  0.9902680687415704
+                ],
+                "mixamorig:RightHandRing1": [
+                  0.573576436351046,
+                  0.0,
+                  0.0,
+                  0.8191520442889918
+                ],
+                "mixamorig:RightHandRing2": [
+                  0.18223552549214747,
+                  0.0,
+                  0.0,
+                  0.9832549075639546
+                ],
+                "mixamorig:RightHandRing3": [
+                  0.17364817766693033,
+                  0.0,
+                  0.0,
+                  0.984807753012208
+                ],
+                "mixamorig:RightHandThumb1": [
+                  -0.06096487463314033,
+                  0.0031950336937918962,
+                  -0.052238339134766394,
+                  0.9967668893703793
+                ],
+                "mixamorig:RightHandThumb2": [
+                  -0.23216652572691124,
+                  0.024401685140816008,
+                  -0.10164033350685966,
+                  0.9670431762329943
+                ],
+                "mixamorig:RightHandThumb3": [
+                  0.12186934340514748,
+                  0.0,
+                  0.0,
+                  0.992546151641322
+                ]
+              },
+              "joints": [
+                "mixamorig:RightHandIndex1",
+                "mixamorig:RightHandIndex2",
+                "mixamorig:RightHandIndex3",
+                "mixamorig:RightHandMiddle1",
+                "mixamorig:RightHandMiddle2",
+                "mixamorig:RightHandMiddle3",
+                "mixamorig:RightHandRing1",
+                "mixamorig:RightHandRing2",
+                "mixamorig:RightHandRing3",
+                "mixamorig:RightHandPinky1",
+                "mixamorig:RightHandPinky2",
+                "mixamorig:RightHandPinky3",
+                "mixamorig:RightHandThumb1",
+                "mixamorig:RightHandThumb2",
+                "mixamorig:RightHandThumb3"
+              ],
+              "note": "sword_proxy anatomical grip anatomical_handle_v1, closure 1.00, thumb opposition 1.00, handle \u00d834.0 mm \u00d7 184 mm; all digits in reach",
+              "part_id": "sword_proxy",
+              "reachable": true,
+              "solver": "anatomical_handle_v1",
+              "thumb": {
+                "angles_deg": [
+                  -7.0,
+                  -6.0,
+                  -27.0,
+                  -12.0,
+                  14.0
+                ],
+                "contact_joints": 3,
+                "joint_distances_m": [
+                  0.03377704950153336,
+                  0.02805003497993595,
+                  0.03310042040709743
+                ],
+                "opposition": 1.0,
+                "penetrating_joints": 0,
+                "reachable": true
+              },
+              "thumb_opposition": 1.0,
+              "unresolved": []
+            },
+            "hand_triangles": 3276,
+            "handle_radius_m": 0.017,
+            "max_edge_ratio": 1.8397460385058295,
+            "method": "posed body hand/finger vertices vs finite handle cylinder; local hand triangle edge ratios",
+            "min_edge_ratio": 0.11896893249731012,
+            "regions": {
+              "digits": {
+                "contact_vertices": 101,
+                "max_penetration_m": 0.0014917594856340387,
+                "penetrating_vertices": 18,
+                "vertices": 1333
+              },
+              "palm": {
+                "contact_vertices": 6,
+                "max_penetration_m": 0.0,
+                "penetrating_vertices": 0,
+                "vertices": 296
+              },
+              "thumb": {
+                "contact_vertices": 43,
+                "max_penetration_m": 0.0019757864793292362,
+                "penetrating_vertices": 16,
+                "vertices": 228
+              }
+            }
+          }
+        },
+        "wear_anchors": {
+          "wrist_bracer": {
+            "mode": "garment_anchor",
+            "parent_part": "cc0_elegant_blouse",
+            "parent_joint": "mixamorig:RightForeArm",
+            "layer_kind": "armor",
+            "layer_order": 30,
+            "fallback_to_body_socket": false,
+            "label": "anchored to cc0_elegant_blouse (armor) via mixamorig:RightForeArm",
+            "parent_surface_distance_m": 0.03424442932009697
+          },
+          "belt_pouch": {
+            "mode": "garment_anchor",
+            "parent_part": "cc0_elegant_blouse",
+            "parent_joint": "mixamorig:Hips",
+            "layer_kind": "container",
+            "layer_order": 25,
+            "fallback_to_body_socket": false,
+            "label": "anchored to cc0_elegant_blouse (container) via mixamorig:Hips",
+            "parent_surface_distance_m": 0.08047525584697723
+          },
+          "sword_proxy": {
+            "mode": "hand_gripped",
+            "parent_part": null,
+            "parent_joint": null,
+            "layer_kind": "equipment",
+            "layer_order": 40,
+            "fallback_to_body_socket": true,
+            "label": "hand socket fallback",
+            "parent_surface_distance_m": null
+          },
+          "shield_proxy": {
+            "mode": "forearm_strapped",
+            "parent_part": null,
+            "parent_joint": null,
+            "layer_kind": "armor",
+            "layer_order": 35,
+            "fallback_to_body_socket": true,
+            "label": "forearm socket fallback",
+            "parent_surface_distance_m": null
+          },
+          "knee_cloak": {
+            "mode": "garment_anchor",
+            "parent_part": "cc0_elegant_blouse",
+            "parent_joint": "mixamorig:Hips",
+            "layer_kind": "cloth",
+            "layer_order": 10,
+            "fallback_to_body_socket": false,
+            "label": "anchored to cc0_elegant_blouse (cloth) via mixamorig:Hips",
+            "parent_surface_distance_m": 0.017977429553866386
+          }
+        },
+        "part_pair_intersections": [
+          {
+            "a": "belt_pouch",
+            "b": "knee_cloak",
+            "pairs": 75,
+            "kind": "equipment-equipment"
+          }
+        ],
+        "body_part_contacts": [
+          {
+            "part_id": "cc0_elegant_blouse",
+            "sample_count": 5490,
+            "penetration_samples": 11,
+            "max_depth_m": 0.0024171941229098543,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "left"
+          },
+          {
+            "part_id": "short_swept",
+            "sample_count": 1268,
+            "penetration_samples": 308,
+            "max_depth_m": 0.013210224725630002,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "head"
+          },
+          {
+            "part_id": "sword_proxy",
+            "sample_count": 285,
+            "penetration_samples": 3,
+            "max_depth_m": 0.002122241925849215,
+            "ambiguous": 0,
+            "intended": true,
+            "region": "right"
+          }
+        ]
+      }
+    },
+    "walk_0": {
+      "before": {
+        "evaluation_ms": 9.028859,
+        "diagnose_wall_ms": 738.4,
+        "grip": {
+          "solver": null,
+          "applied": true,
+          "closure": 1.0,
+          "reachable": null,
+          "note": "sword_proxy finger closure 1.00, bound to mixamorig:RightHand",
+          "handle_center_hand_m": null,
+          "handle_axis_hand": null,
+          "handle_radius_m": null,
+          "handle_length_m": null,
+          "guard_pommel_clearance_m": null,
+          "fingers": null,
+          "thumb": null,
+          "unresolved": null
+        },
+        "sword_equipment": {
+          "attachment_mode": "hand_gripped",
+          "within_handle_zone": false,
+          "fingertip_handle_distance_min_m": 0.041953677676737515,
+          "fingertip_handle_distance_max_m": 0.06280737128096485,
+          "arm_anchor_distance_m": 0.7935946966485892,
+          "grip_mesh_contact": null
+        },
+        "wear_anchors": {},
+        "part_pair_intersections": [
+          {
+            "a": "cc0_elegant_blouse",
+            "b": "wrist_bracer",
+            "pairs": 558,
+            "kind": "equipment-clothing"
+          },
+          {
+            "a": "cc0_elegant_blouse",
+            "b": "shield_proxy",
+            "pairs": 22,
+            "kind": "equipment-clothing"
+          },
+          {
+            "a": "cc0_elegant_blouse",
+            "b": "knee_cloak",
+            "pairs": 49,
+            "kind": "equipment-clothing"
+          },
+          {
+            "a": "wrist_bracer",
+            "b": "knee_cloak",
+            "pairs": 12,
+            "kind": "equipment-equipment"
+          },
+          {
+            "a": "belt_pouch",
+            "b": "knee_cloak",
+            "pairs": 125,
+            "kind": "equipment-equipment"
+          }
+        ],
+        "body_part_contacts": [
+          {
+            "part_id": "cc0_elegant_blouse",
+            "sample_count": 5490,
+            "penetration_samples": 31,
+            "max_depth_m": 0.007631481690609345,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "left"
+          },
+          {
+            "part_id": "short_swept",
+            "sample_count": 1268,
+            "penetration_samples": 307,
+            "max_depth_m": 0.013155217278271706,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "head"
+          },
+          {
+            "part_id": "sword_proxy",
+            "sample_count": 285,
+            "penetration_samples": 3,
+            "max_depth_m": 0.0027533428430487235,
+            "ambiguous": 0,
+            "intended": true,
+            "region": "right"
+          },
+          {
+            "part_id": "knee_cloak",
+            "sample_count": 257,
+            "penetration_samples": 11,
+            "max_depth_m": 0.026785606342686816,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "right"
+          }
+        ]
+      },
+      "after": {
+        "evaluation_ms": 15.458339,
+        "diagnose_wall_ms": 609.9,
+        "grip": {
+          "solver": "anatomical_handle_v1",
+          "applied": true,
+          "closure": 1.0,
+          "reachable": true,
+          "note": "sword_proxy anatomical grip anatomical_handle_v1, closure 1.00, thumb opposition 1.00, handle \u00d834.0 mm \u00d7 184 mm; all digits in reach",
+          "handle_center_hand_m": [
+            0.00046032066677442057,
+            0.07680380249661856,
+            0.03443546424900967
+          ],
+          "handle_axis_hand": [
+            -1.0,
+            1.1102230246251565e-16,
+            0.0
+          ],
+          "handle_radius_m": 0.017,
+          "handle_length_m": 0.184,
+          "guard_pommel_clearance_m": [
+            0.0,
+            0.0583371521544295
+          ],
+          "fingers": [
+            {
+              "angles_deg": [
+                73.0,
+                15.0,
+                17.0
+              ],
+              "contact_joints": 2,
+              "cumulative_flexion_deg": 105.0,
+              "finger": "Index",
+              "joint_distances_m": [
+                0.03811149257544673,
+                0.029139587072126553,
+                0.03198116349221863
+              ],
+              "penetrating_joints": 0,
+              "reachable": true
+            },
+            {
+              "angles_deg": [
+                75.0,
+                17.0,
+                34.0
+              ],
+              "contact_joints": 2,
+              "cumulative_flexion_deg": 126.0,
+              "finger": "Middle",
+              "joint_distances_m": [
+                0.035956690150521387,
+                0.030392189890695094,
+                0.032188377347468745
+              ],
+              "penetrating_joints": 0,
+              "reachable": true
+            },
+            {
+              "angles_deg": [
+                70.0,
+                21.0,
+                20.0
+              ],
+              "contact_joints": 2,
+              "cumulative_flexion_deg": 111.0,
+              "finger": "Ring",
+              "joint_distances_m": [
+                0.03649187202654595,
+                0.028448649044609812,
+                0.032676963410658795
+              ],
+              "penetrating_joints": 0,
+              "reachable": true
+            },
+            {
+              "angles_deg": [
+                52.0,
+                16.0,
+                16.0
+              ],
+              "contact_joints": 2,
+              "cumulative_flexion_deg": 84.0,
+              "finger": "Pinky",
+              "joint_distances_m": [
+                0.0339793811424772,
+                0.029161582529395998,
+                0.031103906575373864
+              ],
+              "penetrating_joints": 0,
+              "reachable": true
+            }
+          ],
+          "thumb": {
+            "angles_deg": [
+              -7.0,
+              -6.0,
+              -27.0,
+              -12.0,
+              14.0
+            ],
+            "contact_joints": 3,
+            "joint_distances_m": [
+              0.03377704950153336,
+              0.02805003497993595,
+              0.03310042040709743
+            ],
+            "opposition": 1.0,
+            "penetrating_joints": 0,
+            "reachable": true
+          },
+          "unresolved": []
+        },
+        "sword_equipment": {
+          "attachment_mode": "hand_gripped",
+          "within_handle_zone": true,
+          "fingertip_handle_distance_min_m": 0.031103906575374027,
+          "fingertip_handle_distance_max_m": 0.03310042040709777,
+          "arm_anchor_distance_m": 0.7815979788248403,
+          "grip_mesh_contact": {
+            "compressed_or_folded_triangles": 10,
+            "grip_report": {
+              "applied": true,
+              "closure": 1.0,
+              "fingers": [
+                {
+                  "angles_deg": [
+                    73.0,
+                    15.0,
+                    17.0
+                  ],
+                  "contact_joints": 2,
+                  "cumulative_flexion_deg": 105.0,
+                  "finger": "Index",
+                  "joint_distances_m": [
+                    0.03811149257544673,
+                    0.029139587072126553,
+                    0.03198116349221863
+                  ],
+                  "penetrating_joints": 0,
+                  "reachable": true
+                },
+                {
+                  "angles_deg": [
+                    75.0,
+                    17.0,
+                    34.0
+                  ],
+                  "contact_joints": 2,
+                  "cumulative_flexion_deg": 126.0,
+                  "finger": "Middle",
+                  "joint_distances_m": [
+                    0.035956690150521387,
+                    0.030392189890695094,
+                    0.032188377347468745
+                  ],
+                  "penetrating_joints": 0,
+                  "reachable": true
+                },
+                {
+                  "angles_deg": [
+                    70.0,
+                    21.0,
+                    20.0
+                  ],
+                  "contact_joints": 2,
+                  "cumulative_flexion_deg": 111.0,
+                  "finger": "Ring",
+                  "joint_distances_m": [
+                    0.03649187202654595,
+                    0.028448649044609812,
+                    0.032676963410658795
+                  ],
+                  "penetrating_joints": 0,
+                  "reachable": true
+                },
+                {
+                  "angles_deg": [
+                    52.0,
+                    16.0,
+                    16.0
+                  ],
+                  "contact_joints": 2,
+                  "cumulative_flexion_deg": 84.0,
+                  "finger": "Pinky",
+                  "joint_distances_m": [
+                    0.0339793811424772,
+                    0.029161582529395998,
+                    0.031103906575373864
+                  ],
+                  "penetrating_joints": 0,
+                  "reachable": true
+                }
+              ],
+              "guard_pommel_clearance_m": [
+                0.0,
+                0.0583371521544295
+              ],
+              "hand": "mixamorig:RightHand",
+              "handle_axis_hand": [
+                -1.0,
+                1.1102230246251565e-16,
+                0.0
+              ],
+              "handle_center_hand_m": [
+                0.00046032066677442057,
+                0.07680380249661856,
+                0.03443546424900967
+              ],
+              "handle_length_m": 0.184,
+              "handle_radius_m": 0.017,
+              "joint_rotations_xyzw": {
+                "mixamorig:RightHandIndex1": [
+                  0.5948227867513413,
+                  0.0,
+                  0.0,
+                  0.8038568606172173
+                ],
+                "mixamorig:RightHandIndex2": [
+                  0.13052619222005157,
+                  0.0,
+                  0.0,
+                  0.9914448613738104
+                ],
+                "mixamorig:RightHandIndex3": [
+                  0.14780941112961063,
+                  0.0,
+                  0.0,
+                  0.9890158633619168
+                ],
+                "mixamorig:RightHandMiddle1": [
+                  0.6087614290087207,
+                  0.0,
+                  0.0,
+                  0.7933533402912352
+                ],
+                "mixamorig:RightHandMiddle2": [
+                  0.14780941112961063,
+                  0.0,
+                  0.0,
+                  0.9890158633619168
+                ],
+                "mixamorig:RightHandMiddle3": [
+                  0.29237170472273677,
+                  0.0,
+                  0.0,
+                  0.9563047559630354
+                ],
+                "mixamorig:RightHandPinky1": [
+                  0.4383711467890774,
+                  0.0,
+                  0.0,
+                  0.898794046299167
+                ],
+                "mixamorig:RightHandPinky2": [
+                  0.13917310096006544,
+                  0.0,
+                  0.0,
+                  0.9902680687415704
+                ],
+                "mixamorig:RightHandPinky3": [
+                  0.13917310096006544,
+                  0.0,
+                  0.0,
+                  0.9902680687415704
+                ],
+                "mixamorig:RightHandRing1": [
+                  0.573576436351046,
+                  0.0,
+                  0.0,
+                  0.8191520442889918
+                ],
+                "mixamorig:RightHandRing2": [
+                  0.18223552549214747,
+                  0.0,
+                  0.0,
+                  0.9832549075639546
+                ],
+                "mixamorig:RightHandRing3": [
+                  0.17364817766693033,
+                  0.0,
+                  0.0,
+                  0.984807753012208
+                ],
+                "mixamorig:RightHandThumb1": [
+                  -0.06096487463314033,
+                  0.0031950336937918962,
+                  -0.052238339134766394,
+                  0.9967668893703793
+                ],
+                "mixamorig:RightHandThumb2": [
+                  -0.23216652572691124,
+                  0.024401685140816008,
+                  -0.10164033350685966,
+                  0.9670431762329943
+                ],
+                "mixamorig:RightHandThumb3": [
+                  0.12186934340514748,
+                  0.0,
+                  0.0,
+                  0.992546151641322
+                ]
+              },
+              "joints": [
+                "mixamorig:RightHandIndex1",
+                "mixamorig:RightHandIndex2",
+                "mixamorig:RightHandIndex3",
+                "mixamorig:RightHandMiddle1",
+                "mixamorig:RightHandMiddle2",
+                "mixamorig:RightHandMiddle3",
+                "mixamorig:RightHandRing1",
+                "mixamorig:RightHandRing2",
+                "mixamorig:RightHandRing3",
+                "mixamorig:RightHandPinky1",
+                "mixamorig:RightHandPinky2",
+                "mixamorig:RightHandPinky3",
+                "mixamorig:RightHandThumb1",
+                "mixamorig:RightHandThumb2",
+                "mixamorig:RightHandThumb3"
+              ],
+              "note": "sword_proxy anatomical grip anatomical_handle_v1, closure 1.00, thumb opposition 1.00, handle \u00d834.0 mm \u00d7 184 mm; all digits in reach",
+              "part_id": "sword_proxy",
+              "reachable": true,
+              "solver": "anatomical_handle_v1",
+              "thumb": {
+                "angles_deg": [
+                  -7.0,
+                  -6.0,
+                  -27.0,
+                  -12.0,
+                  14.0
+                ],
+                "contact_joints": 3,
+                "joint_distances_m": [
+                  0.03377704950153336,
+                  0.02805003497993595,
+                  0.03310042040709743
+                ],
+                "opposition": 1.0,
+                "penetrating_joints": 0,
+                "reachable": true
+              },
+              "thumb_opposition": 1.0,
+              "unresolved": []
+            },
+            "hand_triangles": 3276,
+            "handle_radius_m": 0.017,
+            "max_edge_ratio": 1.8397453928609306,
+            "method": "posed body hand/finger vertices vs finite handle cylinder; local hand triangle edge ratios",
+            "min_edge_ratio": 0.11897280609327653,
+            "regions": {
+              "digits": {
+                "contact_vertices": 101,
+                "max_penetration_m": 0.0014917774097862324,
+                "penetrating_vertices": 18,
+                "vertices": 1333
+              },
+              "palm": {
+                "contact_vertices": 6,
+                "max_penetration_m": 0.0,
+                "penetrating_vertices": 0,
+                "vertices": 296
+              },
+              "thumb": {
+                "contact_vertices": 43,
+                "max_penetration_m": 0.0019758217411181053,
+                "penetrating_vertices": 16,
+                "vertices": 228
+              }
+            }
+          }
+        },
+        "wear_anchors": {
+          "wrist_bracer": {
+            "mode": "garment_anchor",
+            "parent_part": "cc0_elegant_blouse",
+            "parent_joint": "mixamorig:RightForeArm",
+            "layer_kind": "armor",
+            "layer_order": 30,
+            "fallback_to_body_socket": false,
+            "label": "anchored to cc0_elegant_blouse (armor) via mixamorig:RightForeArm",
+            "parent_surface_distance_m": 0.03424442932009697
+          },
+          "belt_pouch": {
+            "mode": "garment_anchor",
+            "parent_part": "cc0_elegant_blouse",
+            "parent_joint": "mixamorig:Hips",
+            "layer_kind": "container",
+            "layer_order": 25,
+            "fallback_to_body_socket": false,
+            "label": "anchored to cc0_elegant_blouse (container) via mixamorig:Hips",
+            "parent_surface_distance_m": 0.08047525584697723
+          },
+          "sword_proxy": {
+            "mode": "hand_gripped",
+            "parent_part": null,
+            "parent_joint": null,
+            "layer_kind": "equipment",
+            "layer_order": 40,
+            "fallback_to_body_socket": true,
+            "label": "hand socket fallback",
+            "parent_surface_distance_m": null
+          },
+          "shield_proxy": {
+            "mode": "forearm_strapped",
+            "parent_part": null,
+            "parent_joint": null,
+            "layer_kind": "armor",
+            "layer_order": 35,
+            "fallback_to_body_socket": true,
+            "label": "forearm socket fallback",
+            "parent_surface_distance_m": null
+          },
+          "knee_cloak": {
+            "mode": "garment_anchor",
+            "parent_part": "cc0_elegant_blouse",
+            "parent_joint": "mixamorig:Hips",
+            "layer_kind": "cloth",
+            "layer_order": 10,
+            "fallback_to_body_socket": false,
+            "label": "anchored to cc0_elegant_blouse (cloth) via mixamorig:Hips",
+            "parent_surface_distance_m": 0.017977429553866386
+          }
+        },
+        "part_pair_intersections": [
+          {
+            "a": "cc0_elegant_blouse",
+            "b": "knee_cloak",
+            "pairs": 25,
+            "kind": "equipment-clothing"
+          },
+          {
+            "a": "wrist_bracer",
+            "b": "knee_cloak",
+            "pairs": 9,
+            "kind": "equipment-equipment"
+          },
+          {
+            "a": "belt_pouch",
+            "b": "knee_cloak",
+            "pairs": 83,
+            "kind": "equipment-equipment"
+          }
+        ],
+        "body_part_contacts": [
+          {
+            "part_id": "cc0_elegant_blouse",
+            "sample_count": 5490,
+            "penetration_samples": 41,
+            "max_depth_m": 0.007631481690609345,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "left"
+          },
+          {
+            "part_id": "short_swept",
+            "sample_count": 1268,
+            "penetration_samples": 307,
+            "max_depth_m": 0.013155217278271706,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "head"
+          },
+          {
+            "part_id": "sword_proxy",
+            "sample_count": 285,
+            "penetration_samples": 3,
+            "max_depth_m": 0.0021223051299599782,
+            "ambiguous": 0,
+            "intended": true,
+            "region": "right"
+          },
+          {
+            "part_id": "knee_cloak",
+            "sample_count": 257,
+            "penetration_samples": 11,
+            "max_depth_m": 0.026785606342686816,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "right"
+          }
+        ]
+      }
+    },
+    "walk_7": {
+      "before": {
+        "evaluation_ms": 8.851308000000001,
+        "diagnose_wall_ms": 667.9,
+        "grip": {
+          "solver": null,
+          "applied": true,
+          "closure": 1.0,
+          "reachable": null,
+          "note": "sword_proxy finger closure 1.00, bound to mixamorig:RightHand",
+          "handle_center_hand_m": null,
+          "handle_axis_hand": null,
+          "handle_radius_m": null,
+          "handle_length_m": null,
+          "guard_pommel_clearance_m": null,
+          "fingers": null,
+          "thumb": null,
+          "unresolved": null
+        },
+        "sword_equipment": {
+          "attachment_mode": "hand_gripped",
+          "within_handle_zone": false,
+          "fingertip_handle_distance_min_m": 0.04470646650036782,
+          "fingertip_handle_distance_max_m": 0.06312194170768179,
+          "arm_anchor_distance_m": 0.7441297460404455,
+          "grip_mesh_contact": null
+        },
+        "wear_anchors": {},
+        "part_pair_intersections": [
+          {
+            "a": "cc0_elegant_blouse",
+            "b": "wrist_bracer",
+            "pairs": 593,
+            "kind": "equipment-clothing"
+          },
+          {
+            "a": "cc0_elegant_blouse",
+            "b": "sword_proxy",
+            "pairs": 2,
+            "kind": "equipment-clothing"
+          },
+          {
+            "a": "cc0_elegant_blouse",
+            "b": "knee_cloak",
+            "pairs": 139,
+            "kind": "equipment-clothing"
+          },
+          {
+            "a": "belt_pouch",
+            "b": "knee_cloak",
+            "pairs": 120,
+            "kind": "equipment-equipment"
+          }
+        ],
+        "body_part_contacts": [
+          {
+            "part_id": "cc0_elegant_blouse",
+            "sample_count": 5490,
+            "penetration_samples": 55,
+            "max_depth_m": 0.015166957400600062,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "right"
+          },
+          {
+            "part_id": "short_swept",
+            "sample_count": 1268,
+            "penetration_samples": 307,
+            "max_depth_m": 0.013177544461914978,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "head"
+          },
+          {
+            "part_id": "sword_proxy",
+            "sample_count": 285,
+            "penetration_samples": 3,
+            "max_depth_m": 0.002825737262508651,
+            "ambiguous": 0,
+            "intended": true,
+            "region": "right"
+          },
+          {
+            "part_id": "knee_cloak",
+            "sample_count": 256,
+            "penetration_samples": 19,
+            "max_depth_m": 0.0648054383065549,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "left"
+          }
+        ]
+      },
+      "after": {
+        "evaluation_ms": 14.755177,
+        "diagnose_wall_ms": 672.0,
+        "grip": {
+          "solver": "anatomical_handle_v1",
+          "applied": true,
+          "closure": 1.0,
+          "reachable": true,
+          "note": "sword_proxy anatomical grip anatomical_handle_v1, closure 1.00, thumb opposition 1.00, handle \u00d834.0 mm \u00d7 184 mm; all digits in reach",
+          "handle_center_hand_m": [
+            0.00046032066677442057,
+            0.07680380249661856,
+            0.03443546424900967
+          ],
+          "handle_axis_hand": [
+            -1.0,
+            1.1102230246251565e-16,
+            0.0
+          ],
+          "handle_radius_m": 0.017,
+          "handle_length_m": 0.184,
+          "guard_pommel_clearance_m": [
+            0.0,
+            0.0583371521544295
+          ],
+          "fingers": [
+            {
+              "angles_deg": [
+                73.0,
+                15.0,
+                17.0
+              ],
+              "contact_joints": 2,
+              "cumulative_flexion_deg": 105.0,
+              "finger": "Index",
+              "joint_distances_m": [
+                0.03811149257544673,
+                0.029139587072126553,
+                0.03198116349221863
+              ],
+              "penetrating_joints": 0,
+              "reachable": true
+            },
+            {
+              "angles_deg": [
+                75.0,
+                17.0,
+                34.0
+              ],
+              "contact_joints": 2,
+              "cumulative_flexion_deg": 126.0,
+              "finger": "Middle",
+              "joint_distances_m": [
+                0.035956690150521387,
+                0.030392189890695094,
+                0.032188377347468745
+              ],
+              "penetrating_joints": 0,
+              "reachable": true
+            },
+            {
+              "angles_deg": [
+                70.0,
+                21.0,
+                20.0
+              ],
+              "contact_joints": 2,
+              "cumulative_flexion_deg": 111.0,
+              "finger": "Ring",
+              "joint_distances_m": [
+                0.03649187202654595,
+                0.028448649044609812,
+                0.032676963410658795
+              ],
+              "penetrating_joints": 0,
+              "reachable": true
+            },
+            {
+              "angles_deg": [
+                52.0,
+                16.0,
+                16.0
+              ],
+              "contact_joints": 2,
+              "cumulative_flexion_deg": 84.0,
+              "finger": "Pinky",
+              "joint_distances_m": [
+                0.0339793811424772,
+                0.029161582529395998,
+                0.031103906575373864
+              ],
+              "penetrating_joints": 0,
+              "reachable": true
+            }
+          ],
+          "thumb": {
+            "angles_deg": [
+              -7.0,
+              -6.0,
+              -27.0,
+              -12.0,
+              14.0
+            ],
+            "contact_joints": 3,
+            "joint_distances_m": [
+              0.03377704950153336,
+              0.02805003497993595,
+              0.03310042040709743
+            ],
+            "opposition": 1.0,
+            "penetrating_joints": 0,
+            "reachable": true
+          },
+          "unresolved": []
+        },
+        "sword_equipment": {
+          "attachment_mode": "hand_gripped",
+          "within_handle_zone": true,
+          "fingertip_handle_distance_min_m": 0.031103906575374055,
+          "fingertip_handle_distance_max_m": 0.033100420407097535,
+          "arm_anchor_distance_m": 0.7260691474708785,
+          "grip_mesh_contact": {
+            "compressed_or_folded_triangles": 10,
+            "grip_report": {
+              "applied": true,
+              "closure": 1.0,
+              "fingers": [
+                {
+                  "angles_deg": [
+                    73.0,
+                    15.0,
+                    17.0
+                  ],
+                  "contact_joints": 2,
+                  "cumulative_flexion_deg": 105.0,
+                  "finger": "Index",
+                  "joint_distances_m": [
+                    0.03811149257544673,
+                    0.029139587072126553,
+                    0.03198116349221863
+                  ],
+                  "penetrating_joints": 0,
+                  "reachable": true
+                },
+                {
+                  "angles_deg": [
+                    75.0,
+                    17.0,
+                    34.0
+                  ],
+                  "contact_joints": 2,
+                  "cumulative_flexion_deg": 126.0,
+                  "finger": "Middle",
+                  "joint_distances_m": [
+                    0.035956690150521387,
+                    0.030392189890695094,
+                    0.032188377347468745
+                  ],
+                  "penetrating_joints": 0,
+                  "reachable": true
+                },
+                {
+                  "angles_deg": [
+                    70.0,
+                    21.0,
+                    20.0
+                  ],
+                  "contact_joints": 2,
+                  "cumulative_flexion_deg": 111.0,
+                  "finger": "Ring",
+                  "joint_distances_m": [
+                    0.03649187202654595,
+                    0.028448649044609812,
+                    0.032676963410658795
+                  ],
+                  "penetrating_joints": 0,
+                  "reachable": true
+                },
+                {
+                  "angles_deg": [
+                    52.0,
+                    16.0,
+                    16.0
+                  ],
+                  "contact_joints": 2,
+                  "cumulative_flexion_deg": 84.0,
+                  "finger": "Pinky",
+                  "joint_distances_m": [
+                    0.0339793811424772,
+                    0.029161582529395998,
+                    0.031103906575373864
+                  ],
+                  "penetrating_joints": 0,
+                  "reachable": true
+                }
+              ],
+              "guard_pommel_clearance_m": [
+                0.0,
+                0.0583371521544295
+              ],
+              "hand": "mixamorig:RightHand",
+              "handle_axis_hand": [
+                -1.0,
+                1.1102230246251565e-16,
+                0.0
+              ],
+              "handle_center_hand_m": [
+                0.00046032066677442057,
+                0.07680380249661856,
+                0.03443546424900967
+              ],
+              "handle_length_m": 0.184,
+              "handle_radius_m": 0.017,
+              "joint_rotations_xyzw": {
+                "mixamorig:RightHandIndex1": [
+                  0.5948227867513413,
+                  0.0,
+                  0.0,
+                  0.8038568606172173
+                ],
+                "mixamorig:RightHandIndex2": [
+                  0.13052619222005157,
+                  0.0,
+                  0.0,
+                  0.9914448613738104
+                ],
+                "mixamorig:RightHandIndex3": [
+                  0.14780941112961063,
+                  0.0,
+                  0.0,
+                  0.9890158633619168
+                ],
+                "mixamorig:RightHandMiddle1": [
+                  0.6087614290087207,
+                  0.0,
+                  0.0,
+                  0.7933533402912352
+                ],
+                "mixamorig:RightHandMiddle2": [
+                  0.14780941112961063,
+                  0.0,
+                  0.0,
+                  0.9890158633619168
+                ],
+                "mixamorig:RightHandMiddle3": [
+                  0.29237170472273677,
+                  0.0,
+                  0.0,
+                  0.9563047559630354
+                ],
+                "mixamorig:RightHandPinky1": [
+                  0.4383711467890774,
+                  0.0,
+                  0.0,
+                  0.898794046299167
+                ],
+                "mixamorig:RightHandPinky2": [
+                  0.13917310096006544,
+                  0.0,
+                  0.0,
+                  0.9902680687415704
+                ],
+                "mixamorig:RightHandPinky3": [
+                  0.13917310096006544,
+                  0.0,
+                  0.0,
+                  0.9902680687415704
+                ],
+                "mixamorig:RightHandRing1": [
+                  0.573576436351046,
+                  0.0,
+                  0.0,
+                  0.8191520442889918
+                ],
+                "mixamorig:RightHandRing2": [
+                  0.18223552549214747,
+                  0.0,
+                  0.0,
+                  0.9832549075639546
+                ],
+                "mixamorig:RightHandRing3": [
+                  0.17364817766693033,
+                  0.0,
+                  0.0,
+                  0.984807753012208
+                ],
+                "mixamorig:RightHandThumb1": [
+                  -0.06096487463314033,
+                  0.0031950336937918962,
+                  -0.052238339134766394,
+                  0.9967668893703793
+                ],
+                "mixamorig:RightHandThumb2": [
+                  -0.23216652572691124,
+                  0.024401685140816008,
+                  -0.10164033350685966,
+                  0.9670431762329943
+                ],
+                "mixamorig:RightHandThumb3": [
+                  0.12186934340514748,
+                  0.0,
+                  0.0,
+                  0.992546151641322
+                ]
+              },
+              "joints": [
+                "mixamorig:RightHandIndex1",
+                "mixamorig:RightHandIndex2",
+                "mixamorig:RightHandIndex3",
+                "mixamorig:RightHandMiddle1",
+                "mixamorig:RightHandMiddle2",
+                "mixamorig:RightHandMiddle3",
+                "mixamorig:RightHandRing1",
+                "mixamorig:RightHandRing2",
+                "mixamorig:RightHandRing3",
+                "mixamorig:RightHandPinky1",
+                "mixamorig:RightHandPinky2",
+                "mixamorig:RightHandPinky3",
+                "mixamorig:RightHandThumb1",
+                "mixamorig:RightHandThumb2",
+                "mixamorig:RightHandThumb3"
+              ],
+              "note": "sword_proxy anatomical grip anatomical_handle_v1, closure 1.00, thumb opposition 1.00, handle \u00d834.0 mm \u00d7 184 mm; all digits in reach",
+              "part_id": "sword_proxy",
+              "reachable": true,
+              "solver": "anatomical_handle_v1",
+              "thumb": {
+                "angles_deg": [
+                  -7.0,
+                  -6.0,
+                  -27.0,
+                  -12.0,
+                  14.0
+                ],
+                "contact_joints": 3,
+                "joint_distances_m": [
+                  0.03377704950153336,
+                  0.02805003497993595,
+                  0.03310042040709743
+                ],
+                "opposition": 1.0,
+                "penetrating_joints": 0,
+                "reachable": true
+              },
+              "thumb_opposition": 1.0,
+              "unresolved": []
+            },
+            "hand_triangles": 3276,
+            "handle_radius_m": 0.017,
+            "max_edge_ratio": 1.8397502139214121,
+            "method": "posed body hand/finger vertices vs finite handle cylinder; local hand triangle edge ratios",
+            "min_edge_ratio": 0.11898168364068543,
+            "regions": {
+              "digits": {
+                "contact_vertices": 101,
+                "max_penetration_m": 0.0014917285265138944,
+                "penetrating_vertices": 18,
+                "vertices": 1333
+              },
+              "palm": {
+                "contact_vertices": 6,
+                "max_penetration_m": 0.0,
+                "penetrating_vertices": 0,
+                "vertices": 296
+              },
+              "thumb": {
+                "contact_vertices": 43,
+                "max_penetration_m": 0.001975826331498634,
+                "penetrating_vertices": 16,
+                "vertices": 228
+              }
+            }
+          }
+        },
+        "wear_anchors": {
+          "wrist_bracer": {
+            "mode": "garment_anchor",
+            "parent_part": "cc0_elegant_blouse",
+            "parent_joint": "mixamorig:RightForeArm",
+            "layer_kind": "armor",
+            "layer_order": 30,
+            "fallback_to_body_socket": false,
+            "label": "anchored to cc0_elegant_blouse (armor) via mixamorig:RightForeArm",
+            "parent_surface_distance_m": 0.03424442932009697
+          },
+          "belt_pouch": {
+            "mode": "garment_anchor",
+            "parent_part": "cc0_elegant_blouse",
+            "parent_joint": "mixamorig:Hips",
+            "layer_kind": "container",
+            "layer_order": 25,
+            "fallback_to_body_socket": false,
+            "label": "anchored to cc0_elegant_blouse (container) via mixamorig:Hips",
+            "parent_surface_distance_m": 0.08047525584697723
+          },
+          "sword_proxy": {
+            "mode": "hand_gripped",
+            "parent_part": null,
+            "parent_joint": null,
+            "layer_kind": "equipment",
+            "layer_order": 40,
+            "fallback_to_body_socket": true,
+            "label": "hand socket fallback",
+            "parent_surface_distance_m": null
+          },
+          "shield_proxy": {
+            "mode": "forearm_strapped",
+            "parent_part": null,
+            "parent_joint": null,
+            "layer_kind": "armor",
+            "layer_order": 35,
+            "fallback_to_body_socket": true,
+            "label": "forearm socket fallback",
+            "parent_surface_distance_m": null
+          },
+          "knee_cloak": {
+            "mode": "garment_anchor",
+            "parent_part": "cc0_elegant_blouse",
+            "parent_joint": "mixamorig:Hips",
+            "layer_kind": "cloth",
+            "layer_order": 10,
+            "fallback_to_body_socket": false,
+            "label": "anchored to cc0_elegant_blouse (cloth) via mixamorig:Hips",
+            "parent_surface_distance_m": 0.017977429553866386
+          }
+        },
+        "part_pair_intersections": [
+          {
+            "a": "cc0_elegant_blouse",
+            "b": "knee_cloak",
+            "pairs": 59,
+            "kind": "equipment-clothing"
+          },
+          {
+            "a": "belt_pouch",
+            "b": "knee_cloak",
+            "pairs": 79,
+            "kind": "equipment-equipment"
+          }
+        ],
+        "body_part_contacts": [
+          {
+            "part_id": "cc0_elegant_blouse",
+            "sample_count": 5490,
+            "penetration_samples": 55,
+            "max_depth_m": 0.015166957400600062,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "right"
+          },
+          {
+            "part_id": "short_swept",
+            "sample_count": 1268,
+            "penetration_samples": 307,
+            "max_depth_m": 0.013177544461914978,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "head"
+          },
+          {
+            "part_id": "sword_proxy",
+            "sample_count": 285,
+            "penetration_samples": 3,
+            "max_depth_m": 0.0021222928536087696,
+            "ambiguous": 0,
+            "intended": true,
+            "region": "right"
+          },
+          {
+            "part_id": "knee_cloak",
+            "sample_count": 256,
+            "penetration_samples": 19,
+            "max_depth_m": 0.0648054383065549,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "left"
+          }
+        ]
+      }
+    },
+    "walk_15": {
+      "before": {
+        "evaluation_ms": 7.808555,
+        "diagnose_wall_ms": 679.6,
+        "grip": {
+          "solver": null,
+          "applied": true,
+          "closure": 1.0,
+          "reachable": null,
+          "note": "sword_proxy finger closure 1.00, bound to mixamorig:RightHand",
+          "handle_center_hand_m": null,
+          "handle_axis_hand": null,
+          "handle_radius_m": null,
+          "handle_length_m": null,
+          "guard_pommel_clearance_m": null,
+          "fingers": null,
+          "thumb": null,
+          "unresolved": null
+        },
+        "sword_equipment": {
+          "attachment_mode": "hand_gripped",
+          "within_handle_zone": false,
+          "fingertip_handle_distance_min_m": 0.04125021575119518,
+          "fingertip_handle_distance_max_m": 0.06295668486271917,
+          "arm_anchor_distance_m": 0.7666157909621207,
+          "grip_mesh_contact": null
+        },
+        "wear_anchors": {},
+        "part_pair_intersections": [
+          {
+            "a": "cc0_elegant_blouse",
+            "b": "wrist_bracer",
+            "pairs": 508,
+            "kind": "equipment-clothing"
+          },
+          {
+            "a": "cc0_elegant_blouse",
+            "b": "sword_proxy",
+            "pairs": 3,
+            "kind": "equipment-clothing"
+          },
+          {
+            "a": "cc0_elegant_blouse",
+            "b": "shield_proxy",
+            "pairs": 1,
+            "kind": "equipment-clothing"
+          },
+          {
+            "a": "cc0_elegant_blouse",
+            "b": "knee_cloak",
+            "pairs": 1,
+            "kind": "equipment-clothing"
+          },
+          {
+            "a": "belt_pouch",
+            "b": "knee_cloak",
+            "pairs": 112,
+            "kind": "equipment-equipment"
+          }
+        ],
+        "body_part_contacts": [
+          {
+            "part_id": "cc0_elegant_blouse",
+            "sample_count": 5490,
+            "penetration_samples": 88,
+            "max_depth_m": 0.009416772087988466,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "right"
+          },
+          {
+            "part_id": "short_swept",
+            "sample_count": 1268,
+            "penetration_samples": 307,
+            "max_depth_m": 0.013152354513561249,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "head"
+          },
+          {
+            "part_id": "sword_proxy",
+            "sample_count": 285,
+            "penetration_samples": 3,
+            "max_depth_m": 0.002766734908341943,
+            "ambiguous": 0,
+            "intended": true,
+            "region": "right"
+          },
+          {
+            "part_id": "knee_cloak",
+            "sample_count": 259,
+            "penetration_samples": 9,
+            "max_depth_m": 0.019789171483577013,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "right"
+          }
+        ]
+      },
+      "after": {
+        "evaluation_ms": 16.444892999999997,
+        "diagnose_wall_ms": 660.6,
+        "grip": {
+          "solver": "anatomical_handle_v1",
+          "applied": true,
+          "closure": 1.0,
+          "reachable": true,
+          "note": "sword_proxy anatomical grip anatomical_handle_v1, closure 1.00, thumb opposition 1.00, handle \u00d834.0 mm \u00d7 184 mm; all digits in reach",
+          "handle_center_hand_m": [
+            0.00046032066677442057,
+            0.07680380249661856,
+            0.03443546424900967
+          ],
+          "handle_axis_hand": [
+            -1.0,
+            1.1102230246251565e-16,
+            0.0
+          ],
+          "handle_radius_m": 0.017,
+          "handle_length_m": 0.184,
+          "guard_pommel_clearance_m": [
+            0.0,
+            0.0583371521544295
+          ],
+          "fingers": [
+            {
+              "angles_deg": [
+                73.0,
+                15.0,
+                17.0
+              ],
+              "contact_joints": 2,
+              "cumulative_flexion_deg": 105.0,
+              "finger": "Index",
+              "joint_distances_m": [
+                0.03811149257544673,
+                0.029139587072126553,
+                0.03198116349221863
+              ],
+              "penetrating_joints": 0,
+              "reachable": true
+            },
+            {
+              "angles_deg": [
+                75.0,
+                17.0,
+                34.0
+              ],
+              "contact_joints": 2,
+              "cumulative_flexion_deg": 126.0,
+              "finger": "Middle",
+              "joint_distances_m": [
+                0.035956690150521387,
+                0.030392189890695094,
+                0.032188377347468745
+              ],
+              "penetrating_joints": 0,
+              "reachable": true
+            },
+            {
+              "angles_deg": [
+                70.0,
+                21.0,
+                20.0
+              ],
+              "contact_joints": 2,
+              "cumulative_flexion_deg": 111.0,
+              "finger": "Ring",
+              "joint_distances_m": [
+                0.03649187202654595,
+                0.028448649044609812,
+                0.032676963410658795
+              ],
+              "penetrating_joints": 0,
+              "reachable": true
+            },
+            {
+              "angles_deg": [
+                52.0,
+                16.0,
+                16.0
+              ],
+              "contact_joints": 2,
+              "cumulative_flexion_deg": 84.0,
+              "finger": "Pinky",
+              "joint_distances_m": [
+                0.0339793811424772,
+                0.029161582529395998,
+                0.031103906575373864
+              ],
+              "penetrating_joints": 0,
+              "reachable": true
+            }
+          ],
+          "thumb": {
+            "angles_deg": [
+              -7.0,
+              -6.0,
+              -27.0,
+              -12.0,
+              14.0
+            ],
+            "contact_joints": 3,
+            "joint_distances_m": [
+              0.03377704950153336,
+              0.02805003497993595,
+              0.03310042040709743
+            ],
+            "opposition": 1.0,
+            "penetrating_joints": 0,
+            "reachable": true
+          },
+          "unresolved": []
+        },
+        "sword_equipment": {
+          "attachment_mode": "hand_gripped",
+          "within_handle_zone": true,
+          "fingertip_handle_distance_min_m": 0.031103906575374096,
+          "fingertip_handle_distance_max_m": 0.033100420407097396,
+          "arm_anchor_distance_m": 0.7502254037855649,
+          "grip_mesh_contact": {
+            "compressed_or_folded_triangles": 10,
+            "grip_report": {
+              "applied": true,
+              "closure": 1.0,
+              "fingers": [
+                {
+                  "angles_deg": [
+                    73.0,
+                    15.0,
+                    17.0
+                  ],
+                  "contact_joints": 2,
+                  "cumulative_flexion_deg": 105.0,
+                  "finger": "Index",
+                  "joint_distances_m": [
+                    0.03811149257544673,
+                    0.029139587072126553,
+                    0.03198116349221863
+                  ],
+                  "penetrating_joints": 0,
+                  "reachable": true
+                },
+                {
+                  "angles_deg": [
+                    75.0,
+                    17.0,
+                    34.0
+                  ],
+                  "contact_joints": 2,
+                  "cumulative_flexion_deg": 126.0,
+                  "finger": "Middle",
+                  "joint_distances_m": [
+                    0.035956690150521387,
+                    0.030392189890695094,
+                    0.032188377347468745
+                  ],
+                  "penetrating_joints": 0,
+                  "reachable": true
+                },
+                {
+                  "angles_deg": [
+                    70.0,
+                    21.0,
+                    20.0
+                  ],
+                  "contact_joints": 2,
+                  "cumulative_flexion_deg": 111.0,
+                  "finger": "Ring",
+                  "joint_distances_m": [
+                    0.03649187202654595,
+                    0.028448649044609812,
+                    0.032676963410658795
+                  ],
+                  "penetrating_joints": 0,
+                  "reachable": true
+                },
+                {
+                  "angles_deg": [
+                    52.0,
+                    16.0,
+                    16.0
+                  ],
+                  "contact_joints": 2,
+                  "cumulative_flexion_deg": 84.0,
+                  "finger": "Pinky",
+                  "joint_distances_m": [
+                    0.0339793811424772,
+                    0.029161582529395998,
+                    0.031103906575373864
+                  ],
+                  "penetrating_joints": 0,
+                  "reachable": true
+                }
+              ],
+              "guard_pommel_clearance_m": [
+                0.0,
+                0.0583371521544295
+              ],
+              "hand": "mixamorig:RightHand",
+              "handle_axis_hand": [
+                -1.0,
+                1.1102230246251565e-16,
+                0.0
+              ],
+              "handle_center_hand_m": [
+                0.00046032066677442057,
+                0.07680380249661856,
+                0.03443546424900967
+              ],
+              "handle_length_m": 0.184,
+              "handle_radius_m": 0.017,
+              "joint_rotations_xyzw": {
+                "mixamorig:RightHandIndex1": [
+                  0.5948227867513413,
+                  0.0,
+                  0.0,
+                  0.8038568606172173
+                ],
+                "mixamorig:RightHandIndex2": [
+                  0.13052619222005157,
+                  0.0,
+                  0.0,
+                  0.9914448613738104
+                ],
+                "mixamorig:RightHandIndex3": [
+                  0.14780941112961063,
+                  0.0,
+                  0.0,
+                  0.9890158633619168
+                ],
+                "mixamorig:RightHandMiddle1": [
+                  0.6087614290087207,
+                  0.0,
+                  0.0,
+                  0.7933533402912352
+                ],
+                "mixamorig:RightHandMiddle2": [
+                  0.14780941112961063,
+                  0.0,
+                  0.0,
+                  0.9890158633619168
+                ],
+                "mixamorig:RightHandMiddle3": [
+                  0.29237170472273677,
+                  0.0,
+                  0.0,
+                  0.9563047559630354
+                ],
+                "mixamorig:RightHandPinky1": [
+                  0.4383711467890774,
+                  0.0,
+                  0.0,
+                  0.898794046299167
+                ],
+                "mixamorig:RightHandPinky2": [
+                  0.13917310096006544,
+                  0.0,
+                  0.0,
+                  0.9902680687415704
+                ],
+                "mixamorig:RightHandPinky3": [
+                  0.13917310096006544,
+                  0.0,
+                  0.0,
+                  0.9902680687415704
+                ],
+                "mixamorig:RightHandRing1": [
+                  0.573576436351046,
+                  0.0,
+                  0.0,
+                  0.8191520442889918
+                ],
+                "mixamorig:RightHandRing2": [
+                  0.18223552549214747,
+                  0.0,
+                  0.0,
+                  0.9832549075639546
+                ],
+                "mixamorig:RightHandRing3": [
+                  0.17364817766693033,
+                  0.0,
+                  0.0,
+                  0.984807753012208
+                ],
+                "mixamorig:RightHandThumb1": [
+                  -0.06096487463314033,
+                  0.0031950336937918962,
+                  -0.052238339134766394,
+                  0.9967668893703793
+                ],
+                "mixamorig:RightHandThumb2": [
+                  -0.23216652572691124,
+                  0.024401685140816008,
+                  -0.10164033350685966,
+                  0.9670431762329943
+                ],
+                "mixamorig:RightHandThumb3": [
+                  0.12186934340514748,
+                  0.0,
+                  0.0,
+                  0.992546151641322
+                ]
+              },
+              "joints": [
+                "mixamorig:RightHandIndex1",
+                "mixamorig:RightHandIndex2",
+                "mixamorig:RightHandIndex3",
+                "mixamorig:RightHandMiddle1",
+                "mixamorig:RightHandMiddle2",
+                "mixamorig:RightHandMiddle3",
+                "mixamorig:RightHandRing1",
+                "mixamorig:RightHandRing2",
+                "mixamorig:RightHandRing3",
+                "mixamorig:RightHandPinky1",
+                "mixamorig:RightHandPinky2",
+                "mixamorig:RightHandPinky3",
+                "mixamorig:RightHandThumb1",
+                "mixamorig:RightHandThumb2",
+                "mixamorig:RightHandThumb3"
+              ],
+              "note": "sword_proxy anatomical grip anatomical_handle_v1, closure 1.00, thumb opposition 1.00, handle \u00d834.0 mm \u00d7 184 mm; all digits in reach",
+              "part_id": "sword_proxy",
+              "reachable": true,
+              "solver": "anatomical_handle_v1",
+              "thumb": {
+                "angles_deg": [
+                  -7.0,
+                  -6.0,
+                  -27.0,
+                  -12.0,
+                  14.0
+                ],
+                "contact_joints": 3,
+                "joint_distances_m": [
+                  0.03377704950153336,
+                  0.02805003497993595,
+                  0.03310042040709743
+                ],
+                "opposition": 1.0,
+                "penetrating_joints": 0,
+                "reachable": true
+              },
+              "thumb_opposition": 1.0,
+              "unresolved": []
+            },
+            "hand_triangles": 3276,
+            "handle_radius_m": 0.017,
+            "max_edge_ratio": 1.8397411135351405,
+            "method": "posed body hand/finger vertices vs finite handle cylinder; local hand triangle edge ratios",
+            "min_edge_ratio": 0.11897920982129143,
+            "regions": {
+              "digits": {
+                "contact_vertices": 101,
+                "max_penetration_m": 0.0014917448359427748,
+                "penetrating_vertices": 18,
+                "vertices": 1333
+              },
+              "palm": {
+                "contact_vertices": 6,
+                "max_penetration_m": 0.0,
+                "penetrating_vertices": 0,
+                "vertices": 296
+              },
+              "thumb": {
+                "contact_vertices": 43,
+                "max_penetration_m": 0.001975836862727306,
+                "penetrating_vertices": 16,
+                "vertices": 228
+              }
+            }
+          }
+        },
+        "wear_anchors": {
+          "wrist_bracer": {
+            "mode": "garment_anchor",
+            "parent_part": "cc0_elegant_blouse",
+            "parent_joint": "mixamorig:RightForeArm",
+            "layer_kind": "armor",
+            "layer_order": 30,
+            "fallback_to_body_socket": false,
+            "label": "anchored to cc0_elegant_blouse (armor) via mixamorig:RightForeArm",
+            "parent_surface_distance_m": 0.03424442932009697
+          },
+          "belt_pouch": {
+            "mode": "garment_anchor",
+            "parent_part": "cc0_elegant_blouse",
+            "parent_joint": "mixamorig:Hips",
+            "layer_kind": "container",
+            "layer_order": 25,
+            "fallback_to_body_socket": false,
+            "label": "anchored to cc0_elegant_blouse (container) via mixamorig:Hips",
+            "parent_surface_distance_m": 0.08047525584697723
+          },
+          "sword_proxy": {
+            "mode": "hand_gripped",
+            "parent_part": null,
+            "parent_joint": null,
+            "layer_kind": "equipment",
+            "layer_order": 40,
+            "fallback_to_body_socket": true,
+            "label": "hand socket fallback",
+            "parent_surface_distance_m": null
+          },
+          "shield_proxy": {
+            "mode": "forearm_strapped",
+            "parent_part": null,
+            "parent_joint": null,
+            "layer_kind": "armor",
+            "layer_order": 35,
+            "fallback_to_body_socket": true,
+            "label": "forearm socket fallback",
+            "parent_surface_distance_m": null
+          },
+          "knee_cloak": {
+            "mode": "garment_anchor",
+            "parent_part": "cc0_elegant_blouse",
+            "parent_joint": "mixamorig:Hips",
+            "layer_kind": "cloth",
+            "layer_order": 10,
+            "fallback_to_body_socket": false,
+            "label": "anchored to cc0_elegant_blouse (cloth) via mixamorig:Hips",
+            "parent_surface_distance_m": 0.017977429553866386
+          }
+        },
+        "part_pair_intersections": [
+          {
+            "a": "cc0_elegant_blouse",
+            "b": "wrist_bracer",
+            "pairs": 36,
+            "kind": "equipment-clothing"
+          },
+          {
+            "a": "belt_pouch",
+            "b": "knee_cloak",
+            "pairs": 76,
+            "kind": "equipment-equipment"
+          }
+        ],
+        "body_part_contacts": [
+          {
+            "part_id": "cc0_elegant_blouse",
+            "sample_count": 5490,
+            "penetration_samples": 89,
+            "max_depth_m": 0.009770756994229867,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "right"
+          },
+          {
+            "part_id": "short_swept",
+            "sample_count": 1268,
+            "penetration_samples": 307,
+            "max_depth_m": 0.013152354513561249,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "head"
+          },
+          {
+            "part_id": "sword_proxy",
+            "sample_count": 285,
+            "penetration_samples": 3,
+            "max_depth_m": 0.002122319488858793,
+            "ambiguous": 0,
+            "intended": true,
+            "region": "right"
+          },
+          {
+            "part_id": "knee_cloak",
+            "sample_count": 259,
+            "penetration_samples": 9,
+            "max_depth_m": 0.019789171483577013,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "right"
+          }
+        ]
+      }
+    },
+    "walk_22": {
+      "before": {
+        "evaluation_ms": 9.861782,
+        "diagnose_wall_ms": 674.0,
+        "grip": {
+          "solver": null,
+          "applied": true,
+          "closure": 1.0,
+          "reachable": null,
+          "note": "sword_proxy finger closure 1.00, bound to mixamorig:RightHand",
+          "handle_center_hand_m": null,
+          "handle_axis_hand": null,
+          "handle_radius_m": null,
+          "handle_length_m": null,
+          "guard_pommel_clearance_m": null,
+          "fingers": null,
+          "thumb": null,
+          "unresolved": null
+        },
+        "sword_equipment": {
+          "attachment_mode": "hand_gripped",
+          "within_handle_zone": false,
+          "fingertip_handle_distance_min_m": 0.04160613856945834,
+          "fingertip_handle_distance_max_m": 0.06411382806497325,
+          "arm_anchor_distance_m": 0.8508927031414268,
+          "grip_mesh_contact": null
+        },
+        "wear_anchors": {},
+        "part_pair_intersections": [
+          {
+            "a": "cc0_elegant_blouse",
+            "b": "wrist_bracer",
+            "pairs": 608,
+            "kind": "equipment-clothing"
+          },
+          {
+            "a": "cc0_elegant_blouse",
+            "b": "shield_proxy",
+            "pairs": 112,
+            "kind": "equipment-clothing"
+          },
+          {
+            "a": "cc0_elegant_blouse",
+            "b": "knee_cloak",
+            "pairs": 60,
+            "kind": "equipment-clothing"
+          },
+          {
+            "a": "belt_pouch",
+            "b": "knee_cloak",
+            "pairs": 98,
+            "kind": "equipment-equipment"
+          },
+          {
+            "a": "sword_proxy",
+            "b": "knee_cloak",
+            "pairs": 34,
+            "kind": "equipment-equipment"
+          }
+        ],
+        "body_part_contacts": [
+          {
+            "part_id": "cc0_elegant_blouse",
+            "sample_count": 5490,
+            "penetration_samples": 36,
+            "max_depth_m": 0.005298404945231061,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "right"
+          },
+          {
+            "part_id": "short_swept",
+            "sample_count": 1268,
+            "penetration_samples": 307,
+            "max_depth_m": 0.013153401734264195,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "head"
+          },
+          {
+            "part_id": "sword_proxy",
+            "sample_count": 285,
+            "penetration_samples": 3,
+            "max_depth_m": 0.0024964352959416635,
+            "ambiguous": 0,
+            "intended": true,
+            "region": "right"
+          },
+          {
+            "part_id": "shield_proxy",
+            "sample_count": 1134,
+            "penetration_samples": 46,
+            "max_depth_m": 0.03004674156097625,
+            "ambiguous": 0,
+            "intended": true,
+            "region": "left"
+          },
+          {
+            "part_id": "knee_cloak",
+            "sample_count": 256,
+            "penetration_samples": 22,
+            "max_depth_m": 0.05895861166250763,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "right"
+          }
+        ]
+      },
+      "after": {
+        "evaluation_ms": 17.255625,
+        "diagnose_wall_ms": 645.1,
+        "grip": {
+          "solver": "anatomical_handle_v1",
+          "applied": true,
+          "closure": 1.0,
+          "reachable": true,
+          "note": "sword_proxy anatomical grip anatomical_handle_v1, closure 1.00, thumb opposition 1.00, handle \u00d834.0 mm \u00d7 184 mm; all digits in reach",
+          "handle_center_hand_m": [
+            0.00046032066677442057,
+            0.07680380249661856,
+            0.03443546424900967
+          ],
+          "handle_axis_hand": [
+            -1.0,
+            1.1102230246251565e-16,
+            0.0
+          ],
+          "handle_radius_m": 0.017,
+          "handle_length_m": 0.184,
+          "guard_pommel_clearance_m": [
+            0.0,
+            0.0583371521544295
+          ],
+          "fingers": [
+            {
+              "angles_deg": [
+                73.0,
+                15.0,
+                17.0
+              ],
+              "contact_joints": 2,
+              "cumulative_flexion_deg": 105.0,
+              "finger": "Index",
+              "joint_distances_m": [
+                0.03811149257544673,
+                0.029139587072126553,
+                0.03198116349221863
+              ],
+              "penetrating_joints": 0,
+              "reachable": true
+            },
+            {
+              "angles_deg": [
+                75.0,
+                17.0,
+                34.0
+              ],
+              "contact_joints": 2,
+              "cumulative_flexion_deg": 126.0,
+              "finger": "Middle",
+              "joint_distances_m": [
+                0.035956690150521387,
+                0.030392189890695094,
+                0.032188377347468745
+              ],
+              "penetrating_joints": 0,
+              "reachable": true
+            },
+            {
+              "angles_deg": [
+                70.0,
+                21.0,
+                20.0
+              ],
+              "contact_joints": 2,
+              "cumulative_flexion_deg": 111.0,
+              "finger": "Ring",
+              "joint_distances_m": [
+                0.03649187202654595,
+                0.028448649044609812,
+                0.032676963410658795
+              ],
+              "penetrating_joints": 0,
+              "reachable": true
+            },
+            {
+              "angles_deg": [
+                52.0,
+                16.0,
+                16.0
+              ],
+              "contact_joints": 2,
+              "cumulative_flexion_deg": 84.0,
+              "finger": "Pinky",
+              "joint_distances_m": [
+                0.0339793811424772,
+                0.029161582529395998,
+                0.031103906575373864
+              ],
+              "penetrating_joints": 0,
+              "reachable": true
+            }
+          ],
+          "thumb": {
+            "angles_deg": [
+              -7.0,
+              -6.0,
+              -27.0,
+              -12.0,
+              14.0
+            ],
+            "contact_joints": 3,
+            "joint_distances_m": [
+              0.03377704950153336,
+              0.02805003497993595,
+              0.03310042040709743
+            ],
+            "opposition": 1.0,
+            "penetrating_joints": 0,
+            "reachable": true
+          },
+          "unresolved": []
+        },
+        "sword_equipment": {
+          "attachment_mode": "hand_gripped",
+          "within_handle_zone": true,
+          "fingertip_handle_distance_min_m": 0.031103906575374193,
+          "fingertip_handle_distance_max_m": 0.03310042040709759,
+          "arm_anchor_distance_m": 0.8416677566805655,
+          "grip_mesh_contact": {
+            "compressed_or_folded_triangles": 10,
+            "grip_report": {
+              "applied": true,
+              "closure": 1.0,
+              "fingers": [
+                {
+                  "angles_deg": [
+                    73.0,
+                    15.0,
+                    17.0
+                  ],
+                  "contact_joints": 2,
+                  "cumulative_flexion_deg": 105.0,
+                  "finger": "Index",
+                  "joint_distances_m": [
+                    0.03811149257544673,
+                    0.029139587072126553,
+                    0.03198116349221863
+                  ],
+                  "penetrating_joints": 0,
+                  "reachable": true
+                },
+                {
+                  "angles_deg": [
+                    75.0,
+                    17.0,
+                    34.0
+                  ],
+                  "contact_joints": 2,
+                  "cumulative_flexion_deg": 126.0,
+                  "finger": "Middle",
+                  "joint_distances_m": [
+                    0.035956690150521387,
+                    0.030392189890695094,
+                    0.032188377347468745
+                  ],
+                  "penetrating_joints": 0,
+                  "reachable": true
+                },
+                {
+                  "angles_deg": [
+                    70.0,
+                    21.0,
+                    20.0
+                  ],
+                  "contact_joints": 2,
+                  "cumulative_flexion_deg": 111.0,
+                  "finger": "Ring",
+                  "joint_distances_m": [
+                    0.03649187202654595,
+                    0.028448649044609812,
+                    0.032676963410658795
+                  ],
+                  "penetrating_joints": 0,
+                  "reachable": true
+                },
+                {
+                  "angles_deg": [
+                    52.0,
+                    16.0,
+                    16.0
+                  ],
+                  "contact_joints": 2,
+                  "cumulative_flexion_deg": 84.0,
+                  "finger": "Pinky",
+                  "joint_distances_m": [
+                    0.0339793811424772,
+                    0.029161582529395998,
+                    0.031103906575373864
+                  ],
+                  "penetrating_joints": 0,
+                  "reachable": true
+                }
+              ],
+              "guard_pommel_clearance_m": [
+                0.0,
+                0.0583371521544295
+              ],
+              "hand": "mixamorig:RightHand",
+              "handle_axis_hand": [
+                -1.0,
+                1.1102230246251565e-16,
+                0.0
+              ],
+              "handle_center_hand_m": [
+                0.00046032066677442057,
+                0.07680380249661856,
+                0.03443546424900967
+              ],
+              "handle_length_m": 0.184,
+              "handle_radius_m": 0.017,
+              "joint_rotations_xyzw": {
+                "mixamorig:RightHandIndex1": [
+                  0.5948227867513413,
+                  0.0,
+                  0.0,
+                  0.8038568606172173
+                ],
+                "mixamorig:RightHandIndex2": [
+                  0.13052619222005157,
+                  0.0,
+                  0.0,
+                  0.9914448613738104
+                ],
+                "mixamorig:RightHandIndex3": [
+                  0.14780941112961063,
+                  0.0,
+                  0.0,
+                  0.9890158633619168
+                ],
+                "mixamorig:RightHandMiddle1": [
+                  0.6087614290087207,
+                  0.0,
+                  0.0,
+                  0.7933533402912352
+                ],
+                "mixamorig:RightHandMiddle2": [
+                  0.14780941112961063,
+                  0.0,
+                  0.0,
+                  0.9890158633619168
+                ],
+                "mixamorig:RightHandMiddle3": [
+                  0.29237170472273677,
+                  0.0,
+                  0.0,
+                  0.9563047559630354
+                ],
+                "mixamorig:RightHandPinky1": [
+                  0.4383711467890774,
+                  0.0,
+                  0.0,
+                  0.898794046299167
+                ],
+                "mixamorig:RightHandPinky2": [
+                  0.13917310096006544,
+                  0.0,
+                  0.0,
+                  0.9902680687415704
+                ],
+                "mixamorig:RightHandPinky3": [
+                  0.13917310096006544,
+                  0.0,
+                  0.0,
+                  0.9902680687415704
+                ],
+                "mixamorig:RightHandRing1": [
+                  0.573576436351046,
+                  0.0,
+                  0.0,
+                  0.8191520442889918
+                ],
+                "mixamorig:RightHandRing2": [
+                  0.18223552549214747,
+                  0.0,
+                  0.0,
+                  0.9832549075639546
+                ],
+                "mixamorig:RightHandRing3": [
+                  0.17364817766693033,
+                  0.0,
+                  0.0,
+                  0.984807753012208
+                ],
+                "mixamorig:RightHandThumb1": [
+                  -0.06096487463314033,
+                  0.0031950336937918962,
+                  -0.052238339134766394,
+                  0.9967668893703793
+                ],
+                "mixamorig:RightHandThumb2": [
+                  -0.23216652572691124,
+                  0.024401685140816008,
+                  -0.10164033350685966,
+                  0.9670431762329943
+                ],
+                "mixamorig:RightHandThumb3": [
+                  0.12186934340514748,
+                  0.0,
+                  0.0,
+                  0.992546151641322
+                ]
+              },
+              "joints": [
+                "mixamorig:RightHandIndex1",
+                "mixamorig:RightHandIndex2",
+                "mixamorig:RightHandIndex3",
+                "mixamorig:RightHandMiddle1",
+                "mixamorig:RightHandMiddle2",
+                "mixamorig:RightHandMiddle3",
+                "mixamorig:RightHandRing1",
+                "mixamorig:RightHandRing2",
+                "mixamorig:RightHandRing3",
+                "mixamorig:RightHandPinky1",
+                "mixamorig:RightHandPinky2",
+                "mixamorig:RightHandPinky3",
+                "mixamorig:RightHandThumb1",
+                "mixamorig:RightHandThumb2",
+                "mixamorig:RightHandThumb3"
+              ],
+              "note": "sword_proxy anatomical grip anatomical_handle_v1, closure 1.00, thumb opposition 1.00, handle \u00d834.0 mm \u00d7 184 mm; all digits in reach",
+              "part_id": "sword_proxy",
+              "reachable": true,
+              "solver": "anatomical_handle_v1",
+              "thumb": {
+                "angles_deg": [
+                  -7.0,
+                  -6.0,
+                  -27.0,
+                  -12.0,
+                  14.0
+                ],
+                "contact_joints": 3,
+                "joint_distances_m": [
+                  0.03377704950153336,
+                  0.02805003497993595,
+                  0.03310042040709743
+                ],
+                "opposition": 1.0,
+                "penetrating_joints": 0,
+                "reachable": true
+              },
+              "thumb_opposition": 1.0,
+              "unresolved": []
+            },
+            "hand_triangles": 3276,
+            "handle_radius_m": 0.017,
+            "max_edge_ratio": 1.8397566915596777,
+            "method": "posed body hand/finger vertices vs finite handle cylinder; local hand triangle edge ratios",
+            "min_edge_ratio": 0.11898463822488434,
+            "regions": {
+              "digits": {
+                "contact_vertices": 101,
+                "max_penetration_m": 0.001491761209893817,
+                "penetrating_vertices": 18,
+                "vertices": 1333
+              },
+              "palm": {
+                "contact_vertices": 6,
+                "max_penetration_m": 0.0,
+                "penetrating_vertices": 0,
+                "vertices": 296
+              },
+              "thumb": {
+                "contact_vertices": 43,
+                "max_penetration_m": 0.0019758309697256553,
+                "penetrating_vertices": 16,
+                "vertices": 228
+              }
+            }
+          }
+        },
+        "wear_anchors": {
+          "wrist_bracer": {
+            "mode": "garment_anchor",
+            "parent_part": "cc0_elegant_blouse",
+            "parent_joint": "mixamorig:RightForeArm",
+            "layer_kind": "armor",
+            "layer_order": 30,
+            "fallback_to_body_socket": false,
+            "label": "anchored to cc0_elegant_blouse (armor) via mixamorig:RightForeArm",
+            "parent_surface_distance_m": 0.03424442932009697
+          },
+          "belt_pouch": {
+            "mode": "garment_anchor",
+            "parent_part": "cc0_elegant_blouse",
+            "parent_joint": "mixamorig:Hips",
+            "layer_kind": "container",
+            "layer_order": 25,
+            "fallback_to_body_socket": false,
+            "label": "anchored to cc0_elegant_blouse (container) via mixamorig:Hips",
+            "parent_surface_distance_m": 0.08047525584697723
+          },
+          "sword_proxy": {
+            "mode": "hand_gripped",
+            "parent_part": null,
+            "parent_joint": null,
+            "layer_kind": "equipment",
+            "layer_order": 40,
+            "fallback_to_body_socket": true,
+            "label": "hand socket fallback",
+            "parent_surface_distance_m": null
+          },
+          "shield_proxy": {
+            "mode": "forearm_strapped",
+            "parent_part": null,
+            "parent_joint": null,
+            "layer_kind": "armor",
+            "layer_order": 35,
+            "fallback_to_body_socket": true,
+            "label": "forearm socket fallback",
+            "parent_surface_distance_m": null
+          },
+          "knee_cloak": {
+            "mode": "garment_anchor",
+            "parent_part": "cc0_elegant_blouse",
+            "parent_joint": "mixamorig:Hips",
+            "layer_kind": "cloth",
+            "layer_order": 10,
+            "fallback_to_body_socket": false,
+            "label": "anchored to cc0_elegant_blouse (cloth) via mixamorig:Hips",
+            "parent_surface_distance_m": 0.017977429553866386
+          }
+        },
+        "part_pair_intersections": [
+          {
+            "a": "cc0_elegant_blouse",
+            "b": "knee_cloak",
+            "pairs": 33,
+            "kind": "equipment-clothing"
+          },
+          {
+            "a": "belt_pouch",
+            "b": "knee_cloak",
+            "pairs": 64,
+            "kind": "equipment-equipment"
+          },
+          {
+            "a": "sword_proxy",
+            "b": "knee_cloak",
+            "pairs": 36,
+            "kind": "equipment-equipment"
+          }
+        ],
+        "body_part_contacts": [
+          {
+            "part_id": "cc0_elegant_blouse",
+            "sample_count": 5490,
+            "penetration_samples": 42,
+            "max_depth_m": 0.005298404945231061,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "right"
+          },
+          {
+            "part_id": "short_swept",
+            "sample_count": 1268,
+            "penetration_samples": 307,
+            "max_depth_m": 0.013153401734264195,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "head"
+          },
+          {
+            "part_id": "sword_proxy",
+            "sample_count": 285,
+            "penetration_samples": 3,
+            "max_depth_m": 0.0021223097925795725,
+            "ambiguous": 0,
+            "intended": true,
+            "region": "right"
+          },
+          {
+            "part_id": "knee_cloak",
+            "sample_count": 256,
+            "penetration_samples": 22,
+            "max_depth_m": 0.05895861166250763,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "right"
+          }
+        ]
+      }
+    },
+    "walk_29": {
+      "before": {
+        "evaluation_ms": 8.687137,
+        "diagnose_wall_ms": 741.5,
+        "grip": {
+          "solver": null,
+          "applied": true,
+          "closure": 1.0,
+          "reachable": null,
+          "note": "sword_proxy finger closure 1.00, bound to mixamorig:RightHand",
+          "handle_center_hand_m": null,
+          "handle_axis_hand": null,
+          "handle_radius_m": null,
+          "handle_length_m": null,
+          "guard_pommel_clearance_m": null,
+          "fingers": null,
+          "thumb": null,
+          "unresolved": null
+        },
+        "sword_equipment": {
+          "attachment_mode": "hand_gripped",
+          "within_handle_zone": false,
+          "fingertip_handle_distance_min_m": 0.041953668874043115,
+          "fingertip_handle_distance_max_m": 0.06280737395904182,
+          "arm_anchor_distance_m": 0.7935949366948779,
+          "grip_mesh_contact": null
+        },
+        "wear_anchors": {},
+        "part_pair_intersections": [
+          {
+            "a": "cc0_elegant_blouse",
+            "b": "wrist_bracer",
+            "pairs": 558,
+            "kind": "equipment-clothing"
+          },
+          {
+            "a": "cc0_elegant_blouse",
+            "b": "shield_proxy",
+            "pairs": 22,
+            "kind": "equipment-clothing"
+          },
+          {
+            "a": "cc0_elegant_blouse",
+            "b": "knee_cloak",
+            "pairs": 49,
+            "kind": "equipment-clothing"
+          },
+          {
+            "a": "wrist_bracer",
+            "b": "knee_cloak",
+            "pairs": 12,
+            "kind": "equipment-equipment"
+          },
+          {
+            "a": "belt_pouch",
+            "b": "knee_cloak",
+            "pairs": 125,
+            "kind": "equipment-equipment"
+          }
+        ],
+        "body_part_contacts": [
+          {
+            "part_id": "cc0_elegant_blouse",
+            "sample_count": 5490,
+            "penetration_samples": 31,
+            "max_depth_m": 0.007631497899515183,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "left"
+          },
+          {
+            "part_id": "short_swept",
+            "sample_count": 1268,
+            "penetration_samples": 307,
+            "max_depth_m": 0.013155216879481579,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "head"
+          },
+          {
+            "part_id": "sword_proxy",
+            "sample_count": 285,
+            "penetration_samples": 3,
+            "max_depth_m": 0.0027533298731485453,
+            "ambiguous": 0,
+            "intended": true,
+            "region": "right"
+          },
+          {
+            "part_id": "knee_cloak",
+            "sample_count": 257,
+            "penetration_samples": 11,
+            "max_depth_m": 0.026785388963598243,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "right"
+          }
+        ]
+      },
+      "after": {
+        "evaluation_ms": 16.076421,
+        "diagnose_wall_ms": 588.5,
+        "grip": {
+          "solver": "anatomical_handle_v1",
+          "applied": true,
+          "closure": 1.0,
+          "reachable": true,
+          "note": "sword_proxy anatomical grip anatomical_handle_v1, closure 1.00, thumb opposition 1.00, handle \u00d834.0 mm \u00d7 184 mm; all digits in reach",
+          "handle_center_hand_m": [
+            0.00046032066677442057,
+            0.07680380249661856,
+            0.03443546424900967
+          ],
+          "handle_axis_hand": [
+            -1.0,
+            1.1102230246251565e-16,
+            0.0
+          ],
+          "handle_radius_m": 0.017,
+          "handle_length_m": 0.184,
+          "guard_pommel_clearance_m": [
+            0.0,
+            0.0583371521544295
+          ],
+          "fingers": [
+            {
+              "angles_deg": [
+                73.0,
+                15.0,
+                17.0
+              ],
+              "contact_joints": 2,
+              "cumulative_flexion_deg": 105.0,
+              "finger": "Index",
+              "joint_distances_m": [
+                0.03811149257544673,
+                0.029139587072126553,
+                0.03198116349221863
+              ],
+              "penetrating_joints": 0,
+              "reachable": true
+            },
+            {
+              "angles_deg": [
+                75.0,
+                17.0,
+                34.0
+              ],
+              "contact_joints": 2,
+              "cumulative_flexion_deg": 126.0,
+              "finger": "Middle",
+              "joint_distances_m": [
+                0.035956690150521387,
+                0.030392189890695094,
+                0.032188377347468745
+              ],
+              "penetrating_joints": 0,
+              "reachable": true
+            },
+            {
+              "angles_deg": [
+                70.0,
+                21.0,
+                20.0
+              ],
+              "contact_joints": 2,
+              "cumulative_flexion_deg": 111.0,
+              "finger": "Ring",
+              "joint_distances_m": [
+                0.03649187202654595,
+                0.028448649044609812,
+                0.032676963410658795
+              ],
+              "penetrating_joints": 0,
+              "reachable": true
+            },
+            {
+              "angles_deg": [
+                52.0,
+                16.0,
+                16.0
+              ],
+              "contact_joints": 2,
+              "cumulative_flexion_deg": 84.0,
+              "finger": "Pinky",
+              "joint_distances_m": [
+                0.0339793811424772,
+                0.029161582529395998,
+                0.031103906575373864
+              ],
+              "penetrating_joints": 0,
+              "reachable": true
+            }
+          ],
+          "thumb": {
+            "angles_deg": [
+              -7.0,
+              -6.0,
+              -27.0,
+              -12.0,
+              14.0
+            ],
+            "contact_joints": 3,
+            "joint_distances_m": [
+              0.03377704950153336,
+              0.02805003497993595,
+              0.03310042040709743
+            ],
+            "opposition": 1.0,
+            "penetrating_joints": 0,
+            "reachable": true
+          },
+          "unresolved": []
+        },
+        "sword_equipment": {
+          "attachment_mode": "hand_gripped",
+          "within_handle_zone": true,
+          "fingertip_handle_distance_min_m": 0.031103906575374166,
+          "fingertip_handle_distance_max_m": 0.03310042040709774,
+          "arm_anchor_distance_m": 0.7815982218790531,
+          "grip_mesh_contact": {
+            "compressed_or_folded_triangles": 10,
+            "grip_report": {
+              "applied": true,
+              "closure": 1.0,
+              "fingers": [
+                {
+                  "angles_deg": [
+                    73.0,
+                    15.0,
+                    17.0
+                  ],
+                  "contact_joints": 2,
+                  "cumulative_flexion_deg": 105.0,
+                  "finger": "Index",
+                  "joint_distances_m": [
+                    0.03811149257544673,
+                    0.029139587072126553,
+                    0.03198116349221863
+                  ],
+                  "penetrating_joints": 0,
+                  "reachable": true
+                },
+                {
+                  "angles_deg": [
+                    75.0,
+                    17.0,
+                    34.0
+                  ],
+                  "contact_joints": 2,
+                  "cumulative_flexion_deg": 126.0,
+                  "finger": "Middle",
+                  "joint_distances_m": [
+                    0.035956690150521387,
+                    0.030392189890695094,
+                    0.032188377347468745
+                  ],
+                  "penetrating_joints": 0,
+                  "reachable": true
+                },
+                {
+                  "angles_deg": [
+                    70.0,
+                    21.0,
+                    20.0
+                  ],
+                  "contact_joints": 2,
+                  "cumulative_flexion_deg": 111.0,
+                  "finger": "Ring",
+                  "joint_distances_m": [
+                    0.03649187202654595,
+                    0.028448649044609812,
+                    0.032676963410658795
+                  ],
+                  "penetrating_joints": 0,
+                  "reachable": true
+                },
+                {
+                  "angles_deg": [
+                    52.0,
+                    16.0,
+                    16.0
+                  ],
+                  "contact_joints": 2,
+                  "cumulative_flexion_deg": 84.0,
+                  "finger": "Pinky",
+                  "joint_distances_m": [
+                    0.0339793811424772,
+                    0.029161582529395998,
+                    0.031103906575373864
+                  ],
+                  "penetrating_joints": 0,
+                  "reachable": true
+                }
+              ],
+              "guard_pommel_clearance_m": [
+                0.0,
+                0.0583371521544295
+              ],
+              "hand": "mixamorig:RightHand",
+              "handle_axis_hand": [
+                -1.0,
+                1.1102230246251565e-16,
+                0.0
+              ],
+              "handle_center_hand_m": [
+                0.00046032066677442057,
+                0.07680380249661856,
+                0.03443546424900967
+              ],
+              "handle_length_m": 0.184,
+              "handle_radius_m": 0.017,
+              "joint_rotations_xyzw": {
+                "mixamorig:RightHandIndex1": [
+                  0.5948227867513413,
+                  0.0,
+                  0.0,
+                  0.8038568606172173
+                ],
+                "mixamorig:RightHandIndex2": [
+                  0.13052619222005157,
+                  0.0,
+                  0.0,
+                  0.9914448613738104
+                ],
+                "mixamorig:RightHandIndex3": [
+                  0.14780941112961063,
+                  0.0,
+                  0.0,
+                  0.9890158633619168
+                ],
+                "mixamorig:RightHandMiddle1": [
+                  0.6087614290087207,
+                  0.0,
+                  0.0,
+                  0.7933533402912352
+                ],
+                "mixamorig:RightHandMiddle2": [
+                  0.14780941112961063,
+                  0.0,
+                  0.0,
+                  0.9890158633619168
+                ],
+                "mixamorig:RightHandMiddle3": [
+                  0.29237170472273677,
+                  0.0,
+                  0.0,
+                  0.9563047559630354
+                ],
+                "mixamorig:RightHandPinky1": [
+                  0.4383711467890774,
+                  0.0,
+                  0.0,
+                  0.898794046299167
+                ],
+                "mixamorig:RightHandPinky2": [
+                  0.13917310096006544,
+                  0.0,
+                  0.0,
+                  0.9902680687415704
+                ],
+                "mixamorig:RightHandPinky3": [
+                  0.13917310096006544,
+                  0.0,
+                  0.0,
+                  0.9902680687415704
+                ],
+                "mixamorig:RightHandRing1": [
+                  0.573576436351046,
+                  0.0,
+                  0.0,
+                  0.8191520442889918
+                ],
+                "mixamorig:RightHandRing2": [
+                  0.18223552549214747,
+                  0.0,
+                  0.0,
+                  0.9832549075639546
+                ],
+                "mixamorig:RightHandRing3": [
+                  0.17364817766693033,
+                  0.0,
+                  0.0,
+                  0.984807753012208
+                ],
+                "mixamorig:RightHandThumb1": [
+                  -0.06096487463314033,
+                  0.0031950336937918962,
+                  -0.052238339134766394,
+                  0.9967668893703793
+                ],
+                "mixamorig:RightHandThumb2": [
+                  -0.23216652572691124,
+                  0.024401685140816008,
+                  -0.10164033350685966,
+                  0.9670431762329943
+                ],
+                "mixamorig:RightHandThumb3": [
+                  0.12186934340514748,
+                  0.0,
+                  0.0,
+                  0.992546151641322
+                ]
+              },
+              "joints": [
+                "mixamorig:RightHandIndex1",
+                "mixamorig:RightHandIndex2",
+                "mixamorig:RightHandIndex3",
+                "mixamorig:RightHandMiddle1",
+                "mixamorig:RightHandMiddle2",
+                "mixamorig:RightHandMiddle3",
+                "mixamorig:RightHandRing1",
+                "mixamorig:RightHandRing2",
+                "mixamorig:RightHandRing3",
+                "mixamorig:RightHandPinky1",
+                "mixamorig:RightHandPinky2",
+                "mixamorig:RightHandPinky3",
+                "mixamorig:RightHandThumb1",
+                "mixamorig:RightHandThumb2",
+                "mixamorig:RightHandThumb3"
+              ],
+              "note": "sword_proxy anatomical grip anatomical_handle_v1, closure 1.00, thumb opposition 1.00, handle \u00d834.0 mm \u00d7 184 mm; all digits in reach",
+              "part_id": "sword_proxy",
+              "reachable": true,
+              "solver": "anatomical_handle_v1",
+              "thumb": {
+                "angles_deg": [
+                  -7.0,
+                  -6.0,
+                  -27.0,
+                  -12.0,
+                  14.0
+                ],
+                "contact_joints": 3,
+                "joint_distances_m": [
+                  0.03377704950153336,
+                  0.02805003497993595,
+                  0.03310042040709743
+                ],
+                "opposition": 1.0,
+                "penetrating_joints": 0,
+                "reachable": true
+              },
+              "thumb_opposition": 1.0,
+              "unresolved": []
+            },
+            "hand_triangles": 3276,
+            "handle_radius_m": 0.017,
+            "max_edge_ratio": 1.8397453928609306,
+            "method": "posed body hand/finger vertices vs finite handle cylinder; local hand triangle edge ratios",
+            "min_edge_ratio": 0.1189825408807847,
+            "regions": {
+              "digits": {
+                "contact_vertices": 101,
+                "max_penetration_m": 0.001491768900321126,
+                "penetrating_vertices": 18,
+                "vertices": 1333
+              },
+              "palm": {
+                "contact_vertices": 6,
+                "max_penetration_m": 0.0,
+                "penetrating_vertices": 0,
+                "vertices": 296
+              },
+              "thumb": {
+                "contact_vertices": 43,
+                "max_penetration_m": 0.0019758357615564017,
+                "penetrating_vertices": 16,
+                "vertices": 228
+              }
+            }
+          }
+        },
+        "wear_anchors": {
+          "wrist_bracer": {
+            "mode": "garment_anchor",
+            "parent_part": "cc0_elegant_blouse",
+            "parent_joint": "mixamorig:RightForeArm",
+            "layer_kind": "armor",
+            "layer_order": 30,
+            "fallback_to_body_socket": false,
+            "label": "anchored to cc0_elegant_blouse (armor) via mixamorig:RightForeArm",
+            "parent_surface_distance_m": 0.03424442932009697
+          },
+          "belt_pouch": {
+            "mode": "garment_anchor",
+            "parent_part": "cc0_elegant_blouse",
+            "parent_joint": "mixamorig:Hips",
+            "layer_kind": "container",
+            "layer_order": 25,
+            "fallback_to_body_socket": false,
+            "label": "anchored to cc0_elegant_blouse (container) via mixamorig:Hips",
+            "parent_surface_distance_m": 0.08047525584697723
+          },
+          "sword_proxy": {
+            "mode": "hand_gripped",
+            "parent_part": null,
+            "parent_joint": null,
+            "layer_kind": "equipment",
+            "layer_order": 40,
+            "fallback_to_body_socket": true,
+            "label": "hand socket fallback",
+            "parent_surface_distance_m": null
+          },
+          "shield_proxy": {
+            "mode": "forearm_strapped",
+            "parent_part": null,
+            "parent_joint": null,
+            "layer_kind": "armor",
+            "layer_order": 35,
+            "fallback_to_body_socket": true,
+            "label": "forearm socket fallback",
+            "parent_surface_distance_m": null
+          },
+          "knee_cloak": {
+            "mode": "garment_anchor",
+            "parent_part": "cc0_elegant_blouse",
+            "parent_joint": "mixamorig:Hips",
+            "layer_kind": "cloth",
+            "layer_order": 10,
+            "fallback_to_body_socket": false,
+            "label": "anchored to cc0_elegant_blouse (cloth) via mixamorig:Hips",
+            "parent_surface_distance_m": 0.017977429553866386
+          }
+        },
+        "part_pair_intersections": [
+          {
+            "a": "cc0_elegant_blouse",
+            "b": "knee_cloak",
+            "pairs": 25,
+            "kind": "equipment-clothing"
+          },
+          {
+            "a": "wrist_bracer",
+            "b": "knee_cloak",
+            "pairs": 9,
+            "kind": "equipment-equipment"
+          },
+          {
+            "a": "belt_pouch",
+            "b": "knee_cloak",
+            "pairs": 83,
+            "kind": "equipment-equipment"
+          }
+        ],
+        "body_part_contacts": [
+          {
+            "part_id": "cc0_elegant_blouse",
+            "sample_count": 5490,
+            "penetration_samples": 41,
+            "max_depth_m": 0.007631497899515183,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "left"
+          },
+          {
+            "part_id": "short_swept",
+            "sample_count": 1268,
+            "penetration_samples": 307,
+            "max_depth_m": 0.013155216879481579,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "head"
+          },
+          {
+            "part_id": "sword_proxy",
+            "sample_count": 285,
+            "penetration_samples": 3,
+            "max_depth_m": 0.002122288421830066,
+            "ambiguous": 0,
+            "intended": true,
+            "region": "right"
+          },
+          {
+            "part_id": "knee_cloak",
+            "sample_count": 257,
+            "penetration_samples": 11,
+            "max_depth_m": 0.026785388963598243,
+            "ambiguous": 0,
+            "intended": false,
+            "region": "right"
+          }
+        ]
+      }
+    }
+  },
+  "notes": [
+    "Before columns were captured from the running F6 release service and after columns from the CS-06R candidate service using the same camera/renderer, light and pose.",
+    "Pair counts use the corrected segment/triangle intersection test in CS-06R; old F3/F6 evidence remains historical."
+  ]
+}

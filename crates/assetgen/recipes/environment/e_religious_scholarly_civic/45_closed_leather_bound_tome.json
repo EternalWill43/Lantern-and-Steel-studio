@@ -1,0 +1,929 @@
+{
+  "schema_version": 1,
+  "id": "env.religious_scholarly.closed_leather_bound_tome",
+  "name": "Closed leather-bound tome",
+  "category": "environment.religious_scholarly",
+  "revision": 1,
+  "description": "Thick ceremonial codex lying closed: dark leather bottom and top covers around a parchment page block with gilded fore-edge lines, rounded leather spine reinforced by four metal bands, domed metal corner bosses, a ringed medallion with garnet jewel and gilt studs, a leather clasp strap with metal plate and garnet, and a garnet ribbon marker spilling out from the fore-edge.",
+  "measurements": "",
+  "parameters": {
+    "width_scale": {
+      "label": "Width scale",
+      "type": "number",
+      "description": "Width scale of the closed tome across the spine and covers.",
+      "min": 0.85,
+      "max": 1.15,
+      "step": 0.05,
+      "default": 1.0
+    },
+    "thickness_scale": {
+      "label": "Thickness scale",
+      "type": "number",
+      "description": "Vertical thickness scale of the covers and page block.",
+      "min": 0.85,
+      "max": 1.15,
+      "step": 0.05,
+      "default": 1.0
+    },
+    "length_scale": {
+      "label": "Length scale",
+      "type": "number",
+      "description": "Length scale of the book along the spine.",
+      "min": 0.85,
+      "max": 1.15,
+      "step": 0.05,
+      "default": 1.0
+    },
+    "leather_color": {
+      "label": "Leather colour",
+      "type": "color",
+      "description": "Linear RGB colour of the covers, spine and clasp strap.",
+      "default": [
+        0.135,
+        0.068,
+        0.045
+      ]
+    },
+    "metal_color": {
+      "label": "Metal fitting colour",
+      "type": "color",
+      "description": "Linear RGB colour of the corner bosses, medallion ring, spine bands and clasp plate.",
+      "default": [
+        0.4,
+        0.255,
+        0.105
+      ]
+    },
+    "boss_radius": {
+      "label": "Corner boss radius",
+      "type": "number",
+      "description": "Radius of the domed metal corner bosses on the front cover.",
+      "min": 18,
+      "max": 40,
+      "step": 2,
+      "default": 28,
+      "unit": "mm"
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "leather": {
+      "color": "$leather_color",
+      "metal": 0.0,
+      "rough": 0.62,
+      "double_sided": true,
+      "texture_set": "leather_tex"
+    },
+    "parchment": {
+      "color": [
+        0.6,
+        0.5,
+        0.34
+      ],
+      "metal": 0.0,
+      "rough": 0.84,
+      "double_sided": true
+    },
+    "aged_bronze": {
+      "color": "$metal_color",
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    },
+    "gold_accent": {
+      "color": [
+        0.6,
+        0.45,
+        0.18
+      ],
+      "metal": 0.9,
+      "rough": 0.38,
+      "double_sided": true
+    },
+    "garnet": {
+      "color": [
+        0.2,
+        0.015,
+        0.022
+      ],
+      "metal": 0.15,
+      "rough": 0.18,
+      "double_sided": true,
+      "coat": 0.35
+    }
+  },
+  "texture_sets": {
+    "leather_tex": {
+      "pattern": "leather",
+      "size": 128,
+      "seed": 588,
+      "repeat": [
+        3.0,
+        3.0
+      ],
+      "relief": 0.55
+    },
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 602,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    }
+  },
+  "components": [
+    {
+      "id": "bottom_cover",
+      "material": "leather",
+      "geometry": {
+        "type": "box",
+        "size": [
+          640,
+          30,
+          890
+        ],
+        "pos": [
+          0,
+          15,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$thickness_scale",
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "page_block",
+      "material": "parchment",
+      "geometry": {
+        "type": "box",
+        "size": [
+          596,
+          130,
+          842
+        ],
+        "pos": [
+          10,
+          95,
+          0
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              4,
+              4,
+              836
+            ],
+            "pos": [
+              310,
+              44,
+              0
+            ]
+          },
+          "material": "gold_accent"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              4,
+              4,
+              836
+            ],
+            "pos": [
+              310,
+              61,
+              0
+            ]
+          },
+          "material": "gold_accent"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              4,
+              4,
+              836
+            ],
+            "pos": [
+              310,
+              78,
+              0
+            ]
+          },
+          "material": "gold_accent"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              4,
+              4,
+              836
+            ],
+            "pos": [
+              310,
+              95,
+              0
+            ]
+          },
+          "material": "gold_accent"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              4,
+              4,
+              836
+            ],
+            "pos": [
+              310,
+              112,
+              0
+            ]
+          },
+          "material": "gold_accent"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              4,
+              4,
+              836
+            ],
+            "pos": [
+              310,
+              129,
+              0
+            ]
+          },
+          "material": "gold_accent"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              4,
+              4,
+              836
+            ],
+            "pos": [
+              310,
+              146,
+              0
+            ]
+          },
+          "material": "gold_accent"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$thickness_scale",
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "top_cover",
+      "material": "leather",
+      "geometry": {
+        "type": "box",
+        "size": [
+          640,
+          30,
+          890
+        ],
+        "pos": [
+          0,
+          175,
+          0
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": "$boss_radius",
+            "seg": 8,
+            "rings": 5,
+            "position": [
+              -284,
+              190,
+              -398
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": "$boss_radius",
+            "seg": 8,
+            "rings": 5,
+            "position": [
+              -284,
+              190,
+              398
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": "$boss_radius",
+            "seg": 8,
+            "rings": 5,
+            "position": [
+              284,
+              190,
+              -398
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": "$boss_radius",
+            "seg": 8,
+            "rings": 5,
+            "position": [
+              284,
+              190,
+              398
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 17,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              286,
+              192,
+              -240
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 17,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              286,
+              192,
+              240
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 17,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -286,
+              192,
+              -240
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 17,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -286,
+              192,
+              240
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$thickness_scale",
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "rounded_spine",
+      "material": "leather",
+      "geometry": {
+        "type": "sweep",
+        "radius": 61,
+        "sides": 12,
+        "path": [
+          [
+            -302,
+            95,
+            -440
+          ],
+          [
+            -302,
+            95,
+            440
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$thickness_scale",
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "cover_medallion_ring",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": 11,
+        "sides": 5,
+        "path": [
+          [
+            118.0,
+            191,
+            0.0
+          ],
+          [
+            110.884,
+            191,
+            40.358
+          ],
+          [
+            90.393,
+            191,
+            75.849
+          ],
+          [
+            59.0,
+            191,
+            102.191
+          ],
+          [
+            20.49,
+            191,
+            116.207
+          ],
+          [
+            -20.49,
+            191,
+            116.207
+          ],
+          [
+            -59.0,
+            191,
+            102.191
+          ],
+          [
+            -90.393,
+            191,
+            75.849
+          ],
+          [
+            -110.884,
+            191,
+            40.358
+          ],
+          [
+            -118.0,
+            191,
+            0.0
+          ],
+          [
+            -110.884,
+            191,
+            -40.358
+          ],
+          [
+            -90.393,
+            191,
+            -75.849
+          ],
+          [
+            -59.0,
+            191,
+            -102.191
+          ],
+          [
+            -20.49,
+            191,
+            -116.207
+          ],
+          [
+            20.49,
+            191,
+            -116.207
+          ],
+          [
+            59.0,
+            191,
+            -102.191
+          ],
+          [
+            90.393,
+            191,
+            -75.849
+          ],
+          [
+            110.884,
+            191,
+            -40.358
+          ],
+          [
+            118.0,
+            191,
+            0.0
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 38,
+            "seg": 9,
+            "rings": 6,
+            "position": [
+              0,
+              196,
+              0
+            ]
+          },
+          "material": "garnet"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 18,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -82,
+              192,
+              0
+            ]
+          },
+          "material": "gold_accent"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 18,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              82,
+              192,
+              0
+            ]
+          },
+          "material": "gold_accent"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 18,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              0,
+              192,
+              -82
+            ]
+          },
+          "material": "gold_accent"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 18,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              0,
+              192,
+              82
+            ]
+          },
+          "material": "gold_accent"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$thickness_scale",
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "clasp_strap_top",
+      "material": "leather",
+      "geometry": {
+        "type": "box",
+        "size": [
+          150,
+          18,
+          88
+        ],
+        "pos": [
+          250,
+          199,
+          0
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 15,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              196,
+              214,
+              0
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$thickness_scale",
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "clasp_strap_edge",
+      "material": "leather",
+      "geometry": {
+        "type": "box",
+        "size": [
+          24,
+          178,
+          88
+        ],
+        "pos": [
+          320,
+          102,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$thickness_scale",
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "clasp_plate",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "box",
+        "size": [
+          18,
+          62,
+          106
+        ],
+        "pos": [
+          331,
+          104,
+          0
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              343,
+              104,
+              0
+            ]
+          },
+          "material": "garnet"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$thickness_scale",
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "book_ribbon",
+      "material": "garnet",
+      "geometry": {
+        "type": "sweep",
+        "radius": 8,
+        "sides": 5,
+        "path": [
+          [
+            314,
+            94,
+            310
+          ],
+          [
+            356,
+            92,
+            336
+          ],
+          [
+            388,
+            46,
+            364
+          ],
+          [
+            402,
+            14,
+            394
+          ],
+          [
+            408,
+            8,
+            412
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$thickness_scale",
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "spine_band_0",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": 65,
+        "sides": 12,
+        "path": [
+          [
+            -302,
+            95,
+            -322
+          ],
+          [
+            -302,
+            95,
+            -278
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$thickness_scale",
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "spine_band_1",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": 65,
+        "sides": 12,
+        "path": [
+          [
+            -302,
+            95,
+            -122
+          ],
+          [
+            -302,
+            95,
+            -78
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$thickness_scale",
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "spine_band_2",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": 65,
+        "sides": 12,
+        "path": [
+          [
+            -302,
+            95,
+            78
+          ],
+          [
+            -302,
+            95,
+            122
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$thickness_scale",
+          "$length_scale"
+        ]
+      }
+    },
+    {
+      "id": "spine_band_3",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": 65,
+        "sides": 12,
+        "path": [
+          [
+            -302,
+            95,
+            278
+          ],
+          [
+            -302,
+            95,
+            322
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$thickness_scale",
+          "$length_scale"
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 45,
+    "category_code": "E",
+    "category_label": "Religious, scholarly and civic",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "floor_or_tabletop",
+      "origin": "base_center_y0",
+      "front": "+Z"
+    },
+    "scholarly": true
+  }
+}

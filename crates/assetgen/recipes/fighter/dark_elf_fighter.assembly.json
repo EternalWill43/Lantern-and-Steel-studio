@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "id": "dark_elf_fighter.demo",
+  "name": "Dark Elf Fighter \u2014 procedural equipment demo",
+  "status": "experimental",
+  "preset": "dark_elf_male",
+  "character": {
+    "preset": "dark_elf_male",
+    "asset_pack_contract": "hm08-mpfb2.0.18",
+    "hair_part": {
+      "part_id": "harvested_gemini_bob",
+      "visible": true,
+      "tint": "#C9B79C",
+      "apply_body_mask": true
+    },
+    "notes": "Canonical evaluated dark elf body and LAS66 rig; no anatomy is reconstructed by procedural primitives."
+  },
+  "equipment": [
+    {
+      "slot": "underlayer",
+      "recipe": "fighter.underlayer.json",
+      "category": "clothing"
+    },
+    {
+      "slot": "cuirass",
+      "recipe": "fighter.cuirass.json",
+      "category": "armor"
+    },
+    {
+      "slot": "bracers",
+      "recipe": "fighter.bracers.json",
+      "category": "armor"
+    },
+    {
+      "slot": "trousers",
+      "recipe": "fighter.trousers.json",
+      "category": "clothing"
+    },
+    {
+      "slot": "boots",
+      "recipe": "fighter.boots.json",
+      "category": "clothing"
+    },
+    {
+      "slot": "sword",
+      "recipe": "fighter.arming_sword.json",
+      "category": "weapon"
+    }
+  ],
+  "dye_channels": [
+    {
+      "channel": 0,
+      "name": "Cloth",
+      "default_linear_rgb": [
+        0.055,
+        0.065,
+        0.12
+      ],
+      "default_hex": "#42506F",
+      "materials": [
+        "cloth_dye"
+      ]
+    },
+    {
+      "channel": 1,
+      "name": "Leather",
+      "default_linear_rgb": [
+        0.13,
+        0.065,
+        0.032
+      ],
+      "default_hex": "#654631",
+      "materials": [
+        "leather_dye"
+      ]
+    },
+    {
+      "channel": 2,
+      "name": "Accent",
+      "default_linear_rgb": [
+        0.19,
+        0.022,
+        0.035
+      ],
+      "default_hex": "#7C2B38",
+      "materials": [
+        "grip_dye"
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "id": "neutral_idle",
+      "label": "Neutral idle",
+      "source": "canonical_rest_pose",
+      "looped": true,
+      "duration_s": 1.0
+    },
+    {
+      "id": "walk",
+      "label": "Walk",
+      "source": "mixamo_walking",
+      "variant": "in_place",
+      "looped": true
+    },
+    {
+      "id": "sword_guard",
+      "label": "Sword guard",
+      "source": "authored_sword_attack_v1",
+      "sample": "keyframe_0",
+      "looped": true,
+      "duration_s": 1.0
+    },
+    {
+      "id": "sword_attack",
+      "label": "Sword attack",
+      "source": "authored_sword_attack_v1",
+      "looped": false,
+      "sample_fps": 30
+    }
+  ],
+  "validation": {
+    "expected_joints": 66,
+    "target_worn_triangles": 7500,
+    "sockets_required": [
+      "socket_grip.R"
+    ],
+    "no_severe_intersections": true,
+    "notes": "Experimental pipeline demo; provisional triangle target reported without destructive body reduction."
+  },
+  "provenance": {
+    "source": "crates/assetgen/recipes/fighter/*.json + Character Studio canonical mpfb pack/preset + tracked animation clips",
+    "glb_role": "derived artifact; editable JSON recipes remain authoritative"
+  }
+}

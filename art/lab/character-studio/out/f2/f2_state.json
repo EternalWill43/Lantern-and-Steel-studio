@@ -1,0 +1,111 @@
+{
+  "asset_pack": "hm08-mpfb2.0.18-8e761e6624b8",
+  "detail": {
+    "custom/elf-ear-point:left": 1.0,
+    "custom/elf-ear-point:right": 1.0
+  },
+  "macro": {
+    "age": 0.5,
+    "cupsize": 0.5,
+    "firmness": 0.5,
+    "gender": 1.0,
+    "height": 0.5,
+    "muscle": 0.5,
+    "proportions": 0.5,
+    "race": {
+      "african": 0.3333333333333333,
+      "asian": 0.3333333333333333,
+      "caucasian": 0.3333333333333333
+    },
+    "weight": 0.5
+  },
+  "materials": {
+    "eyes_srgb": "#D9D3C7",
+    "look": "skin",
+    "skin_srgb": "#566478"
+  },
+  "name": "Dark elf male",
+  "parts": {
+    "cc0_elegant_blouse": {
+      "version": 1,
+      "visible": true,
+      "tint": "#FFFFFF",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": true
+    },
+    "swept_ponytail": {
+      "version": 1,
+      "visible": true,
+      "tint": "#782D1A",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": false,
+      "roughness": 0.48,
+      "opacity": 0.91,
+      "alpha_cutoff": 0.4
+    },
+    "wrist_bracer": {
+      "version": 1,
+      "visible": true,
+      "tint": "#C59354",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": false,
+      "adjustment": {
+        "offset_m": [
+          0.001,
+          -0.004,
+          0.002
+        ],
+        "rotation_deg": [
+          2,
+          14,
+          -3
+        ],
+        "scale": 1.04
+      },
+      "metallic": 0.62
+    },
+    "belt_pouch": {
+      "version": 1,
+      "visible": true,
+      "tint": "#97532F",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": false
+    },
+    "sword_proxy": {
+      "version": 1,
+      "visible": true,
+      "tint": "#ADC2DA",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": false
+    },
+    "shield_proxy": {
+      "version": 1,
+      "visible": true,
+      "tint": "#677E98",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": false
+    }
+  },
+  "preset": "dark_elf_male",
+  "rig": null,
+  "schema_version": 1,
+  "topology_sha256": "276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087"
+}

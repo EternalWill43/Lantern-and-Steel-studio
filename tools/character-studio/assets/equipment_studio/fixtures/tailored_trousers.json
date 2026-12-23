@@ -1,0 +1,11 @@
+{
+  "schema_version":1, "id":"clothing.tailored_trousers", "name":"Fitted wool trousers", "revision":1,
+  "materials":{"wool":{"color":[0.075,0.09,0.135],"rough":0.87,"metal":0,"double_sided":true,"dye_channel":0}},
+  "equipment_rig":{"schema_version":1,"contract":"las_equipment_rig_v1","base_rig":"LAS Humanoid v1"},
+  "components":[{
+    "id":"trousers","material":"wool",
+    "anchor":{"type":"anatomical_joint","joint":"mixamorig:Hips","region":"legs","layer":"underlayer"},
+    "geometry":{"type":"tailored_lower","layer":"trousers","clearance_mm":2,"ease_mm":[3,6,1],"thickness_mm":1},
+    "rig":{"mode":"inherited_body_weights"}
+  }]
+}

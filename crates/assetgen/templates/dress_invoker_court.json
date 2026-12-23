@@ -1,0 +1,4695 @@
+{
+  "category": "dress",
+  "components": [
+    {
+      "id": "underskirt",
+      "material": "wine",
+      "geometry": {
+        "type": "loft",
+        "sections": [
+          [
+            65,
+            310,
+            250,
+            270,
+            12,
+            2
+          ],
+          [
+            120,
+            305,
+            246,
+            264,
+            12,
+            2
+          ],
+          [
+            300,
+            270,
+            215,
+            230,
+            15,
+            2
+          ],
+          [
+            500,
+            224,
+            176,
+            190,
+            18,
+            2
+          ],
+          [
+            700,
+            181,
+            140,
+            150,
+            25,
+            2
+          ],
+          [
+            850,
+            161,
+            113,
+            124,
+            38,
+            2.1
+          ],
+          [
+            950,
+            140,
+            94,
+            100,
+            52,
+            2.2
+          ],
+          [
+            985,
+            130,
+            88,
+            92,
+            56,
+            2.2
+          ]
+        ],
+        "sides": 64,
+        "levels": 40,
+        "caps": false,
+        "bottom": [
+          [
+            0,
+            100
+          ],
+          [
+            45,
+            75
+          ],
+          [
+            90,
+            65
+          ],
+          [
+            135,
+            65
+          ],
+          [
+            180,
+            60
+          ],
+          [
+            225,
+            65
+          ],
+          [
+            270,
+            65
+          ],
+          [
+            315,
+            75
+          ]
+        ],
+        "folds": [
+          [
+            9,
+            0.065,
+            20,
+            38,
+            0.72,
+            0.02
+          ],
+          [
+            15,
+            0.025,
+            100,
+            25,
+            0.65,
+            0.03
+          ]
+        ]
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Hips",
+        "region": "skirt_panel",
+        "layer": "outer",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "auxiliary_chain",
+        "chains": [
+          "skirt_radial"
+        ]
+      }
+    },
+    {
+      "id": "corset",
+      "material": "black",
+      "geometry": {
+        "type": "loft",
+        "sections": {
+          "op": "torso_enclosing",
+          "ys": [
+            975,
+            1000,
+            1025,
+            1050,
+            1075,
+            1100,
+            1125,
+            1150,
+            1175,
+            1200,
+            1225,
+            1250,
+            1275,
+            1290
+          ],
+          "margin": "$fit_margin",
+          "power": 2.35,
+          "band": 14,
+          "xlim": 155
+        },
+        "sides": 64,
+        "levels": 40,
+        "caps": false,
+        "top": [
+          [
+            0,
+            1250
+          ],
+          [
+            25,
+            1280
+          ],
+          [
+            45,
+            1250
+          ],
+          [
+            75,
+            1185
+          ],
+          [
+            90,
+            1175
+          ],
+          [
+            120,
+            1200
+          ],
+          [
+            150,
+            1220
+          ],
+          [
+            180,
+            1225
+          ],
+          [
+            210,
+            1220
+          ],
+          [
+            240,
+            1200
+          ],
+          [
+            270,
+            1175
+          ],
+          [
+            285,
+            1185
+          ],
+          [
+            315,
+            1250
+          ],
+          [
+            335,
+            1280
+          ]
+        ],
+        "bottom": [
+          [
+            0,
+            975
+          ],
+          [
+            90,
+            995
+          ],
+          [
+            180,
+            980
+          ],
+          [
+            270,
+            995
+          ]
+        ],
+        "top_lip": [
+          2,
+          5
+        ]
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "corset",
+        "layer": "outer",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "flexible_weighted",
+        "deform_regions": [
+          {
+            "joint": "mixamorig:Hips",
+            "weight": 1.0,
+            "y_min": 850.0,
+            "y_max": 1030.0,
+            "region": "pelvis"
+          },
+          {
+            "joint": "mixamorig:Spine",
+            "weight": 1.0,
+            "y_min": 1030.0,
+            "y_max": 1100.0,
+            "region": "waist"
+          },
+          {
+            "joint": "mixamorig:Spine1",
+            "weight": 1.0,
+            "y_min": 1100.0,
+            "y_max": 1170.0,
+            "region": "lower_ribs"
+          },
+          {
+            "joint": "mixamorig:Spine2",
+            "weight": 1.0,
+            "y_min": 1170.0,
+            "y_max": 1320.0,
+            "region": "chest"
+          }
+        ]
+      }
+    },
+    {
+      "id": "corset_neck",
+      "material": "gold",
+      "geometry": {
+        "type": "sweep",
+        "radius": 1.5,
+        "sides": 6,
+        "path": {
+          "kind": "loft_boundary",
+          "surface": "corset",
+          "edge": "top",
+          "offset": 1,
+          "lift": 0,
+          "samples": 96,
+          "deg_start": 0.75,
+          "deg_end": 359.25
+        }
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "corset",
+        "layer": "outer",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "flexible_weighted",
+        "deform_regions": [
+          {
+            "joint": "mixamorig:Hips",
+            "weight": 1.0,
+            "y_min": 850.0,
+            "y_max": 1030.0,
+            "region": "pelvis"
+          },
+          {
+            "joint": "mixamorig:Spine",
+            "weight": 1.0,
+            "y_min": 1030.0,
+            "y_max": 1100.0,
+            "region": "waist"
+          },
+          {
+            "joint": "mixamorig:Spine1",
+            "weight": 1.0,
+            "y_min": 1100.0,
+            "y_max": 1170.0,
+            "region": "lower_ribs"
+          },
+          {
+            "joint": "mixamorig:Spine2",
+            "weight": 1.0,
+            "y_min": 1170.0,
+            "y_max": 1320.0,
+            "region": "chest"
+          }
+        ]
+      }
+    },
+    {
+      "id": "boning_30",
+      "material": "gold",
+      "geometry": {
+        "type": "sweep",
+        "radius": 1.25,
+        "sides": 6,
+        "path": {
+          "kind": "loft_meridian",
+          "surface": "corset",
+          "deg": 30,
+          "y_start": 1000,
+          "y_end": 1275,
+          "clamp_top_margin": 5,
+          "offset": 1.5,
+          "samples": 24,
+          "min_step": 1
+        }
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "corset",
+        "layer": "outer",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "flexible_weighted",
+        "deform_regions": [
+          {
+            "joint": "mixamorig:Hips",
+            "weight": 1.0,
+            "y_min": 850.0,
+            "y_max": 1030.0,
+            "region": "pelvis"
+          },
+          {
+            "joint": "mixamorig:Spine",
+            "weight": 1.0,
+            "y_min": 1030.0,
+            "y_max": 1100.0,
+            "region": "waist"
+          },
+          {
+            "joint": "mixamorig:Spine1",
+            "weight": 1.0,
+            "y_min": 1100.0,
+            "y_max": 1170.0,
+            "region": "lower_ribs"
+          },
+          {
+            "joint": "mixamorig:Spine2",
+            "weight": 1.0,
+            "y_min": 1170.0,
+            "y_max": 1320.0,
+            "region": "chest"
+          }
+        ]
+      }
+    },
+    {
+      "id": "boning_65",
+      "material": "gold",
+      "geometry": {
+        "type": "sweep",
+        "radius": 1.25,
+        "sides": 6,
+        "path": {
+          "kind": "loft_meridian",
+          "surface": "corset",
+          "deg": 65,
+          "y_start": 1000,
+          "y_end": 1275,
+          "clamp_top_margin": 5,
+          "offset": 1.5,
+          "samples": 24,
+          "min_step": 1
+        }
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "corset",
+        "layer": "outer",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "flexible_weighted",
+        "deform_regions": [
+          {
+            "joint": "mixamorig:Hips",
+            "weight": 1.0,
+            "y_min": 850.0,
+            "y_max": 1030.0,
+            "region": "pelvis"
+          },
+          {
+            "joint": "mixamorig:Spine",
+            "weight": 1.0,
+            "y_min": 1030.0,
+            "y_max": 1100.0,
+            "region": "waist"
+          },
+          {
+            "joint": "mixamorig:Spine1",
+            "weight": 1.0,
+            "y_min": 1100.0,
+            "y_max": 1170.0,
+            "region": "lower_ribs"
+          },
+          {
+            "joint": "mixamorig:Spine2",
+            "weight": 1.0,
+            "y_min": 1170.0,
+            "y_max": 1320.0,
+            "region": "chest"
+          }
+        ]
+      }
+    },
+    {
+      "id": "boning_115",
+      "material": "gold",
+      "geometry": {
+        "type": "sweep",
+        "radius": 1.25,
+        "sides": 6,
+        "path": {
+          "kind": "loft_meridian",
+          "surface": "corset",
+          "deg": 115,
+          "y_start": 1000,
+          "y_end": 1275,
+          "clamp_top_margin": 5,
+          "offset": 1.5,
+          "samples": 24,
+          "min_step": 1
+        }
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "corset",
+        "layer": "outer",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "flexible_weighted",
+        "deform_regions": [
+          {
+            "joint": "mixamorig:Hips",
+            "weight": 1.0,
+            "y_min": 850.0,
+            "y_max": 1030.0,
+            "region": "pelvis"
+          },
+          {
+            "joint": "mixamorig:Spine",
+            "weight": 1.0,
+            "y_min": 1030.0,
+            "y_max": 1100.0,
+            "region": "waist"
+          },
+          {
+            "joint": "mixamorig:Spine1",
+            "weight": 1.0,
+            "y_min": 1100.0,
+            "y_max": 1170.0,
+            "region": "lower_ribs"
+          },
+          {
+            "joint": "mixamorig:Spine2",
+            "weight": 1.0,
+            "y_min": 1170.0,
+            "y_max": 1320.0,
+            "region": "chest"
+          }
+        ]
+      }
+    },
+    {
+      "id": "boning_155",
+      "material": "gold",
+      "geometry": {
+        "type": "sweep",
+        "radius": 1.25,
+        "sides": 6,
+        "path": {
+          "kind": "loft_meridian",
+          "surface": "corset",
+          "deg": 155,
+          "y_start": 1000,
+          "y_end": 1275,
+          "clamp_top_margin": 5,
+          "offset": 1.5,
+          "samples": 24,
+          "min_step": 1
+        }
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "corset",
+        "layer": "outer",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "flexible_weighted",
+        "deform_regions": [
+          {
+            "joint": "mixamorig:Hips",
+            "weight": 1.0,
+            "y_min": 850.0,
+            "y_max": 1030.0,
+            "region": "pelvis"
+          },
+          {
+            "joint": "mixamorig:Spine",
+            "weight": 1.0,
+            "y_min": 1030.0,
+            "y_max": 1100.0,
+            "region": "waist"
+          },
+          {
+            "joint": "mixamorig:Spine1",
+            "weight": 1.0,
+            "y_min": 1100.0,
+            "y_max": 1170.0,
+            "region": "lower_ribs"
+          },
+          {
+            "joint": "mixamorig:Spine2",
+            "weight": 1.0,
+            "y_min": 1170.0,
+            "y_max": 1320.0,
+            "region": "chest"
+          }
+        ]
+      }
+    },
+    {
+      "id": "boning_205",
+      "material": "gold",
+      "geometry": {
+        "type": "sweep",
+        "radius": 1.25,
+        "sides": 6,
+        "path": {
+          "kind": "loft_meridian",
+          "surface": "corset",
+          "deg": 205,
+          "y_start": 1000,
+          "y_end": 1275,
+          "clamp_top_margin": 5,
+          "offset": 1.5,
+          "samples": 24,
+          "min_step": 1
+        }
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "corset",
+        "layer": "outer",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "flexible_weighted",
+        "deform_regions": [
+          {
+            "joint": "mixamorig:Hips",
+            "weight": 1.0,
+            "y_min": 850.0,
+            "y_max": 1030.0,
+            "region": "pelvis"
+          },
+          {
+            "joint": "mixamorig:Spine",
+            "weight": 1.0,
+            "y_min": 1030.0,
+            "y_max": 1100.0,
+            "region": "waist"
+          },
+          {
+            "joint": "mixamorig:Spine1",
+            "weight": 1.0,
+            "y_min": 1100.0,
+            "y_max": 1170.0,
+            "region": "lower_ribs"
+          },
+          {
+            "joint": "mixamorig:Spine2",
+            "weight": 1.0,
+            "y_min": 1170.0,
+            "y_max": 1320.0,
+            "region": "chest"
+          }
+        ]
+      }
+    },
+    {
+      "id": "boning_245",
+      "material": "gold",
+      "geometry": {
+        "type": "sweep",
+        "radius": 1.25,
+        "sides": 6,
+        "path": {
+          "kind": "loft_meridian",
+          "surface": "corset",
+          "deg": 245,
+          "y_start": 1000,
+          "y_end": 1275,
+          "clamp_top_margin": 5,
+          "offset": 1.5,
+          "samples": 24,
+          "min_step": 1
+        }
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "corset",
+        "layer": "outer",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "flexible_weighted",
+        "deform_regions": [
+          {
+            "joint": "mixamorig:Hips",
+            "weight": 1.0,
+            "y_min": 850.0,
+            "y_max": 1030.0,
+            "region": "pelvis"
+          },
+          {
+            "joint": "mixamorig:Spine",
+            "weight": 1.0,
+            "y_min": 1030.0,
+            "y_max": 1100.0,
+            "region": "waist"
+          },
+          {
+            "joint": "mixamorig:Spine1",
+            "weight": 1.0,
+            "y_min": 1100.0,
+            "y_max": 1170.0,
+            "region": "lower_ribs"
+          },
+          {
+            "joint": "mixamorig:Spine2",
+            "weight": 1.0,
+            "y_min": 1170.0,
+            "y_max": 1320.0,
+            "region": "chest"
+          }
+        ]
+      }
+    },
+    {
+      "id": "boning_295",
+      "material": "gold",
+      "geometry": {
+        "type": "sweep",
+        "radius": 1.25,
+        "sides": 6,
+        "path": {
+          "kind": "loft_meridian",
+          "surface": "corset",
+          "deg": 295,
+          "y_start": 1000,
+          "y_end": 1275,
+          "clamp_top_margin": 5,
+          "offset": 1.5,
+          "samples": 24,
+          "min_step": 1
+        }
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "corset",
+        "layer": "outer",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "flexible_weighted",
+        "deform_regions": [
+          {
+            "joint": "mixamorig:Hips",
+            "weight": 1.0,
+            "y_min": 850.0,
+            "y_max": 1030.0,
+            "region": "pelvis"
+          },
+          {
+            "joint": "mixamorig:Spine",
+            "weight": 1.0,
+            "y_min": 1030.0,
+            "y_max": 1100.0,
+            "region": "waist"
+          },
+          {
+            "joint": "mixamorig:Spine1",
+            "weight": 1.0,
+            "y_min": 1100.0,
+            "y_max": 1170.0,
+            "region": "lower_ribs"
+          },
+          {
+            "joint": "mixamorig:Spine2",
+            "weight": 1.0,
+            "y_min": 1170.0,
+            "y_max": 1320.0,
+            "region": "chest"
+          }
+        ]
+      }
+    },
+    {
+      "id": "boning_330",
+      "material": "gold",
+      "geometry": {
+        "type": "sweep",
+        "radius": 1.25,
+        "sides": 6,
+        "path": {
+          "kind": "loft_meridian",
+          "surface": "corset",
+          "deg": 330,
+          "y_start": 1000,
+          "y_end": 1275,
+          "clamp_top_margin": 5,
+          "offset": 1.5,
+          "samples": 24,
+          "min_step": 1
+        }
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "corset",
+        "layer": "outer",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "flexible_weighted",
+        "deform_regions": [
+          {
+            "joint": "mixamorig:Hips",
+            "weight": 1.0,
+            "y_min": 850.0,
+            "y_max": 1030.0,
+            "region": "pelvis"
+          },
+          {
+            "joint": "mixamorig:Spine",
+            "weight": 1.0,
+            "y_min": 1030.0,
+            "y_max": 1100.0,
+            "region": "waist"
+          },
+          {
+            "joint": "mixamorig:Spine1",
+            "weight": 1.0,
+            "y_min": 1100.0,
+            "y_max": 1170.0,
+            "region": "lower_ribs"
+          },
+          {
+            "joint": "mixamorig:Spine2",
+            "weight": 1.0,
+            "y_min": 1170.0,
+            "y_max": 1320.0,
+            "region": "chest"
+          }
+        ]
+      }
+    },
+    {
+      "id": "front_tabard",
+      "material": "black",
+      "geometry": {
+        "type": "shell",
+        "sections": [
+          [
+            65,
+            322,
+            262,
+            282,
+            12,
+            2
+          ],
+          [
+            120,
+            317,
+            258,
+            276,
+            12,
+            2
+          ],
+          [
+            300,
+            282,
+            227,
+            242,
+            15,
+            2
+          ],
+          [
+            500,
+            236,
+            188,
+            202,
+            18,
+            2
+          ],
+          [
+            700,
+            193,
+            152,
+            162,
+            25,
+            2
+          ],
+          [
+            850,
+            173,
+            125,
+            136,
+            38,
+            2.1
+          ],
+          [
+            950,
+            152,
+            106,
+            112,
+            52,
+            2.2
+          ],
+          [
+            985,
+            142,
+            100,
+            104,
+            56,
+            2.2
+          ],
+          [
+            1015,
+            136,
+            94,
+            98,
+            56,
+            2.2
+          ]
+        ],
+        "angle_start": -42,
+        "angle_span": 84,
+        "bottom": [
+          [
+            -42,
+            430
+          ],
+          [
+            -30,
+            350
+          ],
+          [
+            0,
+            230
+          ],
+          [
+            30,
+            350
+          ],
+          [
+            42,
+            430
+          ]
+        ],
+        "top": [
+          [
+            -42,
+            1000
+          ],
+          [
+            42,
+            1000
+          ]
+        ],
+        "closed": false,
+        "top_cap": false,
+        "thickness": 1.2,
+        "roll": 0.6,
+        "sides": 32,
+        "levels": 26,
+        "folds": [
+          [
+            5,
+            0.025,
+            10,
+            20,
+            0.7,
+            0.03
+          ]
+        ]
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Hips",
+        "region": "skirt_panel",
+        "layer": "outer",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "auxiliary_chain",
+        "chains": [
+          "skirt_radial"
+        ]
+      }
+    },
+    {
+      "id": "front_edge_0",
+      "material": "gold",
+      "geometry": {
+        "type": "sweep",
+        "radius": 1.7,
+        "sides": 6,
+        "path": {
+          "kind": "shell_border",
+          "surface": "front_tabard",
+          "t": 0,
+          "offset": 1,
+          "samples": 48,
+          "col_start": 0,
+          "col_end": 1,
+          "closed": false
+        }
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Hips",
+        "region": "skirt_panel",
+        "layer": "outer",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "auxiliary_chain",
+        "chains": [
+          "skirt_radial"
+        ]
+      }
+    },
+    {
+      "id": "front_edge_1",
+      "material": "gold",
+      "geometry": {
+        "type": "sweep",
+        "radius": 1.7,
+        "sides": 6,
+        "path": {
+          "kind": "shell_border",
+          "surface": "front_tabard",
+          "t": 1,
+          "offset": 1,
+          "samples": 48,
+          "col_start": 0,
+          "col_end": 1,
+          "closed": false
+        }
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Hips",
+        "region": "skirt_panel",
+        "layer": "outer",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "auxiliary_chain",
+        "chains": [
+          "skirt_radial"
+        ]
+      }
+    },
+    {
+      "id": "back_tabard",
+      "material": "black",
+      "geometry": {
+        "type": "shell",
+        "sections": [
+          [
+            65,
+            322,
+            262,
+            282,
+            12,
+            2
+          ],
+          [
+            120,
+            317,
+            258,
+            276,
+            12,
+            2
+          ],
+          [
+            300,
+            282,
+            227,
+            242,
+            15,
+            2
+          ],
+          [
+            500,
+            236,
+            188,
+            202,
+            18,
+            2
+          ],
+          [
+            700,
+            193,
+            152,
+            162,
+            25,
+            2
+          ],
+          [
+            850,
+            173,
+            125,
+            136,
+            38,
+            2.1
+          ],
+          [
+            950,
+            152,
+            106,
+            112,
+            52,
+            2.2
+          ],
+          [
+            985,
+            142,
+            100,
+            104,
+            56,
+            2.2
+          ],
+          [
+            1015,
+            136,
+            94,
+            98,
+            56,
+            2.2
+          ]
+        ],
+        "angle_start": 138,
+        "angle_span": 84,
+        "bottom": [
+          [
+            138,
+            430
+          ],
+          [
+            150,
+            350
+          ],
+          [
+            180,
+            230
+          ],
+          [
+            210,
+            350
+          ],
+          [
+            222,
+            430
+          ]
+        ],
+        "top": [
+          [
+            138,
+            1000
+          ],
+          [
+            222,
+            1000
+          ]
+        ],
+        "closed": false,
+        "top_cap": false,
+        "thickness": 1.2,
+        "roll": 0.6,
+        "sides": 32,
+        "levels": 26,
+        "folds": [
+          [
+            5,
+            0.025,
+            10,
+            20,
+            0.7,
+            0.03
+          ]
+        ]
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Hips",
+        "region": "skirt_panel",
+        "layer": "outer",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "auxiliary_chain",
+        "chains": [
+          "skirt_radial"
+        ]
+      }
+    },
+    {
+      "id": "back_edge_0",
+      "material": "gold",
+      "geometry": {
+        "type": "sweep",
+        "radius": 1.7,
+        "sides": 6,
+        "path": {
+          "kind": "shell_border",
+          "surface": "back_tabard",
+          "t": 0,
+          "offset": 1,
+          "samples": 48,
+          "col_start": 0,
+          "col_end": 1,
+          "closed": false
+        }
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Hips",
+        "region": "skirt_panel",
+        "layer": "outer",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "auxiliary_chain",
+        "chains": [
+          "skirt_radial"
+        ]
+      }
+    },
+    {
+      "id": "back_edge_1",
+      "material": "gold",
+      "geometry": {
+        "type": "sweep",
+        "radius": 1.7,
+        "sides": 6,
+        "path": {
+          "kind": "shell_border",
+          "surface": "back_tabard",
+          "t": 1,
+          "offset": 1,
+          "samples": 48,
+          "col_start": 0,
+          "col_end": 1,
+          "closed": false
+        }
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Hips",
+        "region": "skirt_panel",
+        "layer": "outer",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "auxiliary_chain",
+        "chains": [
+          "skirt_radial"
+        ]
+      }
+    },
+    {
+      "id": "left_drape",
+      "material": "wine",
+      "geometry": {
+        "type": "shell",
+        "sections": [
+          [
+            65,
+            330,
+            270,
+            290,
+            12,
+            2
+          ],
+          [
+            120,
+            325,
+            266,
+            284,
+            12,
+            2
+          ],
+          [
+            300,
+            290,
+            235,
+            250,
+            15,
+            2
+          ],
+          [
+            500,
+            244,
+            196,
+            210,
+            18,
+            2
+          ],
+          [
+            700,
+            201,
+            160,
+            170,
+            25,
+            2
+          ],
+          [
+            850,
+            181,
+            133,
+            144,
+            38,
+            2.1
+          ],
+          [
+            950,
+            160,
+            114,
+            120,
+            52,
+            2.2
+          ],
+          [
+            985,
+            150,
+            108,
+            112,
+            56,
+            2.2
+          ],
+          [
+            1015,
+            145,
+            102,
+            106,
+            56,
+            2.2
+          ]
+        ],
+        "angle_start": 42,
+        "angle_span": 96,
+        "bottom": [
+          [
+            42,
+            520
+          ],
+          [
+            67,
+            360
+          ],
+          [
+            92,
+            190
+          ],
+          [
+            117,
+            350
+          ],
+          [
+            138,
+            520
+          ]
+        ],
+        "top": [
+          [
+            42,
+            1000
+          ],
+          [
+            138,
+            1000
+          ]
+        ],
+        "closed": false,
+        "top_cap": false,
+        "thickness": 1.2,
+        "roll": 0.6,
+        "sides": 32,
+        "levels": 26,
+        "folds": [
+          [
+            7,
+            0.045,
+            20,
+            30,
+            0.8,
+            0.02
+          ]
+        ]
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Hips",
+        "region": "skirt_panel",
+        "layer": "outer",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "auxiliary_chain",
+        "chains": [
+          "skirt_radial"
+        ]
+      }
+    },
+    {
+      "id": "left_drape_trim",
+      "material": "gold",
+      "geometry": {
+        "type": "sweep",
+        "radius": 1.6,
+        "sides": 6,
+        "path": {
+          "kind": "shell_border",
+          "surface": "left_drape",
+          "t": 0,
+          "offset": 1,
+          "samples": 48
+        }
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Hips",
+        "region": "skirt_panel",
+        "layer": "outer",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "auxiliary_chain",
+        "chains": [
+          "skirt_radial"
+        ]
+      }
+    },
+    {
+      "id": "right_drape",
+      "material": "wine",
+      "geometry": {
+        "type": "shell",
+        "sections": [
+          [
+            65,
+            330,
+            270,
+            290,
+            12,
+            2
+          ],
+          [
+            120,
+            325,
+            266,
+            284,
+            12,
+            2
+          ],
+          [
+            300,
+            290,
+            235,
+            250,
+            15,
+            2
+          ],
+          [
+            500,
+            244,
+            196,
+            210,
+            18,
+            2
+          ],
+          [
+            700,
+            201,
+            160,
+            170,
+            25,
+            2
+          ],
+          [
+            850,
+            181,
+            133,
+            144,
+            38,
+            2.1
+          ],
+          [
+            950,
+            160,
+            114,
+            120,
+            52,
+            2.2
+          ],
+          [
+            985,
+            150,
+            108,
+            112,
+            56,
+            2.2
+          ],
+          [
+            1015,
+            145,
+            102,
+            106,
+            56,
+            2.2
+          ]
+        ],
+        "angle_start": 222,
+        "angle_span": 96,
+        "bottom": [
+          [
+            222,
+            520
+          ],
+          [
+            247,
+            360
+          ],
+          [
+            272,
+            190
+          ],
+          [
+            297,
+            350
+          ],
+          [
+            318,
+            520
+          ]
+        ],
+        "top": [
+          [
+            222,
+            1000
+          ],
+          [
+            318,
+            1000
+          ]
+        ],
+        "closed": false,
+        "top_cap": false,
+        "thickness": 1.2,
+        "roll": 0.6,
+        "sides": 32,
+        "levels": 26,
+        "folds": [
+          [
+            7,
+            0.045,
+            20,
+            30,
+            0.8,
+            0.02
+          ]
+        ]
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Hips",
+        "region": "skirt_panel",
+        "layer": "outer",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "auxiliary_chain",
+        "chains": [
+          "skirt_radial"
+        ]
+      }
+    },
+    {
+      "id": "right_drape_trim",
+      "material": "gold",
+      "geometry": {
+        "type": "sweep",
+        "radius": 1.6,
+        "sides": 6,
+        "path": {
+          "kind": "shell_border",
+          "surface": "right_drape",
+          "t": 0,
+          "offset": 1,
+          "samples": 48
+        }
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Hips",
+        "region": "skirt_panel",
+        "layer": "outer",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "auxiliary_chain",
+        "chains": [
+          "skirt_radial"
+        ]
+      }
+    },
+    {
+      "id": "belt",
+      "material": "leather",
+      "geometry": {
+        "type": "loft",
+        "sections": {
+          "op": "torso_enclosing",
+          "ys": [
+            975,
+            990,
+            1005,
+            1020
+          ],
+          "margin": 17,
+          "power": 2.35,
+          "band": 14,
+          "xlim": 155
+        },
+        "sides": 64,
+        "levels": 40,
+        "caps": false
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Hips",
+        "region": "belt",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:Hips",
+        "driving_joint": "mixamorig:Hips",
+        "pivot": [
+          4.16,
+          860.76,
+          25.05
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -15,
+          15
+        ]
+      }
+    },
+    {
+      "id": "belt_top",
+      "material": "gold",
+      "geometry": {
+        "type": "sweep",
+        "radius": 1.2,
+        "sides": 6,
+        "path": {
+          "kind": "loft_boundary",
+          "surface": "belt",
+          "edge": "top",
+          "offset": 1,
+          "lift": 0,
+          "samples": 96,
+          "deg_start": 0.75,
+          "deg_end": 359.25
+        }
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Hips",
+        "region": "belt",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:Hips",
+        "driving_joint": "mixamorig:Hips",
+        "pivot": [
+          4.16,
+          860.76,
+          25.05
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -15,
+          15
+        ]
+      }
+    },
+    {
+      "id": "belt_bottom",
+      "material": "gold",
+      "geometry": {
+        "type": "sweep",
+        "radius": 1.2,
+        "sides": 6,
+        "path": {
+          "kind": "loft_boundary",
+          "surface": "belt",
+          "edge": "bottom",
+          "offset": 1,
+          "lift": 0,
+          "samples": 96,
+          "deg_start": 0.75,
+          "deg_end": 359.25
+        }
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Hips",
+        "region": "belt",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:Hips",
+        "driving_joint": "mixamorig:Hips",
+        "pivot": [
+          4.16,
+          860.76,
+          25.05
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -15,
+          15
+        ]
+      }
+    },
+    {
+      "id": "sleeve_L",
+      "material": "wine",
+      "geometry": {
+        "type": "shell",
+        "sections": [
+          [
+            -390,
+            108,
+            94,
+            94,
+            0,
+            2
+          ],
+          [
+            -320,
+            90,
+            76,
+            76,
+            0,
+            2
+          ],
+          [
+            -240,
+            65,
+            59,
+            59,
+            0,
+            2
+          ],
+          [
+            -160,
+            53,
+            52,
+            52,
+            0,
+            2
+          ],
+          [
+            -90,
+            55,
+            53,
+            53,
+            0,
+            2
+          ]
+        ],
+        "angle_start": -120.0,
+        "angle_span": 300.0,
+        "bottom": [
+          [
+            0,
+            -310
+          ],
+          [
+            90,
+            -375
+          ],
+          [
+            180,
+            -390
+          ],
+          [
+            270,
+            -375
+          ]
+        ],
+        "top": [
+          [
+            0,
+            -100
+          ],
+          [
+            90,
+            -90
+          ],
+          [
+            180,
+            -100
+          ],
+          [
+            270,
+            -90
+          ]
+        ],
+        "closed": false,
+        "top_cap": false,
+        "thickness": 1.2,
+        "roll": 0.6,
+        "sides": 32,
+        "levels": 26,
+        "folds": [
+          [
+            6,
+            0.055,
+            20,
+            15,
+            0.7,
+            0.02
+          ]
+        ]
+      },
+      "frame": {
+        "source": "limb_frame",
+        "proximal": "mixamorig:LeftArm",
+        "distal": "mixamorig:LeftForeArm",
+        "out_vec": [
+          0,
+          0,
+          1
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "sleeve_R"
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftArm",
+        "region": "detached_sleeve",
+        "layer": "outer",
+        "deform_mode": "rigid_segment_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "decorations": [
+        {
+          "id": "cuff_trim",
+          "material": "gold",
+          "geometry": {
+            "type": "sweep",
+            "radius": 1.6,
+            "sides": 6,
+            "path": {
+              "kind": "shell_border",
+              "surface": "sleeve_L",
+              "t": 0,
+              "offset": 1,
+              "samples": 48,
+              "closed": true
+            }
+          }
+        },
+        {
+          "id": "arm_trim",
+          "material": "gold",
+          "geometry": {
+            "type": "sweep",
+            "radius": 1.5,
+            "sides": 6,
+            "path": {
+              "kind": "shell_border",
+              "surface": "sleeve_L",
+              "t": 1,
+              "offset": 1,
+              "samples": 48,
+              "closed": true
+            }
+          }
+        }
+      ],
+      "rig": {
+        "mode": "articulated_rigid",
+        "joint": "mixamorig:LeftArm",
+        "driving_joint": "mixamorig:LeftArm",
+        "pivot": [
+          153.73,
+          1262.55,
+          20.73
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -45,
+          65
+        ],
+        "overlap_band_mm": 8.0
+      }
+    },
+    {
+      "id": "buckle",
+      "material": "gold",
+      "geometry": {
+        "type": "sweep",
+        "radius": 2.8,
+        "sides": 6,
+        "path": [
+          [
+            20.0,
+            998.0,
+            158
+          ],
+          [
+            19.61570560806461,
+            1001.3165354742741,
+            158
+          ],
+          [
+            18.477590650225736,
+            1004.5056183502065,
+            158
+          ],
+          [
+            16.629392246050905,
+            1007.4446939613332,
+            158
+          ],
+          [
+            14.142135623730951,
+            1010.0208152801713,
+            158
+          ],
+          [
+            11.111404660392045,
+            1012.1349834091433,
+            158
+          ],
+          [
+            7.653668647301797,
+            1013.7059520526918,
+            158
+          ],
+          [
+            3.9018064403225665,
+            1014.6733497668549,
+            158
+          ],
+          [
+            1.2246467991473533e-15,
+            1015.0,
+            158
+          ],
+          [
+            -3.901806440322564,
+            1014.6733497668549,
+            158
+          ],
+          [
+            -7.653668647301794,
+            1013.7059520526918,
+            158
+          ],
+          [
+            -11.11140466039204,
+            1012.1349834091433,
+            158
+          ],
+          [
+            -14.14213562373095,
+            1010.0208152801713,
+            158
+          ],
+          [
+            -16.629392246050905,
+            1007.4446939613332,
+            158
+          ],
+          [
+            -18.477590650225736,
+            1004.5056183502065,
+            158
+          ],
+          [
+            -19.61570560806461,
+            1001.3165354742741,
+            158
+          ],
+          [
+            -20.0,
+            998.0,
+            158
+          ],
+          [
+            -19.61570560806461,
+            994.6834645257259,
+            158
+          ],
+          [
+            -18.477590650225736,
+            991.4943816497935,
+            158
+          ],
+          [
+            -16.62939224605091,
+            988.5553060386668,
+            158
+          ],
+          [
+            -14.142135623730955,
+            985.9791847198287,
+            158
+          ],
+          [
+            -11.111404660392044,
+            983.8650165908567,
+            158
+          ],
+          [
+            -7.6536686473018065,
+            982.2940479473082,
+            158
+          ],
+          [
+            -3.901806440322573,
+            981.3266502331451,
+            158
+          ],
+          [
+            -3.673940397442059e-15,
+            981.0,
+            158
+          ],
+          [
+            3.901806440322566,
+            981.3266502331451,
+            158
+          ],
+          [
+            7.6536686473018,
+            982.2940479473082,
+            158
+          ],
+          [
+            11.111404660392036,
+            983.8650165908567,
+            158
+          ],
+          [
+            14.142135623730947,
+            985.9791847198287,
+            158
+          ],
+          [
+            16.629392246050905,
+            988.5553060386668,
+            158
+          ],
+          [
+            18.47759065022573,
+            991.4943816497935,
+            158
+          ],
+          [
+            19.615705608064605,
+            994.6834645257259,
+            158
+          ],
+          [
+            20.0,
+            998.0,
+            158
+          ]
+        ]
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Hips",
+        "region": "belt",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:Hips",
+        "driving_joint": "mixamorig:Hips",
+        "pivot": [
+          4.16,
+          860.76,
+          25.05
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -15,
+          15
+        ]
+      }
+    },
+    {
+      "id": "leaf_-1_0",
+      "material": "gold",
+      "geometry": {
+        "type": "sweep",
+        "radius": 1.1,
+        "sides": 6,
+        "path": [
+          [
+            0,
+            343,
+            260.0
+          ],
+          [
+            -12,
+            365,
+            260.0
+          ],
+          [
+            -34,
+            389,
+            255.0
+          ],
+          [
+            -15,
+            377,
+            258.0
+          ],
+          [
+            0,
+            343,
+            260.0
+          ]
+        ]
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "botanical_ornament",
+        "layer": "trim",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:Spine2",
+        "driving_joint": "mixamorig:Spine2",
+        "pivot": [
+          -0.0,
+          1202.66,
+          12.56
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -15,
+          15
+        ]
+      }
+    },
+    {
+      "id": "leaf_-1_1",
+      "material": "gold",
+      "geometry": {
+        "type": "sweep",
+        "radius": 1.1,
+        "sides": 6,
+        "path": [
+          [
+            0,
+            413,
+            247.4
+          ],
+          [
+            -15,
+            435,
+            247.4
+          ],
+          [
+            -34,
+            459,
+            242.4
+          ],
+          [
+            -15,
+            447,
+            245.4
+          ],
+          [
+            0,
+            413,
+            247.4
+          ]
+        ]
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "botanical_ornament",
+        "layer": "trim",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:Spine2",
+        "driving_joint": "mixamorig:Spine2",
+        "pivot": [
+          -0.0,
+          1202.66,
+          12.56
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -15,
+          15
+        ]
+      }
+    },
+    {
+      "id": "leaf_-1_2",
+      "material": "gold",
+      "geometry": {
+        "type": "sweep",
+        "radius": 1.1,
+        "sides": 6,
+        "path": [
+          [
+            0,
+            483,
+            234.8
+          ],
+          [
+            -18,
+            505,
+            234.8
+          ],
+          [
+            -34,
+            529,
+            229.8
+          ],
+          [
+            -15,
+            517,
+            232.8
+          ],
+          [
+            0,
+            483,
+            234.8
+          ]
+        ]
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "botanical_ornament",
+        "layer": "trim",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:Spine2",
+        "driving_joint": "mixamorig:Spine2",
+        "pivot": [
+          -0.0,
+          1202.66,
+          12.56
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -15,
+          15
+        ]
+      }
+    },
+    {
+      "id": "leaf_1_0",
+      "material": "gold",
+      "geometry": {
+        "type": "sweep",
+        "radius": 1.1,
+        "sides": 6,
+        "path": [
+          [
+            0,
+            343,
+            260.0
+          ],
+          [
+            12,
+            365,
+            260.0
+          ],
+          [
+            34,
+            389,
+            255.0
+          ],
+          [
+            15,
+            377,
+            258.0
+          ],
+          [
+            0,
+            343,
+            260.0
+          ]
+        ]
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "botanical_ornament",
+        "layer": "trim",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:Spine2",
+        "driving_joint": "mixamorig:Spine2",
+        "pivot": [
+          -0.0,
+          1202.66,
+          12.56
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -15,
+          15
+        ]
+      }
+    },
+    {
+      "id": "leaf_1_1",
+      "material": "gold",
+      "geometry": {
+        "type": "sweep",
+        "radius": 1.1,
+        "sides": 6,
+        "path": [
+          [
+            0,
+            413,
+            247.4
+          ],
+          [
+            15,
+            435,
+            247.4
+          ],
+          [
+            34,
+            459,
+            242.4
+          ],
+          [
+            15,
+            447,
+            245.4
+          ],
+          [
+            0,
+            413,
+            247.4
+          ]
+        ]
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "botanical_ornament",
+        "layer": "trim",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:Spine2",
+        "driving_joint": "mixamorig:Spine2",
+        "pivot": [
+          -0.0,
+          1202.66,
+          12.56
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -15,
+          15
+        ]
+      }
+    },
+    {
+      "id": "leaf_1_2",
+      "material": "gold",
+      "geometry": {
+        "type": "sweep",
+        "radius": 1.1,
+        "sides": 6,
+        "path": [
+          [
+            0,
+            483,
+            234.8
+          ],
+          [
+            18,
+            505,
+            234.8
+          ],
+          [
+            34,
+            529,
+            229.8
+          ],
+          [
+            15,
+            517,
+            232.8
+          ],
+          [
+            0,
+            483,
+            234.8
+          ]
+        ]
+      },
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "botanical_ornament",
+        "layer": "trim",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:Spine2",
+        "driving_joint": "mixamorig:Spine2",
+        "pivot": [
+          -0.0,
+          1202.66,
+          12.56
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -15,
+          15
+        ]
+      }
+    },
+    {
+      "id": "overskirt_layer",
+      "material": "wine",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Hips",
+        "region": "overskirt_layer",
+        "layer": "outer",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "flexible_weighted",
+        "chains": [
+          "skirt_radial"
+        ]
+      },
+      "geometry": {
+        "type": "loft",
+        "sides": 72,
+        "levels": 46,
+        "caps": false,
+        "sections": [
+          [
+            430,
+            238,
+            192,
+            206,
+            18,
+            2.05
+          ],
+          [
+            560,
+            222,
+            175,
+            190,
+            22,
+            2.1
+          ],
+          [
+            700,
+            198,
+            150,
+            164,
+            27,
+            2.15
+          ],
+          [
+            830,
+            176,
+            130,
+            140,
+            34,
+            2.2
+          ],
+          [
+            930,
+            160,
+            116,
+            122,
+            44,
+            2.25
+          ],
+          [
+            955,
+            152,
+            106,
+            112,
+            50,
+            2.3
+          ]
+        ],
+        "bottom": [
+          [
+            0,
+            430
+          ],
+          [
+            45,
+            382
+          ],
+          [
+            90,
+            452
+          ],
+          [
+            135,
+            394
+          ],
+          [
+            180,
+            448
+          ],
+          [
+            225,
+            386
+          ],
+          [
+            270,
+            442
+          ],
+          [
+            315,
+            402
+          ]
+        ],
+        "folds": [
+          [
+            11,
+            0.052,
+            35,
+            26,
+            0.55,
+            0.02
+          ],
+          [
+            17,
+            0.022,
+            150,
+            -18,
+            0.65,
+            0.05
+          ]
+        ]
+      },
+      "deformations": [
+        {
+          "op": "fold",
+          "y_min": 430,
+          "y_max": 950,
+          "frequency": 2.0,
+          "amplitude": 9.0,
+          "phase_deg": 30.0
+        }
+      ]
+    },
+    {
+      "id": "bust_panel_L",
+      "material": "wine",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "bust_panel",
+        "layer": "outer",
+        "deform_mode": "rigid_segment_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "bust_panel_R"
+      },
+      "rig": {
+        "mode": "articulated_rigid",
+        "joint": "mixamorig:Spine2",
+        "driving_joint": "mixamorig:Spine2",
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -8,
+          8
+        ],
+        "overlap_band_mm": 5.0
+      },
+      "geometry": {
+        "type": "coons",
+        "bottom": [
+          [
+            12,
+            1165,
+            148
+          ],
+          [
+            40,
+            1154,
+            163
+          ],
+          [
+            80,
+            1158,
+            172
+          ],
+          [
+            120,
+            1168,
+            162
+          ],
+          [
+            146,
+            1184,
+            140
+          ]
+        ],
+        "top": [
+          [
+            12,
+            1258,
+            143
+          ],
+          [
+            45,
+            1274,
+            155
+          ],
+          [
+            90,
+            1280,
+            162
+          ],
+          [
+            130,
+            1270,
+            150
+          ],
+          [
+            150,
+            1240,
+            130
+          ]
+        ],
+        "left": [
+          [
+            12,
+            1165,
+            148
+          ],
+          [
+            9,
+            1210,
+            150
+          ],
+          [
+            12,
+            1258,
+            143
+          ]
+        ],
+        "right": [
+          [
+            146,
+            1184,
+            140
+          ],
+          [
+            153,
+            1210,
+            137
+          ],
+          [
+            150,
+            1240,
+            130
+          ]
+        ],
+        "columns": 28,
+        "rows": 20,
+        "thickness": 2.2,
+        "offset": 0.5
+      },
+      "deformations": [
+        {
+          "op": "bulge",
+          "center": [
+            82,
+            1218,
+            170
+          ],
+          "radius": 58,
+          "height": 15,
+          "direction": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "op": "crease",
+          "start": [
+            35,
+            1200,
+            165
+          ],
+          "end": [
+            125,
+            1200,
+            165
+          ],
+          "radius": 22,
+          "depth": -2.5,
+          "direction": [
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "decorations": [
+        {
+          "id": "bust_top_trim",
+          "material": "gold",
+          "geometry": {
+            "type": "sweep",
+            "radius": 2.0,
+            "sides": 8,
+            "path": [
+              [
+                12,
+                1258,
+                145
+              ],
+              [
+                45,
+                1274,
+                157
+              ],
+              [
+                90,
+                1280,
+                164
+              ],
+              [
+                130,
+                1270,
+                152
+              ],
+              [
+                150,
+                1240,
+                132
+              ]
+            ]
+          }
+        },
+        {
+          "id": "bust_bottom_trim",
+          "material": "gold",
+          "geometry": {
+            "type": "sweep",
+            "radius": 1.6,
+            "sides": 8,
+            "path": [
+              [
+                12,
+                1165,
+                150
+              ],
+              [
+                40,
+                1154,
+                165
+              ],
+              [
+                80,
+                1158,
+                174
+              ],
+              [
+                120,
+                1168,
+                164
+              ],
+              [
+                146,
+                1184,
+                142
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sweetheart_trim",
+      "material": "gold",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "sweetheart_neckline",
+        "layer": "trim",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:Spine2",
+        "driving_joint": "mixamorig:Spine2",
+        "pivot": [
+          -0.0,
+          1202.66,
+          12.56
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -8,
+          8
+        ]
+      },
+      "geometry": {
+        "type": "sweep",
+        "radius": 2.4,
+        "sides": 8,
+        "path": [
+          [
+            -150,
+            1240,
+            132
+          ],
+          [
+            -112,
+            1274,
+            152
+          ],
+          [
+            -75,
+            1262,
+            170
+          ],
+          [
+            -32,
+            1242,
+            166
+          ],
+          [
+            0,
+            1258,
+            158
+          ],
+          [
+            32,
+            1242,
+            166
+          ],
+          [
+            75,
+            1262,
+            170
+          ],
+          [
+            112,
+            1274,
+            152
+          ],
+          [
+            150,
+            1240,
+            132
+          ]
+        ]
+      }
+    },
+    {
+      "id": "collar",
+      "material": "black",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Neck",
+        "region": "collar",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:Neck",
+        "driving_joint": "mixamorig:Neck",
+        "pivot": [
+          -0.0,
+          1345.4,
+          -1.24
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -20,
+          20
+        ]
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 48,
+        "levels": 24,
+        "thickness": 3.0,
+        "roll": 1.4,
+        "sections": [
+          [
+            1320,
+            97,
+            82,
+            78,
+            15,
+            2.0
+          ],
+          [
+            1360,
+            90,
+            78,
+            74,
+            18,
+            2.0
+          ],
+          [
+            1410,
+            86,
+            76,
+            72,
+            20,
+            2.0
+          ],
+          [
+            1445,
+            88,
+            78,
+            73,
+            20,
+            2.0
+          ]
+        ],
+        "angle_start": 28.0,
+        "angle_span": 304.0,
+        "closed": false,
+        "top": [
+          [
+            28,
+            1445
+          ],
+          [
+            75,
+            1460
+          ],
+          [
+            180,
+            1468
+          ],
+          [
+            285,
+            1460
+          ],
+          [
+            332,
+            1445
+          ]
+        ],
+        "folds": [
+          [
+            8,
+            0.025,
+            40,
+            10,
+            0.4,
+            0.95
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "id": "collar_top_trim",
+          "material": "gold",
+          "geometry": {
+            "type": "sweep",
+            "radius": 1.8,
+            "sides": 8,
+            "path": {
+              "kind": "shell_border",
+              "surface": "collar",
+              "t": 0.0,
+              "offset": 1.0,
+              "samples": 64,
+              "closed": false
+            }
+          }
+        },
+        {
+          "id": "collar_bottom_trim",
+          "material": "gold",
+          "geometry": {
+            "type": "sweep",
+            "radius": 1.4,
+            "sides": 8,
+            "path": {
+              "kind": "shell_border",
+              "surface": "collar",
+              "t": 1.0,
+              "offset": 1.0,
+              "samples": 64,
+              "closed": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "necklace_chain",
+      "material": "gold",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "necklace",
+        "layer": "trim",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "flexible_weighted",
+        "deform_regions": [
+          {
+            "joint": "mixamorig:Neck",
+            "weight": 1.0,
+            "y_min": 1300,
+            "y_max": 1400,
+            "region": "neck"
+          },
+          {
+            "joint": "mixamorig:Spine2",
+            "weight": 1.0,
+            "y_min": 1150,
+            "y_max": 1300,
+            "region": "chest"
+          }
+        ]
+      },
+      "geometry": {
+        "type": "sweep",
+        "radius": 1.5,
+        "sides": 8,
+        "path": [
+          [
+            0,
+            1325,
+            108
+          ],
+          [
+            0,
+            1280,
+            132
+          ],
+          [
+            0,
+            1235,
+            145
+          ],
+          [
+            0,
+            1195,
+            152
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pendant_setting",
+      "material": "gold",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "pendant_setting",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:Spine2",
+        "driving_joint": "mixamorig:Spine2",
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -10,
+          10
+        ]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [
+          40,
+          48,
+          14
+        ],
+        "pos": [
+          0,
+          1170,
+          154
+        ],
+        "rot": [
+          0,
+          0,
+          45
+        ]
+      }
+    },
+    {
+      "id": "pendant_ruby",
+      "material": "ruby",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "pendant_ruby",
+        "layer": "outer",
+        "deform_mode": "auxiliary_chain",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "auxiliary_chain",
+        "chains": [
+          "pendant_swing"
+        ]
+      },
+      "geometry": {
+        "type": "sphere",
+        "radius": 15,
+        "seg": 16,
+        "rings": 10,
+        "position": [
+          0,
+          1170,
+          166
+        ]
+      }
+    },
+    {
+      "id": "arm_band_L",
+      "material": "leather",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftArm",
+        "region": "upper_arm_band",
+        "layer": "outer",
+        "deform_mode": "rigid_segment_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:LeftArm",
+        "driving_joint": "mixamorig:LeftArm",
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -12,
+          12
+        ]
+      },
+      "geometry": {
+        "type": "sweep",
+        "radius": 5.5,
+        "sides": 10,
+        "path": [
+          [
+            260.53,
+            1240.63,
+            22.16
+          ],
+          [
+            259.84,
+            1240.21,
+            32.17
+          ],
+          [
+            258.0,
+            1238.75,
+            41.94
+          ],
+          [
+            255.07,
+            1236.27,
+            51.21
+          ],
+          [
+            251.1,
+            1232.83,
+            59.78
+          ],
+          [
+            246.2,
+            1228.51,
+            67.41
+          ],
+          [
+            240.5,
+            1223.44,
+            73.93
+          ],
+          [
+            234.12,
+            1217.72,
+            79.18
+          ],
+          [
+            227.24,
+            1211.5,
+            83.02
+          ],
+          [
+            220.0,
+            1204.94,
+            85.37
+          ],
+          [
+            212.61,
+            1198.19,
+            86.15
+          ],
+          [
+            205.23,
+            1191.42,
+            85.37
+          ],
+          [
+            198.05,
+            1184.8,
+            83.02
+          ],
+          [
+            191.25,
+            1178.5,
+            79.18
+          ],
+          [
+            184.99,
+            1172.65,
+            73.93
+          ],
+          [
+            179.42,
+            1167.42,
+            67.41
+          ],
+          [
+            174.7,
+            1162.93,
+            59.78
+          ],
+          [
+            170.92,
+            1159.28,
+            51.21
+          ],
+          [
+            168.18,
+            1156.58,
+            41.94
+          ],
+          [
+            166.56,
+            1154.88,
+            32.17
+          ],
+          [
+            166.09,
+            1154.23,
+            22.16
+          ],
+          [
+            166.78,
+            1154.64,
+            12.15
+          ],
+          [
+            168.62,
+            1156.1,
+            2.39
+          ],
+          [
+            171.56,
+            1158.59,
+            -6.89
+          ],
+          [
+            175.52,
+            1162.03,
+            -15.45
+          ],
+          [
+            180.42,
+            1166.34,
+            -23.09
+          ],
+          [
+            186.12,
+            1171.41,
+            -29.61
+          ],
+          [
+            192.5,
+            1177.13,
+            -34.85
+          ],
+          [
+            199.39,
+            1183.35,
+            -38.7
+          ],
+          [
+            206.62,
+            1189.91,
+            -41.04
+          ],
+          [
+            214.01,
+            1196.66,
+            -41.83
+          ],
+          [
+            221.39,
+            1203.43,
+            -41.04
+          ],
+          [
+            228.57,
+            1210.05,
+            -38.7
+          ],
+          [
+            235.37,
+            1216.36,
+            -34.85
+          ],
+          [
+            241.63,
+            1222.2,
+            -29.61
+          ],
+          [
+            247.2,
+            1227.43,
+            -23.09
+          ],
+          [
+            251.92,
+            1231.92,
+            -15.45
+          ],
+          [
+            255.7,
+            1235.57,
+            -6.89
+          ],
+          [
+            258.44,
+            1238.27,
+            2.39
+          ],
+          [
+            260.06,
+            1239.97,
+            12.15
+          ],
+          [
+            260.53,
+            1240.63,
+            22.16
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "id": "band_buckle_L",
+          "material": "gold",
+          "geometry": {
+            "type": "sphere",
+            "radius": 8,
+            "seg": 12,
+            "rings": 8,
+            "position": [
+              260.53,
+              1240.63,
+              22.16
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "arm_band_R",
+      "material": "leather",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:RightArm",
+        "region": "upper_arm_band",
+        "layer": "outer",
+        "deform_mode": "rigid_segment_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:RightArm",
+        "driving_joint": "mixamorig:RightArm",
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -12,
+          12
+        ]
+      },
+      "geometry": {
+        "type": "sweep",
+        "radius": 5.5,
+        "sides": 10,
+        "path": [
+          [
+            -166.09,
+            1154.23,
+            22.16
+          ],
+          [
+            -166.56,
+            1154.88,
+            32.17
+          ],
+          [
+            -168.18,
+            1156.58,
+            41.94
+          ],
+          [
+            -170.92,
+            1159.28,
+            51.21
+          ],
+          [
+            -174.7,
+            1162.93,
+            59.78
+          ],
+          [
+            -179.42,
+            1167.42,
+            67.41
+          ],
+          [
+            -184.99,
+            1172.65,
+            73.93
+          ],
+          [
+            -191.25,
+            1178.5,
+            79.18
+          ],
+          [
+            -198.05,
+            1184.8,
+            83.02
+          ],
+          [
+            -205.23,
+            1191.42,
+            85.37
+          ],
+          [
+            -212.61,
+            1198.19,
+            86.15
+          ],
+          [
+            -220.0,
+            1204.94,
+            85.37
+          ],
+          [
+            -227.24,
+            1211.5,
+            83.02
+          ],
+          [
+            -234.12,
+            1217.72,
+            79.18
+          ],
+          [
+            -240.5,
+            1223.44,
+            73.93
+          ],
+          [
+            -246.2,
+            1228.51,
+            67.41
+          ],
+          [
+            -251.1,
+            1232.83,
+            59.78
+          ],
+          [
+            -255.07,
+            1236.27,
+            51.21
+          ],
+          [
+            -258.0,
+            1238.75,
+            41.94
+          ],
+          [
+            -259.84,
+            1240.21,
+            32.17
+          ],
+          [
+            -260.53,
+            1240.63,
+            22.16
+          ],
+          [
+            -260.06,
+            1239.97,
+            12.15
+          ],
+          [
+            -258.44,
+            1238.27,
+            2.39
+          ],
+          [
+            -255.7,
+            1235.57,
+            -6.89
+          ],
+          [
+            -251.92,
+            1231.92,
+            -15.45
+          ],
+          [
+            -247.2,
+            1227.43,
+            -23.09
+          ],
+          [
+            -241.63,
+            1222.2,
+            -29.61
+          ],
+          [
+            -235.37,
+            1216.36,
+            -34.85
+          ],
+          [
+            -228.57,
+            1210.05,
+            -38.7
+          ],
+          [
+            -221.39,
+            1203.43,
+            -41.04
+          ],
+          [
+            -214.01,
+            1196.66,
+            -41.83
+          ],
+          [
+            -206.62,
+            1189.91,
+            -41.04
+          ],
+          [
+            -199.39,
+            1183.35,
+            -38.7
+          ],
+          [
+            -192.5,
+            1177.13,
+            -34.85
+          ],
+          [
+            -186.12,
+            1171.41,
+            -29.61
+          ],
+          [
+            -180.42,
+            1166.34,
+            -23.09
+          ],
+          [
+            -175.52,
+            1162.03,
+            -15.45
+          ],
+          [
+            -171.56,
+            1158.59,
+            -6.89
+          ],
+          [
+            -168.62,
+            1156.1,
+            2.39
+          ],
+          [
+            -166.78,
+            1154.64,
+            12.15
+          ],
+          [
+            -166.09,
+            1154.23,
+            22.16
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "id": "band_buckle_R",
+          "material": "gold",
+          "geometry": {
+            "type": "sphere",
+            "radius": 8,
+            "seg": 12,
+            "rings": 8,
+            "position": [
+              -260.53,
+              1154.23,
+              22.16
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sleeve_L_drape",
+      "material": "wine",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftForeArm",
+        "region": "detached_sleeve_drape",
+        "layer": "outer",
+        "deform_mode": "auxiliary_chain",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "auxiliary_chain",
+        "chains": [
+          "sleeve_L_chain"
+        ]
+      },
+      "geometry": {
+        "type": "rail_panel",
+        "columns": 20,
+        "rows": 32,
+        "thickness": 3.0,
+        "offset": 0.0,
+        "center_bulge": 16.0,
+        "left_edge": [
+          [
+            215.52,
+            1101.17,
+            -45.5
+          ],
+          [
+            235.52,
+            841.1700000000001,
+            -30.5
+          ],
+          [
+            255.52,
+            571.1700000000001,
+            4.5
+          ],
+          [
+            225.52,
+            411.1700000000001,
+            49.5
+          ]
+        ],
+        "right_edge": [
+          [
+            434.9,
+            991.55,
+            259.15
+          ],
+          [
+            474.9,
+            741.55,
+            254.15
+          ],
+          [
+            444.9,
+            471.54999999999995,
+            239.15
+          ],
+          [
+            384.9,
+            321.54999999999995,
+            234.15
+          ]
+        ],
+        "v_samples": [
+          0.0,
+          0.12,
+          0.25,
+          0.4,
+          0.55,
+          0.7,
+          0.85,
+          1.0
+        ]
+      },
+      "deformations": [
+        {
+          "op": "fold",
+          "y_min": 411.1700000000001,
+          "y_max": 1111.17,
+          "frequency": 2.2,
+          "amplitude": 15.0,
+          "phase_deg": 20.0
+        },
+        {
+          "op": "sag",
+          "center": [
+            310.52,
+            471.1700000000001,
+            24.5
+          ],
+          "radius": 180,
+          "drop": [
+            0,
+            -28,
+            0
+          ]
+        }
+      ],
+      "decorations": [
+        {
+          "id": "drape_edge_inner_L",
+          "material": "gold",
+          "geometry": {
+            "type": "sweep",
+            "radius": 1.7,
+            "sides": 8,
+            "path": [
+              [
+                215.52,
+                1101.17,
+                -45.5
+              ],
+              [
+                235.52,
+                841.1700000000001,
+                -30.5
+              ],
+              [
+                255.52,
+                571.1700000000001,
+                4.5
+              ],
+              [
+                225.52,
+                411.1700000000001,
+                49.5
+              ]
+            ]
+          }
+        },
+        {
+          "id": "drape_edge_outer_L",
+          "material": "gold",
+          "geometry": {
+            "type": "sweep",
+            "radius": 1.7,
+            "sides": 8,
+            "path": [
+              [
+                434.9,
+                991.55,
+                259.15
+              ],
+              [
+                474.9,
+                741.55,
+                254.15
+              ],
+              [
+                444.9,
+                471.54999999999995,
+                239.15
+              ],
+              [
+                384.9,
+                321.54999999999995,
+                234.15
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sleeve_R_drape",
+      "material": "wine",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:RightForeArm",
+        "region": "detached_sleeve_drape",
+        "layer": "outer",
+        "deform_mode": "auxiliary_chain",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "auxiliary_chain",
+        "chains": [
+          "sleeve_R_chain"
+        ]
+      },
+      "geometry": {
+        "type": "rail_panel",
+        "columns": 20,
+        "rows": 32,
+        "thickness": 3.0,
+        "offset": 0.0,
+        "center_bulge": 16.0,
+        "left_edge": [
+          [
+            -215.52,
+            1101.17,
+            -45.5
+          ],
+          [
+            -235.52,
+            841.1700000000001,
+            -30.5
+          ],
+          [
+            -255.52,
+            571.1700000000001,
+            4.5
+          ],
+          [
+            -225.52,
+            411.1700000000001,
+            49.5
+          ]
+        ],
+        "right_edge": [
+          [
+            -434.9,
+            991.55,
+            259.15
+          ],
+          [
+            -474.9,
+            741.55,
+            254.15
+          ],
+          [
+            -444.9,
+            471.54999999999995,
+            239.15
+          ],
+          [
+            -384.9,
+            321.54999999999995,
+            234.15
+          ]
+        ],
+        "v_samples": [
+          0.0,
+          0.12,
+          0.25,
+          0.4,
+          0.55,
+          0.7,
+          0.85,
+          1.0
+        ]
+      },
+      "deformations": [
+        {
+          "op": "fold",
+          "y_min": 411.1700000000001,
+          "y_max": 1111.17,
+          "frequency": 2.2,
+          "amplitude": 15.0,
+          "phase_deg": 20.0
+        },
+        {
+          "op": "sag",
+          "center": [
+            -310.52,
+            471.1700000000001,
+            24.5
+          ],
+          "radius": 180,
+          "drop": [
+            0,
+            -28,
+            0
+          ]
+        }
+      ],
+      "decorations": [
+        {
+          "id": "drape_edge_inner_R",
+          "material": "gold",
+          "geometry": {
+            "type": "sweep",
+            "radius": 1.7,
+            "sides": 8,
+            "path": [
+              [
+                -215.52,
+                1101.17,
+                -45.5
+              ],
+              [
+                -235.52,
+                841.1700000000001,
+                -30.5
+              ],
+              [
+                -255.52,
+                571.1700000000001,
+                4.5
+              ],
+              [
+                -225.52,
+                411.1700000000001,
+                49.5
+              ]
+            ]
+          }
+        },
+        {
+          "id": "drape_edge_outer_R",
+          "material": "gold",
+          "geometry": {
+            "type": "sweep",
+            "radius": 1.7,
+            "sides": 8,
+            "path": [
+              [
+                -434.9,
+                991.55,
+                259.15
+              ],
+              [
+                -474.9,
+                741.55,
+                254.15
+              ],
+              [
+                -444.9,
+                471.54999999999995,
+                239.15
+              ],
+              [
+                -384.9,
+                321.54999999999995,
+                234.15
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "belt_pouch_L",
+      "material": "leather",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Hips",
+        "region": "belt_pouch",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:Hips",
+        "driving_joint": "mixamorig:Hips",
+        "pivot": [
+          4.16,
+          860.76,
+          25.05
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -15,
+          15
+        ]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [
+          62,
+          78,
+          34
+        ],
+        "pos": [
+          150,
+          930,
+          118
+        ],
+        "rot": [
+          0,
+          0,
+          12
+        ]
+      },
+      "decorations": [
+        {
+          "id": "pouch_clasp_L",
+          "material": "gold",
+          "geometry": {
+            "type": "sphere",
+            "radius": 7,
+            "seg": 10,
+            "rings": 8,
+            "position": [
+              150,
+              952,
+              137
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "belt_pouch_R",
+      "material": "leather",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Hips",
+        "region": "belt_pouch",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:Hips",
+        "driving_joint": "mixamorig:Hips",
+        "pivot": [
+          4.16,
+          860.76,
+          25.05
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -15,
+          15
+        ]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [
+          62,
+          78,
+          34
+        ],
+        "pos": [
+          -150,
+          930,
+          118
+        ],
+        "rot": [
+          0,
+          0,
+          -12
+        ]
+      },
+      "decorations": [
+        {
+          "id": "pouch_clasp_R",
+          "material": "gold",
+          "geometry": {
+            "type": "sphere",
+            "radius": 7,
+            "seg": 10,
+            "rings": 8,
+            "position": [
+              -150,
+              952,
+              137
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "description": "Owner-directed M2 Invoker reconstruction: shaped black corset, independent burgundy bust panels, sweetheart neckline, standing collar and pendant, exposed shoulders with fitted arm bands, open draped detached sleeves, layered skirts, pointed panels, leather belt/fittings, procedural PBR textures and actual equipment rigging with radial skirt and sleeve bone chains.",
+  "id": "dress.invoker_court",
+  "materials": {
+    "wine": {
+      "color": "$wine_color",
+      "metal": 0,
+      "rough": 0.48,
+      "double_sided": true,
+      "texture_set": "invoker_burgundy_silk"
+    },
+    "black": {
+      "color": "$black_color",
+      "metal": 0,
+      "rough": 0.63,
+      "double_sided": true,
+      "texture_set": "invoker_black_botanical"
+    },
+    "gold": {
+      "color": [
+        0.55,
+        0.32,
+        0.095
+      ],
+      "metal": 0.72,
+      "rough": 0.39,
+      "double_sided": true,
+      "texture_set": "invoker_gold_embroidery"
+    },
+    "leather": {
+      "color": [
+        0.065,
+        0.035,
+        0.023
+      ],
+      "metal": 0,
+      "rough": 0.72,
+      "double_sided": true,
+      "texture_set": "invoker_leather_grain"
+    },
+    "ruby": {
+      "color": [
+        0.35,
+        0.009,
+        0.035
+      ],
+      "metal": 0.25,
+      "rough": 0.23,
+      "double_sided": true,
+      "emissive": [
+        0.18,
+        0.005,
+        0.02
+      ],
+      "emissive_strength": 0.6
+    }
+  },
+  "measurements": "hm08_canonical_v1",
+  "metadata": {
+    "status": "experimental",
+    "source_baseline": "M1 dress.invoker_court.json (32 components, 50,604 tris)",
+    "concept_reference": "art/concept/Dark Elf/Invoker/1ef4fb4c-de56-41f0-8d79-4f3b9c0b1b89.png",
+    "notes": "M2 high-resolution experiment. Independent editable components; procedural PBR texture sets; equipment rigging exported in GLB with canonical LAS66 hierarchy plus namespaced auxiliary chains. No body generation, full equipping, runtime cloth solver, MEC fitting/mask acceptance or production promotion."
+  },
+  "name": "Invoker Court Regalia \u2014 Milestone 2",
+  "parameter_values": {},
+  "parameters": {
+    "wine_color": {
+      "type": "color",
+      "label": "Burgundy silk",
+      "default": [
+        0.11,
+        0.014,
+        0.028
+      ]
+    },
+    "black_color": {
+      "type": "color",
+      "label": "Black brocade",
+      "default": [
+        0.025,
+        0.018,
+        0.024
+      ]
+    },
+    "fit_margin": {
+      "type": "number",
+      "label": "Torso clearance",
+      "default": 9,
+      "min": 4,
+      "max": 25,
+      "step": 0.5,
+      "unit": "mm"
+    }
+  },
+  "revision": 1,
+  "schema_version": 1,
+  "texture_sets": {
+    "invoker_burgundy_silk": {
+      "pattern": "weave",
+      "size": 256,
+      "seed": 11,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "roughness": 0.48,
+      "metallic": 0.0,
+      "relief": 0.9
+    },
+    "invoker_black_botanical": {
+      "pattern": "botanical_embroidery",
+      "size": 256,
+      "seed": 23,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "accent_color": [
+        0.17,
+        0.1,
+        0.035
+      ],
+      "roughness": 0.63,
+      "metallic": 0.05,
+      "relief": 1.1
+    },
+    "invoker_gold_embroidery": {
+      "pattern": "botanical_embroidery",
+      "size": 256,
+      "seed": 31,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "base_color": [
+        0.42,
+        0.25,
+        0.075
+      ],
+      "accent_color": [
+        0.82,
+        0.56,
+        0.2
+      ],
+      "roughness": 0.34,
+      "metallic": 0.72,
+      "relief": 1.2
+    },
+    "invoker_leather_grain": {
+      "pattern": "leather",
+      "size": 256,
+      "seed": 5,
+      "repeat": [
+        4.0,
+        4.0
+      ],
+      "roughness": 0.66,
+      "metallic": 0.0,
+      "relief": 1.3
+    }
+  },
+  "equipment_rig": {
+    "schema_version": 1,
+    "contract": "las_equipment_rig_v1",
+    "base_rig": "LAS Humanoid v1",
+    "notes": "Invoker skirt and hanging sleeve auxiliary chains plus rigid/flexible components; canonical LAS66 hierarchy preserved.",
+    "auxiliary_chains": [
+      {
+        "id": "skirt_radial",
+        "parent": "mixamorig:Hips",
+        "component": "underskirt",
+        "spokes": 6,
+        "levels": [
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1.0
+        ],
+        "landmarks": [
+          "waist",
+          "mid_skirt",
+          "hem"
+        ],
+        "radius_scale": 1.02
+      },
+      {
+        "id": "sleeve_L_chain",
+        "parent": "mixamorig:LeftForeArm",
+        "component": "sleeve_L_drape",
+        "spokes": 1,
+        "levels": [
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "landmarks": [
+          "sleeve_attachment",
+          "sleeve_hem"
+        ]
+      },
+      {
+        "id": "sleeve_R_chain",
+        "parent": "mixamorig:RightForeArm",
+        "component": "sleeve_R_drape",
+        "spokes": 1,
+        "levels": [
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "landmarks": [
+          "sleeve_attachment",
+          "sleeve_hem"
+        ]
+      },
+      {
+        "id": "pendant_swing",
+        "parent": "mixamorig:Spine2",
+        "component": "pendant_ruby",
+        "spokes": 1,
+        "levels": [
+          0.5,
+          1.0
+        ],
+        "landmarks": [
+          "chest",
+          "pendant"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+[package]
+name = "character-studio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+las-assetgen = { path = "../../crates/assetgen" }
+anyhow.workspace = true
+flate2 = "1"
+glam.workspace = true
+hex = "0.4"
+pose-compose = { path = "../../crates/pose-compose" }
+serde.workspace = true
+serde_json = "1"
+sha2 = "0.11"

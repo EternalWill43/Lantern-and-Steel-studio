@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Character Studio — LAS</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">CS</span>
+        <div>
+          <h1>Character Studio</h1>
+          <p>Independent Rust browser editor · hm08 morph prototype</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <label class="preset-select-wrap">Preset
+          <select id="preset-select" aria-label="Preset"></select>
+        </label>
+        <button id="apply-preset" class="btn primary" type="button">Apply preset</button>
+        <span class="divider"></span>
+        <button id="undo-btn" class="btn" type="button" title="Undo (Ctrl+Z)">Undo</button>
+        <button id="redo-btn" class="btn" type="button" title="Redo (Ctrl+Y)">Redo</button>
+        <button id="reset-all-btn" class="btn" type="button">Reset all</button>
+        <button id="save-json-btn" class="btn" type="button">Save JSON</button>
+        <button id="load-json-btn" class="btn" type="button">Load JSON</button>
+        <button id="export-obj-btn" class="btn" type="button">Export OBJ</button>
+        <button id="export-json-btn" class="btn" type="button">Export JSON</button>
+        <button id="export-glb-btn" class="btn" type="button">Export GLB</button>
+        <a class="btn" href="/asset-generator" title="Deterministic procedural equipment Asset Generator (experimental)">Asset Generator</a>
+        <a class="btn" href="/equipment-studio" title="Interactive character equipment authoring studio">Equipment Studio</a>
+        <a class="btn" href="/custom-models" title="Experimental static-FBX autorig testing page">Custom Models</a>
+        <a class="btn" id="open-animation" href="/animation-studio" target="_blank" title="Preview this character and equipment in a new tab">Animation Studio</a>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside id="left-panel" class="panel left-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Studio controls</h2>
+            <p class="panel-sub">Presets, appearance, quick edits</p>
+          </div>
+          <button id="toggle-left" class="collapse-btn" type="button" title="Collapse panel" aria-label="Collapse left panel">‹</button>
+        </div>
+        <div class="panel-scroll" id="left-panel-body">
+          <section class="panel-section">
+            <h3>Character</h3>
+            <label class="field-label" for="character-name">Name</label>
+            <input id="character-name" class="text-input" type="text" maxlength="120" autocomplete="off">
+            <p id="preset-description" class="hint"></p>
+            <div class="chip-row">
+              <span class="chip" id="asset-chip">loading asset…</span>
+              <span class="chip" id="preset-chip">preset</span>
+            </div>
+          </section>
+
+          <section class="panel-section">
+            <h3>Material &amp; colour</h3>
+            <label class="field-label" for="material-look">Material look</label>
+            <select id="material-look" class="text-input"></select>
+            <p id="material-look-note" class="hint"></p>
+            <div class="material-grid">
+              <div>
+                <label class="field-label" for="skin-color">Skin colour</label>
+                <div class="color-row">
+                  <input id="skin-color" type="color" value="#c8a590" aria-label="Skin colour">
+                  <input id="skin-hex" class="text-input mono" type="text" value="#c8a590" maxlength="7" aria-label="Skin sRGB hex">
+                </div>
+                <div id="swatches" class="swatches"></div>
+              </div>
+              <div>
+                <label class="field-label" for="eye-color">Eye tint</label>
+                <div class="color-row">
+                  <input id="eye-color" type="color" value="#d9d3c7" aria-label="Eye colour">
+                  <input id="eye-hex" class="text-input mono" type="text" value="#D9D3C7" maxlength="7" aria-label="Eye sRGB hex">
+                </div>
+                <div id="eye-swatches" class="swatches"></div>
+              </div>
+            </div>
+            <p id="hair-note" class="hint"></p>
+            <p class="hint">Skin and eye tints are separate from teeth/eyelash materials. Base body starts unclothed like MPFB so clothing can be layered later; neutral clay overrides all visible colours for silhouette/morph review.</p>
+          </section>
+
+          <section class="panel-section">
+            <h3>Studio lighting</h3>
+            <div class="lighting-grid">
+              <label for="light-key">Key <span id="light-key-value">1.55</span></label>
+              <input id="light-key" type="range" min="0" max="4" step="0.05" value="1.55">
+              <label for="light-fill">Fill <span id="light-fill-value">0.32</span></label>
+              <input id="light-fill" type="range" min="0" max="2" step="0.05" value="0.32">
+              <label for="light-rim">Rim <span id="light-rim-value">0.55</span></label>
+              <input id="light-rim" type="range" min="0" max="3" step="0.05" value="0.55">
+              <label for="light-exposure">Exposure <span id="light-exposure-value">0.95</span></label>
+              <input id="light-exposure" type="range" min="0.4" max="1.8" step="0.05" value="0.95">
+            </div>
+            <button id="reset-lighting-btn" class="btn small" type="button">Reset lighting</button>
+          </section>
+
+          <section class="panel-section">
+            <h3>Macro / body proportions</h3>
+            <div class="inline-check">
+              <span class="hint" id="macro-note"></span>
+            </div>
+            <div id="macro-controls" class="controls-list compact"></div>
+            <div id="macro-summary" class="hint mono"></div>
+            <button id="reset-macro-btn" class="btn small" type="button">Reset macro</button>
+          </section>
+
+          <section class="panel-section">
+            <h3>Preview parts (removable)</h3>
+            <div id="parts-preview" class="controls-list compact"></div>
+            <p class="hint">Preview-only layers over the untouched anatomical mesh; fitted/skinned garments belong to Phase D.</p>
+          </section>
+
+          <section class="panel-section" id="rig-section">
+            <h3>Rig inspection (Phase D)</h3>
+            <div class="inline-check">
+              <input id="rig-enabled" type="checkbox">
+              <label for="rig-enabled">Enable rig inspect / FK pose</label>
+            </div>
+            <p id="rig-note" class="hint">Owner Mixamo-rigged MPFB2 female reference skeleton fitted to canonical morph landmarks. Nondeforming observation markers and semantic aliases preserved; no IK/controls layer yet.</p>
+            <div class="rig-visibility-grid">
+              <label class="inline-check tight"><input id="rig-mesh-visible" type="checkbox" checked> Mesh</label>
+              <label class="inline-check tight"><input id="rig-skeleton-visible" type="checkbox" checked> Skeleton</label>
+              <label class="inline-check tight"><input id="rig-names-visible" type="checkbox"> Names</label>
+              <label class="inline-check tight"><input id="rig-axes-visible" type="checkbox"> Axes</label>
+              <label class="inline-check tight"><input id="rig-heatmap-visible" type="checkbox"> Weight heatmap</label>
+              <label class="inline-check tight"><input id="rig-socket-proxies" type="checkbox"> Socket proxies + XYZ axes</label>
+            </div>
+            <label class="field-label" for="rig-mesh-opacity">Mesh opacity <span id="rig-mesh-opacity-value">1.00</span></label>
+            <input id="rig-mesh-opacity" type="range" min="0.08" max="1" step="0.02" value="1">
+            <div id="rig-status" class="hint mono"></div>
+            <div class="field-label rig-gap-7">FK motion test presets</div>
+            <div id="rig-presets" class="rig-motion-grid"></div>
+            <div class="session-buttons rig-gap-6">
+              <button id="rig-reset-pose-btn" class="btn small" type="button">Reset to bind pose</button>
+              <button id="rig-frame-bind-btn" class="btn small" type="button">Frame current pose</button>
+            </div>
+            <label class="field-label rig-gap-8" for="rig-joint-tree">Joint hierarchy (select bone)</label>
+            <div id="rig-joint-tree" class="rig-tree" role="listbox" aria-label="Rig joint hierarchy"></div>
+            <div class="rig-selected">
+              <div id="rig-selected-label" class="hint mono">selected: –</div>
+              <div class="rig-rotation-grid">
+                <label for="rig-rot-x">Local X <span id="rig-rot-x-val">0°</span></label>
+                <input id="rig-rot-x" type="range" min="-180" max="180" step="1" value="0">
+                <label for="rig-rot-y">Local Y <span id="rig-rot-y-val">0°</span></label>
+                <input id="rig-rot-y" type="range" min="-180" max="180" step="1" value="0">
+                <label for="rig-rot-z">Local Z <span id="rig-rot-z-val">0°</span></label>
+                <input id="rig-rot-z" type="range" min="-180" max="180" step="1" value="0">
+              </div>
+              <div class="session-buttons">
+                <button id="rig-reset-joint-btn" class="btn small" type="button">Reset joint</button>
+              </div>
+              <div id="rig-selected-weights" class="hint mono"></div>
+            </div>
+          </section>
+
+          <section class="panel-section" id="animation-section">
+            <h3>Animation (Phase E)</h3>
+            <p id="anim-mapping-note" class="hint"></p>
+            <div class="anim-select-grid">
+              <div>
+                <label class="field-label" for="anim-clip">Clip</label>
+                <select id="anim-clip" class="text-input"></select>
+              </div>
+              <div>
+                <label class="field-label" for="anim-variant">Variant</label>
+                <select id="anim-variant" class="text-input"></select>
+              </div>
+            </div>
+            <div class="session-buttons rig-gap-6">
+              <button id="anim-play-btn" class="btn primary small" type="button">Play</button>
+              <button id="anim-stop-btn" class="btn small" type="button">Pause</button>
+              <button id="anim-bind-btn" class="btn small" type="button">Reset bind</button>
+            </div>
+            <label class="field-label rig-gap-6" for="anim-timeline">Timeline <span id="anim-time-label">0.000 s</span></label>
+            <input id="anim-timeline" type="range" min="0" max="0.9667" step="0.001" value="0">
+            <div class="anim-options-grid">
+              <label class="inline-check tight"><input id="anim-loop" type="checkbox" checked> Loop</label>
+              <label for="anim-speed">Speed <span id="anim-speed-label">1.00×</span></label>
+              <input id="anim-speed" type="range" min="0.25" max="2" step="0.05" value="1">
+            </div>
+            <div class="field-label rig-gap-7">Import standard Mixamo FBX (automatic retarget)</div>
+            <div class="session-buttons rig-gap-6">
+              <input id="anim-import-file" type="file" accept=".fbx,application/octet-stream" hidden>
+              <button id="anim-import-btn" class="btn small" type="button">Import Mixamo FBX…</button>
+              <span id="anim-import-status" class="hint"></span>
+            </div>
+            <p class="hint">Imported clips are retargeted in Rust and persisted as local gzip JSON across restarts; the source FBX itself is never copied or modified.</p>
+            <div class="field-label rig-gap-7">Animated GLB export</div>
+            <div class="session-buttons rig-gap-6">
+              <button id="anim-export-glb-btn" class="btn small" type="button">Export animated GLB</button>
+              <span class="hint">Exports current clip with both root-motion and in-place variants, fitted body, materials and equipped parts.</span>
+            </div>
+            <div class="field-label rig-gap-7">Body preview — same clip on different anatomy</div>
+            <div id="anim-body-presets" class="rig-motion-grid"></div>
+            <div id="anim-status" class="hint mono"></div>
+          </section>
+
+          <section class="panel-section" id="parts-section">
+            <h3>Modular parts</h3>
+            <p id="parts-summary" class="hint"></p>
+            <div id="modular-parts-list"></div>
+            <div class="session-buttons rig-gap-6">
+              <label class="inline-check tight"><input id="part-mask-overlay" type="checkbox"> Show mask overlay</label>
+              <button id="parts-reset-btn" class="btn small" type="button">Unequip all</button>
+            </div>
+            <div class="session-buttons rig-gap-6">
+              <button class="btn small" id="phase-f-diagnose-btn" type="button">Diagnose posed clipping</button>
+            </div>
+            <div id="phase-f-diagnostics" class="hint mono"></div>
+            <details><summary>Fit diagnostics</summary>
+              <p class="hint">Use Rig inspection → axes and mesh opacity to check contact. Sizes are posed bounds, not penetration tests.</p>
+              <div id="parts-diagnostics" class="hint mono"></div>
+            </details>
+          </section>
+
+          <section class="panel-section" id="equipment-authoring-section">
+            <h3>Equipment &amp; hand authoring (CS-06U)</h3>
+            <p class="hint">Click a visible equipment item in the viewport or choose it below. Item translation/rotation is local to the item transform frame; support-anchor offsets are relative to the actual joint mount; the handle/grip frame comes from the equipment contract. Manual hand joints replace procedural and clip values for the joints they claim; ownership/conflicts are shown. Item presets are shared; character-specific edits stay in this recipe's part state.</p>
+            <label class="field-label" for="authoring-item-select">Selected equipment</label>
+            <select id="authoring-item-select" class="text-input"></select>
+            <div class="session-buttons rig-gap-6">
+              <button id="authoring-reset-placement-btn" class="btn small" type="button">Reset item transform</button>
+              <button id="authoring-reset-item-btn" class="btn small" type="button">Reset item defaults</button>
+            </div>
+            <label class="inline-check tight"><input id="authoring-overlay" type="checkbox"> Palm / handle / support axes &amp; contact overlay</label>
+            <div class="studio-grid-2 rig-gap-6">
+              <div>
+                <label class="field-label" for="authoring-gizmo-mode">Viewport gizmo</label>
+                <select id="authoring-gizmo-mode" class="text-input">
+                  <option value="translate">Translate local axes (X/Y/Z)</option>
+                  <option value="rotate">Rotate local axes (X/Y/Z)</option>
+                </select>
+              </div>
+              <div>
+                <div class="field-label">Item frame / handle</div>
+                <div id="authoring-frame-label" class="hint mono">–</div>
+              </div>
+            </div>
+            <div class="field-label">Item local translation (mm) — frame axes</div>
+            <div class="authoring-grid-3">
+              <label>X <input id="authoring-tx" class="text-input mono" type="number" step="1" min="-100" max="100"></label>
+              <label>Y <input id="authoring-ty" class="text-input mono" type="number" step="1" min="-100" max="100"></label>
+              <label>Z <input id="authoring-tz" class="text-input mono" type="number" step="1" min="-100" max="100"></label>
+            </div>
+            <div class="field-label">Item local rotation XYZ (deg)</div>
+            <div class="authoring-grid-3">
+              <label>X <input id="authoring-rx" class="text-input mono" type="number" step="1" min="-180" max="180"></label>
+              <label>Y <input id="authoring-ry" class="text-input mono" type="number" step="1" min="-180" max="180"></label>
+              <label>Z <input id="authoring-rz" class="text-input mono" type="number" step="1" min="-180" max="180"></label>
+            </div>
+            <div id="authoring-support-block">
+              <label class="field-label" for="authoring-mode-select">Attachment mode / support anchor</label>
+              <select id="authoring-mode-select" class="text-input"></select>
+              <div id="authoring-support-anchor" class="hint mono"></div>
+              <div class="field-label" id="authoring-support-offset-label">Support anchor offset (mm, anchor-local)</div>
+              <div class="authoring-grid-3">
+                <label>X <input id="authoring-sx" class="text-input mono" type="number" step="1" min="-200" max="200"></label>
+                <label>Y <input id="authoring-sy" class="text-input mono" type="number" step="1" min="-200" max="200"></label>
+                <label>Z <input id="authoring-sz" class="text-input mono" type="number" step="1" min="-200" max="200"></label>
+              </div>
+              <div class="field-label" id="authoring-support-rotation-label">Support anchor rotation XYZ (deg, anchor-local)</div>
+              <div class="authoring-grid-3">
+                <label>X <input id="authoring-srx" class="text-input mono" type="number" step="1" min="-180" max="180"></label>
+                <label>Y <input id="authoring-sry" class="text-input mono" type="number" step="1" min="-180" max="180"></label>
+                <label>Z <input id="authoring-srz" class="text-input mono" type="number" step="1" min="-180" max="180"></label>
+              </div>
+              <button id="authoring-reset-support-btn" class="btn small" type="button">Reset support anchor offset/rotation</button>
+            </div>
+            <div id="authoring-hand-block">
+              <label class="field-label" for="authoring-grip-mode">Grip mode / precedence</label>
+              <select id="authoring-grip-mode" class="text-input">
+                <option value="procedural">Procedural start (anatomical solver owns digits)</option>
+                <option value="manual">Manual override (authored joints win)</option>
+              </select>
+              <div class="studio-grid-2 rig-gap-6">
+                <div>
+                  <label class="field-label" for="authoring-digit-select">Digit / wrist</label>
+                  <select id="authoring-digit-select" class="text-input"></select>
+                </div>
+                <div>
+                  <label class="field-label" for="authoring-joint-select">Joint</label>
+                  <select id="authoring-joint-select" class="text-input"></select>
+                </div>
+              </div>
+              <div class="field-label" id="authoring-joint-label">Local joint angles XYZ (deg)</div>
+              <div class="authoring-grid-3">
+                <label>X <input id="authoring-jx" class="text-input mono" type="number" step="0.5" min="-180" max="180"></label>
+                <label>Y <input id="authoring-jy" class="text-input mono" type="number" step="0.5" min="-180" max="180"></label>
+                <label>Z <input id="authoring-jz" class="text-input mono" type="number" step="0.5" min="-180" max="180"></label>
+              </div>
+              <div class="session-buttons rig-gap-6">
+                <button id="authoring-set-joint-btn" class="btn small primary" type="button">Set manual joint</button>
+                <button id="authoring-reset-joint-btn" class="btn small" type="button">Reset joint to procedural/rest</button>
+              </div>
+              <div class="session-buttons rig-gap-6">
+                <button id="authoring-seed-hand-btn" class="btn small" type="button">Capture resolved hand as manual</button>
+                <button id="authoring-reset-hand-btn" class="btn small" type="button">Reset hand to procedural</button>
+              </div>
+              <div id="authoring-claims" class="hint mono"></div>
+              <div id="authoring-joint-owner" class="hint mono"></div>
+            </div>
+            <div id="authoring-diagnostics" class="hint mono"></div>
+            <div class="field-label rig-gap-7">Reusable item presets (shared item-level; separate from character overrides)</div>
+            <div class="studio-grid-2 rig-gap-6">
+              <div>
+                <label class="field-label" for="equipment-preset-name">New preset name</label>
+                <input id="equipment-preset-name" class="text-input" type="text" maxlength="80" placeholder="sword_right_manual_v1" autocomplete="off">
+              </div>
+              <div>
+                <label class="field-label" for="equipment-preset-select">Stored item presets</label>
+                <select id="equipment-preset-select" class="text-input"></select>
+              </div>
+            </div>
+            <div class="session-buttons rig-gap-6">
+              <button id="equipment-preset-save-btn" class="btn small primary" type="button">Save item preset</button>
+              <button id="equipment-preset-apply-btn" class="btn small" type="button">Apply preset</button>
+              <button id="equipment-preset-delete-btn" class="btn small" type="button">Delete preset</button>
+            </div>
+            <div id="equipment-preset-status" class="hint mono"></div>
+          </section>
+
+          <section class="panel-section" id="geometry-section">
+            <h3>Geometry optimization</h3>
+            <p class="hint">Offline derivative preview generated in Rust from the current canonical state. Canonical hm08, rig, source parts and recipe are preserved. QEM is a candidate; legacy spatial clustering is kept only as a rejected comparison baseline. Weapons and shields remain untouched rigid parts. Reduced preview does not run live cloth/secondary solvers; export reports those unsupported effects explicitly.</p>
+            <div id="geometry-status" class="hint mono sim-status" data-status="disabled">Geometry: CANONICAL · no derivative selected</div>
+            <div class="studio-grid-2 rig-gap-6">
+              <div>
+                <label class="field-label" for="geometry-algorithm">Algorithm</label>
+                <select id="geometry-algorithm" class="text-input">
+                  <option value="qem">Constrained QEM (candidate)</option>
+                  <option value="clustering">Spatial clustering (rejected baseline)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="geometry-tier">Candidate target</label>
+                <select id="geometry-tier" class="text-input">
+                  <option value="7500">7500 — closeup quality candidate</option>
+                  <option value="5000" selected>5000 — balanced candidate</option>
+                  <option value="2500">2500 — mid-distance candidate</option>
+                  <option value="1000">1000 — distant experimental</option>
+                  <option value="400">400 — distant experimental</option>
+                </select>
+              </div>
+            </div>
+            <div class="session-buttons rig-gap-6">
+              <button id="geometry-generate-btn" class="btn primary small" type="button">Generate / preview selected</button>
+              <button id="geometry-ab-btn" class="btn small" type="button" disabled>A/B: show canonical (A)</button>
+              <button id="geometry-reset-btn" class="btn small" type="button">Return to canonical</button>
+              <button id="geometry-export-btn" class="btn small" type="button" disabled>Export selected reduced GLB</button>
+            </div>
+            <label class="inline-check tight"><input id="geometry-wireframe" type="checkbox"> Wireframe reduced preview</label>
+            <label class="field-label" for="geometry-progress">Regeneration progress <span id="geometry-progress-val">idle</span></label>
+            <progress id="geometry-progress" max="100" value="0"></progress>
+            <div class="field-label rig-gap-7">Selected derivative / quality</div>
+            <div id="geometry-quality" class="hint mono">Canonical geometry shown; generate a derivative to preview.</div>
+            <div class="field-label rig-gap-7">Source / visible / submitted counts</div>
+            <div id="geometry-counts" class="hint mono"></div>
+            <div class="field-label rig-gap-7">Topology and reconstruction diagnostics</div>
+            <div id="geometry-diagnostics" class="hint mono"></div>
+          </section>
+
+          <section class="panel-section" id="dynamics-section">
+            <h3>Secondary motion (F4, opt-in proof)</h3>
+            <p class="hint">Rust fixed-step 120 Hz chain solver. Equip <strong>Swept ponytail</strong> and/or <strong>Belt pouch</strong> matching the selected chains; frames auto-generate and sync to normal clip playback. The browser runs no second physics solver.</p>
+            <div id="dynamics-status" class="hint mono sim-status" data-status="disabled">Secondary: DISABLED</div>
+            <label class="inline-check tight"><input id="dynamics-enabled" type="checkbox"> Enable secondary dynamics</label>
+            <div class="studio-grid-2 rig-gap-6">
+              <div><label class="field-label" for="dynamics-chain">Chains</label>
+                <select id="dynamics-chain" class="text-input">
+                  <option value="ponytail">Ponytail (requires Swept ponytail)</option>
+                  <option value="pouch">Belt pouch only</option>
+                  <option value="both">Ponytail + hanging pouch</option>
+                </select></div>
+              <div><label class="field-label" for="dynamics-stiffness">Stiffness <span id="dynamics-stiffness-val">0.72</span></label>
+                <input id="dynamics-stiffness" type="range" min="0" max="1" step="0.02" value="0.72"></div>
+              <div><label class="field-label" for="dynamics-damping">Damping <span id="dynamics-damping-val">5.0</span></label>
+                <input id="dynamics-damping" type="range" min="0" max="15" step="0.1" value="5"></div>
+              <div><label class="field-label" for="dynamics-gravity">Gravity <span id="dynamics-gravity-val">9.81</span></label>
+                <input id="dynamics-gravity" type="range" min="0" max="15" step="0.01" value="9.81"></div>
+              <div><label class="field-label" for="dynamics-wind">Wind X <span id="dynamics-wind-val">0.0</span></label>
+                <input id="dynamics-wind" type="range" min="-5" max="5" step="0.1" value="0"></div>
+              <div><label class="field-label" for="dynamics-iterations">Iterations <span id="dynamics-iterations-val">6</span></label>
+                <input id="dynamics-iterations" type="range" min="1" max="12" step="1" value="6"></div>
+            </div>
+            <label class="inline-check tight"><input id="dynamics-collisions" type="checkbox" checked> Body collider proxies</label>
+            <label class="inline-check tight"><input id="dynamics-overlay" type="checkbox"> Chain and collider overlay</label>
+            <label class="inline-check tight"><input id="dynamics-static" type="checkbox"> Static skinned-only comparison</label>
+            <div class="session-buttons rig-gap-6">
+              <button class="btn small" id="dynamics-preview-btn" type="button">Regenerate frames</button>
+              <button class="btn small" id="dynamics-play-btn" type="button">Play with animation</button>
+              <button class="btn small" id="dynamics-reset-btn" type="button">Reset to t=0</button>
+            </div>
+            <label class="field-label" for="dynamics-time">Synced preview time <span id="dynamics-time-val">0.00 s</span></label>
+            <input id="dynamics-time" type="range" min="0" max="1.5" step="0.001" value="0">
+            <div id="dynamics-diagnostics" class="hint mono">Secondary motion disabled.</div>
+          </section>
+
+          <section class="panel-section" id="cloth-section">
+            <h3>Cloth simulation (F5, opt-in proof)</h3>
+            <p class="hint">Experimental opt-in (CS-06R): disabled by default in normal authoring; equip <strong>Knee cloak · wool fixture</strong> and enable manually. Bounded 221-particle / 384-triangle PBD fixture; Rust auto-generates frames and normal animation playback displays the synced dynamic result. Standard GLB carries static/posed cloth or explicit offline cache, not a live solver. Cloak refinement is deferred pending credible garments.</p>
+            <div id="cloth-status" class="hint mono sim-status" data-status="disabled">Cloth: DISABLED</div>
+            <label class="inline-check tight"><input id="cloth-enabled" type="checkbox"> Enable cloth simulation</label>
+            <div class="studio-grid-2 rig-gap-6">
+              <div><label class="field-label" for="cloth-profile">Material profile</label>
+                <select id="cloth-profile" class="text-input">
+                  <option value="wool">Wool (dense, moderate drape)</option>
+                  <option value="linen">Linen (lighter, crisp)</option>
+                  <option value="silk">Silk (low mass, flowing)</option>
+                  <option value="leather">Leather (heavy, stiff)</option>
+                </select></div>
+              <div><label class="field-label" for="cloth-stretch">Stretch stiffness <span id="cloth-stretch-val">0.92</span></label>
+                <input id="cloth-stretch" type="range" min="0.05" max="1" step="0.01" value="0.92"></div>
+              <div><label class="field-label" for="cloth-bend">Bend stiffness <span id="cloth-bend-val">0.55</span></label>
+                <input id="cloth-bend" type="range" min="0" max="1" step="0.01" value="0.55"></div>
+              <div><label class="field-label" for="cloth-damping">Damping <span id="cloth-damping-val">3.5</span></label>
+                <input id="cloth-damping" type="range" min="0" max="15" step="0.1" value="3.5"></div>
+              <div><label class="field-label" for="cloth-gravity">Gravity <span id="cloth-gravity-val">9.81</span></label>
+                <input id="cloth-gravity" type="range" min="0" max="15" step="0.01" value="9.81"></div>
+              <div><label class="field-label" for="cloth-wind">Wind X <span id="cloth-wind-val">0.0</span></label>
+                <input id="cloth-wind" type="range" min="-5" max="5" step="0.1" value="0"></div>
+              <div><label class="field-label" for="cloth-friction">Friction <span id="cloth-friction-val">0.55</span></label>
+                <input id="cloth-friction" type="range" min="0" max="1" step="0.05" value="0.55"></div>
+              <div><label class="field-label" for="cloth-thickness">Collision thickness m <span id="cloth-thickness-val">0.006</span></label>
+                <input id="cloth-thickness" type="range" min="0.001" max="0.03" step="0.001" value="0.006"></div>
+              <div><label class="field-label" for="cloth-iterations">Iterations <span id="cloth-iterations-val">8</span></label>
+                <input id="cloth-iterations" type="range" min="1" max="16" step="1" value="8"></div>
+            </div>
+            <label class="inline-check tight"><input id="cloth-collisions" type="checkbox" checked> Body collision proxies</label>
+            <label class="inline-check tight"><input id="cloth-static" type="checkbox"> Static skinned-only comparison</label>
+            <div class="session-buttons rig-gap-6">
+              <button class="btn small" id="cloth-preview-btn" type="button">Regenerate from reset</button>
+              <button class="btn small" id="cloth-play-btn" type="button">Play with animation</button>
+              <button class="btn small" id="cloth-reset-btn" type="button">Reset to t=0</button>
+            </div>
+            <label class="field-label" for="cloth-time">Synced preview time <span id="cloth-time-val">0.00 s</span></label>
+            <input id="cloth-time" type="range" min="0" max="1.5" step="0.001" value="0">
+            <div id="cloth-diagnostics" class="hint mono">Cloth simulation disabled.</div>
+          </section>
+
+          <section class="panel-section">
+            <h3>Featured detail controls</h3>
+            <div class="inline-check">
+              <input id="link-sides" type="checkbox" checked>
+              <label for="link-sides">Link left / right sides</label>
+            </div>
+            <div id="featured-controls" class="controls-list compact"></div>
+          </section>
+
+          <section class="panel-section">
+            <h3>Anatomical landmarks (debug)</h3>
+            <p class="hint">Evaluated centroids of preserved hm08 <code>joint-*</code> helper cubes — diagnostic positions for future Mixamo skeleton fitting, not a guessed bone-pivot rig.</p>
+            <div id="landmark-summary" class="hint mono"></div>
+            <div class="session-buttons">
+              <button id="export-landmarks-btn" class="btn small" type="button">Export landmarks JSON</button>
+            </div>
+          </section>
+
+          <section class="panel-section">
+            <h3>Session</h3>
+            <div class="session-buttons">
+              <button id="reset-details-btn" class="btn small" type="button">Reset detail sliders</button>
+              <button id="reset-materials-btn" class="btn small" type="button">Reset materials</button>
+            </div>
+            <p class="hint">Saves are Character JSON schema 1 with asset pack + topology identity, backwards compatible with A/B saves (new material fields default; older macro profiles remain valid within adult bounds). Undo history stays local to this tab.</p>
+          </section>
+        </div>
+      </aside>
+
+      <section class="stage" aria-label="3D viewport">
+        <div id="viewport"></div>
+        <div id="rig-labels" class="rig-labels" aria-hidden="true"></div>
+        <div id="authoring-gizmo-labels" class="gizmo-labels" aria-hidden="true"></div>
+        <div id="viewport-top" class="viewport-bar">
+          <div class="view-buttons" role="group" aria-label="Camera views">
+            <button class="btn small active" data-view="front" type="button">Front</button>
+            <button class="btn small" data-view="side" type="button">Side</button>
+            <button class="btn small" data-view="back" type="button">Back</button>
+            <button class="btn small" data-view="threeq" type="button">3/4</button>
+            <span class="bar-divider"></span>
+            <button class="btn small" id="frame-face" type="button">Face</button>
+            <button class="btn small" id="frame-body" type="button">Full body</button>
+            <button class="btn small" id="reset-camera" type="button">Reset camera</button>
+          </div>
+          <div class="view-buttons" role="group" aria-label="Display options">
+            <button class="btn small" id="toggle-projection" type="button">Orthographic</button>
+            <button class="btn small" id="toggle-wireframe" type="button">Wireframe</button>
+          </div>
+        </div>
+        <div class="viewport-hint">Left-drag rotate · Shift/right-drag pan · Wheel zoom</div>
+        <div id="loading" class="loading-badge" hidden><span class="spinner"></span>Evaluating…</div>
+        <div id="webgl-error" class="webgl-error" hidden></div>
+        <div class="viewport-status">
+          <div class="status-line"><span id="status-asset">Asset: loading…</span></div>
+          <div class="status-line"><span id="status-playback">playback: idle</span></div>
+          <div class="status-grid">
+            <span id="status-mesh">mesh: –</span>
+            <span id="status-eval">eval: –</span>
+            <span id="status-targets">targets: –</span>
+            <span id="status-fps">fps: –</span>
+          </div>
+          <div id="status-warnings" class="status-warnings" hidden></div>
+        </div>
+      </section>
+
+      <aside id="right-panel" class="panel right-panel">
+        <div class="panel-head">
+          <div>
+            <h2>All morph sliders</h2>
+            <p class="panel-sub" id="catalog-summary">loading catalog…</p>
+          </div>
+          <button id="toggle-right" class="collapse-btn" type="button" title="Collapse panel" aria-label="Collapse right panel">›</button>
+        </div>
+        <div class="panel-scroll" id="right-panel-body">
+          <div class="catalog-toolbar">
+            <input id="search-controls" class="text-input" type="search" placeholder="Search controls, regions, IDs…" autocomplete="off">
+            <label class="inline-check tight">
+              <input id="changed-only" type="checkbox">
+              <span>Changed only</span>
+            </label>
+            <label class="inline-check tight">
+              <input id="link-sides-right" type="checkbox" checked>
+              <span>Link L/R</span>
+            </label>
+            <div class="toolbar-row">
+              <button id="expand-all" class="btn tiny" type="button">Expand all</button>
+              <button id="collapse-all" class="btn tiny" type="button">Collapse all</button>
+            </div>
+          </div>
+          <div id="catalog-controls" class="catalog-list"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <input id="load-file-input" type="file" accept="application/json,.json" hidden>
+  <div id="toast" class="toast" hidden></div>
+  <script src="/vendor/three.min.js"></script>
+  <script src="/pigment.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

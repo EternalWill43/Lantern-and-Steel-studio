@@ -1,0 +1,579 @@
+{
+  "schema_version": 1,
+  "id": "env.lighting.ornamental_wall_lantern",
+  "name": "Ornamental wall-mounted lantern",
+  "category": "environment.lighting",
+  "revision": 1,
+  "description": "Blackened-iron scroll bracket on a wall plate (mounting plane z=0, origin at plate centre) carrying a caged amber-panel lantern with bronze ornament. Emissive panels are visual only.",
+  "measurements": "",
+  "parameters": {
+    "bracket_reach": {
+      "label": "Bracket reach",
+      "type": "number",
+      "description": "Projection of the scroll bracket and hanging lantern from the wall plane z=0.",
+      "min": 330,
+      "max": 530,
+      "step": 10,
+      "default": 430,
+      "unit": "mm"
+    },
+    "glow": {
+      "label": "Amber panel emissive strength",
+      "type": "number",
+      "description": "Visual-only emission of the amber panels.",
+      "min": 0.0,
+      "max": 4.0,
+      "step": 0.1,
+      "default": 0.75
+    },
+    "iron_color": {
+      "label": "Blackened iron colour",
+      "type": "color",
+      "description": "Linear RGB colour of the bracket and frame.",
+      "default": [
+        0.055,
+        0.06,
+        0.072
+      ]
+    },
+    "detail": {
+      "label": "Lantern radial detail",
+      "type": "integer",
+      "description": "Radial segment count of the wall plate and lantern frame.",
+      "min": 8,
+      "max": 14,
+      "step": 1,
+      "default": 10
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "black_iron": {
+      "color": "$iron_color",
+      "metal": 0.86,
+      "rough": 0.52,
+      "double_sided": true,
+      "texture_set": "black_iron_tex"
+    },
+    "aged_bronze": {
+      "color": [
+        0.4,
+        0.255,
+        0.105
+      ],
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    },
+    "dark_stone": {
+      "color": [
+        0.042,
+        0.044,
+        0.054
+      ],
+      "metal": 0.0,
+      "rough": 0.66,
+      "double_sided": true
+    },
+    "amber_glass": {
+      "color": [
+        0.62,
+        0.29,
+        0.07
+      ],
+      "metal": 0.0,
+      "rough": 0.26,
+      "double_sided": true,
+      "emissive": [
+        1.0,
+        0.42,
+        0.1
+      ],
+      "emissive_strength": "$glow"
+    }
+  },
+  "texture_sets": {
+    "black_iron_tex": {
+      "pattern": "blackened_steel",
+      "size": 128,
+      "seed": 29,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.55
+    },
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 36,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    }
+  },
+  "components": [
+    {
+      "id": "wall_plate",
+      "material": "black_iron",
+      "geometry": {
+        "type": "box",
+        "size": [
+          180,
+          300,
+          34
+        ],
+        "pos": [
+          0,
+          0,
+          17
+        ]
+      }
+    },
+    {
+      "id": "plate_crest",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": 6,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            -190,
+            18,
+            14,
+            14,
+            0,
+            2
+          ],
+          [
+            -120,
+            80,
+            26,
+            26,
+            0,
+            2
+          ],
+          [
+            -60,
+            96,
+            30,
+            30,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          70,
+          34
+        ]
+      }
+    },
+    {
+      "id": "bracket_arm",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 17,
+        "sides": 6,
+        "path": [
+          [
+            0,
+            110,
+            24
+          ],
+          [
+            0,
+            170,
+            175
+          ],
+          [
+            0,
+            140,
+            "$bracket_reach"
+          ],
+          [
+            0,
+            115,
+            "$bracket_reach"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bracket_scroll",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 13,
+        "sides": 5,
+        "path": [
+          [
+            0,
+            108,
+            30
+          ],
+          [
+            0,
+            40,
+            150
+          ],
+          [
+            0,
+            -20,
+            200
+          ],
+          [
+            0,
+            60,
+            235
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bracket_curl",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 36,
+        "seg": 6,
+        "rings": 4,
+        "position": [
+          0,
+          142,
+          "$bracket_reach"
+        ]
+      }
+    },
+    {
+      "id": "suspension_chain",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 8,
+        "sides": 5,
+        "path": [
+          [
+            0,
+            128,
+            "$bracket_reach"
+          ],
+          [
+            0,
+            52,
+            "$bracket_reach"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "lantern_core",
+      "material": "amber_glass",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            -470,
+            112,
+            112,
+            112,
+            0,
+            2
+          ],
+          [
+            -300,
+            150,
+            150,
+            150,
+            0,
+            2
+          ],
+          [
+            -140,
+            128,
+            128,
+            128,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          50,
+          "$bracket_reach"
+        ]
+      }
+    },
+    {
+      "id": "lantern_roof",
+      "material": "black_iron",
+      "geometry": {
+        "type": "loft",
+        "sides": 4,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            -150,
+            310,
+            310,
+            310,
+            0,
+            2
+          ],
+          [
+            -60,
+            105,
+            105,
+            105,
+            0,
+            2
+          ],
+          [
+            24,
+            24,
+            24,
+            24,
+            0,
+            2
+          ]
+        ],
+        "start_deg": 45
+      },
+      "transform": {
+        "translation": [
+          0,
+          50,
+          "$bracket_reach"
+        ]
+      }
+    },
+    {
+      "id": "lantern_tray",
+      "material": "black_iron",
+      "geometry": {
+        "type": "loft",
+        "sides": 4,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            -510,
+            220,
+            220,
+            220,
+            0,
+            2
+          ],
+          [
+            -462,
+            228,
+            228,
+            228,
+            0,
+            2
+          ],
+          [
+            -440,
+            160,
+            160,
+            160,
+            0,
+            2
+          ]
+        ],
+        "start_deg": 45
+      },
+      "transform": {
+        "translation": [
+          0,
+          50,
+          "$bracket_reach"
+        ]
+      }
+    },
+    {
+      "id": "cage_rib_front",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 14,
+        "sides": 5,
+        "path": [
+          [
+            196,
+            -452,
+            196
+          ],
+          [
+            214,
+            -300,
+            214
+          ],
+          [
+            196,
+            -158,
+            196
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          50,
+          "$bracket_reach"
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "cage_rib_front_L"
+      }
+    },
+    {
+      "id": "cage_rib_rear",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 14,
+        "sides": 5,
+        "path": [
+          [
+            196,
+            -452,
+            -196
+          ],
+          [
+            214,
+            -300,
+            -214
+          ],
+          [
+            196,
+            -158,
+            -196
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          50,
+          "$bracket_reach"
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "cage_rib_rear_L"
+      }
+    },
+    {
+      "id": "lantern_finial",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            -620,
+            8,
+            8,
+            8,
+            0,
+            2
+          ],
+          [
+            -590,
+            42,
+            42,
+            42,
+            0,
+            2
+          ],
+          [
+            -552,
+            28,
+            28,
+            28,
+            0,
+            2
+          ],
+          [
+            -510,
+            60,
+            60,
+            60,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          50,
+          "$bracket_reach"
+        ]
+      }
+    },
+    {
+      "id": "roof_corner_stud",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 26,
+        "seg": 6,
+        "rings": 4,
+        "position": [
+          285,
+          -86,
+          285
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          50,
+          "$bracket_reach"
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 2,
+    "category_code": "A",
+    "category_label": "Lighting and civic infrastructure",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "wall_mounted",
+      "mounting_plane": "z=0",
+      "normal": "+Z",
+      "origin": "wall_plate_center"
+    },
+    "light_position_mm": [
+      0,
+      -260,
+      "$bracket_reach"
+    ],
+    "emissive_visual_only": true
+  }
+}

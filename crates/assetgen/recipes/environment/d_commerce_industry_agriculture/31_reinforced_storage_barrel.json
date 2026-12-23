@@ -1,0 +1,829 @@
+{
+  "schema_version": 1,
+  "id": "env.commerce_storage.reinforced_storage_barrel",
+  "name": "Reinforced storage barrel",
+  "category": "environment.commerce_storage",
+  "revision": 1,
+  "description": "Bulging stave-barrel with six-segment profile, recessed dark lid, four broad blackened-iron hoops with bronze rivets front and rear, and a bronze tap spout with black-iron key and timber bung plug. Origin at floor centre, tap facing +Z.",
+  "measurements": "",
+  "parameters": {
+    "radius_scale": {
+      "label": "Radius scale",
+      "type": "number",
+      "description": "Horizontal scale of the barrel, hoops and bung.",
+      "min": 0.85,
+      "max": 1.15,
+      "step": 0.05,
+      "default": 1.0
+    },
+    "barrel_height": {
+      "label": "Barrel height",
+      "type": "number",
+      "description": "Height of the barrel body from floor to the lid seat.",
+      "min": 840,
+      "max": 1000,
+      "step": 10,
+      "default": 900,
+      "unit": "mm"
+    },
+    "stave_detail": {
+      "label": "Stave radial detail",
+      "type": "integer",
+      "description": "Radial stave segment count of the barrel and hoops.",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    "hoop_width": {
+      "label": "Hoop width",
+      "type": "number",
+      "description": "Height of the four blackened-iron reinforcing hoops.",
+      "min": 30,
+      "max": 62,
+      "step": 2,
+      "default": 46,
+      "unit": "mm"
+    },
+    "timber_color": {
+      "label": "Timber colour",
+      "type": "color",
+      "description": "Linear RGB colour of the staves, lid and bung.",
+      "default": [
+        0.13,
+        0.09,
+        0.058
+      ]
+    },
+    "iron_color": {
+      "label": "Ironwork colour",
+      "type": "color",
+      "description": "Linear RGB colour of the reinforcing hoops, rings and tap.",
+      "default": [
+        0.055,
+        0.06,
+        0.072
+      ]
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "fungal_timber": {
+      "color": "$timber_color",
+      "metal": 0.0,
+      "rough": 0.72,
+      "double_sided": true
+    },
+    "fungal_timber_dark": {
+      "color": [
+        0.065,
+        0.045,
+        0.03
+      ],
+      "metal": 0.0,
+      "rough": 0.74,
+      "double_sided": true
+    },
+    "black_iron": {
+      "color": "$iron_color",
+      "metal": 0.86,
+      "rough": 0.52,
+      "double_sided": true,
+      "texture_set": "black_iron_tex"
+    },
+    "aged_bronze": {
+      "color": [
+        0.4,
+        0.255,
+        0.105
+      ],
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    }
+  },
+  "texture_sets": {
+    "black_iron_tex": {
+      "pattern": "blackened_steel",
+      "size": 128,
+      "seed": 420,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.55
+    },
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 427,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    }
+  },
+  "components": [
+    {
+      "id": "barrel_body",
+      "material": "fungal_timber",
+      "geometry": {
+        "type": "loft",
+        "sides": "$stave_detail",
+        "levels": 9,
+        "caps": true,
+        "sections": [
+          [
+            0,
+            344,
+            344,
+            344,
+            0,
+            2
+          ],
+          [
+            90,
+            388,
+            388,
+            388,
+            0,
+            2
+          ],
+          [
+            260,
+            426,
+            426,
+            426,
+            0,
+            2
+          ],
+          [
+            450,
+            442,
+            442,
+            442,
+            0,
+            2
+          ],
+          [
+            640,
+            424,
+            424,
+            424,
+            0,
+            2
+          ],
+          [
+            800,
+            384,
+            384,
+            384,
+            0,
+            2
+          ],
+          [
+            "$barrel_height",
+            342,
+            342,
+            342,
+            0,
+            2
+          ]
+        ],
+        "folds": [
+          [
+            5,
+            0.012,
+            0,
+            30,
+            0.06,
+            0.94
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$radius_scale",
+          1,
+          "$radius_scale"
+        ]
+      }
+    },
+    {
+      "id": "barrel_lid",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "loft",
+        "sides": "$stave_detail",
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            0,
+            322,
+            322,
+            322,
+            0,
+            2
+          ],
+          [
+            22,
+            306,
+            306,
+            306,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$barrel_height",
+          0
+        ],
+        "scale": [
+          "$radius_scale",
+          1,
+          "$radius_scale"
+        ]
+      }
+    },
+    {
+      "id": "iron_hoop_0",
+      "material": "black_iron",
+      "geometry": {
+        "type": "loft",
+        "sides": "$stave_detail",
+        "levels": 2,
+        "caps": false,
+        "sections": [
+          [
+            0,
+            390,
+            390,
+            390,
+            0,
+            2
+          ],
+          [
+            "$hoop_width",
+            390,
+            390,
+            390,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          58,
+          0
+        ],
+        "scale": [
+          "$radius_scale",
+          1,
+          "$radius_scale"
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              0,
+              26,
+              393
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              243.66,
+              26,
+              306.54
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -243.66,
+              26,
+              306.54
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              243.66,
+              26,
+              -306.54
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -243.66,
+              26,
+              -306.54
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ]
+    },
+    {
+      "id": "iron_hoop_1",
+      "material": "black_iron",
+      "geometry": {
+        "type": "loft",
+        "sides": "$stave_detail",
+        "levels": 2,
+        "caps": false,
+        "sections": [
+          [
+            0,
+            440,
+            440,
+            440,
+            0,
+            2
+          ],
+          [
+            "$hoop_width",
+            440,
+            440,
+            440,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          252,
+          0
+        ],
+        "scale": [
+          "$radius_scale",
+          1,
+          "$radius_scale"
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              0,
+              26,
+              443
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              274.66,
+              26,
+              345.54
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -274.66,
+              26,
+              345.54
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              274.66,
+              26,
+              -345.54
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -274.66,
+              26,
+              -345.54
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ]
+    },
+    {
+      "id": "iron_hoop_2",
+      "material": "black_iron",
+      "geometry": {
+        "type": "loft",
+        "sides": "$stave_detail",
+        "levels": 2,
+        "caps": false,
+        "sections": [
+          [
+            0,
+            438,
+            438,
+            438,
+            0,
+            2
+          ],
+          [
+            "$hoop_width",
+            438,
+            438,
+            438,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          604,
+          0
+        ],
+        "scale": [
+          "$radius_scale",
+          1,
+          "$radius_scale"
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              0,
+              26,
+              441
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              273.42,
+              26,
+              343.98
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -273.42,
+              26,
+              343.98
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              273.42,
+              26,
+              -343.98
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -273.42,
+              26,
+              -343.98
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ]
+    },
+    {
+      "id": "iron_hoop_3",
+      "material": "black_iron",
+      "geometry": {
+        "type": "loft",
+        "sides": "$stave_detail",
+        "levels": 2,
+        "caps": false,
+        "sections": [
+          [
+            0,
+            392,
+            392,
+            392,
+            0,
+            2
+          ],
+          [
+            "$hoop_width",
+            392,
+            392,
+            392,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          800,
+          0
+        ],
+        "scale": [
+          "$radius_scale",
+          1,
+          "$radius_scale"
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              0,
+              26,
+              395
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              244.9,
+              26,
+              308.1
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -244.9,
+              26,
+              308.1
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              244.9,
+              26,
+              -308.1
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -244.9,
+              26,
+              -308.1
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ]
+    },
+    {
+      "id": "tap_spout",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": 24,
+        "sides": 8,
+        "path": [
+          [
+            0,
+            470,
+            444
+          ],
+          [
+            0,
+            466,
+            520
+          ],
+          [
+            0,
+            430,
+            574
+          ],
+          [
+            0,
+            366,
+            588
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$radius_scale",
+          1,
+          "$radius_scale"
+        ]
+      }
+    },
+    {
+      "id": "tap_key",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 15,
+        "sides": 6,
+        "path": [
+          [
+            -74,
+            512,
+            562
+          ],
+          [
+            74,
+            512,
+            562
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 30,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              0,
+              512,
+              562
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$radius_scale",
+          1,
+          "$radius_scale"
+        ]
+      }
+    },
+    {
+      "id": "bung_plug",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 42,
+        "sides": 10,
+        "path": [
+          [
+            0,
+            700,
+            430
+          ],
+          [
+            0,
+            700,
+            462
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$radius_scale",
+          1,
+          "$radius_scale"
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 31,
+    "category_code": "D",
+    "category_label": "Commerce, storage, industry and agriculture",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "floor",
+      "origin": "base_center_floor_y0",
+      "front": "+Z"
+    }
+  }
+}

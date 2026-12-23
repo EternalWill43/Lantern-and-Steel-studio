@@ -1,0 +1,617 @@
+{
+  "schema_version": 1,
+  "id": "env.furniture.tavern_stool",
+  "name": "Tavern stool",
+  "category": "environment.furniture",
+  "revision": 1,
+  "description": "Three-legged round tavern stool with thick timber seat, domed leather cushion, curved splayed legs ending in bronze ferrules, under-seat braces and a blackened-iron footrest ring.",
+  "measurements": "",
+  "parameters": {
+    "seat_height": {
+      "label": "Seat height",
+      "type": "number",
+      "description": "Height from the floor to the timber seat top.",
+      "min": 560,
+      "max": 740,
+      "step": 10,
+      "default": 650,
+      "unit": "mm"
+    },
+    "seat_radius": {
+      "label": "Seat radius",
+      "type": "number",
+      "description": "Radius of the round timber seat.",
+      "min": 150,
+      "max": 230,
+      "step": 5,
+      "default": 185,
+      "unit": "mm"
+    },
+    "seat_thickness": {
+      "label": "Seat thickness",
+      "type": "number",
+      "description": "Thickness of the round timber seat.",
+      "min": 34,
+      "max": 70,
+      "step": 2,
+      "default": 48,
+      "unit": "mm"
+    },
+    "leg_splay": {
+      "label": "Leg splay",
+      "type": "number",
+      "description": "Radial splay factor of the three legs and footrest.",
+      "min": 0.82,
+      "max": 1.12,
+      "step": 0.04,
+      "default": 1.0
+    },
+    "timber_color": {
+      "label": "Timber colour",
+      "type": "color",
+      "description": "Linear RGB colour of the seat and legs.",
+      "default": [
+        0.15,
+        0.098,
+        0.058
+      ]
+    },
+    "leather_color": {
+      "label": "Cushion colour",
+      "type": "color",
+      "description": "Linear RGB colour of the leather seat cushion.",
+      "default": [
+        0.16,
+        0.085,
+        0.055
+      ]
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "fungal_timber": {
+      "color": "$timber_color",
+      "metal": 0.0,
+      "rough": 0.72,
+      "double_sided": true
+    },
+    "fungal_timber_dark": {
+      "color": [
+        0.065,
+        0.045,
+        0.03
+      ],
+      "metal": 0.0,
+      "rough": 0.74,
+      "double_sided": true
+    },
+    "leather": {
+      "color": "$leather_color",
+      "metal": 0.0,
+      "rough": 0.62,
+      "double_sided": true,
+      "texture_set": "leather_tex"
+    },
+    "black_iron": {
+      "color": [
+        0.06,
+        0.065,
+        0.075
+      ],
+      "metal": 0.86,
+      "rough": 0.52,
+      "double_sided": true,
+      "texture_set": "black_iron_tex"
+    },
+    "aged_bronze": {
+      "color": [
+        0.4,
+        0.255,
+        0.105
+      ],
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    }
+  },
+  "texture_sets": {
+    "leather_tex": {
+      "pattern": "leather",
+      "size": 128,
+      "seed": 342,
+      "repeat": [
+        3.0,
+        3.0
+      ],
+      "relief": 0.55
+    },
+    "black_iron_tex": {
+      "pattern": "blackened_steel",
+      "size": 128,
+      "seed": 349,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.55
+    },
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 356,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    }
+  },
+  "components": [
+    {
+      "id": "seat",
+      "material": "fungal_timber",
+      "geometry": {
+        "type": "loft",
+        "sides": 14,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            0,
+            "$seat_radius",
+            "$seat_radius",
+            "$seat_radius",
+            0,
+            2
+          ],
+          [
+            "$seat_thickness",
+            "$seat_radius",
+            "$seat_radius",
+            "$seat_radius",
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$seat_height",
+          0
+        ]
+      }
+    },
+    {
+      "id": "leather_cushion",
+      "material": "leather",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.78,
+        "seg": 14,
+        "rings": 6,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$seat_height",
+          0
+        ],
+        "scale": [
+          "$seat_radius",
+          26,
+          "$seat_radius"
+        ]
+      }
+    },
+    {
+      "id": "leg_0",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 30,
+        "sides": 8,
+        "path": [
+          [
+            0.0,
+            6,
+            250.0
+          ],
+          [
+            0.0,
+            220,
+            222.0
+          ],
+          [
+            0.0,
+            450,
+            172.0
+          ],
+          [
+            0.0,
+            "$seat_height",
+            130.0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$leg_splay",
+          1,
+          "$leg_splay"
+        ]
+      }
+    },
+    {
+      "id": "foot_cap_0",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": 34,
+        "sides": 8,
+        "path": [
+          [
+            0.0,
+            0,
+            250.0
+          ],
+          [
+            0.0,
+            66,
+            250.0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$leg_splay",
+          1,
+          "$leg_splay"
+        ]
+      }
+    },
+    {
+      "id": "seat_brace_0",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 26,
+        "sides": 6,
+        "path": [
+          [
+            0,
+            "$seat_height",
+            0
+          ],
+          [
+            0.0,
+            "$seat_height",
+            130.0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$leg_splay",
+          1,
+          "$leg_splay"
+        ]
+      }
+    },
+    {
+      "id": "leg_1",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 30,
+        "sides": 8,
+        "path": [
+          [
+            -216.5,
+            6,
+            -125.0
+          ],
+          [
+            -192.3,
+            220,
+            -111.0
+          ],
+          [
+            -149.0,
+            450,
+            -86.0
+          ],
+          [
+            -112.6,
+            "$seat_height",
+            -65.0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$leg_splay",
+          1,
+          "$leg_splay"
+        ]
+      }
+    },
+    {
+      "id": "foot_cap_1",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": 34,
+        "sides": 8,
+        "path": [
+          [
+            -216.5,
+            0,
+            -125.0
+          ],
+          [
+            -216.5,
+            66,
+            -125.0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$leg_splay",
+          1,
+          "$leg_splay"
+        ]
+      }
+    },
+    {
+      "id": "seat_brace_1",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 26,
+        "sides": 6,
+        "path": [
+          [
+            0,
+            "$seat_height",
+            0
+          ],
+          [
+            -112.6,
+            "$seat_height",
+            -65.0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$leg_splay",
+          1,
+          "$leg_splay"
+        ]
+      }
+    },
+    {
+      "id": "leg_2",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 30,
+        "sides": 8,
+        "path": [
+          [
+            216.5,
+            6,
+            -125.0
+          ],
+          [
+            192.3,
+            220,
+            -111.0
+          ],
+          [
+            149.0,
+            450,
+            -86.0
+          ],
+          [
+            112.6,
+            "$seat_height",
+            -65.0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$leg_splay",
+          1,
+          "$leg_splay"
+        ]
+      }
+    },
+    {
+      "id": "foot_cap_2",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": 34,
+        "sides": 8,
+        "path": [
+          [
+            216.5,
+            0,
+            -125.0
+          ],
+          [
+            216.5,
+            66,
+            -125.0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$leg_splay",
+          1,
+          "$leg_splay"
+        ]
+      }
+    },
+    {
+      "id": "seat_brace_2",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 26,
+        "sides": 6,
+        "path": [
+          [
+            0,
+            "$seat_height",
+            0
+          ],
+          [
+            112.6,
+            "$seat_height",
+            -65.0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$leg_splay",
+          1,
+          "$leg_splay"
+        ]
+      }
+    },
+    {
+      "id": "footrest_ring",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 14,
+        "sides": 6,
+        "path": [
+          [
+            200.0,
+            260,
+            0.0
+          ],
+          [
+            187.939,
+            260,
+            68.404
+          ],
+          [
+            153.209,
+            260,
+            128.558
+          ],
+          [
+            100.0,
+            260,
+            173.205
+          ],
+          [
+            34.73,
+            260,
+            196.962
+          ],
+          [
+            -34.73,
+            260,
+            196.962
+          ],
+          [
+            -100.0,
+            260,
+            173.205
+          ],
+          [
+            -153.209,
+            260,
+            128.558
+          ],
+          [
+            -187.939,
+            260,
+            68.404
+          ],
+          [
+            -200.0,
+            260,
+            0.0
+          ],
+          [
+            -187.939,
+            260,
+            -68.404
+          ],
+          [
+            -153.209,
+            260,
+            -128.558
+          ],
+          [
+            -100.0,
+            260,
+            -173.205
+          ],
+          [
+            -34.73,
+            260,
+            -196.962
+          ],
+          [
+            34.73,
+            260,
+            -196.962
+          ],
+          [
+            100.0,
+            260,
+            -173.205
+          ],
+          [
+            153.209,
+            260,
+            -128.558
+          ],
+          [
+            187.939,
+            260,
+            -68.404
+          ],
+          [
+            200.0,
+            260,
+            0.0
+          ]
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 25,
+    "category_code": "C",
+    "category_label": "Furniture and interiors",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "floor",
+      "origin": "base_center_floor_y0"
+    }
+  }
+}

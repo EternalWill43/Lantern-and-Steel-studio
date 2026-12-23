@@ -1,0 +1,7 @@
+name harvested_gemini_bob
+diffuseColor 1.0 1.0 1.0
+roughness 0.72
+metallic 0.0
+opacity 1.0
+backfaceCull False
+diffuseTexture harvested_gemini_bob_diffuse.png

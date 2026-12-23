@@ -1,0 +1,508 @@
+{
+  "schema_version": 1,
+  "id": "fighter.arming_sword",
+  "name": "Dark Elf Fighter \u2014 procedural arming sword",
+  "category": "equipment",
+  "revision": 1,
+  "description": "Procedural arming sword built around the measured right-hand grip socket: tapered rail-panel blade with center ridge, crossguard, leather-wrapped grip (dye channel 2) and pommel; rigidly skinned to RightHand so the grip remains socket-locked through every animation.",
+  "measurements": "hm08_canonical_v1",
+  "parameters": {},
+  "parameter_values": {},
+  "materials": {
+    "blade": {
+      "color": [
+        0.55,
+        0.58,
+        0.62
+      ],
+      "metal": 0.94,
+      "rough": 0.3,
+      "double_sided": true,
+      "texture_set": "forged_steel"
+    },
+    "guard": {
+      "color": [
+        0.48,
+        0.32,
+        0.11
+      ],
+      "metal": 0.78,
+      "rough": 0.34,
+      "double_sided": true,
+      "texture_set": "brass"
+    },
+    "grip_dye": {
+      "color": [
+        0.19,
+        0.022,
+        0.035
+      ],
+      "metal": 0.0,
+      "rough": 0.64,
+      "double_sided": true,
+      "texture_set": "leather_neutral",
+      "dye_channel": 2
+    },
+    "pommel": {
+      "color": [
+        0.12,
+        0.13,
+        0.15
+      ],
+      "metal": 0.86,
+      "rough": 0.36,
+      "double_sided": true,
+      "texture_set": "blackened_steel"
+    }
+  },
+  "texture_sets": {
+    "forged_steel": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 41,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "roughness": 0.42,
+      "metallic": 0.92,
+      "relief": 0.8
+    },
+    "brass": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 53,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "roughness": 0.34,
+      "metallic": 0.78,
+      "relief": 0.7
+    },
+    "leather_neutral": {
+      "pattern": "leather",
+      "size": 128,
+      "seed": 5,
+      "repeat": [
+        3.0,
+        3.0
+      ],
+      "base_color": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "secondary_color": [
+        0.62,
+        0.62,
+        0.62
+      ],
+      "roughness": 0.62,
+      "metallic": 0.0,
+      "relief": 1.2
+    },
+    "blackened_steel": {
+      "pattern": "blackened_steel",
+      "size": 128,
+      "seed": 47,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "roughness": 0.36,
+      "metallic": 0.88,
+      "relief": 0.9
+    }
+  },
+  "equipment_rig": {
+    "schema_version": 1,
+    "contract": "las_equipment_rig_v1",
+    "base_rig": "LAS Humanoid v1",
+    "auxiliary_chains": [],
+    "attachment_sockets": [
+      {
+        "id": "grip",
+        "joint": "mixamorig:RightHand",
+        "socket": "socket_grip.R",
+        "notes": "Measured socket_grip.R rest origin; recipe frame origin_socket and rigid RightHand skin keep the grip locked."
+      }
+    ],
+    "notes": "Single rigid RightHand skin; grip frame is the measured socket_grip.R; no auxiliary bones required."
+  },
+  "components": [
+    {
+      "id": "sword_blade",
+      "material": "blade",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:RightHand",
+        "region": "sword_blade",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "experimental dark elf fighter MEC-compatible attachment"
+      },
+      "frame": {
+        "source": "limb_frame",
+        "proximal": "mixamorig:RightHand",
+        "distal": "mixamorig:RightHandMiddle1",
+        "out_vec": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin_shift": 0.0,
+        "ez_shift": 0.0,
+        "origin_socket": "socket_grip.R"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:RightHand",
+        "driving_joint": "mixamorig:RightHand",
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -90,
+          90
+        ]
+      },
+      "geometry": {
+        "type": "rail_panel",
+        "columns": 6,
+        "rows": 14,
+        "thickness": 5.0,
+        "offset": 0.0,
+        "center_bulge": 2.5,
+        "left_edge": [
+          [
+            -26,
+            -88,
+            0
+          ],
+          [
+            -23,
+            -200,
+            0
+          ],
+          [
+            -20,
+            -480,
+            0
+          ],
+          [
+            -14,
+            -700,
+            0
+          ],
+          [
+            -5,
+            -850,
+            0
+          ]
+        ],
+        "right_edge": [
+          [
+            26,
+            -88,
+            0
+          ],
+          [
+            23,
+            -200,
+            0
+          ],
+          [
+            20,
+            -480,
+            0
+          ],
+          [
+            14,
+            -700,
+            0
+          ],
+          [
+            5,
+            -850,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sword_guard",
+      "material": "guard",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:RightHand",
+        "region": "sword_guard",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "experimental dark elf fighter MEC-compatible attachment"
+      },
+      "frame": {
+        "source": "limb_frame",
+        "proximal": "mixamorig:RightHand",
+        "distal": "mixamorig:RightHandMiddle1",
+        "out_vec": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin_shift": 0.0,
+        "ez_shift": 0.0,
+        "origin_socket": "socket_grip.R"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:RightHand",
+        "driving_joint": "mixamorig:RightHand",
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -90,
+          90
+        ]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [
+          176.0,
+          18.0,
+          20.0
+        ],
+        "pos": [
+          0.0,
+          -88.0,
+          0.0
+        ],
+        "rot": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "decorations": [
+        {
+          "id": "guard_tip_L",
+          "material": "guard",
+          "geometry": {
+            "type": "sphere",
+            "radius": 10.0,
+            "seg": 8,
+            "rings": 5,
+            "position": [
+              -88.0,
+              -88.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "id": "guard_tip_R",
+          "material": "guard",
+          "geometry": {
+            "type": "sphere",
+            "radius": 10.0,
+            "seg": 8,
+            "rings": 5,
+            "position": [
+              88.0,
+              -88.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sword_grip",
+      "material": "grip_dye",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:RightHand",
+        "region": "sword_grip",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "experimental dark elf fighter MEC-compatible attachment"
+      },
+      "frame": {
+        "source": "limb_frame",
+        "proximal": "mixamorig:RightHand",
+        "distal": "mixamorig:RightHandMiddle1",
+        "out_vec": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin_shift": 0.0,
+        "ez_shift": 0.0,
+        "origin_socket": "socket_grip.R"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:RightHand",
+        "driving_joint": "mixamorig:RightHand",
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -90,
+          90
+        ]
+      },
+      "geometry": {
+        "type": "loft",
+        "sides": 10,
+        "levels": 6,
+        "caps": true,
+        "sections": [
+          [
+            -76,
+            12.5,
+            12.5,
+            12.5,
+            0.0,
+            2.0
+          ],
+          [
+            -40,
+            13.8,
+            13.8,
+            13.8,
+            0.0,
+            2.0
+          ],
+          [
+            0,
+            14.2,
+            14.2,
+            14.2,
+            0.0,
+            2.0
+          ],
+          [
+            30,
+            13.0,
+            13.0,
+            13.0,
+            0.0,
+            2.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sword_pommel",
+      "material": "pommel",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:RightHand",
+        "region": "sword_pommel",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "experimental dark elf fighter MEC-compatible attachment"
+      },
+      "frame": {
+        "source": "limb_frame",
+        "proximal": "mixamorig:RightHand",
+        "distal": "mixamorig:RightHandMiddle1",
+        "out_vec": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin_shift": 0.0,
+        "ez_shift": 0.0,
+        "origin_socket": "socket_grip.R"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:RightHand",
+        "driving_joint": "mixamorig:RightHand",
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -90,
+          90
+        ]
+      },
+      "geometry": {
+        "type": "sphere",
+        "radius": 22.0,
+        "seg": 10,
+        "rings": 6,
+        "position": [
+          0.0,
+          48.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "role": "dark_elf_fighter_demo",
+    "editable": true,
+    "notes": "Generated by the native Rust Asset Generator from this editable JSON recipe; GLB is a derived artifact. Sword grip uses dye channel 2; attachment socket grip verified against socket_grip.R."
+  }
+}

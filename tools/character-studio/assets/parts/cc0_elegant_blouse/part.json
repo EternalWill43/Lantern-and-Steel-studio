@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "part_id": "cc0_elegant_blouse",
+  "revision": 1,
+  "display_name": "CC0 long-sleeved elegant blouse/tunic",
+  "category": "clothing",
+  "slots": [
+    "torso",
+    "arms"
+  ],
+  "asset_pack": "hm08-mpfb2.0.18-8e761e6624b8",
+  "topology_sha256": "276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087",
+  "commercial_status": "experimental",
+  "commercial_notes": "CC0 MakeHuman/MPFB baseline engineering prototype accepted for Phase F1; not approved as a production shirt.",
+  "license": "CC0",
+  "source": "MPFB 2.0.18 MakeHuman system assets clothes/female_elegantsuit01 (explicitly CC0, September 2020); upper long-sleeved blouse component isolated, source untouched",
+  "source_asset": "female_elegantsuit01",
+  "derivation_script": "art/lab/character-studio/tools/derive_mpfb_part.py",
+  "source_hashes": {
+    "female_elegantsuit01.obj": "3b46cef6d63968954dc00c39ede649d76c05e5d36fe9f9c677349c88fd424de9",
+    "female_elegantsuit01.mhclo": "8ed657dbc49466e6a485993cfdcfd7b6ac30a0f44408dfd38de7a649477d8928",
+    "female_elegantsuit01.mhmat": "a0b1708efbff3c4ad96f8e7d8cc27fb1652719549455ce94b89bcf6294cfbed0"
+  },
+  "mhclo": "cc0_elegant_blouse.mhclo",
+  "material": "cc0_elegant_blouse.mhmat",
+  "default_tint": "#FFFFFF",
+  "notes": "Derived F1 baseline asset: real fitted long-sleeved blouse/tunic with original MHCLO correspondence, UVs and CC0 material textures. Body mask is original delete_verts restricted to the blouse coverage region with a safety margin above the hem (raw MH y >= 1.2) so body skin stays continuous under the hem (no mask holes) and legs under the omitted skirt remain visible. Texture PNGs are copied locally and ignored by Git."
+}

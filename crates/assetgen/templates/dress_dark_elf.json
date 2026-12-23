@@ -1,0 +1,942 @@
+{
+ "schema_version": 1,
+ "id": "dress.dark_elf",
+ "name": "Dark-elf gown",
+ "category": "dress",
+ "revision": 1,
+ "description": "hm08-fitted asymmetric dark-elf gown with silver piping, hem borders and waist circlet; experimental data recipe.",
+ "measurements": "hm08_canonical_v1",
+ "parameters": {
+  "sides": {
+   "label": "Circumferential segments",
+   "type": "integer",
+   "default": 240,
+   "min": 24,
+   "max": 512,
+   "step": 4
+  },
+  "levels": {
+   "label": "Meridian levels",
+   "type": "integer",
+   "default": 120,
+   "min": 8,
+   "max": 240,
+   "step": 4
+  },
+  "fit_margin": {
+   "label": "Torso fit margin",
+   "type": "number",
+   "default": 7.5,
+   "min": 0.0,
+   "max": 40.0,
+   "step": 0.5,
+   "unit": "mm"
+  },
+  "fit_power": {
+   "label": "Torso section superellipse power",
+   "type": "number",
+   "default": 2.45,
+   "min": 1.5,
+   "max": 6.0,
+   "step": 0.05
+  },
+  "violet_color": {
+   "label": "Violet satin colour (linear RGB)",
+   "type": "color",
+   "default": [
+    0.03,
+    0.012,
+    0.058
+   ]
+  },
+  "violet_roughness": {
+   "label": "Violet satin roughness",
+   "type": "number",
+   "default": 0.38,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01
+  }
+ },
+ "parameter_values": {},
+ "materials": {
+  "violet": {
+   "color": "$violet_color",
+   "metal": 0.0,
+   "rough": "$violet_roughness",
+   "coat": 0.25,
+   "double_sided": true
+  },
+  "silver": {
+   "color": [
+    0.8,
+    0.82,
+    0.86
+   ],
+   "metal": 1.0,
+   "rough": 0.2,
+   "double_sided": true
+  }
+ },
+ "components": [
+  {
+   "id": "dress_body",
+   "enabled": true,
+   "material": "violet",
+   "anchor": {
+    "type": "anatomical_region",
+    "region": "torso",
+    "joint": "mixamorig:Spine2",
+    "layer": "outer",
+    "deform_mode": "flexible_candidate",
+    "notes": "hm08-fitted floor-length asymmetric gown with train; experimental, not skinned/fitted in MEC yet"
+   },
+   "transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_euler_deg": [
+     0,
+     0,
+     0
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "geometry": {
+    "type": "loft",
+    "sides": "$sides",
+    "levels": "$levels",
+    "sections": {
+     "op": "torso_enclosing",
+     "ys": [
+      1000,
+      1025,
+      1050,
+      1075,
+      1100,
+      1125,
+      1150,
+      1175,
+      1200,
+      1225,
+      1250,
+      1275,
+      1300,
+      1320,
+      1335
+     ],
+     "margin": "$fit_margin",
+     "power": "$fit_power",
+     "band": 14.0,
+     "xlim": 155.0,
+     "extra_margin_above_y": 1225.0,
+     "extra_margin": 5.0,
+     "prepend": [
+      [
+       60,
+       365,
+       315,
+       325,
+       10,
+       2.0
+      ],
+      [
+       100,
+       360,
+       310,
+       320,
+       10,
+       2.0
+      ],
+      [
+       200,
+       340,
+       290,
+       298,
+       12,
+       2.0
+      ],
+      [
+       340,
+       310,
+       262,
+       268,
+       14,
+       2.05
+      ],
+      [
+       480,
+       275,
+       230,
+       235,
+       16,
+       2.1
+      ],
+      [
+       620,
+       238,
+       195,
+       202,
+       18,
+       2.12
+      ],
+      [
+       730,
+       212,
+       168,
+       174,
+       20,
+       2.15
+      ],
+      [
+       800,
+       195,
+       148,
+       154,
+       23,
+       2.18
+      ],
+      [
+       860,
+       181,
+       132,
+       138,
+       25,
+       2.18
+      ],
+      [
+       910,
+       168,
+       117,
+       122,
+       38,
+       2.18
+      ],
+      [
+       955,
+       152,
+       102,
+       105,
+       52,
+       2.2
+      ],
+      [
+       985,
+       138,
+       93,
+       95,
+       56,
+       2.3
+      ]
+     ],
+     "append": [
+      [
+       1352,
+       125.0,
+       64.0,
+       66.0,
+       13.0,
+       2.4
+      ]
+     ]
+    },
+    "top": [
+     [
+      0,
+      1266
+     ],
+     [
+      12,
+      1290
+     ],
+     [
+      24,
+      1318
+     ],
+     [
+      34,
+      1338
+     ],
+     [
+      44,
+      1344
+     ],
+     [
+      54,
+      1336
+     ],
+     [
+      64,
+      1295
+     ],
+     [
+      74,
+      1215
+     ],
+     [
+      84,
+      1148
+     ],
+     [
+      96,
+      1118
+     ],
+     [
+      108,
+      1114
+     ],
+     [
+      120,
+      1128
+     ],
+     [
+      132,
+      1160
+     ],
+     [
+      142,
+      1218
+     ],
+     [
+      150,
+      1270
+     ],
+     [
+      158,
+      1310
+     ],
+     [
+      168,
+      1328
+     ],
+     [
+      180,
+      1312
+     ],
+     [
+      195,
+      1280
+     ],
+     [
+      210,
+      1252
+     ],
+     [
+      225,
+      1222
+     ],
+     [
+      240,
+      1188
+     ],
+     [
+      252,
+      1158
+     ],
+     [
+      262,
+      1142
+     ],
+     [
+      270,
+      1138
+     ],
+     [
+      278,
+      1142
+     ],
+     [
+      288,
+      1152
+     ],
+     [
+      300,
+      1168
+     ],
+     [
+      315,
+      1198
+     ],
+     [
+      330,
+      1214
+     ],
+     [
+      345,
+      1212
+     ],
+     [
+      354,
+      1238
+     ]
+    ],
+    "bottom": [
+     [
+      0.0,
+      103.11
+     ],
+     [
+      5.625,
+      103.58
+     ],
+     [
+      11.25,
+      103.13
+     ],
+     [
+      16.875,
+      102.44
+     ],
+     [
+      22.5,
+      100.66
+     ],
+     [
+      28.125,
+      96.81
+     ],
+     [
+      33.75,
+      91.9
+     ],
+     [
+      39.375,
+      88.87
+     ],
+     [
+      45.0,
+      90.14
+     ],
+     [
+      50.625,
+      94.92
+     ],
+     [
+      56.25,
+      99.3
+     ],
+     [
+      61.875,
+      99.26
+     ],
+     [
+      67.5,
+      94.04
+     ],
+     [
+      73.125,
+      86.63
+     ],
+     [
+      78.75,
+      81.07
+     ],
+     [
+      84.375,
+      79.14
+     ],
+     [
+      90.0,
+      79.63
+     ],
+     [
+      95.625,
+      80.28
+     ],
+     [
+      101.25,
+      80.22
+     ],
+     [
+      106.875,
+      80.17
+     ],
+     [
+      112.5,
+      80.65
+     ],
+     [
+      118.125,
+      80.41
+     ],
+     [
+      123.75,
+      77.41
+     ],
+     [
+      129.375,
+      71.29
+     ],
+     [
+      135.0,
+      64.69
+     ],
+     [
+      140.625,
+      61.57
+     ],
+     [
+      146.25,
+      63.84
+     ],
+     [
+      151.875,
+      69.42
+     ],
+     [
+      157.5,
+      73.85
+     ],
+     [
+      163.125,
+      73.95
+     ],
+     [
+      168.75,
+      70.16
+     ],
+     [
+      174.375,
+      65.58
+     ],
+     [
+      180.0,
+      62.89
+     ],
+     [
+      185.625,
+      62.42
+     ],
+     [
+      191.25,
+      62.87
+     ],
+     [
+      196.875,
+      63.56
+     ],
+     [
+      202.5,
+      65.34
+     ],
+     [
+      208.125,
+      69.19
+     ],
+     [
+      213.75,
+      74.1
+     ],
+     [
+      219.375,
+      77.13
+     ],
+     [
+      225.0,
+      75.86
+     ],
+     [
+      230.625,
+      71.08
+     ],
+     [
+      236.25,
+      66.7
+     ],
+     [
+      241.875,
+      66.74
+     ],
+     [
+      247.5,
+      71.96
+     ],
+     [
+      253.125,
+      79.37
+     ],
+     [
+      258.75,
+      84.93
+     ],
+     [
+      264.375,
+      86.86
+     ],
+     [
+      270.0,
+      86.37
+     ],
+     [
+      275.625,
+      85.72
+     ],
+     [
+      281.25,
+      85.78
+     ],
+     [
+      286.875,
+      85.83
+     ],
+     [
+      292.5,
+      85.35
+     ],
+     [
+      298.125,
+      85.59
+     ],
+     [
+      303.75,
+      88.59
+     ],
+     [
+      309.375,
+      94.71
+     ],
+     [
+      315.0,
+      101.31
+     ],
+     [
+      320.625,
+      104.43
+     ],
+     [
+      326.25,
+      102.16
+     ],
+     [
+      331.875,
+      96.58
+     ],
+     [
+      337.5,
+      92.15
+     ],
+     [
+      343.125,
+      92.05
+     ],
+     [
+      348.75,
+      95.84
+     ],
+     [
+      354.375,
+      100.42
+     ]
+    ],
+    "folds": [
+     [
+      7,
+      0.07,
+      20,
+      82,
+      0.72,
+      0.06
+     ],
+     [
+      11,
+      0.035,
+      155,
+      66,
+      0.71,
+      0.04
+     ],
+     [
+      4,
+      0.03,
+      265,
+      26,
+      0.73,
+      0.09
+     ],
+     [
+      17,
+      0.016,
+      60,
+      -42,
+      0.68,
+      0.03
+     ],
+     [
+      2,
+      0.02,
+      0,
+      12,
+      0.72,
+      0.15
+     ],
+     [
+      23,
+      0.008,
+      200,
+      30,
+      0.66,
+      0.05
+     ]
+    ],
+    "bumps": [
+     [
+      1162,
+      38,
+      46,
+      23,
+      4.0
+     ],
+     [
+      1162,
+      -38,
+      46,
+      23,
+      4.0
+     ]
+    ],
+    "top_lip": [
+     4,
+     8
+    ],
+    "bottom_lip": [
+     6,
+     12
+    ],
+    "caps": false,
+    "start_deg": 180.0
+   },
+   "decorations": [],
+   "metadata": {
+    "kind": "dress_body",
+    "evidence": "phase-1/2 Prisma dark-elf gown fitted to hm08"
+   },
+   "tags": [
+    "dress",
+    "loft",
+    "experimental"
+   ]
+  },
+  {
+   "id": "necklineSilver",
+   "enabled": true,
+   "material": "silver",
+   "anchor": {
+    "type": "anatomical_region",
+    "region": "torso",
+    "joint": "mixamorig:Spine2",
+    "layer": "trim",
+    "deform_mode": "flexible_candidate",
+    "notes": "silver neckline piping"
+   },
+   "transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_euler_deg": [
+     0,
+     0,
+     0
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "geometry": {
+    "type": "sweep",
+    "radius": 2.0,
+    "sides": 12,
+    "path": {
+     "kind": "loft_boundary",
+     "surface": "dress_body",
+     "edge": "top",
+     "lift": 0.0,
+     "offset": 0.7,
+     "samples": 240,
+     "deg_start": 0.75,
+     "deg_end": 359.25
+    }
+   },
+   "decorations": [],
+   "metadata": {
+    "kind": "trim_sweep"
+   },
+   "tags": [
+    "dress",
+    "trim"
+   ]
+  },
+  {
+   "id": "hemSilver",
+   "enabled": true,
+   "material": "silver",
+   "anchor": {
+    "type": "anatomical_region",
+    "region": "torso",
+    "joint": "mixamorig:Spine2",
+    "layer": "trim",
+    "deform_mode": "flexible_candidate",
+    "notes": "silver hem border"
+   },
+   "transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_euler_deg": [
+     0,
+     0,
+     0
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "geometry": {
+    "type": "sweep",
+    "radius": 2.6,
+    "sides": 12,
+    "path": {
+     "kind": "loft_boundary",
+     "surface": "dress_body",
+     "edge": "bottom",
+     "lift": 0.0,
+     "offset": 1.1,
+     "samples": 240,
+     "deg_start": 0.75,
+     "deg_end": 359.25
+    }
+   },
+   "decorations": [],
+   "metadata": {
+    "kind": "trim_sweep"
+   },
+   "tags": [
+    "dress",
+    "trim"
+   ]
+  },
+  {
+   "id": "hemSilverInner",
+   "enabled": true,
+   "material": "silver",
+   "anchor": {
+    "type": "anatomical_region",
+    "region": "torso",
+    "joint": "mixamorig:Spine2",
+    "layer": "trim",
+    "deform_mode": "flexible_candidate",
+    "notes": "silver inner hem border"
+   },
+   "transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_euler_deg": [
+     0,
+     0,
+     0
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "geometry": {
+    "type": "sweep",
+    "radius": 1.3,
+    "sides": 10,
+    "path": {
+     "kind": "loft_boundary",
+     "surface": "dress_body",
+     "edge": "bottom",
+     "lift": 22.0,
+     "offset": 1.2,
+     "samples": 240,
+     "deg_start": 0.75,
+     "deg_end": 359.25
+    }
+   },
+   "decorations": [],
+   "metadata": {
+    "kind": "trim_sweep"
+   },
+   "tags": [
+    "dress",
+    "trim"
+   ]
+  },
+  {
+   "id": "waistSilver",
+   "enabled": true,
+   "material": "silver",
+   "anchor": {
+    "type": "anatomical_region",
+    "region": "torso",
+    "joint": "mixamorig:Spine2",
+    "layer": "trim",
+    "deform_mode": "flexible_candidate",
+    "notes": "silver waist circlet"
+   },
+   "transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_euler_deg": [
+     0,
+     0,
+     0
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "geometry": {
+    "type": "sweep",
+    "radius": 2.2,
+    "sides": 12,
+    "path": {
+     "kind": "loft_iso",
+     "surface": "dress_body",
+     "y": 1030.0,
+     "offset": 1.3,
+     "samples": 180,
+     "deg_start": 0.5,
+     "deg_end": 359.5
+    }
+   },
+   "decorations": [],
+   "metadata": {
+    "kind": "trim_sweep"
+   },
+   "tags": [
+    "dress",
+    "trim"
+   ]
+  }
+ ],
+ "metadata": {
+  "status": "experimental",
+  "source_template": "phase-2 Prisma laboratory reference port",
+  "notes": "Experimental procedural construction; fitting/binding/animation/optimization/owner review pending."
+ }
+}

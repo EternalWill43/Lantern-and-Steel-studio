@@ -1,0 +1,646 @@
+{
+  "schema_version": 1,
+  "id": "env.architecture.carved_gothic_stone_column",
+  "name": "Carved Gothic stone column",
+  "category": "environment.architecture",
+  "revision": 1,
+  "description": "Clustered dark-basalt column with stepped octagonal plinth, bronze base band, fluted twisted shaft and a crocketed bell capital with square abacus.",
+  "measurements": "",
+  "parameters": {
+    "shaft_height": {
+      "label": "Shaft height to capital",
+      "type": "number",
+      "description": "Height from the floor to the underside of the carved capital.",
+      "min": 2200,
+      "max": 3000,
+      "step": 50,
+      "default": 2500,
+      "unit": "mm"
+    },
+    "shaft_radius": {
+      "label": "Shaft radius",
+      "type": "number",
+      "description": "Radius of the fluted stone shaft.",
+      "min": 165,
+      "max": 230,
+      "step": 5,
+      "default": 195,
+      "unit": "mm"
+    },
+    "carve_depth": {
+      "label": "Fluting depth",
+      "type": "number",
+      "description": "Radial fluting amplitude as a fraction of the shaft radius.",
+      "min": 0.0,
+      "max": 0.1,
+      "step": 0.005,
+      "default": 0.065
+    },
+    "detail": {
+      "label": "Radial detail",
+      "type": "integer",
+      "description": "Radial segment count of the shaft, base mouldings and capital.",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "default": 12
+    },
+    "stone_color": {
+      "label": "Dark stone colour",
+      "type": "color",
+      "description": "Linear RGB colour of the carved shaft and capital.",
+      "default": [
+        0.05,
+        0.052,
+        0.062
+      ]
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "dark_stone": {
+      "color": "$stone_color",
+      "metal": 0.0,
+      "rough": 0.66,
+      "double_sided": true
+    },
+    "rough_stone": {
+      "color": [
+        0.088,
+        0.086,
+        0.08
+      ],
+      "metal": 0.0,
+      "rough": 0.85,
+      "double_sided": true
+    },
+    "aged_bronze": {
+      "color": [
+        0.4,
+        0.255,
+        0.105
+      ],
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    }
+  },
+  "texture_sets": {
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 160,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    }
+  },
+  "components": [
+    {
+      "id": "plinth_bottom",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            0,
+            310,
+            310,
+            310,
+            0,
+            2
+          ],
+          [
+            140,
+            310,
+            310,
+            310,
+            0,
+            2
+          ],
+          [
+            200,
+            275,
+            275,
+            275,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "plinth_upper",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            200,
+            250,
+            250,
+            250,
+            0,
+            2
+          ],
+          [
+            290,
+            235,
+            235,
+            235,
+            0,
+            2
+          ],
+          [
+            330,
+            205,
+            205,
+            205,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "base_roll",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "loft",
+        "sides": "$detail",
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            330,
+            215,
+            215,
+            215,
+            0,
+            2
+          ],
+          [
+            365,
+            238,
+            238,
+            238,
+            0,
+            2
+          ],
+          [
+            405,
+            228,
+            228,
+            228,
+            0,
+            2
+          ],
+          [
+            430,
+            190,
+            190,
+            190,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "base_band",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": "$detail",
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            430,
+            198,
+            198,
+            198,
+            0,
+            2
+          ],
+          [
+            470,
+            198,
+            198,
+            198,
+            0,
+            2
+          ],
+          [
+            482,
+            190,
+            190,
+            190,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shaft",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "loft",
+        "sides": "$detail",
+        "levels": 16,
+        "caps": true,
+        "sections": [
+          [
+            482,
+            200,
+            200,
+            200,
+            0,
+            2
+          ],
+          [
+            900,
+            "$shaft_radius",
+            "$shaft_radius",
+            "$shaft_radius",
+            0,
+            2
+          ],
+          [
+            1600,
+            "$shaft_radius",
+            "$shaft_radius",
+            "$shaft_radius",
+            0,
+            2
+          ],
+          [
+            "$shaft_height",
+            "$shaft_radius",
+            "$shaft_radius",
+            "$shaft_radius",
+            0,
+            2
+          ]
+        ],
+        "folds": [
+          [
+            5,
+            "$carve_depth",
+            0,
+            22,
+            0.03,
+            0.98
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shaft_ring_low",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "loft",
+        "sides": "$detail",
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            560,
+            "$shaft_radius",
+            "$shaft_radius",
+            "$shaft_radius",
+            0,
+            2
+          ],
+          [
+            610,
+            "$shaft_radius",
+            "$shaft_radius",
+            "$shaft_radius",
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          1.04,
+          1,
+          1.04
+        ]
+      }
+    },
+    {
+      "id": "capital_bell",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "loft",
+        "sides": "$detail",
+        "levels": 7,
+        "caps": true,
+        "sections": [
+          [
+            -30,
+            210,
+            210,
+            210,
+            0,
+            2
+          ],
+          [
+            0,
+            212,
+            212,
+            212,
+            0,
+            2
+          ],
+          [
+            85,
+            252,
+            252,
+            252,
+            0,
+            2
+          ],
+          [
+            185,
+            300,
+            300,
+            300,
+            0,
+            2
+          ],
+          [
+            255,
+            328,
+            328,
+            328,
+            0,
+            2
+          ]
+        ],
+        "folds": [
+          [
+            5,
+            "$carve_depth",
+            0,
+            0,
+            0.0,
+            0.95
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$shaft_height",
+          0
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 36,
+            "seg": 6,
+            "rings": 4,
+            "position": [
+              218,
+              150,
+              218
+            ]
+          },
+          "material": "rough_stone"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 36,
+            "seg": 6,
+            "rings": 4,
+            "position": [
+              -218,
+              150,
+              218
+            ]
+          },
+          "material": "rough_stone"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 36,
+            "seg": 6,
+            "rings": 4,
+            "position": [
+              218,
+              150,
+              -218
+            ]
+          },
+          "material": "rough_stone"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 36,
+            "seg": 6,
+            "rings": 4,
+            "position": [
+              -218,
+              150,
+              -218
+            ]
+          },
+          "material": "rough_stone"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 44,
+            "seg": 6,
+            "rings": 4,
+            "position": [
+              0,
+              105,
+              250
+            ]
+          },
+          "material": "rough_stone"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 44,
+            "seg": 6,
+            "rings": 4,
+            "position": [
+              0,
+              105,
+              -250
+            ]
+          },
+          "material": "rough_stone"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 44,
+            "seg": 6,
+            "rings": 4,
+            "position": [
+              250,
+              105,
+              0
+            ]
+          },
+          "material": "rough_stone"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 44,
+            "seg": 6,
+            "rings": 4,
+            "position": [
+              -250,
+              105,
+              0
+            ]
+          },
+          "material": "rough_stone"
+        }
+      ]
+    },
+    {
+      "id": "capital_abacus",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "loft",
+        "sides": 4,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            255,
+            336,
+            336,
+            336,
+            0,
+            4
+          ],
+          [
+            330,
+            336,
+            336,
+            336,
+            0,
+            4
+          ],
+          [
+            352,
+            315,
+            315,
+            315,
+            0,
+            4
+          ]
+        ],
+        "start_deg": 45
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$shaft_height",
+          0
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 32,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              255,
+              38,
+              255
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 32,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -255,
+              38,
+              255
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 32,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              255,
+              38,
+              -255
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 32,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -255,
+              38,
+              -255
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 11,
+    "category_code": "B",
+    "category_label": "Architecture and street furniture",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "floor",
+      "origin": "base_center_floor_y0",
+      "footprint_radius_mm": 336
+    },
+    "architectural": true
+  }
+}

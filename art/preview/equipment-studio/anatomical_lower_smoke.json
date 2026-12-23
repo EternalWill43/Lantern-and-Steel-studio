@@ -1,0 +1,912 @@
+{
+  "base": "http://127.0.0.1:8788",
+  "page": "/equipment-studio",
+  "demo": "articulated plate with trousers and boots",
+  "lower": {
+    "triangles": [
+      3726,
+      392,
+      392,
+      776,
+      282,
+      176,
+      1024,
+      732
+    ],
+    "mesh_names": [
+      "hm08_visible_anatomical_mesh",
+      "torso.clothing.tailored_linen.linen",
+      "padding.clothing.padded_torso.gambeson",
+      "mail.armor.mail_torso.mail",
+      "plate.armor.articulated_plate.chest",
+      "plate.armor.articulated_plate.abdomen",
+      "legs.clothing.tailored_trousers.trousers",
+      "feet.footwear.tailored_boots.boots"
+    ],
+    "joints": 66,
+    "animations": 4,
+    "budget": {
+      "body": 3726,
+      "body_render_vertices": 6061,
+      "capped": false,
+      "covered_equipment_triangles_omitted": 768,
+      "final_flexible_pairs": 116,
+      "initial_flexible_pairs": 336,
+      "limit": 7500,
+      "locked_source_vertices": 94,
+      "reduction": "qem",
+      "reserved": 3774,
+      "rest_body_equipment_pairs": 0,
+      "review": "Inspect reduced fit in motion before promotion.",
+      "sampled_body_vs_generated_equipment": [
+        {
+          "capped": false,
+          "clip": "neutral_idle",
+          "cumulative_pairs_by_mesh": {},
+          "peak_body_equipment_pairs": 0,
+          "samples": 2,
+          "worst_time_s": 0.0
+        },
+        {
+          "capped": false,
+          "clip": "walk",
+          "cumulative_pairs_by_mesh": {
+            "legs.clothing.tailored_trousers.trousers": 116
+          },
+          "peak_body_equipment_pairs": 35,
+          "samples": 30,
+          "worst_time_s": 0.433333333
+        },
+        {
+          "capped": false,
+          "clip": "sword_guard",
+          "cumulative_pairs_by_mesh": {},
+          "peak_body_equipment_pairs": 0,
+          "samples": 2,
+          "worst_time_s": 0.0
+        },
+        {
+          "capped": false,
+          "clip": "sword_attack",
+          "cumulative_pairs_by_mesh": {},
+          "peak_body_equipment_pairs": 0,
+          "samples": 31,
+          "worst_time_s": 0.0
+        }
+      ],
+      "total": 7500
+    }
+  },
+  "lower_sweep": [
+    {
+      "id": "neutral_idle",
+      "peak_hand_hip_pairs": 0,
+      "peak_pairs": 0,
+      "samples": 2,
+      "worst_sample": 0,
+      "worst_time_s": 0.0
+    },
+    {
+      "id": "walk",
+      "peak_hand_hip_pairs": 94,
+      "peak_pairs": 78,
+      "samples": 30,
+      "worst_sample": 13,
+      "worst_time_s": 0.433333333
+    },
+    {
+      "id": "sword_guard",
+      "peak_hand_hip_pairs": 0,
+      "peak_pairs": 0,
+      "samples": 2,
+      "worst_sample": 0,
+      "worst_time_s": 0.0
+    },
+    {
+      "id": "sword_attack",
+      "peak_hand_hip_pairs": 0,
+      "peak_pairs": 0,
+      "samples": 31,
+      "worst_sample": 0,
+      "worst_time_s": 0.0
+    }
+  ],
+  "errors": [],
+  "builds": {
+    "old": {
+      "body_hash": "03ac7afdcec59033fca6949ae01d8e2cbbdebce115d12ff04ab8bee04770deaf",
+      "sweep": [
+        {
+          "clip": "neutral_idle",
+          "samples": 2,
+          "peak": 531,
+          "hand_hip_peak": null,
+          "lower_peak": 531,
+          "boot_peak": 352,
+          "lower_body_roles": [
+            "foot.L",
+            "foot.R",
+            "shin.L",
+            "shin.R",
+            "thigh.L",
+            "thigh.R"
+          ]
+        },
+        {
+          "clip": "walk",
+          "samples": 30,
+          "peak": 955,
+          "hand_hip_peak": null,
+          "lower_peak": 955,
+          "boot_peak": 690,
+          "lower_body_roles": [
+            "foot.L",
+            "foot.R",
+            "hand.L",
+            "index_01.L",
+            "index_02.L",
+            "index_02.R",
+            "middle_01.L",
+            "middle_02.L",
+            "ring_01.L",
+            "ring_02.L",
+            "ring_03.L",
+            "shin.L",
+            "shin.R",
+            "thigh.L",
+            "thigh.R",
+            "thumb_01.L",
+            "thumb_01.R",
+            "thumb_02.L",
+            "thumb_02.R",
+            "thumb_03.L",
+            "thumb_03.R",
+            "toe.L",
+            "toe.R"
+          ]
+        },
+        {
+          "clip": "sword_guard",
+          "samples": 2,
+          "peak": 575,
+          "hand_hip_peak": null,
+          "lower_peak": 575,
+          "boot_peak": 352,
+          "lower_body_roles": [
+            "foot.L",
+            "foot.R",
+            "shin.L",
+            "shin.R",
+            "thigh.L",
+            "thigh.R"
+          ]
+        },
+        {
+          "clip": "sword_attack",
+          "samples": 31,
+          "peak": 578,
+          "hand_hip_peak": null,
+          "lower_peak": 578,
+          "boot_peak": 355,
+          "lower_body_roles": [
+            "foot.L",
+            "foot.R",
+            "shin.L",
+            "shin.R",
+            "thigh.L",
+            "thigh.R"
+          ]
+        }
+      ]
+    },
+    "owner": {
+      "body_hash": "03ac7afdcec59033fca6949ae01d8e2cbbdebce115d12ff04ab8bee04770deaf",
+      "sweep": [
+        {
+          "clip": "neutral_idle",
+          "samples": 2,
+          "peak": 0,
+          "hand_hip_peak": 0,
+          "lower_peak": 0,
+          "boot_peak": 0,
+          "lower_body_roles": []
+        },
+        {
+          "clip": "walk",
+          "samples": 30,
+          "peak": 78,
+          "hand_hip_peak": 94,
+          "lower_peak": 78,
+          "boot_peak": 0,
+          "lower_body_roles": [
+            "hand.L",
+            "thumb_01.L",
+            "thumb_02.L",
+            "thumb_03.L"
+          ]
+        },
+        {
+          "clip": "sword_guard",
+          "samples": 2,
+          "peak": 0,
+          "hand_hip_peak": 0,
+          "lower_peak": 0,
+          "boot_peak": 0,
+          "lower_body_roles": []
+        },
+        {
+          "clip": "sword_attack",
+          "samples": 31,
+          "peak": 0,
+          "hand_hip_peak": 0,
+          "lower_peak": 0,
+          "boot_peak": 0,
+          "lower_body_roles": []
+        }
+      ],
+      "glb_sha256": "64d4430cdeb705368c7e7917b7d29bde47ab9791d01e6c488b686f4a3d02421c",
+      "budget": {
+        "body": 3726,
+        "body_render_vertices": 6061,
+        "capped": false,
+        "covered_equipment_triangles_omitted": 768,
+        "final_flexible_pairs": 116,
+        "initial_flexible_pairs": 336,
+        "limit": 7500,
+        "locked_source_vertices": 94,
+        "reduction": "qem",
+        "reserved": 3774,
+        "rest_body_equipment_pairs": 0,
+        "review": "Inspect reduced fit in motion before promotion.",
+        "sampled_body_vs_generated_equipment": [
+          {
+            "capped": false,
+            "clip": "neutral_idle",
+            "cumulative_pairs_by_mesh": {},
+            "peak_body_equipment_pairs": 0,
+            "samples": 2,
+            "worst_time_s": 0.0
+          },
+          {
+            "capped": false,
+            "clip": "walk",
+            "cumulative_pairs_by_mesh": {
+              "legs.clothing.tailored_trousers.trousers": 116
+            },
+            "peak_body_equipment_pairs": 35,
+            "samples": 30,
+            "worst_time_s": 0.433333333
+          },
+          {
+            "capped": false,
+            "clip": "sword_guard",
+            "cumulative_pairs_by_mesh": {},
+            "peak_body_equipment_pairs": 0,
+            "samples": 2,
+            "worst_time_s": 0.0
+          },
+          {
+            "capped": false,
+            "clip": "sword_attack",
+            "cumulative_pairs_by_mesh": {},
+            "peak_body_equipment_pairs": 0,
+            "samples": 31,
+            "worst_time_s": 0.0
+          }
+        ],
+        "total": 7500
+      },
+      "mesh_triangles": {
+        "hm08_visible_anatomical_mesh": 3726,
+        "torso.clothing.tailored_linen.linen": 392,
+        "padding.clothing.padded_torso.gambeson": 392,
+        "mail.armor.mail_torso.mail": 776,
+        "plate.armor.articulated_plate.chest": 282,
+        "plate.armor.articulated_plate.abdomen": 176,
+        "legs.clothing.tailored_trousers.trousers": 1024,
+        "feet.footwear.tailored_boots.boots": 732
+      }
+    },
+    "hair": {
+      "body_hash": "03ac7afdcec59033fca6949ae01d8e2cbbdebce115d12ff04ab8bee04770deaf",
+      "sweep": [
+        {
+          "clip": "neutral_idle",
+          "samples": 2,
+          "peak": 0,
+          "hand_hip_peak": 0,
+          "lower_peak": 0,
+          "boot_peak": 0,
+          "lower_body_roles": []
+        },
+        {
+          "clip": "walk",
+          "samples": 30,
+          "peak": 78,
+          "hand_hip_peak": 94,
+          "lower_peak": 78,
+          "boot_peak": 0,
+          "lower_body_roles": [
+            "hand.L",
+            "thumb_01.L",
+            "thumb_02.L",
+            "thumb_03.L"
+          ]
+        },
+        {
+          "clip": "sword_guard",
+          "samples": 2,
+          "peak": 0,
+          "hand_hip_peak": 0,
+          "lower_peak": 0,
+          "boot_peak": 0,
+          "lower_body_roles": []
+        },
+        {
+          "clip": "sword_attack",
+          "samples": 31,
+          "peak": 0,
+          "hand_hip_peak": 0,
+          "lower_peak": 0,
+          "boot_peak": 0,
+          "lower_body_roles": []
+        }
+      ],
+      "glb_sha256": "4a58351dfd642d81b1908322a29b86d82bcc957131e07e0831fb2f7fac9f6ea4",
+      "budget": {
+        "body": 2958,
+        "body_render_vertices": 5279,
+        "capped": false,
+        "covered_equipment_triangles_omitted": 768,
+        "final_flexible_pairs": 106,
+        "initial_flexible_pairs": 268,
+        "limit": 7500,
+        "locked_source_vertices": 123,
+        "reduction": "qem",
+        "reserved": 4542,
+        "rest_body_equipment_pairs": 0,
+        "review": "Inspect reduced fit in motion before promotion.",
+        "sampled_body_vs_generated_equipment": [
+          {
+            "capped": false,
+            "clip": "neutral_idle",
+            "cumulative_pairs_by_mesh": {},
+            "peak_body_equipment_pairs": 0,
+            "samples": 2,
+            "worst_time_s": 0.0
+          },
+          {
+            "capped": false,
+            "clip": "walk",
+            "cumulative_pairs_by_mesh": {
+              "legs.clothing.tailored_trousers.trousers": 106
+            },
+            "peak_body_equipment_pairs": 32,
+            "samples": 30,
+            "worst_time_s": 0.466666667
+          },
+          {
+            "capped": false,
+            "clip": "sword_guard",
+            "cumulative_pairs_by_mesh": {},
+            "peak_body_equipment_pairs": 0,
+            "samples": 2,
+            "worst_time_s": 0.0
+          },
+          {
+            "capped": false,
+            "clip": "sword_attack",
+            "cumulative_pairs_by_mesh": {},
+            "peak_body_equipment_pairs": 0,
+            "samples": 31,
+            "worst_time_s": 0.0
+          }
+        ],
+        "total": 7500
+      },
+      "mesh_triangles": {
+        "hm08_visible_anatomical_mesh": 2958,
+        "part_short_swept": 768,
+        "torso.clothing.tailored_linen.linen": 392,
+        "padding.clothing.padded_torso.gambeson": 392,
+        "mail.armor.mail_torso.mail": 776,
+        "plate.armor.articulated_plate.chest": 282,
+        "plate.armor.articulated_plate.abdomen": 176,
+        "legs.clothing.tailored_trousers.trousers": 1024,
+        "feet.footwear.tailored_boots.boots": 732
+      }
+    },
+    "human_male": {
+      "body_hash": "17e4b60db9ace33a68d540a97c0ce0b0b9627f7b82c55726e7b25c18386ee978",
+      "sweep": [
+        {
+          "clip": "neutral_idle",
+          "samples": 2,
+          "peak": 0,
+          "hand_hip_peak": 0,
+          "lower_peak": 0,
+          "boot_peak": 0,
+          "lower_body_roles": []
+        },
+        {
+          "clip": "walk",
+          "samples": 30,
+          "peak": 56,
+          "hand_hip_peak": 0,
+          "lower_peak": 56,
+          "boot_peak": 0,
+          "lower_body_roles": [
+            "thigh.L",
+            "thigh.R"
+          ]
+        },
+        {
+          "clip": "sword_guard",
+          "samples": 2,
+          "peak": 0,
+          "hand_hip_peak": 0,
+          "lower_peak": 0,
+          "boot_peak": 0,
+          "lower_body_roles": []
+        },
+        {
+          "clip": "sword_attack",
+          "samples": 31,
+          "peak": 55,
+          "hand_hip_peak": 0,
+          "lower_peak": 0,
+          "boot_peak": 0,
+          "lower_body_roles": []
+        }
+      ],
+      "glb_sha256": "afa5e371e680fa9cb9dc1af595f081c9d9f4dc6b41b98585e4981ddced90df63",
+      "budget": {
+        "body": 3725,
+        "body_render_vertices": 5929,
+        "capped": false,
+        "covered_equipment_triangles_omitted": 768,
+        "final_flexible_pairs": 363,
+        "initial_flexible_pairs": 519,
+        "limit": 7500,
+        "locked_source_vertices": 187,
+        "reduction": "qem",
+        "reserved": 3774,
+        "rest_body_equipment_pairs": 0,
+        "review": "Inspect reduced fit in motion before promotion.",
+        "sampled_body_vs_generated_equipment": [
+          {
+            "capped": false,
+            "clip": "neutral_idle",
+            "cumulative_pairs_by_mesh": {},
+            "peak_body_equipment_pairs": 0,
+            "samples": 2,
+            "worst_time_s": 0.0
+          },
+          {
+            "capped": false,
+            "clip": "walk",
+            "cumulative_pairs_by_mesh": {
+              "mail.armor.mail_torso.mail": 31,
+              "padding.clothing.padded_torso.gambeson": 8
+            },
+            "peak_body_equipment_pairs": 15,
+            "samples": 30,
+            "worst_time_s": 0.366666667
+          },
+          {
+            "capped": false,
+            "clip": "sword_guard",
+            "cumulative_pairs_by_mesh": {},
+            "peak_body_equipment_pairs": 0,
+            "samples": 2,
+            "worst_time_s": 0.0
+          },
+          {
+            "capped": false,
+            "clip": "sword_attack",
+            "cumulative_pairs_by_mesh": {
+              "mail.armor.mail_torso.mail": 71,
+              "padding.clothing.padded_torso.gambeson": 62,
+              "torso.clothing.tailored_linen.linen": 191
+            },
+            "peak_body_equipment_pairs": 55,
+            "samples": 31,
+            "worst_time_s": 0.23333333333333334
+          }
+        ],
+        "total": 7499
+      },
+      "mesh_triangles": {
+        "hm08_visible_anatomical_mesh": 3725,
+        "torso.clothing.tailored_linen.linen": 392,
+        "padding.clothing.padded_torso.gambeson": 392,
+        "mail.armor.mail_torso.mail": 776,
+        "plate.armor.articulated_plate.chest": 282,
+        "plate.armor.articulated_plate.abdomen": 176,
+        "legs.clothing.tailored_trousers.trousers": 1024,
+        "feet.footwear.tailored_boots.boots": 732
+      }
+    },
+    "human_female": {
+      "body_hash": "5b308e6a33c77e7e714ad9ee61288ae2fe2b92d6b02a3f740fa0cf129297b695",
+      "sweep": [
+        {
+          "clip": "neutral_idle",
+          "samples": 2,
+          "peak": 0,
+          "hand_hip_peak": 0,
+          "lower_peak": 0,
+          "boot_peak": 0,
+          "lower_body_roles": []
+        },
+        {
+          "clip": "walk",
+          "samples": 30,
+          "peak": 237,
+          "hand_hip_peak": 120,
+          "lower_peak": 171,
+          "boot_peak": 0,
+          "lower_body_roles": [
+            "hand.L",
+            "index_01.L",
+            "index_02.L",
+            "index_03.L",
+            "middle_01.L",
+            "thigh.L",
+            "thigh.R",
+            "thumb_01.L",
+            "thumb_02.L",
+            "thumb_02.R",
+            "thumb_03.L",
+            "thumb_03.R"
+          ]
+        },
+        {
+          "clip": "sword_guard",
+          "samples": 2,
+          "peak": 0,
+          "hand_hip_peak": 0,
+          "lower_peak": 0,
+          "boot_peak": 0,
+          "lower_body_roles": []
+        },
+        {
+          "clip": "sword_attack",
+          "samples": 31,
+          "peak": 27,
+          "hand_hip_peak": 0,
+          "lower_peak": 0,
+          "boot_peak": 0,
+          "lower_body_roles": []
+        }
+      ],
+      "glb_sha256": "112c9617fb7bb636fc66d3e4e51bc7064d9314f682eac17124106af9bb54c560",
+      "budget": {
+        "body": 3725,
+        "body_render_vertices": 6079,
+        "capped": false,
+        "covered_equipment_triangles_omitted": 768,
+        "final_flexible_pairs": 467,
+        "initial_flexible_pairs": 467,
+        "limit": 7500,
+        "locked_source_vertices": 0,
+        "reduction": "qem",
+        "reserved": 3774,
+        "rest_body_equipment_pairs": 0,
+        "review": "Inspect reduced fit in motion before promotion.",
+        "sampled_body_vs_generated_equipment": [
+          {
+            "capped": false,
+            "clip": "neutral_idle",
+            "cumulative_pairs_by_mesh": {},
+            "peak_body_equipment_pairs": 0,
+            "samples": 2,
+            "worst_time_s": 0.0
+          },
+          {
+            "capped": false,
+            "clip": "walk",
+            "cumulative_pairs_by_mesh": {
+              "legs.clothing.tailored_trousers.trousers": 383,
+              "mail.armor.mail_torso.mail": 37,
+              "padding.clothing.padded_torso.gambeson": 16
+            },
+            "peak_body_equipment_pairs": 103,
+            "samples": 30,
+            "worst_time_s": 0.466666667
+          },
+          {
+            "capped": false,
+            "clip": "sword_guard",
+            "cumulative_pairs_by_mesh": {},
+            "peak_body_equipment_pairs": 0,
+            "samples": 2,
+            "worst_time_s": 0.0
+          },
+          {
+            "capped": false,
+            "clip": "sword_attack",
+            "cumulative_pairs_by_mesh": {
+              "mail.armor.mail_torso.mail": 21,
+              "padding.clothing.padded_torso.gambeson": 10
+            },
+            "peak_body_equipment_pairs": 21,
+            "samples": 31,
+            "worst_time_s": 0.6
+          }
+        ],
+        "total": 7499
+      },
+      "mesh_triangles": {
+        "hm08_visible_anatomical_mesh": 3725,
+        "torso.clothing.tailored_linen.linen": 392,
+        "padding.clothing.padded_torso.gambeson": 392,
+        "mail.armor.mail_torso.mail": 776,
+        "plate.armor.articulated_plate.chest": 282,
+        "plate.armor.articulated_plate.abdomen": 176,
+        "legs.clothing.tailored_trousers.trousers": 1024,
+        "feet.footwear.tailored_boots.boots": 732
+      }
+    },
+    "dark_elf_male": {
+      "body_hash": "c26f169fba37d5da5fd773be520a1126ac6d7b71be79481719b58a3087206e49",
+      "sweep": [
+        {
+          "clip": "neutral_idle",
+          "samples": 2,
+          "peak": 0,
+          "hand_hip_peak": 0,
+          "lower_peak": 0,
+          "boot_peak": 0,
+          "lower_body_roles": []
+        },
+        {
+          "clip": "walk",
+          "samples": 30,
+          "peak": 56,
+          "hand_hip_peak": 0,
+          "lower_peak": 56,
+          "boot_peak": 0,
+          "lower_body_roles": [
+            "thigh.L",
+            "thigh.R"
+          ]
+        },
+        {
+          "clip": "sword_guard",
+          "samples": 2,
+          "peak": 0,
+          "hand_hip_peak": 0,
+          "lower_peak": 0,
+          "boot_peak": 0,
+          "lower_body_roles": []
+        },
+        {
+          "clip": "sword_attack",
+          "samples": 31,
+          "peak": 55,
+          "hand_hip_peak": 0,
+          "lower_peak": 0,
+          "boot_peak": 0,
+          "lower_body_roles": []
+        }
+      ],
+      "glb_sha256": "46d301b5a59bf23a6d971f1f0636a756b6d728826bae79a121fb0eb075c1ce5d",
+      "budget": {
+        "body": 3725,
+        "body_render_vertices": 5925,
+        "capped": false,
+        "covered_equipment_triangles_omitted": 768,
+        "final_flexible_pairs": 363,
+        "initial_flexible_pairs": 519,
+        "limit": 7500,
+        "locked_source_vertices": 187,
+        "reduction": "qem",
+        "reserved": 3774,
+        "rest_body_equipment_pairs": 0,
+        "review": "Inspect reduced fit in motion before promotion.",
+        "sampled_body_vs_generated_equipment": [
+          {
+            "capped": false,
+            "clip": "neutral_idle",
+            "cumulative_pairs_by_mesh": {},
+            "peak_body_equipment_pairs": 0,
+            "samples": 2,
+            "worst_time_s": 0.0
+          },
+          {
+            "capped": false,
+            "clip": "walk",
+            "cumulative_pairs_by_mesh": {
+              "mail.armor.mail_torso.mail": 31,
+              "padding.clothing.padded_torso.gambeson": 8
+            },
+            "peak_body_equipment_pairs": 15,
+            "samples": 30,
+            "worst_time_s": 0.366666667
+          },
+          {
+            "capped": false,
+            "clip": "sword_guard",
+            "cumulative_pairs_by_mesh": {},
+            "peak_body_equipment_pairs": 0,
+            "samples": 2,
+            "worst_time_s": 0.0
+          },
+          {
+            "capped": false,
+            "clip": "sword_attack",
+            "cumulative_pairs_by_mesh": {
+              "mail.armor.mail_torso.mail": 71,
+              "padding.clothing.padded_torso.gambeson": 62,
+              "torso.clothing.tailored_linen.linen": 191
+            },
+            "peak_body_equipment_pairs": 55,
+            "samples": 31,
+            "worst_time_s": 0.23333333333333334
+          }
+        ],
+        "total": 7499
+      },
+      "mesh_triangles": {
+        "hm08_visible_anatomical_mesh": 3725,
+        "torso.clothing.tailored_linen.linen": 392,
+        "padding.clothing.padded_torso.gambeson": 392,
+        "mail.armor.mail_torso.mail": 776,
+        "plate.armor.articulated_plate.chest": 282,
+        "plate.armor.articulated_plate.abdomen": 176,
+        "legs.clothing.tailored_trousers.trousers": 1024,
+        "feet.footwear.tailored_boots.boots": 732
+      }
+    },
+    "dark_elf_female": {
+      "body_hash": "ee2728aee3d9b085bafb7a3cbbeb5735adeb50ad56a1fd77e65ebdbddfa52800",
+      "sweep": [
+        {
+          "clip": "neutral_idle",
+          "samples": 2,
+          "peak": 0,
+          "hand_hip_peak": 0,
+          "lower_peak": 0,
+          "boot_peak": 0,
+          "lower_body_roles": []
+        },
+        {
+          "clip": "walk",
+          "samples": 30,
+          "peak": 237,
+          "hand_hip_peak": 120,
+          "lower_peak": 171,
+          "boot_peak": 0,
+          "lower_body_roles": [
+            "hand.L",
+            "index_01.L",
+            "index_02.L",
+            "index_03.L",
+            "middle_01.L",
+            "thigh.L",
+            "thigh.R",
+            "thumb_01.L",
+            "thumb_02.L",
+            "thumb_02.R",
+            "thumb_03.L",
+            "thumb_03.R"
+          ]
+        },
+        {
+          "clip": "sword_guard",
+          "samples": 2,
+          "peak": 0,
+          "hand_hip_peak": 0,
+          "lower_peak": 0,
+          "boot_peak": 0,
+          "lower_body_roles": []
+        },
+        {
+          "clip": "sword_attack",
+          "samples": 31,
+          "peak": 27,
+          "hand_hip_peak": 0,
+          "lower_peak": 0,
+          "boot_peak": 0,
+          "lower_body_roles": []
+        }
+      ],
+      "glb_sha256": "38aafa6881ac7da8f7c2ae09bda2761ef7120294d22f22d536727ed79a5bc132",
+      "budget": {
+        "body": 3725,
+        "body_render_vertices": 6108,
+        "capped": false,
+        "covered_equipment_triangles_omitted": 768,
+        "final_flexible_pairs": 465,
+        "initial_flexible_pairs": 465,
+        "limit": 7500,
+        "locked_source_vertices": 0,
+        "reduction": "qem",
+        "reserved": 3774,
+        "rest_body_equipment_pairs": 0,
+        "review": "Inspect reduced fit in motion before promotion.",
+        "sampled_body_vs_generated_equipment": [
+          {
+            "capped": false,
+            "clip": "neutral_idle",
+            "cumulative_pairs_by_mesh": {},
+            "peak_body_equipment_pairs": 0,
+            "samples": 2,
+            "worst_time_s": 0.0
+          },
+          {
+            "capped": false,
+            "clip": "walk",
+            "cumulative_pairs_by_mesh": {
+              "legs.clothing.tailored_trousers.trousers": 381,
+              "mail.armor.mail_torso.mail": 37,
+              "padding.clothing.padded_torso.gambeson": 16
+            },
+            "peak_body_equipment_pairs": 103,
+            "samples": 30,
+            "worst_time_s": 0.466666667
+          },
+          {
+            "capped": false,
+            "clip": "sword_guard",
+            "cumulative_pairs_by_mesh": {},
+            "peak_body_equipment_pairs": 0,
+            "samples": 2,
+            "worst_time_s": 0.0
+          },
+          {
+            "capped": false,
+            "clip": "sword_attack",
+            "cumulative_pairs_by_mesh": {
+              "mail.armor.mail_torso.mail": 21,
+              "padding.clothing.padded_torso.gambeson": 10
+            },
+            "peak_body_equipment_pairs": 21,
+            "samples": 31,
+            "worst_time_s": 0.6
+          }
+        ],
+        "total": 7499
+      },
+      "mesh_triangles": {
+        "hm08_visible_anatomical_mesh": 3725,
+        "torso.clothing.tailored_linen.linen": 392,
+        "padding.clothing.padded_torso.gambeson": 392,
+        "mail.armor.mail_torso.mail": 776,
+        "plate.armor.articulated_plate.chest": 282,
+        "plate.armor.articulated_plate.abdomen": 176,
+        "legs.clothing.tailored_trousers.trousers": 1024,
+        "feet.footwear.tailored_boots.boots": 732
+      }
+    }
+  },
+  "fixtures": {
+    "tailored_trousers.json": {
+      "vertices": 539,
+      "triangles": 1024,
+      "boundary_edges": 56,
+      "file_sha256": "6836f74f972e3e400e4d714631577fe3547eb97033ebc1c39ae3373cf234d9af"
+    },
+    "tailored_boots.json": {
+      "vertices": 384,
+      "triangles": 732,
+      "boundary_edges": 32,
+      "file_sha256": "c4802747b2dc8e7e9dc6b9d57d8286dc8bd3a634b1002e29be3b23f5b26ad0d4"
+    }
+  },
+  "standalone_validation": {
+    "presets": [
+      "default",
+      "human_male",
+      "human_female",
+      "dark_elf_male",
+      "dark_elf_female"
+    ],
+    "nonfinite": 0,
+    "degenerate_triangles": 0,
+    "nonmanifold_edges": 0,
+    "winding_conflicts": 0,
+    "uv_zero_area_triangles": 0
+  }
+}

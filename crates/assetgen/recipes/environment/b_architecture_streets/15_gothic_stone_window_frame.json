@@ -1,0 +1,1152 @@
+{
+  "schema_version": 1,
+  "id": "env.architecture.gothic_stone_window_frame",
+  "name": "Gothic stone window frame",
+  "category": "environment.architecture",
+  "revision": 1,
+  "description": "Wall-mounted dark-stone pointed window surround with projecting sill, engaged colonnettes, bronze archivolt trim, mullion, twin lancet tracery, central oculus and dark glass pane. Mounting plane z=0, front +Z.",
+  "measurements": "",
+  "parameters": {
+    "width_scale": {
+      "label": "Width scale",
+      "type": "number",
+      "description": "Horizontal scale of the complete window surround and tracery.",
+      "min": 0.85,
+      "max": 1.15,
+      "step": 0.05,
+      "default": 1.0
+    },
+    "height_scale": {
+      "label": "Height scale",
+      "type": "number",
+      "description": "Vertical scale of the surround and pointed head.",
+      "min": 0.85,
+      "max": 1.15,
+      "step": 0.05,
+      "default": 1.0
+    },
+    "tracery_radius": {
+      "label": "Tracery radius",
+      "type": "number",
+      "description": "Radius of the bronze arch trim and mullion tracery sweeps.",
+      "min": 22,
+      "max": 42,
+      "step": 2,
+      "default": 30,
+      "unit": "mm"
+    },
+    "detail": {
+      "label": "Moulding radial detail",
+      "type": "integer",
+      "description": "Radial detail for sweeps and colonnettes.",
+      "min": 6,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    "glass_color": {
+      "label": "Window glass colour",
+      "type": "color",
+      "description": "Linear RGB colour of the dark leaded glass.",
+      "default": [
+        0.035,
+        0.05,
+        0.065
+      ]
+    },
+    "bronze_color": {
+      "label": "Bronze trim colour",
+      "type": "color",
+      "description": "Linear RGB colour of the archivolt and sill studs.",
+      "default": [
+        0.4,
+        0.255,
+        0.105
+      ]
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "dark_stone": {
+      "color": [
+        0.042,
+        0.044,
+        0.054
+      ],
+      "metal": 0.0,
+      "rough": 0.66,
+      "double_sided": true
+    },
+    "rough_stone": {
+      "color": [
+        0.088,
+        0.086,
+        0.08
+      ],
+      "metal": 0.0,
+      "rough": 0.85,
+      "double_sided": true
+    },
+    "aged_bronze": {
+      "color": "$bronze_color",
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    },
+    "window_glass": {
+      "color": "$glass_color",
+      "metal": 0.0,
+      "rough": 0.12,
+      "double_sided": true,
+      "coat": 0.35
+    }
+  },
+  "texture_sets": {
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 212,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    }
+  },
+  "components": [
+    {
+      "id": "sill",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1660,
+          140,
+          360
+        ],
+        "pos": [
+          0,
+          70,
+          180
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "jamb_R",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          220,
+          1810,
+          260
+        ],
+        "pos": [
+          640,
+          1045,
+          130
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "jamb_L",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          220,
+          1810,
+          260
+        ],
+        "pos": [
+          -640,
+          1045,
+          130
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "jamb_base_R",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          300,
+          110,
+          340
+        ],
+        "pos": [
+          640,
+          195,
+          170
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "jamb_base_L",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          300,
+          110,
+          340
+        ],
+        "pos": [
+          -640,
+          195,
+          170
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "jamb_cap_R",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          300,
+          120,
+          340
+        ],
+        "pos": [
+          640,
+          1890,
+          170
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "jamb_cap_L",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          300,
+          120,
+          340
+        ],
+        "pos": [
+          -640,
+          1890,
+          170
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "col_bottom_R",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "sweep",
+        "radius": 40,
+        "sides": "$detail",
+        "path": [
+          [
+            620,
+            250,
+            270
+          ],
+          [
+            620,
+            1830,
+            270
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "col_bottom_L",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "sweep",
+        "radius": 40,
+        "sides": "$detail",
+        "path": [
+          [
+            -620,
+            250,
+            270
+          ],
+          [
+            -620,
+            1830,
+            270
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "arch_outer",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "sweep",
+        "radius": 110,
+        "sides": "$detail",
+        "path": [
+          [
+            -640,
+            1900.0,
+            130
+          ],
+          [
+            -632.502,
+            2008.952,
+            130
+          ],
+          [
+            -610.149,
+            2115.85,
+            130
+          ],
+          [
+            -573.362,
+            2218.677,
+            130
+          ],
+          [
+            -522.836,
+            2315.496,
+            130
+          ],
+          [
+            -459.522,
+            2404.48,
+            130
+          ],
+          [
+            -384.616,
+            2483.952,
+            130
+          ],
+          [
+            -299.528,
+            2552.412,
+            130
+          ],
+          [
+            -205.864,
+            2608.571,
+            130
+          ],
+          [
+            -105.39,
+            2651.37,
+            130
+          ],
+          [
+            0.0,
+            2680.0,
+            130
+          ],
+          [
+            105.39,
+            2651.37,
+            130
+          ],
+          [
+            205.864,
+            2608.571,
+            130
+          ],
+          [
+            299.528,
+            2552.412,
+            130
+          ],
+          [
+            384.616,
+            2483.952,
+            130
+          ],
+          [
+            459.522,
+            2404.48,
+            130
+          ],
+          [
+            522.836,
+            2315.496,
+            130
+          ],
+          [
+            573.362,
+            2218.677,
+            130
+          ],
+          [
+            610.149,
+            2115.85,
+            130
+          ],
+          [
+            632.502,
+            2008.952,
+            130
+          ],
+          [
+            640,
+            1900.0,
+            130
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "arch_bronze_trim",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$tracery_radius",
+        "sides": "$detail",
+        "path": [
+          [
+            -520,
+            1850.0,
+            238
+          ],
+          [
+            -512.414,
+            1946.516,
+            238
+          ],
+          [
+            -489.843,
+            2040.662,
+            238
+          ],
+          [
+            -452.84,
+            2130.126,
+            238
+          ],
+          [
+            -402.316,
+            2212.71,
+            238
+          ],
+          [
+            -339.509,
+            2286.387,
+            238
+          ],
+          [
+            -265.964,
+            2349.347,
+            238
+          ],
+          [
+            -183.485,
+            2400.044,
+            238
+          ],
+          [
+            -94.099,
+            2437.232,
+            238
+          ],
+          [
+            -0.0,
+            2460.0,
+            238
+          ],
+          [
+            94.099,
+            2437.232,
+            238
+          ],
+          [
+            183.485,
+            2400.044,
+            238
+          ],
+          [
+            265.964,
+            2349.347,
+            238
+          ],
+          [
+            339.509,
+            2286.387,
+            238
+          ],
+          [
+            402.316,
+            2212.71,
+            238
+          ],
+          [
+            452.84,
+            2130.126,
+            238
+          ],
+          [
+            489.843,
+            2040.662,
+            238
+          ],
+          [
+            512.414,
+            1946.516,
+            238
+          ],
+          [
+            520,
+            1850.0,
+            238
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "glass_pane",
+      "material": "window_glass",
+      "geometry": {
+        "type": "coons",
+        "bottom": [
+          [
+            -520,
+            160,
+            60
+          ],
+          [
+            0,
+            160,
+            60
+          ],
+          [
+            520,
+            160,
+            60
+          ]
+        ],
+        "top": [
+          [
+            -520,
+            1850.0,
+            60
+          ],
+          [
+            -507.477,
+            1973.76,
+            60
+          ],
+          [
+            -470.415,
+            2092.502,
+            60
+          ],
+          [
+            -410.318,
+            2201.412,
+            60
+          ],
+          [
+            -329.621,
+            2296.076,
+            60
+          ],
+          [
+            -231.596,
+            2372.655,
+            60
+          ],
+          [
+            -120.217,
+            2428.045,
+            60
+          ],
+          [
+            -0.0,
+            2460.0,
+            60
+          ],
+          [
+            120.217,
+            2428.045,
+            60
+          ],
+          [
+            231.596,
+            2372.655,
+            60
+          ],
+          [
+            329.621,
+            2296.076,
+            60
+          ],
+          [
+            410.318,
+            2201.412,
+            60
+          ],
+          [
+            470.415,
+            2092.502,
+            60
+          ],
+          [
+            507.477,
+            1973.76,
+            60
+          ],
+          [
+            520,
+            1850.0,
+            60
+          ]
+        ],
+        "left": [
+          [
+            -520,
+            160,
+            60
+          ],
+          [
+            -520,
+            1000,
+            60
+          ],
+          [
+            -520,
+            1850,
+            60
+          ]
+        ],
+        "right": [
+          [
+            520,
+            160,
+            60
+          ],
+          [
+            520,
+            1000,
+            60
+          ],
+          [
+            520,
+            1850,
+            60
+          ]
+        ],
+        "columns": 10,
+        "rows": 10,
+        "thickness": 10,
+        "offset": 0.0
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "mullion",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          92,
+          1700,
+          110
+        ],
+        "pos": [
+          0,
+          1010,
+          210
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "mullion_base",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          150,
+          80,
+          170
+        ],
+        "pos": [
+          0,
+          200,
+          215
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "lancet_-300",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$tracery_radius",
+        "sides": "$detail",
+        "path": [
+          [
+            -470,
+            1850.0,
+            228
+          ],
+          [
+            -462.781,
+            1933.595,
+            228
+          ],
+          [
+            -441.339,
+            2014.716,
+            228
+          ],
+          [
+            -406.308,
+            2090.96,
+            228
+          ],
+          [
+            -358.726,
+            2160.07,
+            228
+          ],
+          [
+            -300.0,
+            2220.0,
+            228
+          ],
+          [
+            -241.274,
+            2160.07,
+            228
+          ],
+          [
+            -193.692,
+            2090.96,
+            228
+          ],
+          [
+            -158.661,
+            2014.716,
+            228
+          ],
+          [
+            -137.219,
+            1933.595,
+            228
+          ],
+          [
+            -130,
+            1850.0,
+            228
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "lancet_300",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$tracery_radius",
+        "sides": "$detail",
+        "path": [
+          [
+            130,
+            1850.0,
+            228
+          ],
+          [
+            137.219,
+            1933.595,
+            228
+          ],
+          [
+            158.661,
+            2014.716,
+            228
+          ],
+          [
+            193.692,
+            2090.96,
+            228
+          ],
+          [
+            241.274,
+            2160.07,
+            228
+          ],
+          [
+            300.0,
+            2220.0,
+            228
+          ],
+          [
+            358.726,
+            2160.07,
+            228
+          ],
+          [
+            406.308,
+            2090.96,
+            228
+          ],
+          [
+            441.339,
+            2014.716,
+            228
+          ],
+          [
+            462.781,
+            1933.595,
+            228
+          ],
+          [
+            470,
+            1850.0,
+            228
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "oculus_ring",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "sweep",
+        "radius": 24,
+        "sides": "$detail",
+        "path": [
+          [
+            118.0,
+            2120.0,
+            24
+          ],
+          [
+            102.191,
+            2179.0,
+            24
+          ],
+          [
+            59.0,
+            2222.191,
+            24
+          ],
+          [
+            0.0,
+            2238.0,
+            24
+          ],
+          [
+            -59.0,
+            2222.191,
+            24
+          ],
+          [
+            -102.191,
+            2179.0,
+            24
+          ],
+          [
+            -118.0,
+            2120.0,
+            24
+          ],
+          [
+            -102.191,
+            2061.0,
+            24
+          ],
+          [
+            -59.0,
+            2017.809,
+            24
+          ],
+          [
+            -0.0,
+            2002.0,
+            24
+          ],
+          [
+            59.0,
+            2017.809,
+            24
+          ],
+          [
+            102.191,
+            2061.0,
+            24
+          ],
+          [
+            118.0,
+            2120.0,
+            24
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "oculus_boss",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 52,
+        "seg": 7,
+        "rings": 5,
+        "position": [
+          0,
+          2120,
+          232
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "sill_stud_-540",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 25,
+        "seg": 6,
+        "rings": 3,
+        "position": [
+          -540,
+          78,
+          360
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "sill_stud_-270",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 25,
+        "seg": 6,
+        "rings": 3,
+        "position": [
+          -270,
+          78,
+          360
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "sill_stud_0",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 25,
+        "seg": 6,
+        "rings": 3,
+        "position": [
+          0,
+          78,
+          360
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "sill_stud_270",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 25,
+        "seg": 6,
+        "rings": 3,
+        "position": [
+          270,
+          78,
+          360
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "sill_stud_540",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 25,
+        "seg": 6,
+        "rings": 3,
+        "position": [
+          540,
+          78,
+          360
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 15,
+    "category_code": "B",
+    "category_label": "Architecture and street furniture",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "wall_mounted",
+      "mounting_plane": "z=0",
+      "normal": "+Z",
+      "origin": "sill_bottom_center_mount_plane"
+    },
+    "architectural": true
+  }
+}

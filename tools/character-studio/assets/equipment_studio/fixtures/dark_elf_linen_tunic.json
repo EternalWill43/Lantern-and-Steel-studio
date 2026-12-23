@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "id": "clothing.dark_elf.linen_bodice",
+  "name": "Charcoal linen sleeveless tunic",
+  "category": "clothing",
+  "revision": 3,
+  "description": "Measured female dark elf tunic with shaped upper edge and surface-conforming shoulder straps constructed against the evaluated body.",
+  "measurements": "hm08_canonical_v1",
+  "parameters": {
+    "fit_ease": {
+      "type": "number",
+      "label": "Fit ease (mm)",
+      "default": 8,
+      "min": 4.0,
+      "max": 30.0,
+      "step": 0.5,
+      "unit": "mm"
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "cloth_dye": {
+      "color": [
+        0.085,
+        0.09,
+        0.105
+      ],
+      "metal": 0.0,
+      "rough": 0.91,
+      "double_sided": true,
+      "texture_set": "fine_linen",
+      "dye_channel": 0
+    }
+  },
+  "texture_sets": {
+    "fine_linen": {
+      "pattern": "weave",
+      "size": 256,
+      "seed": 17,
+      "repeat": [
+        6.0,
+        6.0
+      ],
+      "base_color": [
+        0.82,
+        0.82,
+        0.82
+      ],
+      "secondary_color": [
+        0.76,
+        0.76,
+        0.76
+      ],
+      "roughness": 0.91,
+      "metallic": 0.0,
+      "relief": 0.025
+    }
+  },
+  "equipment_rig": {
+    "schema_version": 1,
+    "contract": "las_equipment_rig_v1",
+    "base_rig": "LAS Humanoid v1",
+    "auxiliary_chains": [],
+    "attachment_sockets": [],
+    "notes": "Canonical LAS66 flexible torso weights."
+  },
+  "components": [
+    {
+      "id": "bodice_body",
+      "material": "cloth_dye",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "torso",
+        "layer": "underlayer",
+        "deform_mode": "flexible_candidate",
+        "notes": "First fit review; open edges."
+      },
+      "rig": {
+        "mode": "flexible_weighted",
+        "deform_regions": [
+          {
+            "joint": "mixamorig:Hips",
+            "y_min": null,
+            "y_max": 1120,
+            "weight": 1.0
+          },
+          {
+            "joint": "mixamorig:Spine",
+            "y_min": 1050,
+            "y_max": 1210,
+            "weight": 1.0
+          },
+          {
+            "joint": "mixamorig:Spine1",
+            "y_min": 1140,
+            "y_max": 1300,
+            "weight": 1.0
+          },
+          {
+            "joint": "mixamorig:Spine2",
+            "y_min": 1230,
+            "y_max": 1550,
+            "weight": 1.0
+          }
+        ]
+      },
+      "geometry": {
+        "type": "shell",
+        "sections": {
+          "op": "torso_enclosing",
+          "ys": [
+            1000,
+            1030,
+            1060,
+            1090,
+            1120,
+            1150,
+            1180,
+            1210,
+            1240,
+            1270,
+            1300,
+            1320,
+            1335,
+            1350,
+            1370,
+            1390,
+            1410
+          ],
+          "margin": 8,
+          "power": 2.1,
+          "band": 18,
+          "xlim": 175,
+          "extra_margin_above_y": null,
+          "extra_margin": 0,
+          "prepend": [],
+          "append": []
+        },
+        "sides": 64,
+        "levels": 32,
+        "thickness": 1.5,
+        "roll": 0.8,
+        "closed": true,
+        "top_cap": false,
+        "top": [
+          [
+            0,
+            1390
+          ],
+          [
+            35,
+            1400
+          ],
+          [
+            65,
+            1360
+          ],
+          [
+            90,
+            1335
+          ],
+          [
+            115,
+            1360
+          ],
+          [
+            145,
+            1390
+          ],
+          [
+            180,
+            1400
+          ],
+          [
+            215,
+            1390
+          ],
+          [
+            245,
+            1360
+          ],
+          [
+            270,
+            1335
+          ],
+          [
+            295,
+            1360
+          ],
+          [
+            325,
+            1400
+          ],
+          [
+            360,
+            1390
+          ]
+        ],
+        "bottom": [
+          [
+            0,
+            1000
+          ],
+          [
+            90,
+            1015
+          ],
+          [
+            180,
+            1000
+          ],
+          [
+            270,
+            1015
+          ],
+          [
+            360,
+            1000
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shoulder_strap_L",
+      "material": "cloth_dye",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "torso",
+        "layer": "underlayer",
+        "deform_mode": "flexible_candidate",
+        "notes": "Surface-conforming strap route over evaluated shoulder"
+      },
+      "fitting": {
+        "mode": "conform_clearance",
+        "clearance_mm": 3.0,
+        "max_iterations": 4,
+        "smoothing_iterations": 2
+      },
+      "geometry": {
+        "type": "surface_conforming_strip",
+        "target": "evaluated_body",
+        "landmarks": [
+          "left_upper_bust",
+          "left_shoulder_top",
+          "left_upper_back"
+        ],
+        "width_mm": 28,
+        "clearance_mm": 3.0,
+        "thickness_mm": 1.5,
+        "columns": 9,
+        "rows": 48,
+        "inherit_skin_weights": true
+      },
+      "rig": {
+        "mode": "inherited_body_weights"
+      }
+    },
+    {
+      "id": "shoulder_strap_R",
+      "material": "cloth_dye",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "torso",
+        "layer": "underlayer",
+        "deform_mode": "flexible_candidate",
+        "notes": "Surface-conforming strap route over evaluated shoulder"
+      },
+      "fitting": {
+        "mode": "conform_clearance",
+        "clearance_mm": 3.0,
+        "max_iterations": 4,
+        "smoothing_iterations": 2
+      },
+      "geometry": {
+        "type": "surface_conforming_strip",
+        "target": "evaluated_body",
+        "landmarks": [
+          "right_upper_bust",
+          "right_shoulder_top",
+          "right_upper_back"
+        ],
+        "width_mm": 28,
+        "clearance_mm": 3.0,
+        "thickness_mm": 1.5,
+        "columns": 9,
+        "rows": 48,
+        "inherit_skin_weights": true
+      },
+      "rig": {
+        "mode": "inherited_body_weights"
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "role": "equipment_studio_surface_conforming_tunic_demo",
+    "editable": true,
+    "notes": "Engineering/success-criterion tunic: bodice shell retained; hand-authored rail-panel shoulder straps replaced with surface_conforming_strip routes over evaluated body surface with inherited LAS66 body weights and clearance fitting."
+  }
+}

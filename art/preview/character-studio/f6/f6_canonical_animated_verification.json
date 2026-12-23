@@ -1,0 +1,65 @@
+{
+  "file": "f6_canonical_animated.glb",
+  "bytes": 6368012,
+  "status": "pass",
+  "mesh_objects": 9,
+  "armature_bones": 66,
+  "triangles": 29820,
+  "materials": 11,
+  "images": 5,
+  "actions": [
+    "mixamo_walking__in_place",
+    "mixamo_walking__root_motion"
+  ],
+  "gltf_animations": [
+    "mixamo_walking__root_motion",
+    "mixamo_walking__in_place"
+  ],
+  "gltf_nodes": 74,
+  "gltf_meshes": 8,
+  "gltf_skins": 1,
+  "extras": {
+    "animated_export": true,
+    "animation_base_pose": "rest",
+    "animation_export": {
+      "channels": "rotation for source-animated weighted joints; translation for root (root_motion) and Hips bob",
+      "format": "glTF 2.0 animation samplers (LINEAR; source timestamps preserved)",
+      "quaternion_order": "xyzw",
+      "rest_base_pose": "joint node TRS is rest pose; animations override weighted joints at runtime",
+      "root_motion_node": "las_motion_root",
+      "variant_policy": "root_motion and in_place exported as separate named animations"
+    },
+    "authoring_weights": "full up-to-7-influence weights retained in Rust; GLB carries normalized strongest 4 influences",
+    "bind_vertex_contract": "POSITION/NORMAL are bind-pose canonical morph geometry; node transforms + inverseBindMatrices produce the current/animated pose at runtime",
+    "canonical_state_not_included": "authoritative morph state remains Character JSON; GLB carries evaluated skinned geometry via skin semantics",
+    "canonical_to_gltf": "(-x, z, y): proper rotation, glTF Y-up +Z forward; canonical right maps -X",
+    "cloth_representation": "static skinned bind/posed geometry; live solver omitted",
+    "corrective_profiles": [
+      "blouse.fit.v1"
+    ],
+    "four_influence_max_error_m": 0.0009481544870314602,
+    "material_export": {
+      "body_materials": "untextured solid baseColorFactor",
+      "opacity_mode": "BLEND when opacity < 0.999; alpha stored in baseColorFactor[3]",
+      "part_tint": "sRGB HSV hue_shift/saturation/brightness -> linear baseColorFactor alpha=opacity",
+      "supported_texture_maps": [
+        "diffuse/baseColor",
+        "normal",
+        "ao/occlusion"
+      ],
+      "texture_mode": "embedded PNG/JPEG bufferViews",
+      "unsupported_material_maps": "optional maps other than diffuse/normal/ao are reported by loader, not silently substituted"
+    },
+    "pose_active": false,
+    "rig_id": "las_mixamo_female_v1",
+    "rig_schema_version": 1,
+    "secondary_extension_joint_count": 10,
+    "source_fbx_sha256": "db50d764660bc810dfe34d73ee57e916d55aa4ba694bfee4ca41b72bc2aac607",
+    "unsupported_effects": [
+      "live_cloth_solver_not_exported: knee_cloak exported as static skinned geometry; use Character Studio offline cloth frames/cache",
+      "live_secondary_solver_not_exported: 2 chains (10 optional extension joints) are lab/baked API data, not live glTF physics",
+      "pose_driven_corrective_offsets_are_studio_only: blouse.fit.v1 rest clearance is baked into bind positions; pose-driven offsets are not a portable glTF morph driver"
+    ],
+    "uv_conversion": "v_gltf = 1 - v_obj"
+  }
+}

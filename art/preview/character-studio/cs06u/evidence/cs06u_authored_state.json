@@ -1,0 +1,678 @@
+{
+  "schema_version": 1,
+  "asset_pack": "hm08-mpfb2.0.18-8e761e6624b8",
+  "topology_sha256": "276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087",
+  "name": "CS-06U cloak-free dark elf equipment review",
+  "preset": null,
+  "macro": {
+    "gender": 1,
+    "age": 0.5,
+    "muscle": 0.5,
+    "weight": 0.5,
+    "proportions": 0.5,
+    "height": 0.5,
+    "cupsize": 0.5,
+    "firmness": 0.5,
+    "race": {
+      "asian": 0.3333333333333333,
+      "caucasian": 0.3333333333333333,
+      "african": 0.3333333333333333
+    }
+  },
+  "detail": {
+    "custom/elf-ear-point:left": 1,
+    "custom/elf-ear-point:right": 1
+  },
+  "materials": {
+    "skin_srgb": "#566478",
+    "eyes_srgb": "#D9D3C7",
+    "look": "skin"
+  },
+  "parts": {
+    "short_swept": {
+      "version": 1,
+      "visible": true,
+      "tint": "#A96743",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": false,
+      "finger_closure": 1,
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "corrections": true,
+      "fit_profile": "short_swept.exposed.v1"
+    },
+    "cc0_elegant_blouse": {
+      "version": 1,
+      "visible": true,
+      "tint": "#B68D67",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": true,
+      "finger_closure": 1,
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "corrections": true
+    },
+    "sword_proxy": {
+      "version": 1,
+      "visible": true,
+      "tint": "#ADC2DA",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": false,
+      "finger_closure": 1,
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "corrections": true,
+      "attachment_mode": "hand_gripped",
+      "grip_parameters": {
+        "version": 1,
+        "thumb_opposition": 1,
+        "handle_seat_offset_m": [
+          0,
+          0,
+          0
+        ]
+      },
+      "adjustment": {
+        "offset_m": [
+          0.005,
+          -0.003,
+          0.002
+        ],
+        "rotation_deg": [
+          0,
+          -4,
+          6
+        ],
+        "scale": 1
+      },
+      "attachment_params": {
+        "version": 1,
+        "mode_offsets": {}
+      },
+      "grip_mode": "manual",
+      "grip_manual_pose": {
+        "version": 1,
+        "joint_rotations_deg": {
+          "mixamorig:RightHandThumb2": [
+            15,
+            0,
+            20
+          ],
+          "mixamorig:RightHand": [
+            8,
+            -6,
+            4
+          ],
+          "mixamorig:RightHandIndex1": [
+            55,
+            5,
+            -5
+          ],
+          "mixamorig:RightHandMiddle1": [
+            62,
+            3,
+            -2
+          ]
+        }
+      },
+      "preset_ref": null
+    },
+    "shield_proxy": {
+      "version": 1,
+      "visible": true,
+      "tint": "#677E98",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": false,
+      "finger_closure": 1,
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "corrections": true,
+      "attachment_mode": "hand_gripped",
+      "attachment_params": {
+        "version": 1,
+        "mode_offsets": {
+          "hand_gripped": {
+            "offset_m": [
+              -0.01,
+              0,
+              0
+            ],
+            "rotation_deg": [
+              5,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "belt_pouch": {
+      "version": 1,
+      "visible": true,
+      "tint": "#97532F",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": false,
+      "finger_closure": 1,
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "corrections": true,
+      "attachment_mode": "garment_anchor",
+      "attachment_parent": "cc0_elegant_blouse"
+    },
+    "wrist_bracer": {
+      "version": 1,
+      "visible": true,
+      "tint": "#C59354",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": false,
+      "finger_closure": 1,
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "corrections": true,
+      "attachment_mode": "garment_anchor",
+      "attachment_parent": "cc0_elegant_blouse"
+    }
+  },
+  "rig": {
+    "rig_id": "las_mixamo_female_v1",
+    "pose": {
+      "mixamorig:Head": {
+        "rotation": [
+          -0.003025332211090497,
+          -0.028753666736317744,
+          0.0014373158814787192,
+          0.9995809162530496
+        ]
+      },
+      "mixamorig:Hips": {
+        "rotation": [
+          0.0216662664901828,
+          -0.009179268968539827,
+          0.00236661617873303,
+          0.9997203174115459
+        ],
+        "translation": [
+          0,
+          -0.03134983986466065,
+          0
+        ]
+      },
+      "mixamorig:LeftArm": {
+        "rotation": [
+          0.30298024135724083,
+          -0.06814307319916356,
+          -0.2164399624890171,
+          0.9255880495986508
+        ]
+      },
+      "mixamorig:LeftFoot": {
+        "rotation": [
+          0.04200815255411921,
+          0.03659617339087734,
+          0.02543633943314127,
+          0.9981227518939626
+        ]
+      },
+      "mixamorig:LeftForeArm": {
+        "rotation": [
+          0.003795665848699197,
+          -0.0011988069978115957,
+          -0.06795216473598069,
+          0.9976806398293198
+        ]
+      },
+      "mixamorig:LeftHand": {
+        "rotation": [
+          0.21303809149076755,
+          0.4055885235558571,
+          -0.10727960995020207,
+          0.8823852936346366
+        ]
+      },
+      "mixamorig:LeftHandIndex1": {
+        "rotation": [
+          -0.08057062704272858,
+          0.06055055291055475,
+          -0.09832741183264479,
+          0.9900372339879248
+        ]
+      },
+      "mixamorig:LeftHandIndex2": {
+        "rotation": [
+          0.04779838488657088,
+          -0.004395799989478183,
+          -0.03125516992511517,
+          0.9983582051035791
+        ]
+      },
+      "mixamorig:LeftHandIndex3": {
+        "rotation": [
+          0.02945574266509419,
+          -0.0001079525005971907,
+          -0.0036718200205629685,
+          0.9995593355614473
+        ]
+      },
+      "mixamorig:LeftHandMiddle1": {
+        "rotation": [
+          0.08834723474279434,
+          0.0005385433222938165,
+          -0.035084806016313023,
+          0.995471512636695
+        ]
+      },
+      "mixamorig:LeftHandMiddle2": {
+        "rotation": [
+          0.08921702411315845,
+          -0.007359992839924011,
+          -0.037388714227020454,
+          0.995282993505987
+        ]
+      },
+      "mixamorig:LeftHandMiddle3": {
+        "rotation": [
+          0.17198981075277758,
+          0.001091555052371801,
+          -0.017976160862410825,
+          0.9849340948233237
+        ]
+      },
+      "mixamorig:LeftHandPinky1": {
+        "rotation": [
+          0.10718989634455414,
+          0.02393619253167534,
+          0.06033585138382702,
+          0.9921174173687906
+        ]
+      },
+      "mixamorig:LeftHandPinky2": {
+        "rotation": [
+          0.16209087500251024,
+          -0.005496987669727428,
+          -0.03625671361944786,
+          0.9860942054819087
+        ]
+      },
+      "mixamorig:LeftHandPinky3": {
+        "rotation": [
+          0.13464504350246523,
+          0.0013696375356292156,
+          -0.02255524558673642,
+          0.9906362083276395
+        ]
+      },
+      "mixamorig:LeftHandRing1": {
+        "rotation": [
+          0.21418956040341972,
+          0.022719925762869596,
+          0.05597071846374623,
+          0.9749225178762525
+        ]
+      },
+      "mixamorig:LeftHandRing2": {
+        "rotation": [
+          0.03362843663793455,
+          -0.0011942950584523564,
+          -0.019229260941204362,
+          0.9992486864801259
+        ]
+      },
+      "mixamorig:LeftHandRing3": {
+        "rotation": [
+          0.16594635711119987,
+          0.0020475850877111155,
+          -0.015731025673738228,
+          0.9860071748157226
+        ]
+      },
+      "mixamorig:LeftHandThumb1": {
+        "rotation": [
+          -0.030576984510474157,
+          0.33018500714772264,
+          -0.17035596853598234,
+          0.927912578348452
+        ]
+      },
+      "mixamorig:LeftHandThumb2": {
+        "rotation": [
+          -0.03370168202338089,
+          -0.18691370246137826,
+          -0.13638767535477694,
+          0.9722786979422587
+        ]
+      },
+      "mixamorig:LeftHandThumb3": {
+        "rotation": [
+          -0.03542765074037806,
+          0.1515861271162748,
+          0.15491305805680733,
+          0.9755862197019772
+        ]
+      },
+      "mixamorig:LeftLeg": {
+        "rotation": [
+          -0.17218502180717388,
+          -0.031468415498988475,
+          0.034921428130832,
+          0.9839423514355652
+        ]
+      },
+      "mixamorig:LeftShoulder": {
+        "rotation": [
+          -0.03124431534659663,
+          0.08694716466378583,
+          0.08338212516250976,
+          0.9922254806841208
+        ]
+      },
+      "mixamorig:LeftToeBase": {
+        "rotation": [
+          0.032538916060233555,
+          0.005389135169558844,
+          0.002946129962774077,
+          0.999451597868547
+        ]
+      },
+      "mixamorig:LeftUpLeg": {
+        "rotation": [
+          0.2968743794066022,
+          -0.0289954055162262,
+          -0.06845405215721266,
+          0.9520183359863149
+        ]
+      },
+      "mixamorig:Neck": {
+        "rotation": [
+          -0.0402513489091086,
+          -0.005127421431716736,
+          -0.02339283317845662,
+          0.9989025547150951
+        ]
+      },
+      "mixamorig:RightArm": {
+        "rotation": [
+          0.3122424259397167,
+          -0.029249145003276963,
+          0.0036654153361471253,
+          0.9495450066691264
+        ]
+      },
+      "mixamorig:RightFoot": {
+        "rotation": [
+          0.1696752694669384,
+          -0.09369696385809038,
+          -0.05065102226544429,
+          0.9797273374967971
+        ]
+      },
+      "mixamorig:RightForeArm": {
+        "rotation": [
+          0.00482159394917113,
+          0.0015293773544214602,
+          0.001510379840846356,
+          0.999986065897637
+        ]
+      },
+      "mixamorig:RightHand": {
+        "rotation": [
+          -0.021776812649160957,
+          -0.1405060999057558,
+          0.044427647052783695,
+          0.988842753170326
+        ]
+      },
+      "mixamorig:RightHandIndex1": {
+        "rotation": [
+          0.104781345334699,
+          0.0253394666086544,
+          0.07445765490719689,
+          0.9913802694867193
+        ]
+      },
+      "mixamorig:RightHandIndex2": {
+        "rotation": [
+          0.09359019871908755,
+          0.008067215536818696,
+          0.04536698801933759,
+          0.9945439312243868
+        ]
+      },
+      "mixamorig:RightHandIndex3": {
+        "rotation": [
+          0.12543383829321234,
+          0.0013703600906763446,
+          0.010253510677347883,
+          0.9920480531925073
+        ]
+      },
+      "mixamorig:RightHandMiddle1": {
+        "rotation": [
+          0.2094354464487154,
+          0.007420587103865677,
+          0.0014639314245479653,
+          0.9777932222932644
+        ]
+      },
+      "mixamorig:RightHandMiddle2": {
+        "rotation": [
+          0.2061192227389929,
+          0.009081899714072994,
+          0.05175790011836589,
+          0.9771148882758847
+        ]
+      },
+      "mixamorig:RightHandMiddle3": {
+        "rotation": [
+          0.3430463439876727,
+          -0.0029103531700623787,
+          0.03447806793794027,
+          0.9386809887029691
+        ]
+      },
+      "mixamorig:RightHandPinky1": {
+        "rotation": [
+          0.3003549656056556,
+          -0.04428282050994046,
+          -0.07130017937275447,
+          0.9501274708506868
+        ]
+      },
+      "mixamorig:RightHandPinky2": {
+        "rotation": [
+          0.32889074042519845,
+          0.008936428734181386,
+          0.06761591433822926,
+          0.9419018575373173
+        ]
+      },
+      "mixamorig:RightHandPinky3": {
+        "rotation": [
+          0.3509601735292076,
+          0.012042226750846862,
+          0.04764677192856359,
+          0.9350998484097927
+        ]
+      },
+      "mixamorig:RightHandRing1": {
+        "rotation": [
+          0.33636310302406797,
+          -0.032028171411281385,
+          -0.05316161918466426,
+          0.939685001160354
+        ]
+      },
+      "mixamorig:RightHandRing2": {
+        "rotation": [
+          0.08688934797087207,
+          0.002118432511432996,
+          0.02933098515830522,
+          0.995783835359128
+        ]
+      },
+      "mixamorig:RightHandRing3": {
+        "rotation": [
+          0.24329917297693887,
+          0.0010456750020301896,
+          0.010283830020506531,
+          0.9698962118869404
+        ]
+      },
+      "mixamorig:RightHandThumb1": {
+        "rotation": [
+          0.06319641887931564,
+          -0.15819836686183608,
+          0.07063776560574044,
+          0.9828477987121436
+        ]
+      },
+      "mixamorig:RightHandThumb2": {
+        "rotation": [
+          -0.2064707562196298,
+          -0.02241318677256046,
+          0.14659044147227554,
+          0.9671497910632851
+        ]
+      },
+      "mixamorig:RightHandThumb3": {
+        "rotation": [
+          -0.008740487019324407,
+          0.08008905150689359,
+          -0.2340740287413547,
+          0.968874964473839
+        ]
+      },
+      "mixamorig:RightLeg": {
+        "rotation": [
+          -0.12703185047653054,
+          -0.0854362833393695,
+          -0.007752965766356867,
+          0.9881818870913842
+        ]
+      },
+      "mixamorig:RightShoulder": {
+        "rotation": [
+          -0.09343030530385021,
+          -0.023116961854641013,
+          -0.09729085972640641,
+          0.9905911733601996
+        ]
+      },
+      "mixamorig:RightToeBase": {
+        "rotation": [
+          0.040773642933870965,
+          -0.006758067765494611,
+          -0.003387920481561024,
+          0.9991398103152476
+        ]
+      },
+      "mixamorig:RightUpLeg": {
+        "rotation": [
+          -0.08222992765672217,
+          0.129262760736074,
+          0.06711051661744101,
+          0.985913564286342
+        ]
+      },
+      "mixamorig:Spine": {
+        "rotation": [
+          0.007711947394267439,
+          0.01262054537739255,
+          0.016218835773659238,
+          0.9997590695102058
+        ]
+      },
+      "mixamorig:Spine1": {
+        "rotation": [
+          0.01427422449262955,
+          0.016942047651543706,
+          -0.010283648551645957,
+          0.9997016855587335
+        ]
+      },
+      "mixamorig:Spine2": {
+        "rotation": [
+          -0.024519076409671405,
+          0.017290303167034907,
+          -0.014645251981451972,
+          0.9994425330667134
+        ]
+      }
+    }
+  },
+  "dynamics": {
+    "enabled": true,
+    "stiffness": 0.72,
+    "damping": 5,
+    "gravity": 9.81,
+    "wind": [
+      0.8,
+      0,
+      0
+    ],
+    "collisions": true,
+    "iterations": 6,
+    "substeps": 1,
+    "mass_kg": 0.25,
+    "collision_radius_m": 0.018,
+    "max_bend_rad": 1.35,
+    "chains": [
+      "belt_pouch"
+    ]
+  },
+  "cloth": {
+    "enabled": false,
+    "profile": "wool",
+    "density_g_m2": 260,
+    "stretch_stiffness": 0.92,
+    "bend_stiffness": 0.55,
+    "damping": 3.5,
+    "gravity": 9.81,
+    "wind": [
+      1.2,
+      0,
+      0
+    ],
+    "wind_response": 1,
+    "friction": 0.55,
+    "thickness_m": 0.006,
+    "iterations": 8,
+    "substeps": 2,
+    "collisions": true
+  }
+}

@@ -1,0 +1,758 @@
+{
+  "schema_version": 1,
+  "id": "env.lighting.covered_communal_well",
+  "name": "Covered communal well",
+  "category": "environment.lighting",
+  "revision": 1,
+  "description": "Round dark-stone well curb with bronze studs, water surface, two carved posts, sloped fungal-timber gable roof with ridge beam and a working winch, rope and bucket.",
+  "measurements": "",
+  "parameters": {
+    "curb_radius": {
+      "label": "Curb radius",
+      "type": "number",
+      "description": "Outer radius of the stone well curb and radial position of the roof posts.",
+      "min": 600,
+      "max": 680,
+      "step": 10,
+      "default": 620,
+      "unit": "mm"
+    },
+    "stone_color": {
+      "label": "Stone colour",
+      "type": "color",
+      "description": "Linear RGB colour of curb and carved posts.",
+      "default": [
+        0.115,
+        0.115,
+        0.13
+      ]
+    },
+    "roof_width": {
+      "label": "Roof slab length",
+      "type": "number",
+      "description": "Length of each sloped fungal-timber roof slab.",
+      "min": 1450,
+      "max": 1650,
+      "step": 25,
+      "default": 1500,
+      "unit": "mm"
+    },
+    "detail": {
+      "label": "Curb radial detail",
+      "type": "integer",
+      "description": "Radial segment count of the well curb and water surface.",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "default": 12
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "dark_stone": {
+      "color": "$stone_color",
+      "metal": 0.0,
+      "rough": 0.66,
+      "double_sided": true
+    },
+    "rough_stone": {
+      "color": [
+        0.088,
+        0.086,
+        0.08
+      ],
+      "metal": 0.0,
+      "rough": 0.85,
+      "double_sided": true
+    },
+    "fungal_timber": {
+      "color": [
+        0.13,
+        0.09,
+        0.058
+      ],
+      "metal": 0.0,
+      "rough": 0.72,
+      "double_sided": true
+    },
+    "fungal_timber_dark": {
+      "color": [
+        0.065,
+        0.045,
+        0.03
+      ],
+      "metal": 0.0,
+      "rough": 0.74,
+      "double_sided": true
+    },
+    "black_iron": {
+      "color": [
+        0.06,
+        0.065,
+        0.075
+      ],
+      "metal": 0.86,
+      "rough": 0.52,
+      "double_sided": true,
+      "texture_set": "black_iron_tex"
+    },
+    "aged_bronze": {
+      "color": [
+        0.4,
+        0.255,
+        0.105
+      ],
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    },
+    "parchment_warm": {
+      "color": [
+        0.55,
+        0.43,
+        0.27
+      ],
+      "metal": 0.0,
+      "rough": 0.86,
+      "double_sided": true
+    },
+    "water": {
+      "color": [
+        0.035,
+        0.085,
+        0.095
+      ],
+      "metal": 0.0,
+      "rough": 0.08,
+      "double_sided": true,
+      "coat": 0.45
+    }
+  },
+  "texture_sets": {
+    "black_iron_tex": {
+      "pattern": "blackened_steel",
+      "size": 128,
+      "seed": 135,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.55
+    },
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 142,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    }
+  },
+  "components": [
+    {
+      "id": "plinth",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            0,
+            910,
+            910,
+            910,
+            0,
+            2
+          ],
+          [
+            75,
+            870,
+            870,
+            870,
+            0,
+            2
+          ],
+          [
+            95,
+            835,
+            835,
+            835,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "well_curb",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "shell",
+        "sides": "$detail",
+        "levels": 4,
+        "sections": [
+          [
+            95,
+            "$curb_radius",
+            "$curb_radius",
+            "$curb_radius",
+            0,
+            2
+          ],
+          [
+            360,
+            "$curb_radius",
+            "$curb_radius",
+            "$curb_radius",
+            0,
+            2
+          ],
+          [
+            640,
+            "$curb_radius",
+            "$curb_radius",
+            "$curb_radius",
+            0,
+            2
+          ],
+          [
+            780,
+            "$curb_radius",
+            "$curb_radius",
+            "$curb_radius",
+            0,
+            2
+          ]
+        ],
+        "thickness": 95,
+        "roll": 22,
+        "angle_start": 0.0,
+        "angle_span": 360.0,
+        "closed": true,
+        "top_cap": false
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "surface_rivets",
+            "surface": "well_curb",
+            "cols": [
+              0.1,
+              0.3,
+              0.5,
+              0.7,
+              0.9
+            ],
+            "t_values": [
+              0.88
+            ],
+            "offset": 14,
+            "radius": 22,
+            "seg": 6,
+            "rings": 4
+          },
+          "material": "aged_bronze"
+        }
+      ]
+    },
+    {
+      "id": "water_surface",
+      "material": "water",
+      "geometry": {
+        "type": "loft",
+        "sides": "$detail",
+        "levels": 2,
+        "caps": true,
+        "sections": [
+          [
+            470,
+            510,
+            510,
+            510,
+            0,
+            2
+          ],
+          [
+            488,
+            510,
+            510,
+            510,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "roof_post",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 5,
+        "caps": true,
+        "sections": [
+          [
+            780,
+            92,
+            92,
+            92,
+            0,
+            2
+          ],
+          [
+            1500,
+            82,
+            82,
+            82,
+            0,
+            2
+          ],
+          [
+            2220,
+            100,
+            100,
+            100,
+            0,
+            2
+          ],
+          [
+            2280,
+            126,
+            126,
+            126,
+            0,
+            2
+          ]
+        ],
+        "folds": [
+          [
+            5,
+            0.05,
+            0,
+            0,
+            0.08,
+            0.92
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          "$curb_radius",
+          0,
+          0
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "roof_post_L"
+      }
+    },
+    {
+      "id": "header_beam",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1450,
+          130,
+          150
+        ],
+        "pos": [
+          0,
+          2250,
+          0
+        ]
+      }
+    },
+    {
+      "id": "roof_slab_right",
+      "material": "fungal_timber",
+      "geometry": {
+        "type": "box",
+        "size": [
+          "$roof_width",
+          58,
+          1500
+        ],
+        "pos": [
+          615,
+          2350,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          -35
+        ]
+      }
+    },
+    {
+      "id": "roof_slab_left",
+      "material": "fungal_timber",
+      "geometry": {
+        "type": "box",
+        "size": [
+          "$roof_width",
+          58,
+          1500
+        ],
+        "pos": [
+          -615,
+          2350,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          35
+        ]
+      }
+    },
+    {
+      "id": "ridge_beam",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "box",
+        "size": [
+          150,
+          120,
+          1560
+        ],
+        "pos": [
+          0,
+          2785,
+          0
+        ]
+      }
+    },
+    {
+      "id": "gable_brace_front",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 45,
+        "sides": 6,
+        "path": [
+          [
+            -540,
+            2320,
+            690
+          ],
+          [
+            0,
+            2740,
+            690
+          ],
+          [
+            540,
+            2320,
+            690
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gable_brace_rear",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 45,
+        "sides": 6,
+        "path": [
+          [
+            -540,
+            2320,
+            -690
+          ],
+          [
+            0,
+            2740,
+            -690
+          ],
+          [
+            540,
+            2320,
+            -690
+          ]
+        ]
+      }
+    },
+    {
+      "id": "winch_roller",
+      "material": "fungal_timber",
+      "geometry": {
+        "type": "loft",
+        "sides": 10,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            -430,
+            62,
+            62,
+            62,
+            0,
+            2
+          ],
+          [
+            0,
+            70,
+            70,
+            70,
+            0,
+            2
+          ],
+          [
+            430,
+            62,
+            62,
+            62,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          1460,
+          0
+        ],
+        "rotation_euler_deg": [
+          0,
+          0,
+          -90
+        ]
+      }
+    },
+    {
+      "id": "roller_band_left",
+      "material": "black_iron",
+      "geometry": {
+        "type": "shell",
+        "sides": 10,
+        "levels": 3,
+        "sections": [
+          [
+            -45,
+            78,
+            78,
+            78,
+            0,
+            2
+          ],
+          [
+            45,
+            78,
+            78,
+            78,
+            0,
+            2
+          ]
+        ],
+        "thickness": 10,
+        "roll": 4,
+        "angle_start": 0.0,
+        "angle_span": 360.0,
+        "closed": true,
+        "top_cap": false
+      },
+      "transform": {
+        "translation": [
+          -240,
+          1460,
+          0
+        ],
+        "rotation_euler_deg": [
+          0,
+          0,
+          -90
+        ]
+      }
+    },
+    {
+      "id": "roller_band_right",
+      "material": "black_iron",
+      "geometry": {
+        "type": "shell",
+        "sides": 10,
+        "levels": 3,
+        "sections": [
+          [
+            -45,
+            78,
+            78,
+            78,
+            0,
+            2
+          ],
+          [
+            45,
+            78,
+            78,
+            78,
+            0,
+            2
+          ]
+        ],
+        "thickness": 10,
+        "roll": 4,
+        "angle_start": 0.0,
+        "angle_span": 360.0,
+        "closed": true,
+        "top_cap": false
+      },
+      "transform": {
+        "translation": [
+          240,
+          1460,
+          0
+        ],
+        "rotation_euler_deg": [
+          0,
+          0,
+          -90
+        ]
+      }
+    },
+    {
+      "id": "crank_arm",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 22,
+        "sides": 6,
+        "path": [
+          [
+            440,
+            1460,
+            0
+          ],
+          [
+            540,
+            1460,
+            0
+          ],
+          [
+            560,
+            1360,
+            0
+          ],
+          [
+            560,
+            1270,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "rope",
+      "material": "parchment_warm",
+      "geometry": {
+        "type": "sweep",
+        "radius": 11,
+        "sides": 5,
+        "path": [
+          [
+            0,
+            1420,
+            0
+          ],
+          [
+            0,
+            930,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bucket",
+      "material": "fungal_timber",
+      "geometry": {
+        "type": "loft",
+        "sides": 10,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            770,
+            125,
+            125,
+            125,
+            0,
+            2
+          ],
+          [
+            870,
+            155,
+            155,
+            155,
+            0,
+            2
+          ],
+          [
+            920,
+            150,
+            150,
+            150,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bucket_band",
+      "material": "black_iron",
+      "geometry": {
+        "type": "loft",
+        "sides": 10,
+        "levels": 2,
+        "caps": false,
+        "sections": [
+          [
+            850,
+            162,
+            162,
+            162,
+            0,
+            2
+          ],
+          [
+            882,
+            162,
+            162,
+            162,
+            0,
+            2
+          ]
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 8,
+    "category_code": "A",
+    "category_label": "Lighting and civic infrastructure",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "floor",
+      "origin": "base_center_floor_y0",
+      "footprint_radius_mm": 1100
+    },
+    "water_feature": true
+  }
+}

@@ -1,0 +1,394 @@
+[
+  {
+    "tier": 5000,
+    "canonical_triangles_excl_weapons": 32692,
+    "reduced_triangles_excl_weapons": 4974,
+    "body_triangles": 2574,
+    "reduced_render_vertices": 6592,
+    "canonical_render_vertices": 17724,
+    "material_count": 6,
+    "draw_primitives": 6,
+    "texture_bytes": 4743044,
+    "neutral_body_surface_error_m": [
+      0.003844520713567743,
+      0.012482569675338853,
+      0.08072699228398715
+    ],
+    "walking_body_surface_error_m": [
+      0.003470710247710834,
+      0.011689138109094147,
+      0.05566808023534004
+    ],
+    "neutral_part_surface_error_m": {
+      "belt_pouch": [
+        4.1624915205864495e-10,
+        1.8268074128876756e-09,
+        8.947881747704974e-09
+      ],
+      "cc0_elegant_blouse": [
+        0.001763492959129096,
+        0.007392293927059069,
+        0.03864674735754584
+      ],
+      "knee_cloak": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "short_swept": [
+        0.001246238376098446,
+        0.008454894704308609,
+        0.01665533938729042
+      ],
+      "wrist_bracer": [
+        0.0001707102540200105,
+        0.0021292710898875226,
+        0.0031465913002200886
+      ]
+    },
+    "min_triangle_area_m2": 1.6848884534054453e-05,
+    "all_weights_normalized": true,
+    "unweighted_vertices": 0,
+    "generation_ms": 60.383742999999996,
+    "glb_static_bytes": 2539284,
+    "glb_animated_bytes": 2576872,
+    "parts": [
+      {
+        "part_id": "short_swept",
+        "source_triangles": 768,
+        "reduced_triangles": 700,
+        "render_vertices": 490,
+        "primitives": 1
+      },
+      {
+        "part_id": "knee_cloak",
+        "source_triangles": 160,
+        "reduced_triangles": 160,
+        "render_vertices": 99,
+        "primitives": 1
+      },
+      {
+        "part_id": "belt_pouch",
+        "source_triangles": 192,
+        "reduced_triangles": 164,
+        "render_vertices": 88,
+        "primitives": 1
+      },
+      {
+        "part_id": "wrist_bracer",
+        "source_triangles": 512,
+        "reduced_triangles": 276,
+        "render_vertices": 132,
+        "primitives": 1
+      },
+      {
+        "part_id": "cc0_elegant_blouse",
+        "source_triangles": 3464,
+        "reduced_triangles": 1100,
+        "render_vertices": 1398,
+        "primitives": 1
+      }
+    ],
+    "notes": [
+      "Adaptive attribute-preserving spatial clustering; body cell 0.0570 m with finer protected head/hand/foot cells.",
+      "Original UV corners are retained per surviving triangle via separate render vertices; canonical hm08, rig and weights remain unchanged.",
+      "Weapon/shield rigid proxies remain untouched and are tracked separately from the complete-humanoid tier budget.",
+      "Offline authored derivative only; no runtime LOD selection or renderer integration (R3D-6/F6 boundary).",
+      "Part targets (original -> target): [(\"short_swept\", 768, 700), (\"knee_cloak\", 160, 160), (\"belt_pouch\", 192, 192), (\"wrist_bracer\", 512, 275), (\"cc0_elegant_blouse\", 3464, 1100)]"
+    ]
+  },
+  {
+    "tier": 2500,
+    "canonical_triangles_excl_weapons": 32692,
+    "reduced_triangles_excl_weapons": 2501,
+    "body_triangles": 1200,
+    "reduced_render_vertices": 3917,
+    "canonical_render_vertices": 17724,
+    "material_count": 6,
+    "draw_primitives": 6,
+    "texture_bytes": 4743044,
+    "neutral_body_surface_error_m": [
+      0.004491088297474316,
+      0.014952579994465101,
+      0.07512829244385458
+    ],
+    "walking_body_surface_error_m": [
+      0.004225893178004005,
+      0.01486596171369918,
+      0.05868061353034203
+    ],
+    "neutral_part_surface_error_m": {
+      "belt_pouch": [
+        1.189314264557227e-05,
+        8.304367880856565e-09,
+        0.0008800003101317471
+      ],
+      "cc0_elegant_blouse": [
+        0.0015587585355235248,
+        0.0061504169882059655,
+        0.038268102760500085
+      ],
+      "knee_cloak": [
+        1.069306800398808e-09,
+        6.260338139530881e-09,
+        6.4277871660145e-09
+      ],
+      "short_swept": [
+        0.00230309547874668,
+        0.008359102321595363,
+        0.015501389147350532
+      ],
+      "wrist_bracer": [
+        0.0006503540753754964,
+        0.002186387571030101,
+        0.0031409356298300727
+      ]
+    },
+    "min_triangle_area_m2": 8.613760951664324e-06,
+    "all_weights_normalized": true,
+    "unweighted_vertices": 0,
+    "generation_ms": 46.784221,
+    "glb_static_bytes": 2374636,
+    "glb_animated_bytes": 2412224,
+    "parts": [
+      {
+        "part_id": "short_swept",
+        "source_triangles": 768,
+        "reduced_triangles": 350,
+        "render_vertices": 385,
+        "primitives": 1
+      },
+      {
+        "part_id": "knee_cloak",
+        "source_triangles": 160,
+        "reduced_triangles": 125,
+        "render_vertices": 99,
+        "primitives": 1
+      },
+      {
+        "part_id": "belt_pouch",
+        "source_triangles": 192,
+        "reduced_triangles": 138,
+        "render_vertices": 74,
+        "primitives": 1
+      },
+      {
+        "part_id": "wrist_bracer",
+        "source_triangles": 512,
+        "reduced_triangles": 138,
+        "render_vertices": 64,
+        "primitives": 1
+      },
+      {
+        "part_id": "cc0_elegant_blouse",
+        "source_triangles": 3464,
+        "reduced_triangles": 550,
+        "render_vertices": 945,
+        "primitives": 1
+      }
+    ],
+    "notes": [
+      "Adaptive attribute-preserving spatial clustering; body cell 0.0851 m with finer protected head/hand/foot cells.",
+      "Original UV corners are retained per surviving triangle via separate render vertices; canonical hm08, rig and weights remain unchanged.",
+      "Weapon/shield rigid proxies remain untouched and are tracked separately from the complete-humanoid tier budget.",
+      "Offline authored derivative only; no runtime LOD selection or renderer integration (R3D-6/F6 boundary).",
+      "Part targets (original -> target): [(\"short_swept\", 768, 350), (\"knee_cloak\", 160, 125), (\"belt_pouch\", 192, 138), (\"wrist_bracer\", 512, 138), (\"cc0_elegant_blouse\", 3464, 550)]"
+    ]
+  },
+  {
+    "tier": 1000,
+    "canonical_triangles_excl_weapons": 32692,
+    "reduced_triangles_excl_weapons": 998,
+    "body_triangles": 480,
+    "reduced_render_vertices": 1822,
+    "canonical_render_vertices": 17724,
+    "material_count": 6,
+    "draw_primitives": 6,
+    "texture_bytes": 4743044,
+    "neutral_body_surface_error_m": [
+      0.008201655548475564,
+      0.02897043874094349,
+      0.11047774081939282
+    ],
+    "walking_body_surface_error_m": [
+      0.007378441048152764,
+      0.02303786693933621,
+      0.1802239812310029
+    ],
+    "neutral_part_surface_error_m": {
+      "belt_pouch": [
+        0.00020967766539021227,
+        0.0014111826392564407,
+        0.0014444316601261718
+      ],
+      "cc0_elegant_blouse": [
+        0.0016573311858064503,
+        0.005298566107070971,
+        0.03507153994906655
+      ],
+      "knee_cloak": [
+        0.0013700941758923023,
+        0.009484197909256704,
+        0.009484197909256704
+      ],
+      "short_swept": [
+        0.0019461207966700313,
+        0.00570166584712576,
+        0.01262897106168814
+      ],
+      "wrist_bracer": [
+        0.000872124062084402,
+        0.0026026480602984953,
+        0.0054040862251116
+      ]
+    },
+    "min_triangle_area_m2": 0.00040246072381911147,
+    "all_weights_normalized": true,
+    "unweighted_vertices": 0,
+    "generation_ms": 43.110362,
+    "glb_static_bytes": 2248260,
+    "glb_animated_bytes": 2285848,
+    "parts": [
+      {
+        "part_id": "short_swept",
+        "source_triangles": 768,
+        "reduced_triangles": 140,
+        "render_vertices": 233,
+        "primitives": 1
+      },
+      {
+        "part_id": "knee_cloak",
+        "source_triangles": 160,
+        "reduced_triangles": 48,
+        "render_vertices": 67,
+        "primitives": 1
+      },
+      {
+        "part_id": "belt_pouch",
+        "source_triangles": 192,
+        "reduced_triangles": 56,
+        "render_vertices": 31,
+        "primitives": 1
+      },
+      {
+        "part_id": "wrist_bracer",
+        "source_triangles": 512,
+        "reduced_triangles": 54,
+        "render_vertices": 26,
+        "primitives": 1
+      },
+      {
+        "part_id": "cc0_elegant_blouse",
+        "source_triangles": 3464,
+        "reduced_triangles": 220,
+        "render_vertices": 468,
+        "primitives": 1
+      }
+    ],
+    "notes": [
+      "Adaptive attribute-preserving spatial clustering; body cell 0.1394 m with finer protected head/hand/foot cells.",
+      "Original UV corners are retained per surviving triangle via separate render vertices; canonical hm08, rig and weights remain unchanged.",
+      "Weapon/shield rigid proxies remain untouched and are tracked separately from the complete-humanoid tier budget.",
+      "Offline authored derivative only; no runtime LOD selection or renderer integration (R3D-6/F6 boundary).",
+      "Part targets (original -> target): [(\"short_swept\", 768, 140), (\"knee_cloak\", 160, 50), (\"belt_pouch\", 192, 55), (\"wrist_bracer\", 512, 55), (\"cc0_elegant_blouse\", 3464, 220)]"
+    ]
+  },
+  {
+    "tier": 400,
+    "canonical_triangles_excl_weapons": 32692,
+    "reduced_triangles_excl_weapons": 400,
+    "body_triangles": 192,
+    "reduced_render_vertices": 787,
+    "canonical_render_vertices": 17724,
+    "material_count": 6,
+    "draw_primitives": 6,
+    "texture_bytes": 4743044,
+    "neutral_body_surface_error_m": [
+      0.010975409675019325,
+      0.028798967602964083,
+      0.08055772411962527
+    ],
+    "walking_body_surface_error_m": [
+      0.010942244588696871,
+      0.031569521949497366,
+      0.0542384833744185
+    ],
+    "neutral_part_surface_error_m": {
+      "belt_pouch": [
+        0.002119282998793912,
+        0.011061814418454096,
+        0.011061814418454096
+      ],
+      "cc0_elegant_blouse": [
+        0.001357118025257647,
+        0.005436793281995407,
+        0.021148452515498167
+      ],
+      "knee_cloak": [
+        0.002605059839262739,
+        0.010432309542061629,
+        0.010432309542061629
+      ],
+      "short_swept": [
+        0.0038466001299810415,
+        0.008098694020815835,
+        0.008098694020815835
+      ],
+      "wrist_bracer": [
+        0.002779828266355697,
+        0.011282695197072982,
+        0.011282695197072982
+      ]
+    },
+    "min_triangle_area_m2": 0.0005615981542985129,
+    "all_weights_normalized": true,
+    "unweighted_vertices": 0,
+    "generation_ms": 38.424471000000004,
+    "glb_static_bytes": 2186696,
+    "glb_animated_bytes": 2224284,
+    "parts": [
+      {
+        "part_id": "short_swept",
+        "source_triangles": 768,
+        "reduced_triangles": 56,
+        "render_vertices": 118,
+        "primitives": 1
+      },
+      {
+        "part_id": "knee_cloak",
+        "source_triangles": 160,
+        "reduced_triangles": 20,
+        "render_vertices": 40,
+        "primitives": 1
+      },
+      {
+        "part_id": "belt_pouch",
+        "source_triangles": 192,
+        "reduced_triangles": 22,
+        "render_vertices": 11,
+        "primitives": 1
+      },
+      {
+        "part_id": "wrist_bracer",
+        "source_triangles": 512,
+        "reduced_triangles": 22,
+        "render_vertices": 10,
+        "primitives": 1
+      },
+      {
+        "part_id": "cc0_elegant_blouse",
+        "source_triangles": 3464,
+        "reduced_triangles": 88,
+        "render_vertices": 186,
+        "primitives": 1
+      }
+    ],
+    "notes": [
+      "Adaptive attribute-preserving spatial clustering; body cell 0.2361 m with finer protected head/hand/foot cells.",
+      "Original UV corners are retained per surviving triangle via separate render vertices; canonical hm08, rig and weights remain unchanged.",
+      "Weapon/shield rigid proxies remain untouched and are tracked separately from the complete-humanoid tier budget.",
+      "Offline authored derivative only; no runtime LOD selection or renderer integration (R3D-6/F6 boundary).",
+      "Part targets (original -> target): [(\"short_swept\", 768, 56), (\"knee_cloak\", 160, 20), (\"belt_pouch\", 192, 22), (\"wrist_bracer\", 512, 22), (\"cc0_elegant_blouse\", 3464, 88)]"
+    ]
+  }
+]

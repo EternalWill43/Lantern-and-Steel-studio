@@ -1,0 +1,559 @@
+{
+  "schema_version": 1,
+  "id": "env.lighting.public_stone_drinking_fountain",
+  "name": "Public stone drinking fountain",
+  "category": "environment.lighting",
+  "revision": 1,
+  "description": "Octagonal stone fountain with a fluted central column, thick-walled open basin with water surface, bronze rim studs and three bronze spouts.",
+  "measurements": "",
+  "parameters": {
+    "basin_radius": {
+      "label": "Basin radius",
+      "type": "number",
+      "description": "Outer rim radius of the carved stone basin.",
+      "min": 740,
+      "max": 840,
+      "step": 10,
+      "default": 780,
+      "unit": "mm"
+    },
+    "stone_color": {
+      "label": "Dark stone colour",
+      "type": "color",
+      "description": "Linear RGB colour of the carved fountain stone.",
+      "default": [
+        0.115,
+        0.115,
+        0.13
+      ]
+    },
+    "detail": {
+      "label": "Radial detail",
+      "type": "integer",
+      "description": "Radial segment count of the basin and column.",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "default": 12
+    },
+    "bronze_color": {
+      "label": "Bronze spout colour",
+      "type": "color",
+      "description": "Linear RGB colour of the spouts and rim studs.",
+      "default": [
+        0.4,
+        0.255,
+        0.105
+      ]
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "dark_stone": {
+      "color": "$stone_color",
+      "metal": 0.0,
+      "rough": 0.66,
+      "double_sided": true
+    },
+    "rough_stone": {
+      "color": [
+        0.088,
+        0.086,
+        0.08
+      ],
+      "metal": 0.0,
+      "rough": 0.85,
+      "double_sided": true
+    },
+    "aged_bronze": {
+      "color": "$bronze_color",
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    },
+    "water": {
+      "color": [
+        0.035,
+        0.085,
+        0.095
+      ],
+      "metal": 0.0,
+      "rough": 0.08,
+      "double_sided": true,
+      "coat": 0.45
+    }
+  },
+  "texture_sets": {
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 108,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    }
+  },
+  "components": [
+    {
+      "id": "base_platform",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            0,
+            1000,
+            1000,
+            1000,
+            0,
+            2
+          ],
+          [
+            70,
+            960,
+            960,
+            960,
+            0,
+            2
+          ],
+          [
+            110,
+            900,
+            900,
+            900,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "lower_pedestal",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            110,
+            310,
+            310,
+            310,
+            0,
+            2
+          ],
+          [
+            260,
+            220,
+            220,
+            220,
+            0,
+            2
+          ],
+          [
+            430,
+            210,
+            210,
+            210,
+            0,
+            2
+          ]
+        ],
+        "folds": [
+          [
+            5,
+            0.05,
+            0,
+            0,
+            0.1,
+            0.9
+          ]
+        ]
+      }
+    },
+    {
+      "id": "basin",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "shell",
+        "sides": "$detail",
+        "levels": 4,
+        "sections": [
+          [
+            440,
+            560,
+            560,
+            560,
+            0,
+            2
+          ],
+          [
+            520,
+            "$basin_radius",
+            "$basin_radius",
+            "$basin_radius",
+            0,
+            2
+          ],
+          [
+            660,
+            "$basin_radius",
+            "$basin_radius",
+            "$basin_radius",
+            0,
+            2
+          ],
+          [
+            710,
+            "$basin_radius",
+            "$basin_radius",
+            "$basin_radius",
+            0,
+            2
+          ]
+        ],
+        "thickness": 42,
+        "roll": 22,
+        "angle_start": 0.0,
+        "angle_span": 360.0,
+        "closed": true,
+        "top_cap": false
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "surface_rivets",
+            "surface": "basin",
+            "cols": [
+              0.125,
+              0.375,
+              0.625,
+              0.875
+            ],
+            "t_values": [
+              0.94
+            ],
+            "offset": 16,
+            "radius": 26,
+            "seg": 6,
+            "rings": 4
+          },
+          "material": "aged_bronze"
+        }
+      ]
+    },
+    {
+      "id": "water_surface",
+      "material": "water",
+      "geometry": {
+        "type": "loft",
+        "sides": "$detail",
+        "levels": 2,
+        "caps": true,
+        "sections": [
+          [
+            635,
+            690,
+            690,
+            690,
+            0,
+            2
+          ],
+          [
+            652,
+            690,
+            690,
+            690,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "central_column",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "loft",
+        "sides": "$detail",
+        "levels": 7,
+        "caps": true,
+        "sections": [
+          [
+            430,
+            230,
+            230,
+            230,
+            0,
+            2
+          ],
+          [
+            760,
+            212,
+            212,
+            212,
+            0,
+            2
+          ],
+          [
+            1040,
+            170,
+            170,
+            170,
+            0,
+            2
+          ],
+          [
+            1280,
+            156,
+            156,
+            156,
+            0,
+            2
+          ],
+          [
+            1450,
+            128,
+            128,
+            128,
+            0,
+            2
+          ]
+        ],
+        "folds": [
+          [
+            7,
+            0.04,
+            0,
+            25,
+            0.12,
+            0.9
+          ]
+        ]
+      }
+    },
+    {
+      "id": "column_capital",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            1450,
+            142,
+            142,
+            142,
+            0,
+            2
+          ],
+          [
+            1510,
+            260,
+            260,
+            260,
+            0,
+            2
+          ],
+          [
+            1580,
+            290,
+            290,
+            290,
+            0,
+            2
+          ],
+          [
+            1630,
+            210,
+            210,
+            210,
+            0,
+            2
+          ]
+        ],
+        "folds": [
+          [
+            3,
+            0.05,
+            0,
+            0,
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "id": "finial",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            1630,
+            90,
+            90,
+            90,
+            0,
+            2
+          ],
+          [
+            1680,
+            118,
+            118,
+            118,
+            0,
+            2
+          ],
+          [
+            1730,
+            44,
+            44,
+            44,
+            0,
+            2
+          ],
+          [
+            1800,
+            6,
+            6,
+            6,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "spout_front",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": 36,
+        "sides": 8,
+        "path": [
+          [
+            0,
+            1130,
+            150
+          ],
+          [
+            0,
+            1100,
+            310
+          ],
+          [
+            0,
+            1020,
+            430
+          ],
+          [
+            0,
+            930,
+            452
+          ]
+        ]
+      }
+    },
+    {
+      "id": "spout_side",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": 34,
+        "sides": 8,
+        "path": [
+          [
+            150,
+            1130,
+            0
+          ],
+          [
+            310,
+            1100,
+            0
+          ],
+          [
+            430,
+            1020,
+            0
+          ],
+          [
+            452,
+            930,
+            0
+          ]
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "spout_side_L"
+      }
+    },
+    {
+      "id": "spout_boss_front",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 58,
+        "seg": 8,
+        "rings": 5,
+        "position": [
+          0,
+          1140,
+          155
+        ]
+      }
+    },
+    {
+      "id": "spout_boss_side",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 52,
+        "seg": 8,
+        "rings": 5,
+        "position": [
+          155,
+          1140,
+          0
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "spout_boss_side_L"
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 7,
+    "category_code": "A",
+    "category_label": "Lighting and civic infrastructure",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "floor",
+      "origin": "base_center_floor_y0",
+      "footprint_radius_mm": 1000
+    },
+    "water_feature": true
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "schema": "cs06u-manual-authoring-verification-v1",
+  "headed": true,
+  "checks": [
+    {
+      "name": "headed/hardware environment reported (not a visual acceptance claim)",
+      "ok": true,
+      "detail": "{\"ua\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36\",\"screen\":[1880,980],\"dpr\":1,\"gpu\":\"ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 3070/PCIe/SSE2, OpenGL 4.5.0)\"}"
+    },
+    {
+      "name": "cloak-free review recipe omits knee_cloak and disables cloth while preserving explicit pouch dynamics",
+      "ok": true,
+      "detail": "{\"parts\":[\"short_swept\",\"cc0_elegant_blouse\",\"sword_proxy\",\"shield_proxy\",\"belt_pouch\",\"wrist_bracer\"],\"cloth\":false,\"dynamics\":true}"
+    },
+    {
+      "name": "authoring section, viewport selection default and gizmo visible on sword",
+      "ok": true,
+      "detail": "[270.674133678851,412.17384868816373]"
+    },
+    {
+      "name": "numeric item translation (mm) and rotation (deg) apply in item local frame",
+      "ok": true,
+      "detail": "{\"offset_m\":[0.012,-0.008,0.005],\"rotation_deg\":[10,0,0],\"scale\":1}"
+    },
+    {
+      "name": "undo reverses the last transform field edit",
+      "ok": true,
+      "detail": "{\"offset_m\":[0.012,-0.008,0.005],\"rotation_deg\":[0,0,0],\"scale\":1}"
+    },
+    {
+      "name": "redo restores transform edit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "out-of-range numeric transform is rejected explicitly, not silently clamped",
+      "ok": true,
+      "detail": "Item translation outside ±100 mm limit (not applied)."
+    },
+    {
+      "name": "reset item transform preserves placement defaults",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reset item defaults returns procedural mode and clears support/manual overrides",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "gizmo projects local XYZ axes and screen handles",
+      "ok": true,
+      "detail": "[270.674133678851,412.17384868816373]"
+    },
+    {
+      "name": "translation gizmo drag changes item local X and numeric fields in parity",
+      "ok": true,
+      "detail": "{\"offset\":[0.09122292746896185,0,0],\"txAfter\":91.2}"
+    },
+    {
+      "name": "rotation gizmo drag changes item local rotation and numeric fields in parity",
+      "ok": true,
+      "detail": "{\"rot\":[91.3,0,0],\"rfields\":[91.3,0,0]}"
+    },
+    {
+      "name": "individual finger joint edit creates a manual override and shows ownership",
+      "ok": true,
+      "detail": "{\"claims\":\"Ownership: manual 1 · procedural 14 · animation/pose 0 · rest 1\\nGrip mode: manual override (1 claimed joint)\",\"owner\":\"mixamorig:RightHandIndex1: owner: manual override (wins over procedural solver and animation clip channel)\"}"
+    },
+    {
+      "name": "thumb opposition + wrist manual rotations combine in local joint angles",
+      "ok": true,
+      "detail": "Ownership: manual 3 · procedural 13 · animation/pose 0 · rest 0\nGrip mode: manual override (3 claimed joints)"
+    },
+    {
+      "name": "reset joint releases only the selected manual claim",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "out-of-limit manual wrist reports constraint warning instead of silently snapping",
+      "ok": true,
+      "detail": "Ownership: manual 3 · procedural 13 · animation/pose 0 · rest 0\nGrip mode: manual override (3 claimed joints)\nConstraint warnings (not clamped):\n  mixamorig:RightHand: wrist local rotation [120.0, 20.0, 30.0] exceeds ±90° limit (not clamped)"
+    },
+    {
+      "name": "manual grip ready for preset persistence (>=4 claimed joints, finite)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "save item preset persists equipment id/revision, mode, transforms, support offsets, manual hand joints and constraints",
+      "ok": true,
+      "detail": "{\"saved\":\"Saved shared item preset sword_proxy_sword_manual_review rev 1 (sword_proxy v1). Character overrides remain in this recipe.\",\"presets\":[{\"preset_id\":\"sword_proxy_sword_manual_review\",\"preset_revision\":1,\"name\":\"Sword manual review\",\"equipment_id\":\"sword_proxy\",\"mode\":\"manual\"}]}"
+    },
+    {
+      "name": "viewport pick point projects for shield",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "viewport click selects equipped shield and shows support anchor controls",
+      "ok": true,
+      "detail": "{\"selected\":\"shield_proxy\",\"mode\":\"forearm_strapped\",\"diag\":\"Item frame: mixamorig:LeftForeArm (contract_mode_frame) · offset (0.0, 0.0, 0.0) mm · rot (0.0, 0.0, 0.0)° · scale 1.00\\nHandle frame: anchor (0.0, 0.0, 35.0) mm · axis (0, 1, 0) · Ø34.0 × 110 mm\\nSupport anchor: mixamorig:LeftForeArm · offset (0.0, 0.0, 0.0) mm · rot (0.0, 0.0, 0.0)°\\nSupport distance\"}"
+    },
+    {
+      "name": "shield forearm support offset/rotation persists in character override and moves shield",
+      "ok": true,
+      "detail": "{\"shieldMove\":0.0461917519569397,\"params\":{\"version\":1,\"mode_offsets\":{\"forearm_strapped\":{\"offset_m\":[0.015,0,0],\"rotation_deg\":[0,12,0]}}}}"
+    },
+    {
+      "name": "shield forearm support preset persists mode-specific anchor offset/rotation and item revision",
+      "ok": true,
+      "detail": "{\"mode_offsets\":{\"forearm_strapped\":{\"offset_m\":[0.015,0,0],\"rotation_deg\":[0,12,0]}},\"version\":1}"
+    },
+    {
+      "name": "reset support anchor clears only the current mode offset",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hand_gripped shield mode exposes LeftHand support anchor and distinct semantics",
+      "ok": true,
+      "detail": "Item frame: mixamorig:LeftHand (contract_mode_frame) · offset (0.0, 0.0, 0.0) mm · rot (0.0, 0.0, 0.0)° · scale 1.00\nHandle frame: anchor (0.0, 0.0, 35.0) mm · axis (0, 1, 0) · Ø34.0 × 110 mm\nSupport anchor: mixamorig:LeftHand · offset (0.0, 0.0, 0.0) mm · rot (0.0, 0.0, 0.0)°\nSupport distance: handle center 28.3 mm from mixamorig:LeftHand segment · handle/support axis 90.0°\nReachable support chec"
+    },
+    {
+      "name": "shield hand_gripped support offset is stored separately from forearm mode",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "incompatible equipment preset apply is rejected explicitly without mutating state",
+      "ok": true,
+      "detail": "Preset apply rejected: incompatible equipment: preset 'sword_proxy_sword_manual_review' is for 'sword_proxy', not 'shield_proxy'"
+    },
+    {
+      "name": "preset validation rejects missing joints, unsupported poses and incompatible equipment explicitly",
+      "ok": true,
+      "detail": "{\"r1\":422,\"m1\":\"missing joint 'mixamorig:NotAJoint': required_joints references a joint absent from rig 'las_mixamo_female_v1'\",\"r2\":422,\"m2\":\"unsupported pose in preset: mixamorig:RightHand: wrist local rotation [120.0, 20.0, 30.0] exceeds ±90° limit (not clamped)\",\"r3\":422,\"m3\":\"incompatible equipment: preset 'sword_proxy_sword_manual_review' is for 'sword_proxy', not 'shield_proxy'\"}"
+    },
+    {
+      "name": "manual wrist/finger/thumb rotations survive Walking playback without drift",
+      "ok": true,
+      "detail": "[{\"t\":0.425,\"wrist\":[0.06779639012468974,-0.05460779397016347,0.031118223437179543,0.9957174772463757],\"index\":[0.45918239478742756,0.058776065670033774,-0.01853202232083325,0.8862017076096924],\"thumb\":[0.12854320606946854,-0.022665635416815415,0.17216259343480453,0.9763825861650423]},{\"t\":0.588,\"wrist\":[0.06779639012468974,-0.05460779397016347,0.031118223437179543,0.9957174772463757],\"index\":[0.45918239478742756,0.058776065670033774,-0.01853202232083325,0.8862017076096924],\"thumb\":[0.12854320606946854,-0.022665635416815415,0.17216259343480453,0.9763825861650423]},{\"t\":0.75,\"wrist\":[0.06779639012468974,-0.05460779397016347,0.031118223437179543,0.9957174772463757],\"index\":[0.45918239478742756,0.058776065670033774,-0.01853202232083325,0.8862017076096924],\"thumb\":[0.12854320606946854,-0.022665635416815415,0.17216259343480453,0.9763825861650423]},{\"t\":0.913,\"wrist\":[0.06779639012468974,-0.05460779397016347,0.031118223437179543,0.9957174772463757],\"index\":[0.45918239478742756,0.058776065670033774,-0.01853202232083325,0.8862017076096924],\"thumb\":[0.12854320606946854,-0.022665635416815415,0.17216259343480453,0.9763825861650423]}]"
+    },
+    {
+      "name": "rigid sword/shield stay attached to their support joints during local playback",
+      "ok": true,
+      "detail": "[[0.11451705062738327,0.183221964871856],[0.11451704419428108,0.18322197014389843],[0.11451704363308852,0.18322196672084434],[0.11451704373477753,0.18322196506010488]]"
+    },
+    {
+      "name": "static GLB export succeeded for authored manual equipment state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "animated GLB export succeeded for authored manual equipment state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "GLB metadata/export carries manual transform, manual joint set, support joint and animated rotation channels",
+      "ok": true,
+      "detail": "{\"gripMeta\":{\"applied\":true,\"grip_mode\":\"manual\",\"manual_constraints\":[],\"manual_joints\":[\"mixamorig:RightHand\",\"mixamorig:RightHandIndex1\",\"mixamorig:RightHandMiddle1\",\"mixamorig:RightHandThumb2\"],\"part_id\":\"sword_proxy\",\"procedural_joints\":[\"mixamorig:RightHandIndex1\",\"mixamorig:RightHandIndex2\",\"mixamorig:RightHandIndex3\",\"mixamorig:RightHandMiddle1\",\"mixamorig:RightHandMiddle2\",\"mixamorig:RightHandMiddle3\",\"mixamorig:RightHandRing1\",\"mixamorig:RightHandRing2\",\"mixamorig:RightHandRing3\",\"mixamorig:RightHandPinky1\",\"mixamorig:RightHandPinky2\",\"mixamorig:RightHandPinky3\",\"mixamorig:RightHandThumb1\",\"mixamorig:RightHandThumb2\",\"mixamorig:RightHandThumb3\"],\"reachable\":true,\"solver\":\"anatomical_handle_v1\",\"unresolved\":[]},\"shieldSupport\":\"mixamorig:LeftHand\"}"
+    },
+    {
+      "name": "saved item preset reloads and applies to compatible human female character while keeping character tint/visibility",
+      "ok": true,
+      "detail": "{\"tint\":\"#ADC2DA\",\"preset_ref\":{\"preset_id\":\"sword_proxy_sword_manual_review\",\"preset_revision\":1},\"errs\":[]}"
+    },
+    {
+      "name": "character-specific edit stays in recipe and does not mutate shared item preset",
+      "ok": true,
+      "detail": "{\"recipe\":[48,0,0],\"preset\":[55,5,-5]}"
+    },
+    {
+      "name": "manual edit survives Walking on human female proportions",
+      "ok": true,
+      "detail": "{\"playing\":true,\"q\":[0.40673664307580026,0,0,0.913545457642601],\"mode\":\"manual\"}"
+    },
+    {
+      "name": "existing CS-06R recipe preserves cloak, cloth opt-in and dynamics state",
+      "ok": true,
+      "detail": "{\"hasCloak\":true,\"cloakChecked\":true,\"clothEnabled\":true,\"clothChecked\":true,\"dynamicsEnabled\":true,\"errs\":[]}"
+    },
+    {
+      "name": "preset store lists saved preset with shared item identity and character overrides location",
+      "ok": true,
+      "detail": "{\"count\":2,\"warnings\":[]}"
+    },
+    {
+      "name": "no console/page errors during full manual authoring workflow",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "metrics": {
+    "served": {
+      "base": "http://127.0.0.1:8829",
+      "health": {
+        "status": "ok",
+        "asset_pack": "hm08-mpfb2.0.18-8e761e6624b8",
+        "topology_sha256": "276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087"
+      },
+      "recipe_dark_sha256": "6118c8d4b1c3eae28bba4b8c174c61ebb993d9b92dd2dddd68eea632079bcfbb",
+      "recipe_human_sha256": "f9731f904ae746c0a566b3e852946e762f5d6238235b94d1d46f2c6b2b229729"
+    },
+    "browser": {
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "screen": [
+        1880,
+        980
+      ],
+      "dpr": 1,
+      "gpu": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 3070/PCIe/SSE2, OpenGL 4.5.0)"
+    },
+    "preset_id": "sword_proxy_sword_manual_review",
+    "preset_file_sha256": "71f5c12dd3be954deb65a985c10ae415d3db8715559a6a20ff4e81bcb93b1ba8",
+    "static_glb_bytes": 6256228,
+    "animated_glb_bytes": 6295936,
+    "console_errors": [],
+    "expected_422_rejections": 4,
+    "request_count": 107
+  },
+  "artifacts": {
+    "preset": "art/preview/character-studio/cs06u/presets/sword_proxy_sword_manual_review.json",
+    "shieldPreset": "art/preview/character-studio/cs06u/presets/shield_proxy_shield_forearm_close.json",
+    "staticGlb": "art/lab/character-studio/out/cs06u/authoring/cs06u_authored_static.glb",
+    "animatedGlb": "art/lab/character-studio/out/cs06u/authoring/cs06u_authored_walking.glb",
+    "state": "art/preview/character-studio/cs06u/evidence/cs06u_authored_state.json",
+    "screenshots": [
+      "art/preview/character-studio/cs06u/evidence/dark_elf_manual_front.png",
+      "art/preview/character-studio/cs06u/evidence/dark_elf_manual_side.png",
+      "art/preview/character-studio/cs06u/evidence/dark_elf_manual_back.png",
+      "art/preview/character-studio/cs06u/evidence/dark_elf_manual_threeq.png",
+      "art/preview/character-studio/cs06u/evidence/dark_elf_manual_closeup_3q.png",
+      "art/preview/character-studio/cs06u/evidence/dark_elf_manual_closeup_front.png",
+      "art/preview/character-studio/cs06u/evidence/manual_authoring_ui.png",
+      "art/preview/character-studio/cs06u/evidence/dark_elf_shield_forearm_front.png",
+      "art/preview/character-studio/cs06u/evidence/dark_elf_shield_forearm_side.png",
+      "art/preview/character-studio/cs06u/evidence/dark_elf_shield_forearm_back.png",
+      "art/preview/character-studio/cs06u/evidence/dark_elf_shield_forearm_threeq.png"
+    ]
+  },
+  "ok": true,
+  "check_count": 38
+}

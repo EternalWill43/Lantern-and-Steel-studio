@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "part_id": "watch_greave_R",
+  "revision": 1,
+  "display_name": "Watch \u00b7 greave R",
+  "category": "armor",
+  "slots": [
+    "armor.shin.R"
+  ],
+  "asset_pack": "hm08-mpfb2.0.18-8e761e6624b8",
+  "topology_sha256": "276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087",
+  "commercial_status": "experimental",
+  "license": "Original LAS",
+  "rigid_joint": "mixamorig:RightLeg",
+  "source": "Original LAS pattern; hm08 MPFB 2.0.18 CC0 fitting surface and UV correspondence",
+  "derivation_script": "art/lab/character-studio/tools/cs07_harness.py",
+  "source_hashes": {
+    "watch.jpg": "4869ff08e86c3a41b0b789875021aabc137bab17b0c58c0d75039bbbc9f7e34e",
+    "watch.mhclo": "34a373011fc490088ceb5b16bcc7ad57123ed08704183225e8e810f568f8a2df",
+    "watch.mhmat": "0064556419f9f61463204dbb93045fc16d34a6d1aca2f88da8323e7600b657f3",
+    "watch.obj": "dad9a3912ad5daffd561299b621a78332c58403e31b8921f432158dfa91016fa"
+  },
+  "mhclo": "watch.mhclo",
+  "material": "watch.mhmat",
+  "default_tint": "#FFFFFF"
+}

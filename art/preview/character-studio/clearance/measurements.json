@@ -1,0 +1,1625 @@
+{
+  "cases": 372,
+  "max_edge_mm": [
+    12.786959726011009,
+    18.523301024101954
+  ],
+  "max_turn_deg": [
+    41.5644085896408,
+    57.60867063559207
+  ],
+  "min_area_mm2": [
+    0.59191490017739,
+    1.0427930019707903
+  ],
+  "root_depth_mm": [
+    8.64000102908131,
+    13.328251713268164
+  ],
+  "tie_to_outer_vertex_mm": [
+    8.490706054006838,
+    12.846070287706395
+  ],
+  "flipped_outer": [
+    0,
+    0
+  ],
+  "left_ear": {
+    "min_mm": 2.08137639723333,
+    "max_mm": 76.18047871650812,
+    "worst_gap_excess_mm": 0.0,
+    "worst_depth_mm": 0.0,
+    "samples": 125364,
+    "penetrations": 0,
+    "intentional": 0,
+    "crossings": 0,
+    "uncertain_pairs": 0,
+    "ambiguous": 0,
+    "gaps": 0
+  },
+  "right_ear": {
+    "min_mm": 2.08137639723333,
+    "max_mm": 76.18047871650812,
+    "worst_gap_excess_mm": 0.0,
+    "worst_depth_mm": 0.0,
+    "samples": 125364,
+    "penetrations": 0,
+    "intentional": 0,
+    "crossings": 0,
+    "uncertain_pairs": 0,
+    "ambiguous": 0,
+    "gaps": 0
+  },
+  "crown": {
+    "min_mm": 9.296088550537846,
+    "max_mm": 17.45603917960637,
+    "worst_gap_excess_mm": 0.0,
+    "worst_depth_mm": 0.0,
+    "samples": 384770,
+    "penetrations": 0,
+    "intentional": 0,
+    "crossings": 0,
+    "uncertain_pairs": 0,
+    "ambiguous": 0,
+    "gaps": 0
+  },
+  "hairline": {
+    "min_mm": 0.8732168825001264,
+    "max_mm": 16.460097121650712,
+    "worst_gap_excess_mm": 0.0,
+    "worst_depth_mm": 0.0,
+    "samples": 155586,
+    "penetrations": 0,
+    "intentional": 0,
+    "crossings": 0,
+    "uncertain_pairs": 0,
+    "ambiguous": 0,
+    "gaps": 0
+  },
+  "left_temple": {
+    "min_mm": 0.6700178573631177,
+    "max_mm": 16.33860284665657,
+    "worst_gap_excess_mm": 0.0022318481346858543,
+    "worst_depth_mm": 0.0,
+    "samples": 198070,
+    "penetrations": 0,
+    "intentional": 0,
+    "crossings": 0,
+    "uncertain_pairs": 0,
+    "ambiguous": 0,
+    "gaps": 1
+  },
+  "rear": {
+    "min_mm": 1.0253817805964933,
+    "max_mm": 16.27148778103348,
+    "worst_gap_excess_mm": 0.0,
+    "worst_depth_mm": 0.0,
+    "samples": 224018,
+    "penetrations": 0,
+    "intentional": 0,
+    "crossings": 0,
+    "uncertain_pairs": 0,
+    "ambiguous": 0,
+    "gaps": 0
+  },
+  "return": {
+    "min_mm": -3.7541935996735236,
+    "max_mm": -0.8331680186474836,
+    "worst_gap_excess_mm": 0.0,
+    "worst_depth_mm": 0.0,
+    "samples": 1101120,
+    "penetrations": 0,
+    "intentional": 1101120,
+    "crossings": 0,
+    "uncertain_pairs": 0,
+    "ambiguous": 0,
+    "gaps": 0
+  },
+  "right_temple": {
+    "min_mm": 0.6700178573631349,
+    "max_mm": 15.80283756062769,
+    "worst_gap_excess_mm": 0.09377429911668587,
+    "worst_depth_mm": 0.0,
+    "samples": 198196,
+    "penetrations": 0,
+    "intentional": 0,
+    "crossings": 0,
+    "uncertain_pairs": 0,
+    "ambiguous": 0,
+    "gaps": 2
+  },
+  "flagged": [
+    "human_male/head/head-diamond=1",
+    "dark_elf_male/head/head-diamond=1"
+  ],
+  "ear_min_mm_by_case": {
+    "human_female/default": [
+      9.3391,
+      9.3391
+    ],
+    "human_female/asym/asym-ear-1-l-r=-1": [
+      8.1518,
+      10.0986
+    ],
+    "human_female/asym/asym-ear-1-l-r=1": [
+      10.4274,
+      8.6825
+    ],
+    "human_female/asym/asym-ear-2-l-r=-1": [
+      7.4624,
+      10.0959
+    ],
+    "human_female/asym/asym-ear-2-l-r=1": [
+      10.007,
+      7.2785
+    ],
+    "human_female/asym/asym-ear-3-l-r=-1": [
+      9.3391,
+      9.3391
+    ],
+    "human_female/asym/asym-ear-3-l-r=1": [
+      9.3391,
+      9.3391
+    ],
+    "human_female/asym/asym-ear-4-l-r=-1": [
+      7.5149,
+      10.3492
+    ],
+    "human_female/asym/asym-ear-4-l-r=1": [
+      9.779,
+      5.7765
+    ],
+    "human_female/ears/ear-lobe-decr-incr:left=-1": [
+      9.3391,
+      9.3391
+    ],
+    "human_female/ears/ear-lobe-decr-incr:left=1": [
+      9.3391,
+      9.3391
+    ],
+    "human_female/ears/ear-lobe-decr-incr:right=-1": [
+      9.3391,
+      9.3391
+    ],
+    "human_female/ears/ear-lobe-decr-incr:right=1": [
+      9.3391,
+      9.3391
+    ],
+    "human_female/ears/ear-shape-square-round:left=-1": [
+      8.1048,
+      9.3391
+    ],
+    "human_female/ears/ear-shape-square-round:left=1": [
+      8.7426,
+      9.3391
+    ],
+    "human_female/ears/ear-shape-square-round:right=-1": [
+      9.3391,
+      8.1048
+    ],
+    "human_female/ears/ear-shape-square-round:right=1": [
+      9.3391,
+      8.7426
+    ],
+    "human_female/ears/ear-trans-backward-forward:left=-1": [
+      9.2459,
+      9.3963
+    ],
+    "human_female/ears/ear-trans-backward-forward:left=1": [
+      9.4515,
+      9.2502
+    ],
+    "human_female/ears/ear-trans-backward-forward:right=-1": [
+      9.3963,
+      9.2459
+    ],
+    "human_female/ears/ear-trans-backward-forward:right=1": [
+      9.2502,
+      9.4515
+    ],
+    "human_female/ears/ear-rot-backward-forward:left=-1": [
+      11.1908,
+      9.3391
+    ],
+    "human_female/ears/ear-rot-backward-forward:left=1": [
+      8.6618,
+      9.3391
+    ],
+    "human_female/ears/ear-rot-backward-forward:right=-1": [
+      9.3391,
+      11.1908
+    ],
+    "human_female/ears/ear-rot-backward-forward:right=1": [
+      9.3391,
+      8.6618
+    ],
+    "human_female/ears/ear-trans-down-up:left=-1": [
+      10.6328,
+      9.3371
+    ],
+    "human_female/ears/ear-trans-down-up:left=1": [
+      8.6564,
+      9.341
+    ],
+    "human_female/ears/ear-trans-down-up:right=-1": [
+      9.3371,
+      10.6328
+    ],
+    "human_female/ears/ear-trans-down-up:right=1": [
+      9.341,
+      8.6564
+    ],
+    "human_female/ears/ear-scale-vert-decr-incr:left=-1": [
+      8.4687,
+      9.3391
+    ],
+    "human_female/ears/ear-scale-vert-decr-incr:left=1": [
+      10.02,
+      9.3391
+    ],
+    "human_female/ears/ear-scale-vert-decr-incr:right=-1": [
+      9.3391,
+      8.4687
+    ],
+    "human_female/ears/ear-scale-vert-decr-incr:right=1": [
+      9.3391,
+      10.02
+    ],
+    "human_female/ears/ear-flap-decr-incr:left=-1": [
+      6.2144,
+      9.3391
+    ],
+    "human_female/ears/ear-flap-decr-incr:left=1": [
+      9.2583,
+      9.3391
+    ],
+    "human_female/ears/ear-flap-decr-incr:right=-1": [
+      9.3391,
+      6.2144
+    ],
+    "human_female/ears/ear-flap-decr-incr:right=1": [
+      9.3391,
+      9.2586
+    ],
+    "human_female/ears/ear-shape-pointed-triangle:left=-1": [
+      4.2007,
+      9.3391
+    ],
+    "human_female/ears/ear-shape-pointed-triangle:left=1": [
+      6.032,
+      9.3391
+    ],
+    "human_female/ears/ear-shape-pointed-triangle:right=-1": [
+      9.3391,
+      4.4
+    ],
+    "human_female/ears/ear-shape-pointed-triangle:right=1": [
+      9.3391,
+      6.032
+    ],
+    "human_female/ears/ear-scale-decr-incr:left=-1": [
+      6.2922,
+      9.346
+    ],
+    "human_female/ears/ear-scale-decr-incr:left=1": [
+      11.9607,
+      9.3331
+    ],
+    "human_female/ears/ear-scale-decr-incr:right=-1": [
+      9.346,
+      6.2922
+    ],
+    "human_female/ears/ear-scale-decr-incr:right=1": [
+      9.3331,
+      11.9611
+    ],
+    "human_female/ears/ear-scale-depth-decr-incr:left=-1": [
+      9.2331,
+      9.3391
+    ],
+    "human_female/ears/ear-scale-depth-decr-incr:left=1": [
+      9.3722,
+      9.3391
+    ],
+    "human_female/ears/ear-scale-depth-decr-incr:right=-1": [
+      9.3391,
+      9.2331
+    ],
+    "human_female/ears/ear-scale-depth-decr-incr:right=1": [
+      9.3391,
+      9.3722
+    ],
+    "human_female/ears/ear-wing-decr-incr:left=-1": [
+      4.2447,
+      9.3391
+    ],
+    "human_female/ears/ear-wing-decr-incr:left=1": [
+      10.3168,
+      9.3391
+    ],
+    "human_female/ears/ear-wing-decr-incr:right=-1": [
+      9.3391,
+      4.221
+    ],
+    "human_female/ears/ear-wing-decr-incr:right=1": [
+      9.3391,
+      10.3168
+    ],
+    "human_female/head/head-angle-in-out=-1": [
+      9.4976,
+      9.4976
+    ],
+    "human_female/head/head-angle-in-out=1": [
+      9.3924,
+      9.3924
+    ],
+    "human_female/head/head-scale-vert-decr-incr=-1": [
+      8.4866,
+      8.4866
+    ],
+    "human_female/head/head-scale-vert-decr-incr=1": [
+      9.9328,
+      9.9328
+    ],
+    "human_female/head/head-trans-backward-forward=-1": [
+      9.3391,
+      9.3391
+    ],
+    "human_female/head/head-trans-backward-forward=1": [
+      9.3391,
+      9.3391
+    ],
+    "human_female/head/head-trans-down-up=-1": [
+      9.339,
+      9.339
+    ],
+    "human_female/head/head-trans-down-up=1": [
+      9.3391,
+      9.3391
+    ],
+    "human_female/head/head-fat-decr-incr=-1": [
+      9.3391,
+      9.3391
+    ],
+    "human_female/head/head-fat-decr-incr=1": [
+      9.3391,
+      9.3391
+    ],
+    "human_female/head/head-invertedtriangular=0": [
+      9.3391,
+      9.3391
+    ],
+    "human_female/head/head-invertedtriangular=1": [
+      9.1694,
+      9.1694
+    ],
+    "human_female/head/head-diamond=0": [
+      9.3391,
+      9.3391
+    ],
+    "human_female/head/head-diamond=1": [
+      9.2429,
+      9.2353
+    ],
+    "human_female/head/head-oval=0": [
+      9.3391,
+      9.3391
+    ],
+    "human_female/head/head-oval=1": [
+      10.3044,
+      10.3044
+    ],
+    "human_female/head/head-rectangular=0": [
+      9.3391,
+      9.3391
+    ],
+    "human_female/head/head-rectangular=1": [
+      9.3407,
+      9.3407
+    ],
+    "human_female/head/head-trans-in-out=-1": [
+      9.3391,
+      9.3391
+    ],
+    "human_female/head/head-trans-in-out=1": [
+      9.3391,
+      9.3391
+    ],
+    "human_female/head/head-back-scale-depth-decr-incr=-1": [
+      9.2726,
+      9.2726
+    ],
+    "human_female/head/head-back-scale-depth-decr-incr=1": [
+      10.1318,
+      10.1318
+    ],
+    "human_female/head/head-round=0": [
+      9.3391,
+      9.3391
+    ],
+    "human_female/head/head-round=1": [
+      9.6786,
+      9.6786
+    ],
+    "human_female/head/head-age-decr-incr=-1": [
+      9.1229,
+      9.1229
+    ],
+    "human_female/head/head-age-decr-incr=1": [
+      9.4567,
+      9.4567
+    ],
+    "human_female/head/head-scale-depth-decr-incr=-1": [
+      9.1524,
+      9.1524
+    ],
+    "human_female/head/head-scale-depth-decr-incr=1": [
+      9.9811,
+      9.976
+    ],
+    "human_female/head/head-scale-horiz-decr-incr=-1": [
+      7.4183,
+      7.4183
+    ],
+    "human_female/head/head-scale-horiz-decr-incr=1": [
+      10.4697,
+      10.4697
+    ],
+    "human_female/head/head-triangular=0": [
+      9.3391,
+      9.3391
+    ],
+    "human_female/head/head-triangular=1": [
+      9.2143,
+      9.2143
+    ],
+    "human_female/head/head-square=0": [
+      9.3391,
+      9.3391
+    ],
+    "human_female/head/head-square=1": [
+      9.3391,
+      9.3391
+    ],
+    "human_female/custom/elf-ear-point:left=0": [
+      9.3391,
+      9.3391
+    ],
+    "human_female/custom/elf-ear-point:left=1": [
+      5.3687,
+      9.3391
+    ],
+    "human_female/custom/elf-ear-point:right=0": [
+      9.3391,
+      9.3391
+    ],
+    "human_female/custom/elf-ear-point:right=1": [
+      9.3391,
+      5.3825
+    ],
+    "human_female/opposed=-1": [
+      7.7667,
+      3.0279
+    ],
+    "human_female/opposed=1": [
+      3.0279,
+      7.7667
+    ],
+    "human_male/default": [
+      8.7908,
+      8.7908
+    ],
+    "human_male/asym/asym-ear-1-l-r=-1": [
+      7.8813,
+      9.503
+    ],
+    "human_male/asym/asym-ear-1-l-r=1": [
+      9.822,
+      8.4851
+    ],
+    "human_male/asym/asym-ear-2-l-r=-1": [
+      6.792,
+      10.4608
+    ],
+    "human_male/asym/asym-ear-2-l-r=1": [
+      10.4551,
+      6.5892
+    ],
+    "human_male/asym/asym-ear-3-l-r=-1": [
+      8.7908,
+      8.7908
+    ],
+    "human_male/asym/asym-ear-3-l-r=1": [
+      8.7908,
+      8.7908
+    ],
+    "human_male/asym/asym-ear-4-l-r=-1": [
+      7.0155,
+      9.7019
+    ],
+    "human_male/asym/asym-ear-4-l-r=1": [
+      9.0946,
+      5.2229
+    ],
+    "human_male/ears/ear-lobe-decr-incr:left=-1": [
+      8.7908,
+      8.7908
+    ],
+    "human_male/ears/ear-lobe-decr-incr:left=1": [
+      8.7908,
+      8.7908
+    ],
+    "human_male/ears/ear-lobe-decr-incr:right=-1": [
+      8.7908,
+      8.7908
+    ],
+    "human_male/ears/ear-lobe-decr-incr:right=1": [
+      8.7908,
+      8.7908
+    ],
+    "human_male/ears/ear-shape-square-round:left=-1": [
+      7.7437,
+      8.7908
+    ],
+    "human_male/ears/ear-shape-square-round:left=1": [
+      8.303,
+      8.7908
+    ],
+    "human_male/ears/ear-shape-square-round:right=-1": [
+      8.7908,
+      7.7437
+    ],
+    "human_male/ears/ear-shape-square-round:right=1": [
+      8.7908,
+      8.303
+    ],
+    "human_male/ears/ear-trans-backward-forward:left=-1": [
+      8.8619,
+      8.8263
+    ],
+    "human_male/ears/ear-trans-backward-forward:left=1": [
+      8.9985,
+      8.8315
+    ],
+    "human_male/ears/ear-trans-backward-forward:right=-1": [
+      8.8263,
+      8.8619
+    ],
+    "human_male/ears/ear-trans-backward-forward:right=1": [
+      8.8315,
+      8.9985
+    ],
+    "human_male/ears/ear-rot-backward-forward:left=-1": [
+      10.9765,
+      8.7908
+    ],
+    "human_male/ears/ear-rot-backward-forward:left=1": [
+      8.195,
+      8.7908
+    ],
+    "human_male/ears/ear-rot-backward-forward:right=-1": [
+      8.7908,
+      10.9892
+    ],
+    "human_male/ears/ear-rot-backward-forward:right=1": [
+      8.7908,
+      8.195
+    ],
+    "human_male/ears/ear-trans-down-up:left=-1": [
+      10.0608,
+      8.7868
+    ],
+    "human_male/ears/ear-trans-down-up:left=1": [
+      8.3786,
+      8.7948
+    ],
+    "human_male/ears/ear-trans-down-up:right=-1": [
+      8.7868,
+      10.0608
+    ],
+    "human_male/ears/ear-trans-down-up:right=1": [
+      8.7948,
+      8.3786
+    ],
+    "human_male/ears/ear-scale-vert-decr-incr:left=-1": [
+      8.2636,
+      8.7908
+    ],
+    "human_male/ears/ear-scale-vert-decr-incr:left=1": [
+      9.7393,
+      8.7908
+    ],
+    "human_male/ears/ear-scale-vert-decr-incr:right=-1": [
+      8.7908,
+      8.2636
+    ],
+    "human_male/ears/ear-scale-vert-decr-incr:right=1": [
+      8.7908,
+      9.7393
+    ],
+    "human_male/ears/ear-flap-decr-incr:left=-1": [
+      5.7399,
+      8.7908
+    ],
+    "human_male/ears/ear-flap-decr-incr:left=1": [
+      9.8981,
+      8.7908
+    ],
+    "human_male/ears/ear-flap-decr-incr:right=-1": [
+      8.7908,
+      5.7399
+    ],
+    "human_male/ears/ear-flap-decr-incr:right=1": [
+      8.7908,
+      9.8902
+    ],
+    "human_male/ears/ear-shape-pointed-triangle:left=-1": [
+      5.1244,
+      8.7908
+    ],
+    "human_male/ears/ear-shape-pointed-triangle:left=1": [
+      5.5974,
+      8.7908
+    ],
+    "human_male/ears/ear-shape-pointed-triangle:right=-1": [
+      8.7908,
+      5.1525
+    ],
+    "human_male/ears/ear-shape-pointed-triangle:right=1": [
+      8.7908,
+      5.5974
+    ],
+    "human_male/ears/ear-scale-decr-incr:left=-1": [
+      5.6846,
+      8.7893
+    ],
+    "human_male/ears/ear-scale-decr-incr:left=1": [
+      12.0502,
+      8.7971
+    ],
+    "human_male/ears/ear-scale-decr-incr:right=-1": [
+      8.7893,
+      5.6846
+    ],
+    "human_male/ears/ear-scale-decr-incr:right=1": [
+      8.7971,
+      12.0502
+    ],
+    "human_male/ears/ear-scale-depth-decr-incr:left=-1": [
+      9.242,
+      8.7908
+    ],
+    "human_male/ears/ear-scale-depth-decr-incr:left=1": [
+      8.7096,
+      8.7908
+    ],
+    "human_male/ears/ear-scale-depth-decr-incr:right=-1": [
+      8.7908,
+      9.242
+    ],
+    "human_male/ears/ear-scale-depth-decr-incr:right=1": [
+      8.7908,
+      8.7096
+    ],
+    "human_male/ears/ear-wing-decr-incr:left=-1": [
+      4.1656,
+      8.7908
+    ],
+    "human_male/ears/ear-wing-decr-incr:left=1": [
+      10.7245,
+      8.7908
+    ],
+    "human_male/ears/ear-wing-decr-incr:right=-1": [
+      8.7908,
+      4.1189
+    ],
+    "human_male/ears/ear-wing-decr-incr:right=1": [
+      8.7908,
+      10.7245
+    ],
+    "human_male/head/head-angle-in-out=-1": [
+      9.0013,
+      9.0013
+    ],
+    "human_male/head/head-angle-in-out=1": [
+      8.9689,
+      8.9689
+    ],
+    "human_male/head/head-scale-vert-decr-incr=-1": [
+      8.1589,
+      8.1589
+    ],
+    "human_male/head/head-scale-vert-decr-incr=1": [
+      9.4668,
+      9.4668
+    ],
+    "human_male/head/head-trans-backward-forward=-1": [
+      8.7908,
+      8.7908
+    ],
+    "human_male/head/head-trans-backward-forward=1": [
+      8.7908,
+      8.7908
+    ],
+    "human_male/head/head-trans-down-up=-1": [
+      8.7908,
+      8.7908
+    ],
+    "human_male/head/head-trans-down-up=1": [
+      8.7908,
+      8.7908
+    ],
+    "human_male/head/head-fat-decr-incr=-1": [
+      8.7908,
+      8.7908
+    ],
+    "human_male/head/head-fat-decr-incr=1": [
+      8.7998,
+      8.7998
+    ],
+    "human_male/head/head-invertedtriangular=0": [
+      8.7908,
+      8.7908
+    ],
+    "human_male/head/head-invertedtriangular=1": [
+      8.4681,
+      8.4681
+    ],
+    "human_male/head/head-diamond=0": [
+      8.7908,
+      8.7908
+    ],
+    "human_male/head/head-diamond=1": [
+      9.4443,
+      9.4443
+    ],
+    "human_male/head/head-oval=0": [
+      8.7908,
+      8.7908
+    ],
+    "human_male/head/head-oval=1": [
+      9.998,
+      9.998
+    ],
+    "human_male/head/head-rectangular=0": [
+      8.7908,
+      8.7908
+    ],
+    "human_male/head/head-rectangular=1": [
+      8.7885,
+      8.7885
+    ],
+    "human_male/head/head-trans-in-out=-1": [
+      8.7908,
+      8.7908
+    ],
+    "human_male/head/head-trans-in-out=1": [
+      8.7908,
+      8.7908
+    ],
+    "human_male/head/head-back-scale-depth-decr-incr=-1": [
+      8.743,
+      8.743
+    ],
+    "human_male/head/head-back-scale-depth-decr-incr=1": [
+      9.5555,
+      9.5555
+    ],
+    "human_male/head/head-round=0": [
+      8.7908,
+      8.7908
+    ],
+    "human_male/head/head-round=1": [
+      9.268,
+      9.268
+    ],
+    "human_male/head/head-age-decr-incr=-1": [
+      8.5947,
+      8.5947
+    ],
+    "human_male/head/head-age-decr-incr=1": [
+      8.9708,
+      8.9708
+    ],
+    "human_male/head/head-scale-depth-decr-incr=-1": [
+      8.6582,
+      8.6582
+    ],
+    "human_male/head/head-scale-depth-decr-incr=1": [
+      9.6,
+      9.6
+    ],
+    "human_male/head/head-scale-horiz-decr-incr=-1": [
+      6.9459,
+      6.9459
+    ],
+    "human_male/head/head-scale-horiz-decr-incr=1": [
+      10.4066,
+      10.4066
+    ],
+    "human_male/head/head-triangular=0": [
+      8.7908,
+      8.7908
+    ],
+    "human_male/head/head-triangular=1": [
+      9.0403,
+      9.0403
+    ],
+    "human_male/head/head-square=0": [
+      8.7908,
+      8.7908
+    ],
+    "human_male/head/head-square=1": [
+      8.7908,
+      8.7908
+    ],
+    "human_male/custom/elf-ear-point:left=0": [
+      8.7908,
+      8.7908
+    ],
+    "human_male/custom/elf-ear-point:left=1": [
+      5.369,
+      8.7908
+    ],
+    "human_male/custom/elf-ear-point:right=0": [
+      8.7908,
+      8.7908
+    ],
+    "human_male/custom/elf-ear-point:right=1": [
+      8.7908,
+      5.369
+    ],
+    "human_male/opposed=-1": [
+      7.1731,
+      3.7495
+    ],
+    "human_male/opposed=1": [
+      3.7495,
+      7.1731
+    ],
+    "dark_elf_female/default": [
+      5.3687,
+      5.3825
+    ],
+    "dark_elf_female/asym/asym-ear-1-l-r=-1": [
+      5.5646,
+      5.6037
+    ],
+    "dark_elf_female/asym/asym-ear-1-l-r=1": [
+      5.6169,
+      5.5621
+    ],
+    "dark_elf_female/asym/asym-ear-2-l-r=-1": [
+      4.7318,
+      5.2201
+    ],
+    "dark_elf_female/asym/asym-ear-2-l-r=1": [
+      4.811,
+      4.8343
+    ],
+    "dark_elf_female/asym/asym-ear-3-l-r=-1": [
+      5.36,
+      5.3825
+    ],
+    "dark_elf_female/asym/asym-ear-3-l-r=1": [
+      5.3827,
+      5.3723
+    ],
+    "dark_elf_female/asym/asym-ear-4-l-r=-1": [
+      5.4134,
+      5.2711
+    ],
+    "dark_elf_female/asym/asym-ear-4-l-r=1": [
+      5.1767,
+      4.9316
+    ],
+    "dark_elf_female/ears/ear-lobe-decr-incr:left=-1": [
+      5.3687,
+      5.3825
+    ],
+    "dark_elf_female/ears/ear-lobe-decr-incr:left=1": [
+      5.3687,
+      5.3825
+    ],
+    "dark_elf_female/ears/ear-lobe-decr-incr:right=-1": [
+      5.3687,
+      5.3825
+    ],
+    "dark_elf_female/ears/ear-lobe-decr-incr:right=1": [
+      5.3687,
+      5.3825
+    ],
+    "dark_elf_female/ears/ear-shape-square-round:left=-1": [
+      5.3395,
+      5.3825
+    ],
+    "dark_elf_female/ears/ear-shape-square-round:left=1": [
+      5.3208,
+      5.3825
+    ],
+    "dark_elf_female/ears/ear-shape-square-round:right=-1": [
+      5.3687,
+      5.3527
+    ],
+    "dark_elf_female/ears/ear-shape-square-round:right=1": [
+      5.3687,
+      5.3231
+    ],
+    "dark_elf_female/ears/ear-trans-backward-forward:left=-1": [
+      5.719,
+      5.4664
+    ],
+    "dark_elf_female/ears/ear-trans-backward-forward:left=1": [
+      4.9391,
+      5.2662
+    ],
+    "dark_elf_female/ears/ear-trans-backward-forward:right=-1": [
+      5.4566,
+      5.7001
+    ],
+    "dark_elf_female/ears/ear-trans-backward-forward:right=1": [
+      5.2521,
+      4.9564
+    ],
+    "dark_elf_female/ears/ear-rot-backward-forward:left=-1": [
+      6.2307,
+      5.3825
+    ],
+    "dark_elf_female/ears/ear-rot-backward-forward:left=1": [
+      5.1397,
+      5.3825
+    ],
+    "dark_elf_female/ears/ear-rot-backward-forward:right=-1": [
+      5.3687,
+      6.2307
+    ],
+    "dark_elf_female/ears/ear-rot-backward-forward:right=1": [
+      5.3687,
+      5.1682
+    ],
+    "dark_elf_female/ears/ear-trans-down-up:left=-1": [
+      6.6766,
+      5.2788
+    ],
+    "dark_elf_female/ears/ear-trans-down-up:left=1": [
+      4.3966,
+      5.4888
+    ],
+    "dark_elf_female/ears/ear-trans-down-up:right=-1": [
+      5.2668,
+      6.6766
+    ],
+    "dark_elf_female/ears/ear-trans-down-up:right=1": [
+      5.4771,
+      4.2478
+    ],
+    "dark_elf_female/ears/ear-scale-vert-decr-incr:left=-1": [
+      5.5443,
+      5.3825
+    ],
+    "dark_elf_female/ears/ear-scale-vert-decr-incr:left=1": [
+      5.264,
+      5.3825
+    ],
+    "dark_elf_female/ears/ear-scale-vert-decr-incr:right=-1": [
+      5.3687,
+      5.5389
+    ],
+    "dark_elf_female/ears/ear-scale-vert-decr-incr:right=1": [
+      5.3687,
+      5.2861
+    ],
+    "dark_elf_female/ears/ear-flap-decr-incr:left=-1": [
+      4.7357,
+      5.3825
+    ],
+    "dark_elf_female/ears/ear-flap-decr-incr:left=1": [
+      2.2336,
+      5.3825
+    ],
+    "dark_elf_female/ears/ear-flap-decr-incr:right=-1": [
+      5.3687,
+      4.7357
+    ],
+    "dark_elf_female/ears/ear-flap-decr-incr:right=1": [
+      5.3687,
+      2.2336
+    ],
+    "dark_elf_female/ears/ear-shape-pointed-triangle:left=-1": [
+      5.5646,
+      5.3825
+    ],
+    "dark_elf_female/ears/ear-shape-pointed-triangle:left=1": [
+      5.6331,
+      5.3825
+    ],
+    "dark_elf_female/ears/ear-shape-pointed-triangle:right=-1": [
+      5.3687,
+      5.5646
+    ],
+    "dark_elf_female/ears/ear-shape-pointed-triangle:right=1": [
+      5.3687,
+      5.6331
+    ],
+    "dark_elf_female/ears/ear-scale-decr-incr:left=-1": [
+      6.9204,
+      5.1356
+    ],
+    "dark_elf_female/ears/ear-scale-decr-incr:left=1": [
+      4.5449,
+      5.7008
+    ],
+    "dark_elf_female/ears/ear-scale-decr-incr:right=-1": [
+      5.1332,
+      6.9215
+    ],
+    "dark_elf_female/ears/ear-scale-decr-incr:right=1": [
+      5.7006,
+      4.5449
+    ],
+    "dark_elf_female/ears/ear-scale-depth-decr-incr:left=-1": [
+      5.4021,
+      5.3825
+    ],
+    "dark_elf_female/ears/ear-scale-depth-decr-incr:left=1": [
+      5.1557,
+      5.3825
+    ],
+    "dark_elf_female/ears/ear-scale-depth-decr-incr:right=-1": [
+      5.3687,
+      5.4023
+    ],
+    "dark_elf_female/ears/ear-scale-depth-decr-incr:right=1": [
+      5.3687,
+      5.1223
+    ],
+    "dark_elf_female/ears/ear-wing-decr-incr:left=-1": [
+      3.6096,
+      5.3825
+    ],
+    "dark_elf_female/ears/ear-wing-decr-incr:left=1": [
+      3.4855,
+      5.3825
+    ],
+    "dark_elf_female/ears/ear-wing-decr-incr:right=-1": [
+      5.3687,
+      3.6096
+    ],
+    "dark_elf_female/ears/ear-wing-decr-incr:right=1": [
+      5.3687,
+      3.4855
+    ],
+    "dark_elf_female/head/head-angle-in-out=-1": [
+      5.1598,
+      5.1634
+    ],
+    "dark_elf_female/head/head-angle-in-out=1": [
+      5.2655,
+      5.263
+    ],
+    "dark_elf_female/head/head-scale-vert-decr-incr=-1": [
+      5.0227,
+      5.0576
+    ],
+    "dark_elf_female/head/head-scale-vert-decr-incr=1": [
+      5.7345,
+      5.7345
+    ],
+    "dark_elf_female/head/head-trans-backward-forward=-1": [
+      5.3687,
+      5.3825
+    ],
+    "dark_elf_female/head/head-trans-backward-forward=1": [
+      5.3687,
+      5.3825
+    ],
+    "dark_elf_female/head/head-trans-down-up=-1": [
+      5.3688,
+      5.3825
+    ],
+    "dark_elf_female/head/head-trans-down-up=1": [
+      5.3687,
+      5.3825
+    ],
+    "dark_elf_female/head/head-fat-decr-incr=-1": [
+      5.3687,
+      5.3825
+    ],
+    "dark_elf_female/head/head-fat-decr-incr=1": [
+      5.3687,
+      5.3825
+    ],
+    "dark_elf_female/head/head-invertedtriangular=0": [
+      5.3687,
+      5.3825
+    ],
+    "dark_elf_female/head/head-invertedtriangular=1": [
+      5.5842,
+      5.5968
+    ],
+    "dark_elf_female/head/head-diamond=0": [
+      5.3687,
+      5.3825
+    ],
+    "dark_elf_female/head/head-diamond=1": [
+      6.3738,
+      6.3738
+    ],
+    "dark_elf_female/head/head-oval=0": [
+      5.3687,
+      5.3825
+    ],
+    "dark_elf_female/head/head-oval=1": [
+      6.7586,
+      6.7586
+    ],
+    "dark_elf_female/head/head-rectangular=0": [
+      5.3687,
+      5.3825
+    ],
+    "dark_elf_female/head/head-rectangular=1": [
+      5.359,
+      5.3713
+    ],
+    "dark_elf_female/head/head-trans-in-out=-1": [
+      5.3687,
+      5.3825
+    ],
+    "dark_elf_female/head/head-trans-in-out=1": [
+      5.3687,
+      5.3825
+    ],
+    "dark_elf_female/head/head-back-scale-depth-decr-incr=-1": [
+      5.8662,
+      5.8633
+    ],
+    "dark_elf_female/head/head-back-scale-depth-decr-incr=1": [
+      4.8581,
+      4.8464
+    ],
+    "dark_elf_female/head/head-round=0": [
+      5.3687,
+      5.3825
+    ],
+    "dark_elf_female/head/head-round=1": [
+      6.6127,
+      6.6127
+    ],
+    "dark_elf_female/head/head-age-decr-incr=-1": [
+      5.6261,
+      5.631
+    ],
+    "dark_elf_female/head/head-age-decr-incr=1": [
+      5.2097,
+      5.2263
+    ],
+    "dark_elf_female/head/head-scale-depth-decr-incr=-1": [
+      5.8896,
+      5.8908
+    ],
+    "dark_elf_female/head/head-scale-depth-decr-incr=1": [
+      4.9971,
+      4.9721
+    ],
+    "dark_elf_female/head/head-scale-horiz-decr-incr=-1": [
+      4.5104,
+      4.5119
+    ],
+    "dark_elf_female/head/head-scale-horiz-decr-incr=1": [
+      6.0572,
+      6.0627
+    ],
+    "dark_elf_female/head/head-triangular=0": [
+      5.3687,
+      5.3825
+    ],
+    "dark_elf_female/head/head-triangular=1": [
+      6.3947,
+      6.3907
+    ],
+    "dark_elf_female/head/head-square=0": [
+      5.3687,
+      5.3825
+    ],
+    "dark_elf_female/head/head-square=1": [
+      5.4288,
+      5.4406
+    ],
+    "dark_elf_female/custom/elf-ear-point:left=0": [
+      9.3391,
+      5.3825
+    ],
+    "dark_elf_female/custom/elf-ear-point:left=1": [
+      5.3687,
+      5.3825
+    ],
+    "dark_elf_female/custom/elf-ear-point:right=0": [
+      5.3687,
+      9.3391
+    ],
+    "dark_elf_female/custom/elf-ear-point:right=1": [
+      5.3687,
+      5.3825
+    ],
+    "dark_elf_female/opposed=-1": [
+      7.7667,
+      3.0279
+    ],
+    "dark_elf_female/opposed=1": [
+      3.0279,
+      7.7667
+    ],
+    "dark_elf_male/default": [
+      5.369,
+      5.369
+    ],
+    "dark_elf_male/asym/asym-ear-1-l-r=-1": [
+      5.9734,
+      5.4532
+    ],
+    "dark_elf_male/asym/asym-ear-1-l-r=1": [
+      5.4654,
+      6.0014
+    ],
+    "dark_elf_male/asym/asym-ear-2-l-r=-1": [
+      4.9712,
+      6.6099
+    ],
+    "dark_elf_male/asym/asym-ear-2-l-r=1": [
+      6.2381,
+      5.159
+    ],
+    "dark_elf_male/asym/asym-ear-3-l-r=-1": [
+      5.359,
+      5.369
+    ],
+    "dark_elf_male/asym/asym-ear-3-l-r=1": [
+      5.3852,
+      5.357
+    ],
+    "dark_elf_male/asym/asym-ear-4-l-r=-1": [
+      5.3616,
+      5.3009
+    ],
+    "dark_elf_male/asym/asym-ear-4-l-r=1": [
+      5.2615,
+      5.1534
+    ],
+    "dark_elf_male/ears/ear-lobe-decr-incr:left=-1": [
+      5.369,
+      5.369
+    ],
+    "dark_elf_male/ears/ear-lobe-decr-incr:left=1": [
+      5.369,
+      5.369
+    ],
+    "dark_elf_male/ears/ear-lobe-decr-incr:right=-1": [
+      5.369,
+      5.369
+    ],
+    "dark_elf_male/ears/ear-lobe-decr-incr:right=1": [
+      5.369,
+      5.369
+    ],
+    "dark_elf_male/ears/ear-shape-square-round:left=-1": [
+      5.3425,
+      5.369
+    ],
+    "dark_elf_male/ears/ear-shape-square-round:left=1": [
+      5.4334,
+      5.369
+    ],
+    "dark_elf_male/ears/ear-shape-square-round:right=-1": [
+      5.369,
+      5.3425
+    ],
+    "dark_elf_male/ears/ear-shape-square-round:right=1": [
+      5.369,
+      5.4334
+    ],
+    "dark_elf_male/ears/ear-trans-backward-forward:left=-1": [
+      5.8437,
+      5.5699
+    ],
+    "dark_elf_male/ears/ear-trans-backward-forward:left=1": [
+      5.0756,
+      5.2099
+    ],
+    "dark_elf_male/ears/ear-trans-backward-forward:right=-1": [
+      5.5699,
+      5.8437
+    ],
+    "dark_elf_male/ears/ear-trans-backward-forward:right=1": [
+      5.2144,
+      5.0756
+    ],
+    "dark_elf_male/ears/ear-rot-backward-forward:left=-1": [
+      6.0887,
+      5.369
+    ],
+    "dark_elf_male/ears/ear-rot-backward-forward:left=1": [
+      5.2502,
+      5.369
+    ],
+    "dark_elf_male/ears/ear-rot-backward-forward:right=-1": [
+      5.369,
+      6.0887
+    ],
+    "dark_elf_male/ears/ear-rot-backward-forward:right=1": [
+      5.369,
+      5.2502
+    ],
+    "dark_elf_male/ears/ear-trans-down-up:left=-1": [
+      6.4581,
+      5.2483
+    ],
+    "dark_elf_male/ears/ear-trans-down-up:left=1": [
+      5.2955,
+      5.5067
+    ],
+    "dark_elf_male/ears/ear-trans-down-up:right=-1": [
+      5.2483,
+      6.4581
+    ],
+    "dark_elf_male/ears/ear-trans-down-up:right=1": [
+      5.5067,
+      5.3288
+    ],
+    "dark_elf_male/ears/ear-scale-vert-decr-incr:left=-1": [
+      5.3634,
+      5.369
+    ],
+    "dark_elf_male/ears/ear-scale-vert-decr-incr:left=1": [
+      5.7655,
+      5.369
+    ],
+    "dark_elf_male/ears/ear-scale-vert-decr-incr:right=-1": [
+      5.369,
+      5.3634
+    ],
+    "dark_elf_male/ears/ear-scale-vert-decr-incr:right=1": [
+      5.369,
+      5.7655
+    ],
+    "dark_elf_male/ears/ear-flap-decr-incr:left=-1": [
+      4.8406,
+      5.369
+    ],
+    "dark_elf_male/ears/ear-flap-decr-incr:left=1": [
+      2.0814,
+      5.369
+    ],
+    "dark_elf_male/ears/ear-flap-decr-incr:right=-1": [
+      5.369,
+      4.8406
+    ],
+    "dark_elf_male/ears/ear-flap-decr-incr:right=1": [
+      5.369,
+      2.0814
+    ],
+    "dark_elf_male/ears/ear-shape-pointed-triangle:left=-1": [
+      6.1361,
+      5.369
+    ],
+    "dark_elf_male/ears/ear-shape-pointed-triangle:left=1": [
+      5.5561,
+      5.369
+    ],
+    "dark_elf_male/ears/ear-shape-pointed-triangle:right=-1": [
+      5.369,
+      6.1381
+    ],
+    "dark_elf_male/ears/ear-shape-pointed-triangle:right=1": [
+      5.369,
+      5.5399
+    ],
+    "dark_elf_male/ears/ear-scale-decr-incr:left=-1": [
+      7.1441,
+      5.1214
+    ],
+    "dark_elf_male/ears/ear-scale-decr-incr:left=1": [
+      5.9329,
+      5.8788
+    ],
+    "dark_elf_male/ears/ear-scale-decr-incr:right=-1": [
+      5.121,
+      7.1441
+    ],
+    "dark_elf_male/ears/ear-scale-decr-incr:right=1": [
+      5.8788,
+      5.7571
+    ],
+    "dark_elf_male/ears/ear-scale-depth-decr-incr:left=-1": [
+      5.4449,
+      5.369
+    ],
+    "dark_elf_male/ears/ear-scale-depth-decr-incr:left=1": [
+      5.3605,
+      5.369
+    ],
+    "dark_elf_male/ears/ear-scale-depth-decr-incr:right=-1": [
+      5.369,
+      5.4449
+    ],
+    "dark_elf_male/ears/ear-scale-depth-decr-incr:right=1": [
+      5.369,
+      5.3605
+    ],
+    "dark_elf_male/ears/ear-wing-decr-incr:left=-1": [
+      3.7705,
+      5.369
+    ],
+    "dark_elf_male/ears/ear-wing-decr-incr:left=1": [
+      4.312,
+      5.369
+    ],
+    "dark_elf_male/ears/ear-wing-decr-incr:right=-1": [
+      5.369,
+      3.7705
+    ],
+    "dark_elf_male/ears/ear-wing-decr-incr:right=1": [
+      5.369,
+      4.312
+    ],
+    "dark_elf_male/head/head-angle-in-out=-1": [
+      5.4125,
+      5.4125
+    ],
+    "dark_elf_male/head/head-angle-in-out=1": [
+      5.4641,
+      5.4641
+    ],
+    "dark_elf_male/head/head-scale-vert-decr-incr=-1": [
+      5.3435,
+      5.3493
+    ],
+    "dark_elf_male/head/head-scale-vert-decr-incr=1": [
+      5.6311,
+      5.6311
+    ],
+    "dark_elf_male/head/head-trans-backward-forward=-1": [
+      5.369,
+      5.369
+    ],
+    "dark_elf_male/head/head-trans-backward-forward=1": [
+      5.369,
+      5.369
+    ],
+    "dark_elf_male/head/head-trans-down-up=-1": [
+      5.3689,
+      5.3689
+    ],
+    "dark_elf_male/head/head-trans-down-up=1": [
+      5.369,
+      5.369
+    ],
+    "dark_elf_male/head/head-fat-decr-incr=-1": [
+      5.369,
+      5.369
+    ],
+    "dark_elf_male/head/head-fat-decr-incr=1": [
+      5.369,
+      5.369
+    ],
+    "dark_elf_male/head/head-invertedtriangular=0": [
+      5.369,
+      5.369
+    ],
+    "dark_elf_male/head/head-invertedtriangular=1": [
+      5.4337,
+      5.4237
+    ],
+    "dark_elf_male/head/head-diamond=0": [
+      5.369,
+      5.369
+    ],
+    "dark_elf_male/head/head-diamond=1": [
+      6.5341,
+      6.5329
+    ],
+    "dark_elf_male/head/head-oval=0": [
+      5.369,
+      5.369
+    ],
+    "dark_elf_male/head/head-oval=1": [
+      7.0339,
+      7.0339
+    ],
+    "dark_elf_male/head/head-rectangular=0": [
+      5.369,
+      5.369
+    ],
+    "dark_elf_male/head/head-rectangular=1": [
+      5.3592,
+      5.3592
+    ],
+    "dark_elf_male/head/head-trans-in-out=-1": [
+      5.369,
+      5.369
+    ],
+    "dark_elf_male/head/head-trans-in-out=1": [
+      5.369,
+      5.369
+    ],
+    "dark_elf_male/head/head-back-scale-depth-decr-incr=-1": [
+      5.708,
+      5.708
+    ],
+    "dark_elf_male/head/head-back-scale-depth-decr-incr=1": [
+      5.0967,
+      5.0942
+    ],
+    "dark_elf_male/head/head-round=0": [
+      5.369,
+      5.369
+    ],
+    "dark_elf_male/head/head-round=1": [
+      6.9481,
+      6.9481
+    ],
+    "dark_elf_male/head/head-age-decr-incr=-1": [
+      5.6428,
+      5.6428
+    ],
+    "dark_elf_male/head/head-age-decr-incr=1": [
+      5.3447,
+      5.3479
+    ],
+    "dark_elf_male/head/head-scale-depth-decr-incr=-1": [
+      5.6175,
+      5.6175
+    ],
+    "dark_elf_male/head/head-scale-depth-decr-incr=1": [
+      5.4146,
+      5.4146
+    ],
+    "dark_elf_male/head/head-scale-horiz-decr-incr=-1": [
+      4.5991,
+      4.5991
+    ],
+    "dark_elf_male/head/head-scale-horiz-decr-incr=1": [
+      6.0866,
+      6.086
+    ],
+    "dark_elf_male/head/head-triangular=0": [
+      5.369,
+      5.369
+    ],
+    "dark_elf_male/head/head-triangular=1": [
+      6.2974,
+      6.2974
+    ],
+    "dark_elf_male/head/head-square=0": [
+      5.369,
+      5.369
+    ],
+    "dark_elf_male/head/head-square=1": [
+      5.4393,
+      5.4393
+    ],
+    "dark_elf_male/custom/elf-ear-point:left=0": [
+      8.7908,
+      5.369
+    ],
+    "dark_elf_male/custom/elf-ear-point:left=1": [
+      5.369,
+      5.369
+    ],
+    "dark_elf_male/custom/elf-ear-point:right=0": [
+      5.369,
+      8.7908
+    ],
+    "dark_elf_male/custom/elf-ear-point:right=1": [
+      5.369,
+      5.369
+    ],
+    "dark_elf_male/opposed=-1": [
+      7.1731,
+      3.7495
+    ],
+    "dark_elf_male/opposed=1": [
+      3.7495,
+      7.1731
+    ]
+  }
+}

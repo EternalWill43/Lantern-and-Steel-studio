@@ -1,0 +1,5 @@
+name watch_greave_R
+diffuseTexture watch.jpg
+roughness 0.46
+metallic 0.51
+backfaceCull False

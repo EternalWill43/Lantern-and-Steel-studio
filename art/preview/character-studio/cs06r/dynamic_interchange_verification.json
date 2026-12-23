@@ -1,0 +1,762 @@
+{
+  "recipe": "art/preview/character-studio/cs06r/dark_elf_interchange_both_chains.json",
+  "source_recipes": [
+    "art/preview/character-studio/cs06r/dark_elf_corrected.json",
+    "art/preview/character-studio/f4/secondary_recipe.json"
+  ],
+  "dynamic_glb": {
+    "export": {
+      "file": "art/lab/character-studio/out/cs06r/interchange/cs06r_dynamic_both_chains.glb",
+      "bytes": 6531672,
+      "sha256": "e1b797ddd9898adeaaa88a39bdb7b95a46fc8877dc0a8a8b38f203caccb25d24",
+      "seconds": 1.21,
+      "headers": {
+        "x-character-studio-dynamic-schema": "las.character_studio.dynamic_glb v1",
+        "x-character-studio-base-joints": "66",
+        "x-character-studio-dynamic-base-joint-contract": "66",
+        "x-character-studio-dynamic-extension-joints": "10",
+        "x-character-studio-unsupported-effects": "live_cloth_solver_not_embedded: knee_cloak remains static/skinned in GLB; use separate las.cloth_point_cache export | live_secondary_solver_not_embedded: 2 chains are baked as 10 namespaced extension joint nodes and TRS tracks (no live physics) | pose_driven_corrective_offsets_studio_only: blouse rest clearance is baked once into bind geometry and must never be re-applied; pose-driven offsets are not a portable glTF morph driver and are omitted | runtime_consumer_and_r3d6_lod_not_included"
+      }
+    },
+    "schema": "las.character_studio.dynamic_glb",
+    "schema_version": 1,
+    "base_joint_count": 66,
+    "skin_joint_count": 66,
+    "base_joint_names_equal_rig_contract": true,
+    "extension_joint_count": 10,
+    "extension_nodes": [
+      {
+        "name": "las_ext_ponytail_01",
+        "parent_base_joint": "mixamorig:Head",
+        "node_index": 74
+      },
+      {
+        "name": "las_ext_ponytail_02",
+        "parent_base_joint": "mixamorig:Head",
+        "node_index": 75
+      },
+      {
+        "name": "las_ext_ponytail_03",
+        "parent_base_joint": "mixamorig:Head",
+        "node_index": 76
+      },
+      {
+        "name": "las_ext_ponytail_04",
+        "parent_base_joint": "mixamorig:Head",
+        "node_index": 77
+      },
+      {
+        "name": "las_ext_ponytail_05",
+        "parent_base_joint": "mixamorig:Head",
+        "node_index": 78
+      },
+      {
+        "name": "las_ext_ponytail_06",
+        "parent_base_joint": "mixamorig:Head",
+        "node_index": 79
+      },
+      {
+        "name": "las_ext_ponytail_07",
+        "parent_base_joint": "mixamorig:Head",
+        "node_index": 80
+      },
+      {
+        "name": "las_ext_ponytail_08",
+        "parent_base_joint": "mixamorig:Head",
+        "node_index": 81
+      },
+      {
+        "name": "las_ext_pouch_01",
+        "parent_base_joint": "mixamorig:Hips",
+        "node_index": 82
+      },
+      {
+        "name": "las_ext_pouch_02",
+        "parent_base_joint": "mixamorig:Hips",
+        "node_index": 83
+      }
+    ],
+    "extension_nodes_outside_skin_joints": true,
+    "animations": [
+      {
+        "name": "mixamo_walking__root_motion",
+        "variant": "root_motion",
+        "frame_count": 30,
+        "channels": 74
+      },
+      {
+        "name": "mixamo_walking__in_place",
+        "variant": "in_place",
+        "frame_count": 30,
+        "channels": 74
+      }
+    ],
+    "secondary_track_parity": {
+      "root_motion": {
+        "animation_name": "mixamo_walking__root_motion",
+        "frame_count": 30,
+        "extension_channels": 20,
+        "studio_unique_frame_count": 30,
+        "timestamp_max_diff_s": 2.781550090258378e-08,
+        "max_extension_world_position_error_m": 3.974401720322798e-08,
+        "worst_sample": {
+          "node": "las_ext_ponytail_08",
+          "frame": 18,
+          "kind": "swept_ponytail",
+          "index": 8
+        }
+      },
+      "in_place": {
+        "animation_name": "mixamo_walking__in_place",
+        "frame_count": 30,
+        "extension_channels": 20,
+        "studio_unique_frame_count": 30,
+        "timestamp_max_diff_s": 2.781550090258378e-08,
+        "max_extension_world_position_error_m": 4.131839156189449e-08,
+        "worst_sample": {
+          "node": "las_ext_ponytail_08",
+          "frame": 14,
+          "kind": "swept_ponytail",
+          "index": 8
+        }
+      }
+    },
+    "secondary_solver_config": {
+      "chains": [
+        "swept_ponytail",
+        "belt_pouch"
+      ],
+      "collision_radius_m": 0.018,
+      "collisions": true,
+      "damping": 5.0,
+      "enabled": true,
+      "gravity": 9.81,
+      "iterations": 6,
+      "mass_kg": 0.25,
+      "max_bend_rad": 1.35,
+      "stiffness": 0.72,
+      "substeps": 1,
+      "wind": [
+        0.8,
+        0.0,
+        0.0
+      ]
+    },
+    "secondary_solver_config_sha256": "dd4252150535606c9d46a995e1d57d1673dc67ee50f1818ff3c4f6db89f231c7",
+    "cloth_cache_entries": [
+      {
+        "cache_key": "922b617a990affba7379db0bc0271418d0e79c68d40667570daa7af727e830cd",
+        "clip_id": "mixamo_walking",
+        "clip_sha256": "deb7e95f346252825da1f3a20569ce0c8f733a914eefdb75c6604ef68f89d12f",
+        "format": "las.cloth_point_cache",
+        "recipe_sha256": "65fd05589a2b67bd9951c802de69060bfb19bf41994fe65736f55a9afcf0e0a9",
+        "schema_version": 1,
+        "separate_file": true,
+        "solver_config_sha256": "fa9d06795e98a102ecc81194707ebb6abf6825cc8f82f5ceb01e5d394b832d36",
+        "solver_version": "cloth_pbd_cs06r_v2",
+        "variant": "root_motion"
+      },
+      {
+        "cache_key": "c5b5225a880686465d7675547a92adb3953cc4c701c9ca2aeab0175be4580370",
+        "clip_id": "mixamo_walking",
+        "clip_sha256": "deb7e95f346252825da1f3a20569ce0c8f733a914eefdb75c6604ef68f89d12f",
+        "format": "las.cloth_point_cache",
+        "recipe_sha256": "65fd05589a2b67bd9951c802de69060bfb19bf41994fe65736f55a9afcf0e0a9",
+        "schema_version": 1,
+        "separate_file": true,
+        "solver_config_sha256": "fa9d06795e98a102ecc81194707ebb6abf6825cc8f82f5ceb01e5d394b832d36",
+        "solver_version": "cloth_pbd_cs06r_v2",
+        "variant": "in_place"
+      }
+    ],
+    "correctives": {
+      "double_apply_guard": "never_reapply_on_load_or_export",
+      "note": "Blouse rest clearance is already present in GLB bind positions; applying the studio corrective again on load would double-offset. Pose-driven offsets remain studio-authored only and are explicitly unsupported in GLB.",
+      "pose_offsets_included": false,
+      "pose_offsets_studio_only": true,
+      "profiles": [
+        "blouse.fit.v1"
+      ],
+      "rest_clearance_baked": true,
+      "state": "baked_into_bind_once"
+    },
+    "unsupported_effects": [
+      "live_cloth_solver_not_embedded: knee_cloak remains static/skinned in GLB; use separate las.cloth_point_cache export",
+      "live_secondary_solver_not_embedded: 2 chains are baked as 10 namespaced extension joint nodes and TRS tracks (no live physics)",
+      "pose_driven_corrective_offsets_studio_only: blouse rest clearance is baked once into bind geometry and must never be re-applied; pose-driven offsets are not a portable glTF morph driver and are omitted",
+      "runtime_consumer_and_r3d6_lod_not_included"
+    ],
+    "metadata": {
+      "animation_tracks": [
+        {
+          "duration_s": 0.9666666666666667,
+          "extension_channels_added": 20,
+          "extension_joint_count": 10,
+          "frame_count": 30,
+          "variant": "root_motion"
+        },
+        {
+          "duration_s": 0.9666666666666667,
+          "extension_channels_added": 20,
+          "extension_joint_count": 10,
+          "frame_count": 30,
+          "variant": "in_place"
+        }
+      ],
+      "baked_not_live_physics": true,
+      "base_joint_count": 66,
+      "cloth_caches": [
+        {
+          "cache_key": "922b617a990affba7379db0bc0271418d0e79c68d40667570daa7af727e830cd",
+          "clip_id": "mixamo_walking",
+          "clip_sha256": "deb7e95f346252825da1f3a20569ce0c8f733a914eefdb75c6604ef68f89d12f",
+          "format": "las.cloth_point_cache",
+          "recipe_sha256": "65fd05589a2b67bd9951c802de69060bfb19bf41994fe65736f55a9afcf0e0a9",
+          "schema_version": 1,
+          "separate_file": true,
+          "solver_config_sha256": "fa9d06795e98a102ecc81194707ebb6abf6825cc8f82f5ceb01e5d394b832d36",
+          "solver_version": "cloth_pbd_cs06r_v2",
+          "variant": "root_motion"
+        },
+        {
+          "cache_key": "c5b5225a880686465d7675547a92adb3953cc4c701c9ca2aeab0175be4580370",
+          "clip_id": "mixamo_walking",
+          "clip_sha256": "deb7e95f346252825da1f3a20569ce0c8f733a914eefdb75c6604ef68f89d12f",
+          "format": "las.cloth_point_cache",
+          "recipe_sha256": "65fd05589a2b67bd9951c802de69060bfb19bf41994fe65736f55a9afcf0e0a9",
+          "schema_version": 1,
+          "separate_file": true,
+          "solver_config_sha256": "fa9d06795e98a102ecc81194707ebb6abf6825cc8f82f5ceb01e5d394b832d36",
+          "solver_version": "cloth_pbd_cs06r_v2",
+          "variant": "in_place"
+        }
+      ],
+      "correctives": {
+        "double_apply_guard": "never_reapply_on_load_or_export",
+        "note": "Blouse rest clearance is already present in GLB bind positions; applying the studio corrective again on load would double-offset. Pose-driven offsets remain studio-authored only and are explicitly unsupported in GLB.",
+        "pose_offsets_included": false,
+        "pose_offsets_studio_only": true,
+        "profiles": [
+          "blouse.fit.v1"
+        ],
+        "rest_clearance_baked": true,
+        "state": "baked_into_bind_once"
+      },
+      "extension_joint_count": 10,
+      "extension_nodes": [
+        {
+          "name": "las_ext_ponytail_01",
+          "node_index": 74,
+          "parent_base_joint": "mixamorig:Head"
+        },
+        {
+          "name": "las_ext_ponytail_02",
+          "node_index": 75,
+          "parent_base_joint": "mixamorig:Head"
+        },
+        {
+          "name": "las_ext_ponytail_03",
+          "node_index": 76,
+          "parent_base_joint": "mixamorig:Head"
+        },
+        {
+          "name": "las_ext_ponytail_04",
+          "node_index": 77,
+          "parent_base_joint": "mixamorig:Head"
+        },
+        {
+          "name": "las_ext_ponytail_05",
+          "node_index": 78,
+          "parent_base_joint": "mixamorig:Head"
+        },
+        {
+          "name": "las_ext_ponytail_06",
+          "node_index": 79,
+          "parent_base_joint": "mixamorig:Head"
+        },
+        {
+          "name": "las_ext_ponytail_07",
+          "node_index": 80,
+          "parent_base_joint": "mixamorig:Head"
+        },
+        {
+          "name": "las_ext_ponytail_08",
+          "node_index": 81,
+          "parent_base_joint": "mixamorig:Head"
+        },
+        {
+          "name": "las_ext_pouch_01",
+          "node_index": 82,
+          "parent_base_joint": "mixamorig:Hips"
+        },
+        {
+          "name": "las_ext_pouch_02",
+          "node_index": 83,
+          "parent_base_joint": "mixamorig:Hips"
+        }
+      ],
+      "schema": "las.character_studio.dynamic_glb",
+      "schema_version": 1,
+      "secondary_chains": [
+        "swept_ponytail",
+        "belt_pouch"
+      ],
+      "secondary_solver_config": {
+        "chains": [
+          "swept_ponytail",
+          "belt_pouch"
+        ],
+        "collision_radius_m": 0.018,
+        "collisions": true,
+        "damping": 5.0,
+        "enabled": true,
+        "gravity": 9.81,
+        "iterations": 6,
+        "mass_kg": 0.25,
+        "max_bend_rad": 1.35,
+        "stiffness": 0.72,
+        "substeps": 1,
+        "wind": [
+          0.8,
+          0.0,
+          0.0
+        ]
+      },
+      "secondary_solver_config_sha256": "dd4252150535606c9d46a995e1d57d1673dc67ee50f1818ff3c4f6db89f231c7",
+      "skin_joint_count": 66,
+      "space": "glTF 2.0 Y-up; baked from canonical LAS metres via existing GLB conversion",
+      "standard_glb_compatible": true,
+      "units": "metres",
+      "unsupported_effects": [
+        "live_cloth_solver_not_embedded: knee_cloak remains static/skinned in GLB; use separate las.cloth_point_cache export",
+        "live_secondary_solver_not_embedded: 2 chains are baked as 10 namespaced extension joint nodes and TRS tracks (no live physics)",
+        "pose_driven_corrective_offsets_studio_only: blouse rest clearance is baked once into bind geometry and must never be re-applied; pose-driven offsets are not a portable glTF morph driver and are omitted",
+        "runtime_consumer_and_r3d6_lod_not_included"
+      ]
+    }
+  },
+  "standard_glb_baseline": {
+    "file": "art/lab/character-studio/out/cs06r/interchange/cs06r_standard_both_chains_animated.glb",
+    "bytes": 6497416,
+    "sha256": "3fe4749152a9bd00f638e32ea60d43869f9d3c31a1b77eef696a67705edc82b7",
+    "headers": {
+      "x-character-studio-glb-bytes": "6497416",
+      "x-character-studio-four-influence-max-error-m": "0.000660028",
+      "x-character-studio-part-four-influence-max-error-m": "0.000001344",
+      "x-character-studio-modular-part-count": "7",
+      "x-character-studio-animation-count": "2",
+      "x-character-studio-unsupported-effects": "live_cloth_solver_not_exported: knee_cloak exported as static skinned geometry; use Character Studio offline cloth frames/cache | live_secondary_solver_not_exported: 2 chains (10 optional extension joints) are lab/baked API data, not live glTF physics | pose_driven_corrective_offsets_are_studio_only: blouse.fit.v1 rest clearance is baked into bind positions; pose-driven offsets are not a portable glTF morph driver",
+      "x-character-studio-animation-names": "mixamo_walking__root_motion,mixamo_walking__in_place"
+    },
+    "base_joint_count": 66,
+    "extension_joint_count": 0,
+    "base_meshes_equal_dynamic": true,
+    "base_skins_equal_dynamic": true,
+    "dynamic_channels_added_per_animation": 20
+  },
+  "cloth_cache": {
+    "export": {
+      "file": "art/lab/character-studio/out/cs06r/interchange/cs06r_corrected_walk_in_place_cloth_cache.json",
+      "bytes": 1038645,
+      "sha256": "2368b69534c3325353feea22944efbf8b95d2b8480a9a98463f393f961651ead",
+      "seconds": 0.48,
+      "headers": {
+        "x-character-studio-cloth-cache-format": "las.cloth_point_cache v1",
+        "x-character-studio-cloth-cache-key": "34cd2796a9ca93ca325bc6e26417c9b063876912b5ee570885b26b0006bf2c1e",
+        "x-character-studio-cloth-cache-checksum": "34eac987e092295df4b5c98370dc592c931e065c236eed03502fe1414e8d7947",
+        "x-character-studio-cloth-cache-frames": "30"
+      }
+    },
+    "format": "las.cloth_point_cache",
+    "schema_version": 1,
+    "frame_count": 30,
+    "timestamps_strictly_increasing": true,
+    "topology": {
+      "vertex_count": 221,
+      "triangle_count": 384,
+      "pinned_count": 15,
+      "columns": 13,
+      "rows": 17,
+      "topology_sha256": "4a99e709eda1c9ebe563ef5a84bf032d2500b22188deb14e0a26cf6b275775ce"
+    },
+    "source": {
+      "format": "las.cloth_point_cache",
+      "schema_version": 1,
+      "asset_pack": "hm08-mpfb2.0.18-8e761e6624b8",
+      "topology_sha256": "276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087",
+      "recipe_sha256": "99bcb136843c64b05c650c796f54ab52df5a3109690548590ddf53a497b175d5",
+      "clip_id": "mixamo_walking",
+      "variant": "in_place",
+      "clip_sha256": "deb7e95f346252825da1f3a20569ce0c8f733a914eefdb75c6604ef68f89d12f",
+      "units": "metres",
+      "space": "canonical_las_right_handed_+X_anatomical_right,+Y_forward,+Z_up (same as Character Studio evaluation; glTF Y-up conversion is applied separately by GLB export)",
+      "root_motion_policy": "zero",
+      "frame_rate": 30.0,
+      "duration_s": 0.966666667,
+      "preroll_cycles": 2,
+      "solver_name": "rust_pbd_knee_cloak",
+      "solver_version": "cloth_pbd_cs06r_v2",
+      "fixed_dt_s": 0.008333333333333333,
+      "solver_config": {
+        "enabled": true,
+        "profile": "wool",
+        "density_g_m2": 260.0,
+        "stretch_stiffness": 0.92,
+        "bend_stiffness": 0.55,
+        "damping": 3.5,
+        "gravity": 9.81,
+        "wind": [
+          1.2,
+          0.0,
+          0.0
+        ],
+        "wind_response": 1.0,
+        "friction": 0.55,
+        "thickness_m": 0.006,
+        "iterations": 8,
+        "substeps": 2,
+        "collisions": true
+      },
+      "solver_config_sha256": "fa9d06795e98a102ecc81194707ebb6abf6825cc8f82f5ceb01e5d394b832d36",
+      "cache_key": "34cd2796a9ca93ca325bc6e26417c9b063876912b5ee570885b26b0006bf2c1e",
+      "invalidate_on": [
+        "recipe state (morphology, macro/detail, equipment parts, material/tint)",
+        "clip identity/data and variant root-motion policy",
+        "cloth configuration (profile/density/stiffness/damping/gravity/wind/friction/thickness/iterations/substeps/collisions)",
+        "duration/fps/preroll_cycles/solver version or fixed_dt",
+        "asset pack/topology identity"
+      ],
+      "note": "Versioned offline point cache; no live cloth solver is embedded or implied in standard GLB. Cache key changes whenever any source identity field changes."
+    },
+    "material": {
+      "part_id": "knee_cloak",
+      "revision": 1,
+      "material_name": "Knee cloak \u00b7 wool fixture",
+      "diffuse_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 0.88,
+      "metallic": 0.0,
+      "opacity": 1.0,
+      "double_sided": true,
+      "tint_srgb": "#C4D2DF",
+      "hue_shift": 0.0,
+      "saturation": 1.0,
+      "brightness": 1.0,
+      "texture_file": "cloak.png",
+      "texture_sha256": "1091115ede2b15f49778450d84bd9b7c4e03fbdf7da736eca9d749a9e30f7601"
+    },
+    "proxies": {
+      "kind": "posed_skinned_body_multi_capsule_proxy",
+      "collider_count": 19,
+      "frame_collider_lists": 30
+    },
+    "diagnostics": {
+      "profile": "wool",
+      "internal_steps": 350,
+      "iterations": 8,
+      "substeps": 2,
+      "particle_count": 221,
+      "triangle_count": 384,
+      "pinned_count": 15,
+      "total_mass_kg": 0.31081764705882353,
+      "max_stretch_ratio": 1.2271900971746825,
+      "max_compression_ratio": 1.0694957383408237,
+      "max_constraint_error_m": 0.007869743698068383,
+      "collision_events": 36127,
+      "max_collision_penetration_m": 0.04782436355082596,
+      "max_final_proxy_penetration_m": 0.0,
+      "frames_with_visible_penetration": 1,
+      "max_visible_body_penetration_m": 0.0007049360301136241,
+      "visible_penetration_duration_s": 0.03333333333333333,
+      "preroll_cycles": 2,
+      "static_pose": false,
+      "cost_ms": 471.03114600000004
+    },
+    "offline_reconstruction": {
+      "reader": "art/lab/character-studio/tools/cs06r_interchange_evidence.py (independent Python numpy reader)",
+      "uvs_match_canonical_part_max_diff": 2.55264281934231e-08,
+      "uv_count": 221,
+      "reconstructed_vs_stored_normals_max_abs_diff": 1.4638320399162907e-06,
+      "cache_vs_live_studio_positions_max_abs_diff_m": 5.934906011084706e-08,
+      "cache_vs_live_studio_normals_max_abs_diff": 2.9797363243488917e-08,
+      "checksum_sha256": "34eac987e092295df4b5c98370dc592c931e065c236eed03502fe1414e8d7947",
+      "tamper_validation": "Rust offline reader rejects checksum mismatch (integration test)"
+    },
+    "invalidation": {
+      "base_cache_key": "34cd2796a9ca93ca325bc6e26417c9b063876912b5ee570885b26b0006bf2c1e",
+      "wind_changed_cache_key": "d1fb09b4c7cfb8a4b7bd10532e1dea30e646a27acc88825e7c2524f3fb76bc73",
+      "wind_changed_key_differs": true,
+      "wind_changed_positions_delta_m": 0.10372107,
+      "invalidate_on": [
+        "recipe state (morphology, macro/detail, equipment parts, material/tint)",
+        "clip identity/data and variant root-motion policy",
+        "cloth configuration (profile/density/stiffness/damping/gravity/wind/friction/thickness/iterations/substeps/collisions)",
+        "duration/fps/preroll_cycles/solver version or fixed_dt",
+        "asset pack/topology identity"
+      ]
+    }
+  },
+  "pose_correctives": {
+    "profile": "blouse.fit.v1",
+    "blouse_vertex_count": 2026,
+    "glb_bind_vs_studio_rest_eval_max_diff_m": 0.0,
+    "morph_targets_on_blouse_primitive": 0,
+    "standard_glb_corrective_profiles": [
+      "blouse.fit.v1"
+    ],
+    "dynamic_policy": {
+      "double_apply_guard": "never_reapply_on_load_or_export",
+      "note": "Blouse rest clearance is already present in GLB bind positions; applying the studio corrective again on load would double-offset. Pose-driven offsets remain studio-authored only and are explicitly unsupported in GLB.",
+      "pose_offsets_included": false,
+      "pose_offsets_studio_only": true,
+      "profiles": [
+        "blouse.fit.v1"
+      ],
+      "rest_clearance_baked": true,
+      "state": "baked_into_bind_once"
+    },
+    "no_double_apply": true,
+    "note": "GLB bind vertices match studio evaluation (rest clearance applied exactly once); no corrective morph target/weight track is emitted; pose offsets remain studio-only and explicitly unsupported."
+  },
+  "blender": {
+    "dynamic_both_chains": {
+      "file": "cs06r_dynamic_both_chains.glb",
+      "bytes": 6531672,
+      "status": "pass",
+      "armature_bones": 66,
+      "base_joint_contract": 66,
+      "base_bones_equal_skin_joints": true,
+      "extension_nodes_in_gltf": [
+        "las_ext_ponytail_01",
+        "las_ext_ponytail_02",
+        "las_ext_ponytail_03",
+        "las_ext_ponytail_04",
+        "las_ext_ponytail_05",
+        "las_ext_ponytail_06",
+        "las_ext_ponytail_07",
+        "las_ext_ponytail_08",
+        "las_ext_pouch_01",
+        "las_ext_pouch_02"
+      ],
+      "extension_nodes_imported_as_objects": [
+        "las_ext_ponytail_01",
+        "las_ext_ponytail_02",
+        "las_ext_ponytail_03",
+        "las_ext_ponytail_04",
+        "las_ext_ponytail_05",
+        "las_ext_ponytail_06",
+        "las_ext_ponytail_07",
+        "las_ext_ponytail_08",
+        "las_ext_pouch_01",
+        "las_ext_pouch_02"
+      ],
+      "extension_node_count": 10,
+      "gltf_triangles": 36300,
+      "blender_triangles": 36300,
+      "mesh_objects": 8,
+      "materials": 11,
+      "images": 4,
+      "actions": [
+        "mixamo_walking__in_place",
+        "mixamo_walking__root_motion"
+      ],
+      "gltf_animations": [
+        "mixamo_walking__root_motion",
+        "mixamo_walking__in_place"
+      ],
+      "dynamic_interchange": {
+        "animation_tracks": [
+          {
+            "duration_s": 0.9666666666666667,
+            "extension_channels_added": 20,
+            "extension_joint_count": 10,
+            "frame_count": 30,
+            "variant": "root_motion"
+          },
+          {
+            "duration_s": 0.9666666666666667,
+            "extension_channels_added": 20,
+            "extension_joint_count": 10,
+            "frame_count": 30,
+            "variant": "in_place"
+          }
+        ],
+        "baked_not_live_physics": true,
+        "base_joint_count": 66,
+        "cloth_caches": [
+          {
+            "cache_key": "922b617a990affba7379db0bc0271418d0e79c68d40667570daa7af727e830cd",
+            "clip_id": "mixamo_walking",
+            "clip_sha256": "deb7e95f346252825da1f3a20569ce0c8f733a914eefdb75c6604ef68f89d12f",
+            "format": "las.cloth_point_cache",
+            "recipe_sha256": "65fd05589a2b67bd9951c802de69060bfb19bf41994fe65736f55a9afcf0e0a9",
+            "schema_version": 1,
+            "separate_file": true,
+            "solver_config_sha256": "fa9d06795e98a102ecc81194707ebb6abf6825cc8f82f5ceb01e5d394b832d36",
+            "solver_version": "cloth_pbd_cs06r_v2",
+            "variant": "root_motion"
+          },
+          {
+            "cache_key": "c5b5225a880686465d7675547a92adb3953cc4c701c9ca2aeab0175be4580370",
+            "clip_id": "mixamo_walking",
+            "clip_sha256": "deb7e95f346252825da1f3a20569ce0c8f733a914eefdb75c6604ef68f89d12f",
+            "format": "las.cloth_point_cache",
+            "recipe_sha256": "65fd05589a2b67bd9951c802de69060bfb19bf41994fe65736f55a9afcf0e0a9",
+            "schema_version": 1,
+            "separate_file": true,
+            "solver_config_sha256": "fa9d06795e98a102ecc81194707ebb6abf6825cc8f82f5ceb01e5d394b832d36",
+            "solver_version": "cloth_pbd_cs06r_v2",
+            "variant": "in_place"
+          }
+        ],
+        "correctives": {
+          "double_apply_guard": "never_reapply_on_load_or_export",
+          "note": "Blouse rest clearance is already present in GLB bind positions; applying the studio corrective again on load would double-offset. Pose-driven offsets remain studio-authored only and are explicitly unsupported in GLB.",
+          "pose_offsets_included": false,
+          "pose_offsets_studio_only": true,
+          "profiles": [
+            "blouse.fit.v1"
+          ],
+          "rest_clearance_baked": true,
+          "state": "baked_into_bind_once"
+        },
+        "extension_joint_count": 10,
+        "extension_nodes": [
+          {
+            "name": "las_ext_ponytail_01",
+            "node_index": 74,
+            "parent_base_joint": "mixamorig:Head"
+          },
+          {
+            "name": "las_ext_ponytail_02",
+            "node_index": 75,
+            "parent_base_joint": "mixamorig:Head"
+          },
+          {
+            "name": "las_ext_ponytail_03",
+            "node_index": 76,
+            "parent_base_joint": "mixamorig:Head"
+          },
+          {
+            "name": "las_ext_ponytail_04",
+            "node_index": 77,
+            "parent_base_joint": "mixamorig:Head"
+          },
+          {
+            "name": "las_ext_ponytail_05",
+            "node_index": 78,
+            "parent_base_joint": "mixamorig:Head"
+          },
+          {
+            "name": "las_ext_ponytail_06",
+            "node_index": 79,
+            "parent_base_joint": "mixamorig:Head"
+          },
+          {
+            "name": "las_ext_ponytail_07",
+            "node_index": 80,
+            "parent_base_joint": "mixamorig:Head"
+          },
+          {
+            "name": "las_ext_ponytail_08",
+            "node_index": 81,
+            "parent_base_joint": "mixamorig:Head"
+          },
+          {
+            "name": "las_ext_pouch_01",
+            "node_index": 82,
+            "parent_base_joint": "mixamorig:Hips"
+          },
+          {
+            "name": "las_ext_pouch_02",
+            "node_index": 83,
+            "parent_base_joint": "mixamorig:Hips"
+          }
+        ],
+        "schema": "las.character_studio.dynamic_glb",
+        "schema_version": 1,
+        "secondary_chains": [
+          "swept_ponytail",
+          "belt_pouch"
+        ],
+        "secondary_solver_config": {
+          "chains": [
+            "swept_ponytail",
+            "belt_pouch"
+          ],
+          "collision_radius_m": 0.018,
+          "collisions": true,
+          "damping": 5.0,
+          "enabled": true,
+          "gravity": 9.81,
+          "iterations": 6,
+          "mass_kg": 0.25,
+          "max_bend_rad": 1.35,
+          "stiffness": 0.72,
+          "substeps": 1,
+          "wind": [
+            0.8,
+            0.0,
+            0.0
+          ]
+        },
+        "secondary_solver_config_sha256": "dd4252150535606c9d46a995e1d57d1673dc67ee50f1818ff3c4f6db89f231c7",
+        "skin_joint_count": 66,
+        "space": "glTF 2.0 Y-up; baked from canonical LAS metres via existing GLB conversion",
+        "standard_glb_compatible": true,
+        "units": "metres",
+        "unsupported_effects": [
+          "live_cloth_solver_not_embedded: knee_cloak remains static/skinned in GLB; use separate las.cloth_point_cache export",
+          "live_secondary_solver_not_embedded: 2 chains are baked as 10 namespaced extension joint nodes and TRS tracks (no live physics)",
+          "pose_driven_corrective_offsets_studio_only: blouse rest clearance is baked once into bind geometry and must never be re-applied; pose-driven offsets are not a portable glTF morph driver and are omitted",
+          "runtime_consumer_and_r3d6_lod_not_included"
+        ]
+      },
+      "unsupported_effects": [
+        "live_cloth_solver_not_embedded: knee_cloak remains static/skinned in GLB; use separate las.cloth_point_cache export",
+        "live_secondary_solver_not_embedded: 2 chains are baked as 10 namespaced extension joint nodes and TRS tracks (no live physics)",
+        "pose_driven_corrective_offsets_studio_only: blouse rest clearance is baked once into bind geometry and must never be re-applied; pose-driven offsets are not a portable glTF morph driver and are omitted",
+        "runtime_consumer_and_r3d6_lod_not_included"
+      ]
+    },
+    "standard_both_chains_animated": {
+      "file": "cs06r_standard_both_chains_animated.glb",
+      "bytes": 6497416,
+      "status": "pass",
+      "armature_bones": 66,
+      "base_joint_contract": 66,
+      "base_bones_equal_skin_joints": true,
+      "extension_nodes_in_gltf": [],
+      "extension_nodes_imported_as_objects": [],
+      "extension_node_count": 0,
+      "gltf_triangles": 36300,
+      "blender_triangles": 36300,
+      "mesh_objects": 8,
+      "materials": 11,
+      "images": 4,
+      "actions": [
+        "mixamo_walking__in_place",
+        "mixamo_walking__root_motion"
+      ],
+      "gltf_animations": [
+        "mixamo_walking__root_motion",
+        "mixamo_walking__in_place"
+      ],
+      "dynamic_interchange": null,
+      "unsupported_effects": [
+        "live_cloth_solver_not_exported: knee_cloak exported as static skinned geometry; use Character Studio offline cloth frames/cache",
+        "live_secondary_solver_not_exported: 2 chains (10 optional extension joints) are lab/baked API data, not live glTF physics",
+        "pose_driven_corrective_offsets_are_studio_only: blouse.fit.v1 rest clearance is baked into bind positions; pose-driven offsets are not a portable glTF morph driver"
+      ]
+    }
+  },
+  "limits": [
+    "GLB carries baked secondary tracks as plain namespaced glTF nodes (Blender imports them as animated empties, not extra skin joints); no live physics solver is embedded.",
+    "Cloth is a separate versioned point cache; standard GLB carries static/skinned cloak and explicit unsupported flags, no cloth solver.",
+    "Blouse rest corrective is baked once into bind geometry; pose-driven offsets remain studio-only and are not represented as morph targets.",
+    "No runtime consumer, R3D-6 LOD selection or new native physics integration."
+  ]
+}

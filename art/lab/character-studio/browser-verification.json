@@ -1,0 +1,723 @@
+{
+  "checks": [
+    {
+      "name": "fresh load same-origin only",
+      "ok": true,
+      "detail": "15 requests"
+    },
+    {
+      "name": "no console/page errors on load",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "asset pack pinned",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "catalog controls and coverage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "human preset initial",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "initial evaluation mesh/targets",
+      "ok": true,
+      "detail": "eval 3.68 ms"
+    },
+    {
+      "name": "dark elf preset state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dark elf retains topology/vertex count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "custom ear morph changes local vertices only",
+      "ok": true,
+      "detail": "{\"changed\":254,\"max\":0.039562229296634985}"
+    },
+    {
+      "name": "dark elf skin material tinted only",
+      "ok": true,
+      "detail": "[{\"id\":0,\"key\":\"skin\",\"hex\":\"#566478\",\"wireframe\":false},{\"id\":1,\"key\":\"eyes\",\"hex\":\"#D9D3C7\",\"wireframe\":false},{\"id\":2,\"key\":\"teeth\",\"hex\":\"#D8CEC0\",\"wireframe\":false},{\"id\":3,\"key\":\"lashes\",\"hex\":\"#23252A\",\"wireframe\":false},{\"id\":4,\"key\":\"undergarment\",\"hex\":\"#8A909A\",\"wireframe\":false}]"
+    },
+    {
+      "name": "ear slider 0/0.5/1 is monotonic and same patch",
+      "ok": true,
+      "detail": "[{\"value\":0,\"changed\":0,\"max\":0},{\"value\":0.5,\"changed\":254,\"max\":0.019781114648317492},{\"value\":1,\"changed\":254,\"max\":0.039562229296634985}]"
+    },
+    {
+      "name": "Phase C catalog exposes macros/materials/parts/landmarks",
+      "ok": true,
+      "detail": "macro=11 presets=4"
+    },
+    {
+      "name": "macro UI has 11 adult-bounded sliders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "basic undergarment preview off by default",
+      "ok": true,
+      "detail": "[{\"id\":\"basic_undergarment_preview\",\"visible\":false,\"triangle_count\":1728}]"
+    },
+    {
+      "name": "human male preset morphs same canonical topology",
+      "ok": true,
+      "detail": "{\"changed\":19150,\"max\":0.14827045333689146}"
+    },
+    {
+      "name": "macro sliders resolve tall/slender live",
+      "ok": true,
+      "detail": "targets=9 top=2.293"
+    },
+    {
+      "name": "macro sliders resolve short/stocky live without drift",
+      "ok": true,
+      "detail": "targets=7 top=1.234"
+    },
+    {
+      "name": "child/baby macro age rejected with explanation",
+      "ok": true,
+      "detail": "Load rejected: macro.age=0.25 is outside supported range [0.5, 1]"
+    },
+    {
+      "name": "clay material mode is uniform and geometry-preserving",
+      "ok": true,
+      "detail": "{\"clayColors\":[{\"id\":0,\"key\":\"skin\",\"hex\":\"#B8B3A8\",\"wireframe\":false},{\"id\":1,\"key\":\"eyes\",\"hex\":\"#B8B3A8\",\"wireframe\":false},{\"id\":2,\"key\":\"teeth\",\"hex\":\"#B8B3A8\",\"wireframe\":false},{\"id\":3,\"key\":\"lashes\",\"hex\":\"#B8B3A8\",\"wireframe\":false},{\"id\":4,\"key\":\"undergarment\",\"hex\":\"#B8B3A8\",\"wireframe\":false}],\"clayDiff\":0}"
+    },
+    {
+      "name": "skin material mode restores separate material colours",
+      "ok": true,
+      "detail": "[{\"id\":0,\"key\":\"skin\",\"hex\":\"#C8A590\",\"wireframe\":false},{\"id\":1,\"key\":\"eyes\",\"hex\":\"#D9D3C7\",\"wireframe\":false},{\"id\":2,\"key\":\"teeth\",\"hex\":\"#D8CEC0\",\"wireframe\":false},{\"id\":3,\"key\":\"lashes\",\"hex\":\"#23252A\",\"wireframe\":false},{\"id\":4,\"key\":\"undergarment\",\"hex\":\"#8A909A\",\"wireframe\":false}]"
+    },
+    {
+      "name": "eye tint changes eyes material only",
+      "ok": true,
+      "detail": "[{\"id\":0,\"key\":\"skin\",\"hex\":\"#C8A590\",\"wireframe\":false},{\"id\":1,\"key\":\"eyes\",\"hex\":\"#5D7D99\",\"wireframe\":false},{\"id\":2,\"key\":\"teeth\",\"hex\":\"#D8CEC0\",\"wireframe\":false},{\"id\":3,\"key\":\"lashes\",\"hex\":\"#23252A\",\"wireframe\":false},{\"id\":4,\"key\":\"undergarment\",\"hex\":\"#8A909A\",\"wireframe\":false}]"
+    },
+    {
+      "name": "reset materials restores defaults",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "studio lighting sliders adjust key/fill/rim/exposure",
+      "ok": true,
+      "detail": "{\"key\":2.5,\"fill\":0.8,\"rim\":1.1,\"exposure\":1.25}"
+    },
+    {
+      "name": "studio lighting reset restores defaults",
+      "ok": true,
+      "detail": "{\"key\":1.55,\"fill\":0.32,\"rim\":0.55,\"exposure\":0.95}"
+    },
+    {
+      "name": "undergarment preview toggles on without touching anatomical geometry",
+      "ok": true,
+      "detail": "{\"partViewer\":[{\"id\":\"basic_undergarment_preview\",\"visible\":true,\"triangle_count\":1728}],\"partDiff\":0}"
+    },
+    {
+      "name": "OBJ export includes preview part only when enabled",
+      "ok": true,
+      "detail": "{\"faces\":29324,\"groups\":10,\"partTris\":1728}"
+    },
+    {
+      "name": "undergarment preview removes cleanly to default off state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "landmark diagnostics expose joint cubes and helper metadata",
+      "ok": true,
+      "detail": "groups=125 refs=889"
+    },
+    {
+      "name": "landmarks JSON download is versioned and complete",
+      "ok": true,
+      "detail": "human_female_landmarks.json"
+    },
+    {
+      "name": "evaluated landmarks track changed proportions",
+      "ok": true,
+      "detail": "head dz=0.662 knee dz=0.158"
+    },
+    {
+      "name": "dark elf male preset combines male macro, pointed ears and skin tint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy A/B save loads with default eyes/look fields",
+      "ok": true,
+      "detail": "{\"skin_srgb\":\"#566478\",\"eyes_srgb\":\"#D9D3C7\",\"look\":\"skin\"}"
+    },
+    {
+      "name": "link sides initially on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "multiple detail sliders deform same mesh",
+      "ok": true,
+      "detail": "{\"changed\":5935,\"max\":0.017430037260055542}"
+    },
+    {
+      "name": "linked L/R mirrors value",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "unlinked L/R moves independently",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "undo restores previous state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "redo restores edited state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "search filters to real nose width controls",
+      "ok": true,
+      "detail": "nose/nose-width1-decr-incr,nose/nose-width2-decr-incr,nose/nose-width3-decr-incr"
+    },
+    {
+      "name": "changed-only filter shows only edited controls",
+      "ok": true,
+      "detail": "eyes/eye-trans-in-out:left,eyes/eye-trans-in-out:right"
+    },
+    {
+      "name": "rapid edits then reset has no cumulative drift",
+      "ok": true,
+      "detail": "{\"max\":0,\"detailKeys\":0}"
+    },
+    {
+      "name": "rapid input coalesces to latest state",
+      "ok": true,
+      "detail": "{\"max\":0,\"revision\":79,\"expected\":79,\"keys\":1}"
+    },
+    {
+      "name": "skin colour updates skin material only",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "wireframe and projection toggles work",
+      "ok": true,
+      "detail": "Perspective"
+    },
+    {
+      "name": "Save JSON export contains schema/topology/detail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Load JSON restores exact state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "incompatible JSON rejected without substitution",
+      "ok": true,
+      "detail": "Load rejected: character topology_sha256 does not match the loaded mesh; refusing to substitute"
+    },
+    {
+      "name": "Export OBJ download valid",
+      "ok": true,
+      "detail": "{\"objVerts\":13910,\"objFaces\":27596,\"groups\":9}"
+    },
+    {
+      "name": "Export JSON download valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "two tabs keep independent sessions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Phase D rig summary exposes owner Mixamo reference schema",
+      "ok": true,
+      "detail": "{\"joints\":66,\"weighted\":52,\"leaf\":13,\"sockets\":11}"
+    },
+    {
+      "name": "rig mode starts disabled with hidden skeleton and 66 tree rows",
+      "ok": true,
+      "detail": "{\"active\":false,\"selectedJoint\":\"mixamorig:Hips\",\"meshVisible\":true,\"meshOpacity\":1,\"skeletonOption\":true,\"skeletonVisible\":false,\"namesOption\":false,\"axesOption\":false,\"axesVisible\":false,\"heatmapVisible\":false,\"heatmapBone\":null,\"socketProxiesOption\":false,\"socketProxiesVisible\":false,\"socketProxyMeshCount\":11,\"labelsHidden\":true,\"labelCount\":66,\"skeletonJointCount\":0,\"socketCount\":0,\"weightCacheKeys\":[],\"lastRigSkinMs\":null,\"poseRotationCount\":null,\"unweightedVertices\":null,\"maxInfluences\":null,\"meshObjectVisible\":true,\"materialOpacity\":1,\"materialTransparent\":false,\"materialWireframe\":false,\"selectedWeightsLabel\":\"weights: enable rig inspection to fetch selected-bone weights\",\"selectedJointLabel\":\"selected: mixamorig:Hips · alias pelvis · pelvis · weighted · parent las_motion_root · bind\",\"toolbarDisabled\":true}"
+    },
+    {
+      "name": "enabling rig fits 66 joints and shows skeleton without changing bind geometry",
+      "ok": true,
+      "detail": "{\"skeletonVisible\":true,\"skin_ms\":0.371371,\"joints\":66}"
+    },
+    {
+      "name": "joint names and local axes overlay toggles work",
+      "ok": true,
+      "detail": "{\"active\":true,\"selectedJoint\":\"mixamorig:Hips\",\"meshVisible\":true,\"meshOpacity\":1,\"skeletonOption\":true,\"skeletonVisible\":true,\"namesOption\":true,\"axesOption\":true,\"axesVisible\":true,\"heatmapVisible\":false,\"heatmapBone\":null,\"socketProxiesOption\":false,\"socketProxiesVisible\":false,\"socketProxyMeshCount\":11,\"labelsHidden\":false,\"labelCount\":66,\"skeletonJointCount\":66,\"socketCount\":11,\"weightCacheKeys\":[\"mixamorig:Hips\"],\"lastRigSkinMs\":0.371371,\"poseRotationCount\":0,\"unweightedVertices\":0,\"maxInfluences\":7,\"meshObjectVisible\":true,\"materialOpacity\":1,\"materialTransparent\":false,\"materialWireframe\":false,\"selectedWeightsLabel\":\"weights: 2004 nonzero canonical verts · max 1.000 · pelvis\",\"selectedJointLabel\":\"selected: mixamorig:Hips · alias pelvis · pelvis · weighted · parent las_motion_root · bind\",\"toolbarDisabled\":false}"
+    },
+    {
+      "name": "selected joint hierarchy + local X slider poses live skinned mesh",
+      "ok": true,
+      "detail": "{\"armMove\":{\"changed\":2660,\"max\":0.5356289939236792},\"posed\":[-0.3804972176738417,0.012902485940748998,1.3123926549846163]}"
+    },
+    {
+      "name": "reset selected joint returns exact bind pose",
+      "ok": true,
+      "detail": "{\"poseKeys\":0,\"max\":1.1920928955078125e-7}"
+    },
+    {
+      "name": "unweighted leaf markers and nondeforming root report zero weights",
+      "ok": true,
+      "detail": "{\"leaf\":\"weights: none (index_tip_observation_marker is nondeforming/observation only)\",\"root\":\"weights: none (motion_root is nondeforming/observation only)\"}"
+    },
+    {
+      "name": "FK preset shoulder_lift_L poses skinned mesh without NaN",
+      "ok": true,
+      "detail": "{\"poseKeys\":1,\"changed\":2660,\"max\":0.5356289939236792}"
+    },
+    {
+      "name": "FK preset elbow_bend_L poses skinned mesh without NaN",
+      "ok": true,
+      "detail": "{\"poseKeys\":1,\"changed\":2351,\"max\":0.559725174940999}"
+    },
+    {
+      "name": "FK preset wrist_twist_L poses skinned mesh without NaN",
+      "ok": true,
+      "detail": "{\"poseKeys\":1,\"changed\":1886,\"max\":0.10923598497283551}"
+    },
+    {
+      "name": "FK preset finger_curl_L poses skinned mesh without NaN",
+      "ok": true,
+      "detail": "{\"poseKeys\":12,\"changed\":1383,\"max\":0.13101853048378875}"
+    },
+    {
+      "name": "FK preset thumb_opposition_L poses skinned mesh without NaN",
+      "ok": true,
+      "detail": "{\"poseKeys\":3,\"changed\":258,\"max\":0.10879457993734333}"
+    },
+    {
+      "name": "FK preset hip_flex_L poses skinned mesh without NaN",
+      "ok": true,
+      "detail": "{\"poseKeys\":1,\"changed\":3237,\"max\":0.77394475501364}"
+    },
+    {
+      "name": "FK preset knee_bend_L poses skinned mesh without NaN",
+      "ok": true,
+      "detail": "{\"poseKeys\":1,\"changed\":2056,\"max\":0.5726096837356867}"
+    },
+    {
+      "name": "FK preset ankle_bend_L poses skinned mesh without NaN",
+      "ok": true,
+      "detail": "{\"poseKeys\":1,\"changed\":1598,\"max\":0.08244586142642633}"
+    },
+    {
+      "name": "FK preset toe_roll_L poses skinned mesh without NaN",
+      "ok": true,
+      "detail": "{\"poseKeys\":1,\"changed\":1310,\"max\":0.0524724403013911}"
+    },
+    {
+      "name": "FK preset deep_crouch poses skinned mesh without NaN",
+      "ok": true,
+      "detail": "{\"poseKeys\":7,\"changed\":19158,\"max\":0.4101982687682339}"
+    },
+    {
+      "name": "FK preset head_turn poses skinned mesh without NaN",
+      "ok": true,
+      "detail": "{\"poseKeys\":1,\"changed\":5562,\"max\":0.12412189271148717}"
+    },
+    {
+      "name": "shoulder/elbow/hip/knee/ankle/toe/head axes match expected motion directions",
+      "ok": true,
+      "detail": "{\"crouchTop\":1.290854811668396,\"crouchHips\":0.5611066281308322}"
+    },
+    {
+      "name": "reset to bind pose clears all FK rotations with zero drift",
+      "ok": true,
+      "detail": "{\"keys\":0,\"max\":1.1920928955078125e-7}"
+    },
+    {
+      "name": "selected-bone weight heatmap recolours mesh by canonical weights",
+      "ok": true,
+      "detail": "{\"heatStats\":{\"min\":0.07000000029802322,\"max\":1,\"mean\":0.23259160305623178,\"distinctSample\":64},\"label\":\"weights: 5610 nonzero canonical verts · max 1.000 · head\"}"
+    },
+    {
+      "name": "rig mesh opacity slider updates transparent materials",
+      "ok": true,
+      "detail": "{\"meshOpacity\":0.36,\"materialOpacity\":0.36}"
+    },
+    {
+      "name": "rig mesh/skeleton visibility + heatmap off restore normal materials",
+      "ok": true,
+      "detail": "{\"hiddenView\":false,\"noSkel\":false,\"skin\":\"#C8A590\"}"
+    },
+    {
+      "name": "equipment sockets carry attached proxy objects that follow parent joints",
+      "ok": true,
+      "detail": "{\"count\":11,\"gripRelErr\":-6.938893903907228e-18,\"gripMove\":0.36176051706436047,\"shieldMove\":0.15536185257541846}"
+    },
+    {
+      "name": "rig refits fitted joints when proportions change while posed",
+      "ok": true,
+      "detail": "{\"before\":1.4046034216880807,\"after\":2.050486445426941}"
+    },
+    {
+      "name": "saved Character JSON includes rig_id + local pose quaternion",
+      "ok": true,
+      "detail": "{\"rig_id\":\"las_mixamo_female_v1\",\"pose\":{\"mixamorig:LeftArm\":{\"rotation\":[-0.49999999999999994,0,0,0.8660254037844387]}}}"
+    },
+    {
+      "name": "invalid rig JSON rejected without substituting state",
+      "ok": true,
+      "detail": "Load rejected: rig.pose references unknown joint 'mixamorig:NoSuchBone'"
+    },
+    {
+      "name": "rigged save/load round-trips pose and enables rig inspection",
+      "ok": true,
+      "detail": "{\"rig\":{\"rig_id\":\"las_mixamo_female_v1\",\"pose\":{\"mixamorig:LeftArm\":{\"rotation\":[-0.49999999999999994,0,0,0.8660254037844387]}}},\"active\":true}"
+    },
+    {
+      "name": "skinned GLB download has 66 joints, 4 materials, weights and four-influence error metadata",
+      "ok": true,
+      "detail": "{\"bytes\":1046764,\"joints\":66,\"four\":0.000002682574336598125}"
+    },
+    {
+      "name": "dark elf male preset poses under rig with ear morph and skin tint",
+      "ok": true,
+      "detail": "{\"preset\":null,\"gender\":1,\"ears\":1,\"skin\":\"#566478\",\"rigId\":\"las_mixamo_female_v1\",\"joints\":66,\"finite\":true,\"topology\":\"276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087\"}"
+    },
+    {
+      "name": "Phase E animation library exposes extracted Mixamo Walking clip metadata",
+      "ok": true,
+      "detail": "{\"clip\":\"mixamo_walking\",\"frames\":30,\"variants\":2}"
+    },
+    {
+      "name": "timeline scrub applies in-place walking pose through Rust skinning",
+      "ok": true,
+      "detail": "{\"time\":0.25,\"poseKeys\":52,\"changed\":19158,\"max\":0.5577563434898032,\"label\":\"0.250 s · frame 8.50 / 30\"}"
+    },
+    {
+      "name": "Play starts live playback and advances time/pose",
+      "ok": true,
+      "detail": "{\"time\":0.5573000000476822,\"label\":\"0.541 s · frame 17.22 / 30\"}"
+    },
+    {
+      "name": "Play uses display-rate local LBS with no per-frame HTTP requests",
+      "ok": true,
+      "detail": "{\"stats\":{\"appliedFrames\":57,\"intervalCount\":56,\"p50_ms\":27.100000023841858,\"p95_ms\":32.89999997615814,\"mean_ms\":27.019642857568606,\"applied_hz\":37.01011169064676,\"lastRoundtripMs\":0,\"lastEvaluationMs\":1.100000023841858,\"lastLocalSkinMs\":1.100000023841858,\"local_p50_ms\":1.399999976158142,\"local_p95_ms\":3,\"localSkinFrames\":57,\"playbackInFlight\":false,\"endpoint\":\"local-lbs\",\"mode\":\"local-lbs\",\"bindFetchCount\":1,\"lastBindMs\":28.899999976158142,\"bindReady\":true,\"bindKeyMatches\":true,\"lastError\":null},\"lastMeta\":{\"mode\":\"local-lbs\",\"revision\":113,\"animation_id\":\"mixamo_walking\",\"variant\":\"in_place\",\"time\":0.8072333330476805},\"focused\":true,\"raf\":{\"frames\":44,\"elapsed\":1200.4000000953674,\"hz\":36.654448514248884},\"apiRequestsDuringPlay\":[\"http://127.0.0.1:8788/api/rig/skin-weights\",\"http://127.0.0.1:8788/api/rig/playback-bind\"]}"
+    },
+    {
+      "name": "local browser skinning matches Rust evaluation at the same pose",
+      "ok": true,
+      "detail": "{\"maxPos\":0,\"maxNormal\":0,\"maxJoint\":3.554447978966673e-16,\"maxAxis\":4.996003610813204e-16,\"maxRot\":3.3306690738754696e-16,\"maxSocket\":1.7433755170605403e-17,\"time\":0.8739333330476848}"
+    },
+    {
+      "name": "appearance sliders change the body mid-animation while playback continues",
+      "ok": true,
+      "detail": "{\"height\":0.85,\"anim\":{\"clipId\":\"mixamo_walking\",\"variant\":\"in_place\",\"time\":0.34056666604768043,\"duration\":0.966666667,\"playing\":true,\"loop\":true,\"speed\":1,\"frameCount\":30,\"poseKeys\":52,\"rootTranslation\":[0,0,0],\"hipsTranslation\":[0,-0.04337637807600937,0],\"statusText\":\"Mixamo Walking v1 · 30 frames @ 30 fps · 0.967 s · 52 animated bones × 2 variants · root stride 1.464 m @ 1.514 m/s · in-place bob 0.047 m · active: Walking — in place · playing · live 37.8 Hz (local skin 1.40 ms)\",\"timeLabel\":\"0.341 s · frame 11.22 / 30\",\"hasClip\":true},\"stats\":{\"appliedFrames\":76,\"intervalCount\":75,\"p50_ms\":26.600000023841858,\"p95_ms\":32.89999997615814,\"mean_ms\":26.837333334287006,\"applied_hz\":37.261526230790366,\"lastRoundtripMs\":0,\"lastEvaluationMs\":1.399999976158142,\"lastLocalSkinMs\":1.399999976158142,\"local_p50_ms\":1.399999976158142,\"local_p95_ms\":3,\"localSkinFrames\":76,\"playbackInFlight\":false,\"endpoint\":\"local-lbs\",\"mode\":\"local-lbs\",\"bindFetchCount\":2,\"lastBindMs\":13.399999976158142,\"bindReady\":true,\"bindKeyMatches\":true,\"lastError\":null},\"rigActive\":true,\"finite\":true}"
+    },
+    {
+      "name": "playback speed and loop controls update state",
+      "ok": true,
+      "detail": "{\"speed\":0.5,\"loop\":false}"
+    },
+    {
+      "name": "non-loop playback stops at clip end",
+      "ok": true,
+      "detail": "{\"playing\":false,\"time\":0.966666667,\"duration\":0.966666667}"
+    },
+    {
+      "name": "looping playback wraps to start continuously",
+      "ok": true,
+      "detail": "{\"time\":0.2557333330238447,\"playing\":true}"
+    },
+    {
+      "name": "pause holds animation time steady",
+      "ok": true,
+      "detail": "{\"t1\":0.30573333302384476,\"t2\":0.30573333302384476}"
+    },
+    {
+      "name": "Reset bind clears animation pose without removing rig mode",
+      "ok": true,
+      "detail": "{\"poseKeys\":0,\"max\":1.1920928955078125e-7}"
+    },
+    {
+      "name": "root-motion variant preserves original Mixamo stride on motion root",
+      "ok": true,
+      "detail": "{\"strideLocal\":1.4628637023268038,\"rootHead\":[-0.0022013997906063024,1.4197186021958987,0]}"
+    },
+    {
+      "name": "in-place variant keeps motion root at origin",
+      "ok": true,
+      "detail": "[0,0,0]"
+    },
+    {
+      "name": "animated GLB export contains root-motion and in-place animations with source timing and TRS joints",
+      "ok": true,
+      "detail": "{\"names\":[\"mixamo_walking__root_motion\",\"mixamo_walking__in_place\"],\"matrixNodes\":0,\"trsNodes\":66,\"timeAcc\":[30,[0.9666666388511658]]}"
+    },
+    {
+      "name": "walking clip preview on human_female stays finite and topologically stable",
+      "ok": true,
+      "detail": "{\"name\":\"Human female\",\"top\":1.5381314754486084,\"poseKeys\":52}"
+    },
+    {
+      "name": "walking clip preview on human_male stays finite and topologically stable",
+      "ok": true,
+      "detail": "{\"name\":\"Human male\",\"top\":1.67957603931427,\"poseKeys\":52}"
+    },
+    {
+      "name": "walking clip preview on tall_slender stays finite and topologically stable",
+      "ok": true,
+      "detail": "{\"name\":\"Tall slender preview\",\"top\":2.241793155670166,\"poseKeys\":52}"
+    },
+    {
+      "name": "walking clip preview on short_stocky stays finite and topologically stable",
+      "ok": true,
+      "detail": "{\"name\":\"Short stocky preview\",\"top\":1.181977391242981,\"poseKeys\":52}"
+    },
+    {
+      "name": "animation data is independent of body appearance/proportions",
+      "ok": true,
+      "detail": "{\"heights\":{\"male\":1.67957603931427,\"tall\":2.241793155670166,\"short\":1.181977391242981}}"
+    },
+    {
+      "name": "UI imports stock Mixamo FBX and retargets onto canonical skeleton",
+      "ok": true,
+      "detail": "{\"count\":2,\"entry\":{\"animation_id\":\"mixamo_import_walking_8e8e066a\",\"duration_s\":0.966666667,\"fps\":30,\"frame_count\":30,\"imported\":true,\"loop\":{\"duration_s\":0.966666667,\"loopable\":true,\"note\":\"Start/end body pose matches within the recorded tolerance; in-place loops wrap at origin while root-motion loops restart root translation at the cycle origin; interpolation uses shortest-path quaternion slerp and latest sample at t=duration.\"},\"metrics\":{\"in_place_vertical_bob_amplitude_m\":0.04700987,\"loop_body_pose_max_quaternion_component_diff\":0.00013329,\"max_non_hips_translation_m\":0,\"max_scale_deviation\":0,\"root_average_speed_m_s\":1.50787371,\"root_stride_horizontal_m\":1.45761125,\"translation_scale_factor\":0.99583641},\"name\":\"Walking\",\"persisted\":true,\"reconstruction_against_source_hips_max_position_error_m\":1e-8,\"reconstruction_against_source_hips_max_rotation_matrix_error\":null,\"reconstruction_against_source_world_rotation_max_deg\":0.00000418,\"rest_space_mapping\":{\"axes\":\"canonical LAS right-handed +X anatomical right, +Y forward, +Z up (same as rig schema)\",\"mode\":\"world_pose_retarget_from_source_rest\",\"rotation_order\":\"xyzw\",\"units\":\"metres\"},\"rig_id\":\"las_mixamo_female_v1\",\"source_action\":\"mixamo.com\",\"source_fbx_filename\":\"Walking.fbx\",\"source_fbx_sha256\":\"8e8e066aef9a14649a7e150f637f80fc26495103949a0200ad04914ca8f784c5\",\"source_frame_range\":[1,30],\"source_rest_pose\":\"FBX Model rest transforms (Lcl Translation/Lcl Rotation/PreRotation); not animation frame zero\",\"source_sampling\":\"Exact source FBX keyframe times sampled from binary FBX animation curves; world-space pose rotations retargeted onto the canonical rig; source rests/bind poses are preserved and never rewritten.\",\"translation_scale_factor\":0.99583641,\"variants\":[{\"description\":\"Preserves the original source clip horizontal travel on las_motion_root (frame.root_translation); all rotations and vertical pelvis bob preserved. Looping resets root translation to the cycle origin.\",\"id\":\"root_motion\",\"label\":\"Walking — root motion\",\"root_translation_policy\":\"frame_root_translation\"},{\"description\":\"las_motion_root stays at origin; horizontal root motion removed; all bone rotations and vertical pelvis bob preserved. Loop wraps in body pose.\",\"id\":\"in_place\",\"label\":\"Walking — in place\",\"root_translation_policy\":\"zero\"}],\"version\":1},\"anim\":{\"clipId\":\"mixamo_import_walking_8e8e066a\",\"variant\":\"in_place\",\"time\":0,\"duration\":0.966666667,\"playing\":false,\"loop\":true,\"speed\":1,\"frameCount\":30,\"poseKeys\":52,\"rootTranslation\":[0,0,0],\"hipsTranslation\":[0,-0.01318276,0],\"statusText\":\"Walking v1 · 30 frames @ 30 fps · 0.967 s · 52 animated bones × 2 variants · root stride 1.458 m @ 1.508 m/s · in-place bob 0.047 m · active: Walking — in place\",\"timeLabel\":\"0.000 s · frame 1.00 / 30\",\"hasClip\":true},\"stateHasRig\":true,\"rigJointCount\":66,\"finite\":true,\"topology\":\"276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087\",\"selectValue\":\"mixamo_import_walking_8e8e066a\",\"options\":[{\"value\":\"mixamo_walking\",\"text\":\"Mixamo Walking v1\"},{\"value\":\"mixamo_import_walking_8e8e066a\",\"text\":\"Walking (imported) v1\"}],\"mappingNote\":\"Source mixamo.com · 30 keyframes @ 30.00 fps · 0.967 s · IMPORTED Mixamo FBX Walking.fbx (SHA-256 8e8e066aef9a…) · persisted locally · rest-space mapping: world_pose_retarget_from_source_rest (xyzw, metres) · translation scale 0.9958 · original root motion on las_motion_root + separate in-place variant.\",\"importStatus\":\"Imported Walking: 30 frames @ 30.00 fps · 0.967 s · root stride 1.458 m · scale 0.9958 · saved locally (persists across restart)\"}"
+    },
+    {
+      "name": "imported Mixamo clip plays at display-rate local LBS",
+      "ok": true,
+      "detail": "{\"time\":0.7384000000238446,\"stats\":{\"appliedFrames\":21,\"intervalCount\":20,\"p50_ms\":25.699999928474426,\"p95_ms\":28.800000071525574,\"mean_ms\":25.19499999880791,\"applied_hz\":39.69041476671223,\"lastRoundtripMs\":0,\"lastEvaluationMs\":0.8999999761581421,\"lastLocalSkinMs\":0.8999999761581421,\"local_p50_ms\":1.3000000715255737,\"local_p95_ms\":1.5,\"localSkinFrames\":21,\"playbackInFlight\":false,\"endpoint\":\"local-lbs\",\"mode\":\"local-lbs\",\"bindFetchCount\":3,\"lastBindMs\":27.199999928474426,\"bindReady\":true,\"bindKeyMatches\":true,\"lastError\":null}}"
+    },
+    {
+      "name": "imported Mixamo clip plays on a different supported body shape",
+      "ok": true,
+      "detail": "{\"name\":\"Tall slender preview\",\"height\":1,\"clipId\":\"mixamo_import_walking_8e8e066a\",\"time\":0.25,\"poseKeys\":52,\"joints\":66,\"finite\":true,\"top\":2.2383334636688232,\"topology\":\"276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087\",\"leftLeg\":[-0.31085854446939093,0.04357897193652518,0.06515147208705427,-0.9472186253554228]}"
+    },
+    {
+      "name": "invalid FBX upload rejected without changing animation library",
+      "ok": true,
+      "detail": "{\"status\":\"Import failed: failed to parse Mixamo FBX 'not-a-mixamo.fbx': FBX file is too small\",\"count\":2,\"toast\":\"Mixamo FBX import failed: failed to parse Mixamo FBX 'not-a-mixamo.fbx': FBX file is too small\"}"
+    },
+    {
+      "name": "Phase F1 MHCLO part library exposes CC0 long-sleeved blouse/tunic metadata",
+      "ok": true,
+      "detail": "{\"asset\":\"cc0_elegant_blouse\",\"weights\":{\"garment_vertices\":1810,\"helper_reference_vertices\":1810,\"max_influences\":5,\"min_influences\":1,\"references_helper_tights\":true,\"unweighted_vertices\":0,\"weight_sum_max\":1.0000000419095159,\"weight_sum_min\":0.9999999578576535,\"weighted_vertices\":1810},\"mask\":4016}"
+    },
+    {
+      "name": "equipping CC0 blouse fits real MHCLO garment, transfers weights, loads texture and hides covered body",
+      "ok": true,
+      "detail": "{\"mp\":{\"visible\":true,\"count\":6078,\"finite\":true,\"bounds\":{\"max\":[0.4420197308063507,0.19197754561901093,1.366686463356018],\"min\":[-0.4401955008506775,-0.08700045943260193,0.8645415902137756]},\"skin_ms\":0.1492},\"mask\":4016,\"hiddenMinZ\":0.8896369338035583,\"view\":{\"id\":\"cc0_elegant_blouse\",\"visible\":true,\"triangles\":3464,\"renderVertices\":2026,\"finite\":true,\"tint\":\"#FFFFFF\",\"baseTint\":\"#FFFFFF\",\"hueShift\":0,\"saturation\":1,\"brightness\":1,\"commercialStatus\":\"experimental\",\"slots\":[\"torso\",\"arms\"],\"rigidJoint\":null,\"wireframe\":false,\"textureLoaded\":true,\"samplePosition\":[0.05717690661549568,1.3167226314544678,0.06742686778306961],\"bounds\":{\"min\":[-0.4420197308063507,0.8645415902137756,-0.08700045943260193],\"max\":[0.4401955008506775,1.366686463356018,0.19197754561901093]}}}"
+    },
+    {
+      "name": "blouse tint and wireframe controls update state and material",
+      "ok": true,
+      "detail": "{\"part\":{\"id\":\"cc0_elegant_blouse\",\"visible\":true,\"triangles\":3464,\"renderVertices\":2026,\"finite\":true,\"tint\":\"#AABBCC\",\"baseTint\":\"#AABBCC\",\"hueShift\":0,\"saturation\":1,\"brightness\":1,\"commercialStatus\":\"experimental\",\"slots\":[\"torso\",\"arms\"],\"rigidJoint\":null,\"wireframe\":true,\"textureLoaded\":true,\"samplePosition\":[0.05717690661549568,1.3167226314544678,0.06742686778306961],\"bounds\":{\"min\":[-0.4420197308063507,0.8645415902137756,-0.08700045943260193],\"max\":[0.4401955008506775,1.366686463356018,0.19197754561901093]}},\"statePart\":{\"version\":1,\"visible\":true,\"tint\":\"#AABBCC\",\"hue_shift\":0,\"saturation\":1,\"brightness\":1,\"wireframe\":true,\"apply_body_mask\":true}}"
+    },
+    {
+      "name": "blouse body-mask toggle restores full body and keeps fit diagnostics working",
+      "ok": true,
+      "detail": "{\"parts\":[{\"id\":\"cc0_elegant_blouse\",\"visible\":true,\"triangles\":3464,\"renderVertices\":2026,\"finite\":true,\"tint\":\"#FFFFFF\",\"baseTint\":\"#FFFFFF\",\"hueShift\":0,\"saturation\":1,\"brightness\":1,\"commercialStatus\":\"experimental\",\"slots\":[\"torso\",\"arms\"],\"rigidJoint\":null,\"wireframe\":false,\"textureLoaded\":true,\"samplePosition\":[0.05717690661549568,1.3167226314544678,0.06742686778306961],\"bounds\":{\"min\":[-0.4420197308063507,0.8645415902137756,-0.08700045943260193],\"max\":[0.4401955008506775,1.366686463356018,0.19197754561901093]}},{\"id\":\"harvested_gemini_bob\",\"visible\":false,\"triangles\":9000,\"renderVertices\":10508,\"finite\":true,\"tint\":\"#C9B79C\",\"baseTint\":\"#C9B79C\",\"hueShift\":0,\"saturation\":1,\"brightness\":1,\"commercialStatus\":\"experimental\",\"slots\":[\"hair\"],\"rigidJoint\":\"mixamorig:Head\",\"wireframe\":false,\"textureLoaded\":true,\"samplePosition\":[-0.10207205265760422,1.4894096851348877,0.026614904403686523],\"bounds\":{\"min\":[-0.10250000655651093,1.4055050611495972,-0.054505497217178345],\"max\":[0.10249999910593033,1.6299999952316284,0.15450550615787506]}},{\"id\":\"harvested_platinum_bob\",\"visible\":false,\"triangles\":9000,\"renderVertices\":27000,\"finite\":true,\"tint\":\"#C9B79C\",\"baseTint\":\"#C9B79C\",\"hueShift\":0,\"saturation\":1,\"brightness\":1,\"commercialStatus\":\"experimental\",\"slots\":[\"hair\"],\"rigidJoint\":\"mixamorig:Head\",\"wireframe\":false,\"textureLoaded\":true,\"samplePosition\":[-0.10029377788305283,1.494855284690857,0.1057746633887291],\"bounds\":{\"min\":[-0.10249999910593033,1.3699493408203125,-0.07687697559595108],\"max\":[0.10249999910593033,1.6299999952316284,0.1768769770860672]}}],\"maskOverlayVisible\":false,\"bodyMaskedTriangles\":0,\"bodyIndexTriangles\":27596,\"diagnostics\":\"cc0_elegant_blouse [equipped] (experimental; slot torso+arms; rigid weights): 1810 verts / 3464 tris / 2026 render verts · weights 1810/1810, max 5 infl, sum 1.00000..1.00000 · mask 4016/27596 visible body tris (2006 source faces, 3229 deleted base verts) · tint #FFFFFF (base #FFFFFF, hue 0°, sat 1.00, bright 1.00) · fitted z 0.865..1.367 m, skin 0.10 ms\\nharvested_gemini_bob [unequipped] (experimental; slot hair; rigid mixamorig:Head): 5046 verts / 9000 tris / 10508 render verts · weights 5046/5046, max 1 infl, sum 1.00000..1.00000 · mask 0/27596 visible body tris (0 source faces, 0 deleted base verts) · tint #C9B79C (base #C9B79C, hue 0°, sat 1.00, bright 1.00) · fitted z 1.406..1.630 m, skin 0.37 ms\\nharvested_platinum_bob [unequipped] (experimental; slot hair; rigid mixamorig:Head): 11007 verts / 9000 tris / 27000 render verts · weights 11007/11007, max 1 infl, sum 1.00000..1.00000 · mask 0/27596 visible body tris (0 source faces, 0 deleted base verts) · tint #C9B79C (base #C9B79C, hue 0°, sat 1.00, bright 1.00) · fitted z 1.370..1.630 m, skin 1.33 ms\\nBody mask (multi-part union): 0 / 27596 body triangles hidden, 0 source faces covered; mask apply=false; overlays and diagnostics remain available with masks disabled.\"}"
+    },
+    {
+      "name": "mask coverage diagnostic overlay toggles with hidden body triangles",
+      "ok": true,
+      "detail": "{\"parts\":[{\"id\":\"cc0_elegant_blouse\",\"visible\":true,\"triangles\":3464,\"renderVertices\":2026,\"finite\":true,\"tint\":\"#FFFFFF\",\"baseTint\":\"#FFFFFF\",\"hueShift\":0,\"saturation\":1,\"brightness\":1,\"commercialStatus\":\"experimental\",\"slots\":[\"torso\",\"arms\"],\"rigidJoint\":null,\"wireframe\":false,\"textureLoaded\":true,\"samplePosition\":[0.05717690661549568,1.3167226314544678,0.06742686778306961],\"bounds\":{\"min\":[-0.4420197308063507,0.8645415902137756,-0.08700045943260193],\"max\":[0.4401955008506775,1.366686463356018,0.19197754561901093]}},{\"id\":\"harvested_gemini_bob\",\"visible\":false,\"triangles\":9000,\"renderVertices\":10508,\"finite\":true,\"tint\":\"#C9B79C\",\"baseTint\":\"#C9B79C\",\"hueShift\":0,\"saturation\":1,\"brightness\":1,\"commercialStatus\":\"experimental\",\"slots\":[\"hair\"],\"rigidJoint\":\"mixamorig:Head\",\"wireframe\":false,\"textureLoaded\":true,\"samplePosition\":[-0.10207205265760422,1.4894096851348877,0.026614904403686523],\"bounds\":{\"min\":[-0.10250000655651093,1.4055050611495972,-0.054505497217178345],\"max\":[0.10249999910593033,1.6299999952316284,0.15450550615787506]}},{\"id\":\"harvested_platinum_bob\",\"visible\":false,\"triangles\":9000,\"renderVertices\":27000,\"finite\":true,\"tint\":\"#C9B79C\",\"baseTint\":\"#C9B79C\",\"hueShift\":0,\"saturation\":1,\"brightness\":1,\"commercialStatus\":\"experimental\",\"slots\":[\"hair\"],\"rigidJoint\":\"mixamorig:Head\",\"wireframe\":false,\"textureLoaded\":true,\"samplePosition\":[-0.10029377788305283,1.494855284690857,0.1057746633887291],\"bounds\":{\"min\":[-0.10249999910593033,1.3699493408203125,-0.07687697559595108],\"max\":[0.10249999910593033,1.6299999952316284,0.1768769770860672]}}],\"maskOverlayVisible\":true,\"bodyMaskedTriangles\":4016,\"bodyIndexTriangles\":23580,\"diagnostics\":\"cc0_elegant_blouse [equipped] (experimental; slot torso+arms; rigid weights): 1810 verts / 3464 tris / 2026 render verts · weights 1810/1810, max 5 infl, sum 1.00000..1.00000 · mask 4016/27596 visible body tris (2006 source faces, 3229 deleted base verts) · tint #FFFFFF (base #FFFFFF, hue 0°, sat 1.00, bright 1.00) · fitted z 0.865..1.367 m, skin 0.17 ms\\nharvested_gemini_bob [unequipped] (experimental; slot hair; rigid mixamorig:Head): 5046 verts / 9000 tris / 10508 render verts · weights 5046/5046, max 1 infl, sum 1.00000..1.00000 · mask 0/27596 visible body tris (0 source faces, 0 deleted base verts) · tint #C9B79C (base #C9B79C, hue 0°, sat 1.00, bright 1.00) · fitted z 1.406..1.630 m, skin 0.46 ms\\nharvested_platinum_bob [unequipped] (experimental; slot hair; rigid mixamorig:Head): 11007 verts / 9000 tris / 27000 render verts · weights 11007/11007, max 1 infl, sum 1.00000..1.00000 · mask 0/27596 visible body tris (0 source faces, 0 deleted base verts) · tint #C9B79C (base #C9B79C, hue 0°, sat 1.00, bright 1.00) · fitted z 1.370..1.630 m, skin 1.35 ms\\nBody mask (multi-part union): 4016 / 27596 body triangles hidden, 2006 source faces covered; mask apply=true; overlays and diagnostics remain available with masks disabled.\"}"
+    },
+    {
+      "name": "fitted blouse deforms with shoulder pose and preserves single skeleton",
+      "ok": true,
+      "detail": "{\"moved\":0.3962123990058899,\"part\":{\"id\":\"cc0_elegant_blouse\",\"visible\":true,\"triangles\":3464,\"renderVertices\":2026,\"finite\":true,\"tint\":\"#FFFFFF\",\"baseTint\":\"#FFFFFF\",\"hueShift\":0,\"saturation\":1,\"brightness\":1,\"commercialStatus\":\"experimental\",\"slots\":[\"torso\",\"arms\"],\"rigidJoint\":null,\"wireframe\":false,\"textureLoaded\":true,\"samplePosition\":[0.05717690661549568,1.3167226314544678,0.06742686778306961],\"bounds\":{\"min\":[-0.4420197308063507,0.8645415902137756,-0.08700045943260193],\"max\":[0.5696452856063843,1.3685940504074097,0.19197754561901093]}}}"
+    },
+    {
+      "name": "blouse refits to tall/slender body and remains equipped through body preview",
+      "ok": true,
+      "detail": "{\"height\":1,\"partState\":{\"version\":1,\"visible\":true,\"tint\":\"#FFFFFF\",\"hue_shift\":0,\"saturation\":1,\"brightness\":1,\"wireframe\":false,\"apply_body_mask\":true},\"finite\":true,\"zmin\":1.2426629066467285,\"zmax\":1.9839754104614258,\"mask\":4016,\"view\":true}"
+    },
+    {
+      "name": "blouse fits and previews on dark elf female with preserved body topology",
+      "ok": true,
+      "detail": "{\"preset\":null,\"skin\":\"#566478\",\"partVisible\":true,\"finite\":true,\"topology\":\"276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087\",\"mask\":4016}"
+    },
+    {
+      "name": "walk playback skins fitted blouse locally with parity to Rust evaluation",
+      "ok": true,
+      "detail": "{\"playing\":true,\"maxPos\":0,\"maxNrm\":0,\"mask\":4016,\"walkMoved\":0.24833627045154572}"
+    },
+    {
+      "name": "unequip restores full body and clears modular part state",
+      "ok": true,
+      "detail": "{\"parts\":[{\"id\":\"cc0_elegant_blouse\",\"visible\":false,\"triangles\":3464,\"renderVertices\":2026,\"finite\":true,\"tint\":\"#FFFFFF\",\"baseTint\":\"#FFFFFF\",\"hueShift\":0,\"saturation\":1,\"brightness\":1,\"commercialStatus\":\"experimental\",\"slots\":[\"torso\",\"arms\"],\"rigidJoint\":null,\"wireframe\":false,\"textureLoaded\":true,\"samplePosition\":[0.06459072232246399,1.2873769998550415,0.07554461061954498],\"bounds\":{\"min\":[-0.2335003763437271,0.8116779327392578,-0.11653311550617218],\"max\":[0.2893693745136261,1.3369635343551636,0.24885791540145874]}},{\"id\":\"harvested_gemini_bob\",\"visible\":false,\"triangles\":9000,\"renderVertices\":10508,\"finite\":true,\"tint\":\"#C9B79C\",\"baseTint\":\"#C9B79C\",\"hueShift\":0,\"saturation\":1,\"brightness\":1,\"commercialStatus\":\"experimental\",\"slots\":[\"hair\"],\"rigidJoint\":\"mixamorig:Head\",\"wireframe\":false,\"textureLoaded\":true,\"samplePosition\":[-0.08769544214010239,1.4657515287399292,0.01973319984972477],\"bounds\":{\"min\":[-0.08808765560388565,1.3733316659927368,-0.06006280705332756],\"max\":[0.1163318082690239,1.6023248434066772,0.14351357519626617]}},{\"id\":\"harvested_platinum_bob\",\"visible\":false,\"triangles\":9000,\"renderVertices\":27000,\"finite\":true,\"tint\":\"#C9B79C\",\"baseTint\":\"#C9B79C\",\"hueShift\":0,\"saturation\":1,\"brightness\":1,\"commercialStatus\":\"experimental\",\"slots\":[\"hair\"],\"rigidJoint\":\"mixamorig:Head\",\"wireframe\":false,\"textureLoaded\":true,\"samplePosition\":[-0.08735408633947372,1.4783306121826172,0.09809602797031403],\"bounds\":{\"min\":[-0.08819715678691864,1.3386621475219727,-0.0854780375957489],\"max\":[0.1185716763138771,1.6080766916275024,0.16624154150485992]}}],\"maskOverlayVisible\":false,\"bodyMaskedTriangles\":0,\"bodyIndexTriangles\":27596,\"diagnostics\":\"cc0_elegant_blouse [unequipped] (experimental; slot torso+arms; rigid weights): 1810 verts / 3464 tris / 2026 render verts · weights 1810/1810, max 5 infl, sum 1.00000..1.00000 · mask 4016/27596 visible body tris (2006 source faces, 3229 deleted base verts) · tint #FFFFFF (base #FFFFFF, hue 0°, sat 1.00, bright 1.00) · fitted z 0.812..1.337 m, skin 0.12 ms\\nharvested_gemini_bob [unequipped] (experimental; slot hair; rigid mixamorig:Head): 5046 verts / 9000 tris / 10508 render verts · weights 5046/5046, max 1 infl, sum 1.00000..1.00000 · mask 0/27596 visible body tris (0 source faces, 0 deleted base verts) · tint #C9B79C (base #C9B79C, hue 0°, sat 1.00, bright 1.00) · fitted z 1.373..1.602 m, skin 0.38 ms\\nharvested_platinum_bob [unequipped] (experimental; slot hair; rigid mixamorig:Head): 11007 verts / 9000 tris / 27000 render verts · weights 11007/11007, max 1 infl, sum 1.00000..1.00000 · mask 0/27596 visible body tris (0 source faces, 0 deleted base verts) · tint #C9B79C (base #C9B79C, hue 0°, sat 1.00, bright 1.00) · fitted z 1.339..1.608 m, skin 1.50 ms\\nBody mask (multi-part union): 0 / 27596 body triangles hidden, 0 source faces covered; mask apply=false; overlays and diagnostics remain available with masks disabled.\"}"
+    },
+    {
+      "name": "save/load round-trips fitted blouse configuration and mask",
+      "ok": true,
+      "detail": "{\"part\":{\"version\":1,\"visible\":true,\"tint\":\"#CC8844\",\"hue_shift\":0,\"saturation\":1,\"brightness\":1,\"wireframe\":false,\"apply_body_mask\":true},\"view\":{\"id\":\"cc0_elegant_blouse\",\"visible\":true,\"triangles\":3464,\"renderVertices\":2026,\"finite\":true,\"tint\":\"#CC8844\",\"baseTint\":\"#CC8844\",\"hueShift\":0,\"saturation\":1,\"brightness\":1,\"commercialStatus\":\"experimental\",\"slots\":[\"torso\",\"arms\"],\"rigidJoint\":null,\"wireframe\":false,\"textureLoaded\":true,\"samplePosition\":[0.06459072232246399,1.2873769998550415,0.07554461061954498],\"bounds\":{\"min\":[-0.2335003763437271,0.8116779327392578,-0.11653311550617218],\"max\":[0.2893693745136261,1.3369635343551636,0.24885791540145874]}}}"
+    },
+    {
+      "name": "equipped blouse GLB download has separate skinned garment mesh sharing 66-joint skeleton, masked body and tint",
+      "ok": true,
+      "detail": "{\"bytes\":6055956,\"nodes\":68,\"materials\":5,\"partNode\":{\"apply_body_mask\":true,\"license\":\"CC0\",\"part_id\":\"cc0_elegant_blouse\",\"part_revision\":1}}"
+    },
+    {
+      "name": "harvested generated-donor hairstyle loads as experimental hair part with canonical topology fingerprint and rigid Head binding",
+      "ok": true,
+      "detail": "{\"asset\":\"harvested_platinum_bob\",\"weights\":{\"garment_vertices\":11007,\"helper_reference_vertices\":0,\"max_influences\":1,\"min_influences\":1,\"references_helper_tights\":false,\"unweighted_vertices\":0,\"weight_sum_max\":1,\"weight_sum_min\":1,\"weighted_vertices\":11007},\"slots\":[\"hair\"]}"
+    },
+    {
+      "name": "harvested hairstyle fits canonical human female scalp, follows rigid Head binding and preserves body identity",
+      "ok": true,
+      "detail": "{\"bounds\":{\"max\":[0.10249999910593033,0.1768769770860672,1.6299999952316284],\"min\":[-0.10249999910593033,-0.07687697559595108,1.3699493408203125]},\"view\":{\"id\":\"harvested_platinum_bob\",\"visible\":true,\"triangles\":9000,\"renderVertices\":27000,\"finite\":true,\"tint\":\"#C9B79C\",\"baseTint\":\"#C9B79C\",\"hueShift\":0,\"saturation\":1,\"brightness\":1,\"commercialStatus\":\"experimental\",\"slots\":[\"hair\"],\"rigidJoint\":\"mixamorig:Head\",\"wireframe\":false,\"textureLoaded\":true,\"samplePosition\":[-0.10029377788305283,1.494855284690857,0.1057746633887291],\"bounds\":{\"min\":[-0.10249999910593033,1.3699493408203125,-0.07687697559595108],\"max\":[0.10249999910593033,1.6299999952316284,0.1768769770860672]}}}"
+    },
+    {
+      "name": "harvested hairstyle supports independent absolute hair colour variants (black/brown/red/blonde/silver/white)",
+      "ok": true,
+      "detail": "[{\"name\":\"black\",\"hex\":\"#151311\",\"got\":{\"tint\":\"#151311\",\"baseTint\":\"#151311\",\"hue\":0,\"sat\":1,\"bright\":1}},{\"name\":\"brown\",\"hex\":\"#5A3A22\",\"got\":{\"tint\":\"#5A3A22\",\"baseTint\":\"#5A3A22\",\"hue\":0,\"sat\":1,\"bright\":1}},{\"name\":\"red\",\"hex\":\"#8E3B24\",\"got\":{\"tint\":\"#8E3B24\",\"baseTint\":\"#8E3B24\",\"hue\":0,\"sat\":1,\"bright\":1}},{\"name\":\"blonde\",\"hex\":\"#D9C48A\",\"got\":{\"tint\":\"#D9C48A\",\"baseTint\":\"#D9C48A\",\"hue\":0,\"sat\":1,\"bright\":1}},{\"name\":\"silver\",\"hex\":\"#C8CDD2\",\"got\":{\"tint\":\"#C8CDD2\",\"baseTint\":\"#C8CDD2\",\"hue\":0,\"sat\":1,\"bright\":1}},{\"name\":\"white\",\"hex\":\"#F2F0EA\",\"got\":{\"tint\":\"#F2F0EA\",\"baseTint\":\"#F2F0EA\",\"hue\":0,\"sat\":1,\"bright\":1}}]"
+    },
+    {
+      "name": "hair hue/saturation/brightness controls update persisted state and effective material colour",
+      "ok": true,
+      "detail": "{\"state\":{\"version\":1,\"visible\":true,\"tint\":\"#D9C48A\",\"hue_shift\":90,\"saturation\":1.2,\"brightness\":0.8,\"wireframe\":false,\"apply_body_mask\":true},\"view\":{\"id\":\"harvested_platinum_bob\",\"visible\":true,\"triangles\":9000,\"renderVertices\":27000,\"finite\":true,\"tint\":\"#62AE74\",\"baseTint\":\"#D9C48A\",\"hueShift\":90,\"saturation\":1.2,\"brightness\":0.8,\"commercialStatus\":\"experimental\",\"slots\":[\"hair\"],\"rigidJoint\":\"mixamorig:Head\",\"wireframe\":false,\"textureLoaded\":true,\"samplePosition\":[-0.10029377788305283,1.494855284690857,0.1057746633887291],\"bounds\":{\"min\":[-0.10249999910593033,1.3699493408203125,-0.07687697559595108],\"max\":[0.10249999910593033,1.6299999952316284,0.1768769770860672]}}}"
+    },
+    {
+      "name": "harvested bob follows head-turn pose with rigid single-influence Head binding and finite geometry",
+      "ok": true,
+      "detail": "{\"moved\":0.14348876476287842,\"finite\":true,\"joints\":66,\"weight\":1}"
+    },
+    {
+      "name": "walk playback skins rigid harvested hair locally with parity to Rust evaluation",
+      "ok": true,
+      "detail": "{\"maxPos\":0,\"maxNrm\":0,\"playing\":true,\"finite\":true}"
+    },
+    {
+      "name": "harvested hairstyle fits and previews on dark elf female with independent hair/skin materials",
+      "ok": true,
+      "detail": "{\"preset\":null,\"skin\":\"#566478\",\"visible\":true,\"finite\":true,\"topology\":\"276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087\",\"bounds\":{\"min\":[-0.10385292023420334,1.3699493408203125,-0.07687697559595108],\"max\":[0.10363361239433289,1.6299999952316284,0.1768769770860672]},\"ears\":1,\"bodyMasked\":0,\"diag\":\"cc0_elegant_blouse [unequipped] (experimental; slot torso+arms; rigid weights): 1810 verts / 3464 tris / 2026 render verts · weights 1810/1810, max 5 infl, sum 1.00000..1.00000 · mask 4016/27596 visible body tris (2006 source faces, 3229 deleted base verts) · tint #FFFFFF (base #FFFFFF, hue 0°, sat 1.00, bright 1.00) · fitted z 0.865..1.367 m, skin 0.12 ms\\nharvested_gemini_bob [unequipped] (experimental; slot hair; rigid mixamorig:Head): 5046 verts / 9000 tris / 10508 render verts · weights 5046/5046, max 1 infl, sum 1.00000..1.00000 · mask 0/27596 visible body tris (0 source faces, 0 deleted base verts) · tint #C9B79C (base #C9B79C, hue 0°, sat 1.00, bright 1.00) · fitted z 1.406..1.630 m, skin 0.55 ms\\nharvested_platinum_bob [equipped] (experimental; slot hair; rigid mixamorig:Head): 11007 verts / 9000 tris / 27000 render verts · weights 11007/11007, max 1 infl, sum 1.00000..1.00000 · mask 0/27596 visible body tris (0 source faces, 0 deleted base verts) · tint #C9B79C (base #C9B79C, hue 0°, sat 1.00, bright 1.00) · fitted z 1.370..1.630 m, skin 1.64 ms\\nBody mask (multi-part union): 0 / 27596 body triangles hidden, 0 source faces covered; mask apply=false; overlays and diagnostics remain available with masks disabled.\"}"
+    },
+    {
+      "name": "save/load round-trips harvested hair configuration including experimental status and colour",
+      "ok": true,
+      "detail": "{\"part\":{\"version\":1,\"visible\":true,\"tint\":\"#8E3B24\",\"hue_shift\":0,\"saturation\":1,\"brightness\":1,\"wireframe\":false,\"apply_body_mask\":true},\"view\":{\"id\":\"harvested_platinum_bob\",\"visible\":true,\"triangles\":9000,\"renderVertices\":27000,\"finite\":true,\"tint\":\"#8E3B24\",\"baseTint\":\"#8E3B24\",\"hueShift\":0,\"saturation\":1,\"brightness\":1,\"commercialStatus\":\"experimental\",\"slots\":[\"hair\"],\"rigidJoint\":\"mixamorig:Head\",\"wireframe\":false,\"textureLoaded\":true,\"samplePosition\":[-0.10159455984830856,1.494855284690857,0.1057746633887291],\"bounds\":{\"min\":[-0.10385292023420334,1.3699493408203125,-0.07687697559595108],\"max\":[0.10363361239433289,1.6299999952316284,0.1768769770860672]}}}"
+    },
+    {
+      "name": "equipped harvested hair GLB export has separate skinned Head-bound mesh, embedded diffuse texture and tinted material",
+      "ok": true,
+      "detail": "{\"bytes\":3969964,\"nodes\":68,\"materials\":5,\"images\":1,\"partNode\":{\"apply_body_mask\":false,\"license\":\"LOCAL-EVALUATION-ONLY\",\"part_id\":\"harvested_platinum_bob\",\"part_revision\":1}}"
+    },
+    {
+      "name": "Gemini four-view harvested bob loads as welded experimental hair part with tuned classification and rigid Head binding",
+      "ok": true,
+      "detail": "{\"asset\":\"harvested_gemini_bob\",\"mesh\":{\"v\":5046,\"r\":10508}}"
+    },
+    {
+      "name": "Gemini harvested bob fits canonical human female scalp with welded 5046-vert shell and unchanged body identity",
+      "ok": true,
+      "detail": "{\"bounds\":{\"max\":[0.10250000655651093,0.15450550615787506,1.6299999952316284],\"min\":[-0.10249999910593033,-0.054505497217178345,1.4055050611495972]},\"view\":{\"id\":\"harvested_gemini_bob\",\"visible\":true,\"triangles\":9000,\"renderVertices\":10508,\"finite\":true,\"tint\":\"#C9B79C\",\"baseTint\":\"#C9B79C\",\"hueShift\":0,\"saturation\":1,\"brightness\":1,\"commercialStatus\":\"experimental\",\"slots\":[\"hair\"],\"rigidJoint\":\"mixamorig:Head\",\"wireframe\":false,\"textureLoaded\":true,\"samplePosition\":[-0.10207205265760422,1.4894096851348877,0.026614904403686523],\"bounds\":{\"min\":[-0.10250000655651093,1.4055050611495972,-0.054505497217178345],\"max\":[0.10249999910593033,1.6299999952316284,0.15450550615787506]}}}"
+    },
+    {
+      "name": "Gemini harvested bob fits dark elf female with pointed-ear head morph and unchanged canonical topology",
+      "ok": true,
+      "detail": "{\"skin\":\"#566478\",\"ears\":1,\"topology\":\"276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087\",\"finite\":true,\"visible\":true,\"bounds\":{\"min\":[-0.10863575339317322,1.4055050611495972,-0.054505497217178345],\"max\":[0.10684335976839066,1.6299999952316284,0.15450550615787506]},\"bodyMasked\":0}"
+    },
+    {
+      "name": "WebGL unavailable diagnostic shown",
+      "ok": true,
+      "detail": "Three.js failed to load from the local vendor bundle. WebGL preview cannot start."
+    },
+    {
+      "name": "evaluation performance targets",
+      "ok": true,
+      "detail": "{\"rust_p50\":3.272748,\"rust_p95\":4.0402499999999995,\"total_p50\":81.90000009536743,\"total_p95\":92,\"active_targets\":10,\"samples\":40}"
+    },
+    {
+      "name": "no console errors during full interaction",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "metrics": {
+    "cold_load_ms": 1368,
+    "playback": {
+      "stats": {
+        "appliedFrames": 57,
+        "intervalCount": 56,
+        "p50_ms": 27.100000023841858,
+        "p95_ms": 32.89999997615814,
+        "mean_ms": 27.019642857568606,
+        "applied_hz": 37.01011169064676,
+        "lastRoundtripMs": 0,
+        "lastEvaluationMs": 1.100000023841858,
+        "lastLocalSkinMs": 1.100000023841858,
+        "local_p50_ms": 1.399999976158142,
+        "local_p95_ms": 3,
+        "localSkinFrames": 57,
+        "playbackInFlight": false,
+        "endpoint": "local-lbs",
+        "mode": "local-lbs",
+        "bindFetchCount": 1,
+        "lastBindMs": 28.899999976158142,
+        "bindReady": true,
+        "bindKeyMatches": true,
+        "lastError": null
+      },
+      "lastMeta": {
+        "mode": "local-lbs",
+        "revision": 113,
+        "animation_id": "mixamo_walking",
+        "variant": "in_place",
+        "time": 0.8072333330476805
+      },
+      "focused": true,
+      "raf": {
+        "frames": 44,
+        "elapsed": 1200.4000000953674,
+        "hz": 36.654448514248884
+      },
+      "apiRequestsDuringPlay": [
+        "http://127.0.0.1:8788/api/rig/skin-weights",
+        "http://127.0.0.1:8788/api/rig/playback-bind"
+      ]
+    },
+    "local_parity": {
+      "maxPos": 0,
+      "maxNormal": 0,
+      "maxJoint": 3.554447978966673e-16,
+      "maxAxis": 4.996003610813204e-16,
+      "maxRot": 3.3306690738754696e-16,
+      "maxSocket": 1.7433755170605403e-17,
+      "time": 0.8739333330476848
+    },
+    "mixamo_import": {
+      "animation_id": "mixamo_import_walking_8e8e066a",
+      "frame_count": 30,
+      "fps": 30,
+      "stride": 1.45761125,
+      "translation_scale_factor": 0.99583641
+    },
+    "performance": {
+      "rust_p50": 3.272748,
+      "rust_p95": 4.0402499999999995,
+      "total_p50": 81.90000009536743,
+      "total_p95": 92,
+      "active_targets": 10,
+      "samples": 40
+    },
+    "headless_swiftshader_fps_text": "fps: 38"
+  }
+}

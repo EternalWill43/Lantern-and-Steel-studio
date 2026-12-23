@@ -1,0 +1,975 @@
+{
+  "schema_version": 1,
+  "description": "Small original manually authored local-pose test clips for the Animation Studio layered experiment. Euler degrees are intrinsic XYZ converted to xyzw in Rust; no external source clip is claimed.",
+  "clips": [
+    {
+      "clip_id": "manual_upper_gesture_reach_v1",
+      "name": "Manual upper-body reach/hair gesture",
+      "duration_s": 1.25,
+      "frames": [
+        {
+          "time": 0.0,
+          "pose": {}
+        },
+        {
+          "time": 0.25,
+          "pose": {
+            "mixamorig:Spine1": {
+              "euler_deg": [
+                0,
+                -3,
+                0
+              ]
+            },
+            "mixamorig:Spine2": {
+              "euler_deg": [
+                0,
+                -6,
+                0
+              ]
+            },
+            "mixamorig:Neck": {
+              "euler_deg": [
+                0,
+                -5,
+                0
+              ]
+            },
+            "mixamorig:Head": {
+              "euler_deg": [
+                4,
+                -10,
+                0
+              ]
+            },
+            "mixamorig:RightShoulder": {
+              "euler_deg": [
+                -12,
+                0,
+                8
+              ]
+            },
+            "mixamorig:RightArm": {
+              "euler_deg": [
+                -105,
+                0,
+                -12
+              ]
+            },
+            "mixamorig:RightForeArm": {
+              "euler_deg": [
+                -100,
+                0,
+                18
+              ]
+            },
+            "mixamorig:RightHand": {
+              "euler_deg": [
+                0,
+                0,
+                -18
+              ]
+            },
+            "mixamorig:RightHandIndex1": {
+              "euler_deg": [
+                -22,
+                0,
+                0
+              ]
+            },
+            "mixamorig:RightHandMiddle1": {
+              "euler_deg": [
+                -24,
+                0,
+                0
+              ]
+            },
+            "mixamorig:RightHandRing1": {
+              "euler_deg": [
+                -26,
+                0,
+                0
+              ]
+            },
+            "mixamorig:RightHandPinky1": {
+              "euler_deg": [
+                -28,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "time": 0.85,
+          "pose": {
+            "mixamorig:Spine1": {
+              "euler_deg": [
+                0,
+                -4,
+                0
+              ]
+            },
+            "mixamorig:Spine2": {
+              "euler_deg": [
+                0,
+                -8,
+                0
+              ]
+            },
+            "mixamorig:Neck": {
+              "euler_deg": [
+                0,
+                -6,
+                0
+              ]
+            },
+            "mixamorig:Head": {
+              "euler_deg": [
+                5,
+                -14,
+                0
+              ]
+            },
+            "mixamorig:RightShoulder": {
+              "euler_deg": [
+                -14,
+                0,
+                10
+              ]
+            },
+            "mixamorig:RightArm": {
+              "euler_deg": [
+                -112,
+                0,
+                -16
+              ]
+            },
+            "mixamorig:RightForeArm": {
+              "euler_deg": [
+                -108,
+                0,
+                24
+              ]
+            },
+            "mixamorig:RightHand": {
+              "euler_deg": [
+                4,
+                0,
+                -25
+              ]
+            },
+            "mixamorig:RightHandIndex1": {
+              "euler_deg": [
+                -35,
+                0,
+                0
+              ]
+            },
+            "mixamorig:RightHandMiddle1": {
+              "euler_deg": [
+                -38,
+                0,
+                0
+              ]
+            },
+            "mixamorig:RightHandRing1": {
+              "euler_deg": [
+                -40,
+                0,
+                0
+              ]
+            },
+            "mixamorig:RightHandPinky1": {
+              "euler_deg": [
+                -42,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "time": 1.25,
+          "pose": {}
+        }
+      ]
+    },
+    {
+      "clip_id": "manual_shield_raise_hold_lower_v1",
+      "name": "Manual shield raise / hold / lower",
+      "duration_s": 2.4,
+      "frames": [
+        {
+          "time": 0.0,
+          "pose": {}
+        },
+        {
+          "time": 0.35,
+          "pose": {
+            "mixamorig:Spine1": {
+              "euler_deg": [
+                0,
+                4,
+                0
+              ]
+            },
+            "mixamorig:Spine2": {
+              "euler_deg": [
+                0,
+                8,
+                0
+              ]
+            },
+            "mixamorig:LeftShoulder": {
+              "euler_deg": [
+                -8,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftArm": {
+              "euler_deg": [
+                -30,
+                18,
+                0
+              ]
+            },
+            "mixamorig:LeftForeArm": {
+              "euler_deg": [
+                -110,
+                0,
+                25
+              ]
+            },
+            "mixamorig:LeftHand": {
+              "euler_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandIndex1": {
+              "euler_deg": [
+                -35,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandMiddle1": {
+              "euler_deg": [
+                -38,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandRing1": {
+              "euler_deg": [
+                -40,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandPinky1": {
+              "euler_deg": [
+                -42,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "time": 1.75,
+          "pose": {
+            "mixamorig:Spine1": {
+              "euler_deg": [
+                0,
+                4,
+                0
+              ]
+            },
+            "mixamorig:Spine2": {
+              "euler_deg": [
+                0,
+                8,
+                0
+              ]
+            },
+            "mixamorig:LeftShoulder": {
+              "euler_deg": [
+                -8,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftArm": {
+              "euler_deg": [
+                -30,
+                18,
+                0
+              ]
+            },
+            "mixamorig:LeftForeArm": {
+              "euler_deg": [
+                -110,
+                0,
+                25
+              ]
+            },
+            "mixamorig:LeftHand": {
+              "euler_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandIndex1": {
+              "euler_deg": [
+                -35,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandMiddle1": {
+              "euler_deg": [
+                -38,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandRing1": {
+              "euler_deg": [
+                -40,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandPinky1": {
+              "euler_deg": [
+                -42,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "time": 2.4,
+          "pose": {}
+        }
+      ]
+    },
+    {
+      "clip_id": "manual_family_shield_hold_v1",
+      "name": "Validation family hold pose \u2014 shield arm guard (derived from existing shield guard hold)",
+      "duration_s": 1.0,
+      "frames": [
+        {
+          "time": 0.0,
+          "pose": {
+            "mixamorig:LeftShoulder": {
+              "euler_deg": [
+                -8,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftArm": {
+              "euler_deg": [
+                -30,
+                18,
+                0
+              ]
+            },
+            "mixamorig:LeftForeArm": {
+              "euler_deg": [
+                -110,
+                0,
+                25
+              ]
+            },
+            "mixamorig:LeftHand": {
+              "euler_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandIndex1": {
+              "euler_deg": [
+                -35,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandMiddle1": {
+              "euler_deg": [
+                -38,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandRing1": {
+              "euler_deg": [
+                -40,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandPinky1": {
+              "euler_deg": [
+                -42,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "time": 1.0,
+          "pose": {
+            "mixamorig:LeftShoulder": {
+              "euler_deg": [
+                -8,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftArm": {
+              "euler_deg": [
+                -30,
+                18,
+                0
+              ]
+            },
+            "mixamorig:LeftForeArm": {
+              "euler_deg": [
+                -110,
+                0,
+                25
+              ]
+            },
+            "mixamorig:LeftHand": {
+              "euler_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandIndex1": {
+              "euler_deg": [
+                -35,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandMiddle1": {
+              "euler_deg": [
+                -38,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandRing1": {
+              "euler_deg": [
+                -40,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandPinky1": {
+              "euler_deg": [
+                -42,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "clip_id": "manual_family_two_handed_hold_v1",
+      "name": "Validation family hold pose \u2014 two-handed guard (procedural test pose)",
+      "duration_s": 1.0,
+      "frames": [
+        {
+          "time": 0.0,
+          "pose": {
+            "mixamorig:LeftShoulder": {
+              "euler_deg": [
+                -8,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftArm": {
+              "euler_deg": [
+                -35,
+                18,
+                0
+              ]
+            },
+            "mixamorig:LeftForeArm": {
+              "euler_deg": [
+                -105,
+                0,
+                25
+              ]
+            },
+            "mixamorig:LeftHand": {
+              "euler_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandIndex1": {
+              "euler_deg": [
+                -38,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandMiddle1": {
+              "euler_deg": [
+                -40,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandRing1": {
+              "euler_deg": [
+                -42,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandPinky1": {
+              "euler_deg": [
+                -44,
+                0,
+                0
+              ]
+            },
+            "mixamorig:RightShoulder": {
+              "euler_deg": [
+                -8,
+                0,
+                0
+              ]
+            },
+            "mixamorig:RightArm": {
+              "euler_deg": [
+                -35,
+                -18,
+                0
+              ]
+            },
+            "mixamorig:RightForeArm": {
+              "euler_deg": [
+                -105,
+                0,
+                -25
+              ]
+            },
+            "mixamorig:RightHand": {
+              "euler_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mixamorig:RightHandIndex1": {
+              "euler_deg": [
+                -38,
+                0,
+                0
+              ]
+            },
+            "mixamorig:RightHandMiddle1": {
+              "euler_deg": [
+                -40,
+                0,
+                0
+              ]
+            },
+            "mixamorig:RightHandRing1": {
+              "euler_deg": [
+                -42,
+                0,
+                0
+              ]
+            },
+            "mixamorig:RightHandPinky1": {
+              "euler_deg": [
+                -44,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "time": 1.0,
+          "pose": {
+            "mixamorig:LeftShoulder": {
+              "euler_deg": [
+                -8,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftArm": {
+              "euler_deg": [
+                -35,
+                18,
+                0
+              ]
+            },
+            "mixamorig:LeftForeArm": {
+              "euler_deg": [
+                -105,
+                0,
+                25
+              ]
+            },
+            "mixamorig:LeftHand": {
+              "euler_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandIndex1": {
+              "euler_deg": [
+                -38,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandMiddle1": {
+              "euler_deg": [
+                -40,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandRing1": {
+              "euler_deg": [
+                -42,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandPinky1": {
+              "euler_deg": [
+                -44,
+                0,
+                0
+              ]
+            },
+            "mixamorig:RightShoulder": {
+              "euler_deg": [
+                -8,
+                0,
+                0
+              ]
+            },
+            "mixamorig:RightArm": {
+              "euler_deg": [
+                -35,
+                -18,
+                0
+              ]
+            },
+            "mixamorig:RightForeArm": {
+              "euler_deg": [
+                -105,
+                0,
+                -25
+              ]
+            },
+            "mixamorig:RightHand": {
+              "euler_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mixamorig:RightHandIndex1": {
+              "euler_deg": [
+                -38,
+                0,
+                0
+              ]
+            },
+            "mixamorig:RightHandMiddle1": {
+              "euler_deg": [
+                -40,
+                0,
+                0
+              ]
+            },
+            "mixamorig:RightHandRing1": {
+              "euler_deg": [
+                -42,
+                0,
+                0
+              ]
+            },
+            "mixamorig:RightHandPinky1": {
+              "euler_deg": [
+                -44,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "clip_id": "manual_family_dual_wield_hold_v1",
+      "name": "Validation family hold pose \u2014 dual-wield guard (procedural test pose)",
+      "duration_s": 1.0,
+      "frames": [
+        {
+          "time": 0.0,
+          "pose": {
+            "mixamorig:LeftShoulder": {
+              "euler_deg": [
+                -6,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftArm": {
+              "euler_deg": [
+                -22,
+                10,
+                0
+              ]
+            },
+            "mixamorig:LeftForeArm": {
+              "euler_deg": [
+                -58,
+                0,
+                12
+              ]
+            },
+            "mixamorig:LeftHand": {
+              "euler_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandIndex1": {
+              "euler_deg": [
+                -35,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandMiddle1": {
+              "euler_deg": [
+                -38,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandRing1": {
+              "euler_deg": [
+                -40,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandPinky1": {
+              "euler_deg": [
+                -42,
+                0,
+                0
+              ]
+            },
+            "mixamorig:RightShoulder": {
+              "euler_deg": [
+                -6,
+                0,
+                0
+              ]
+            },
+            "mixamorig:RightArm": {
+              "euler_deg": [
+                -22,
+                -10,
+                0
+              ]
+            },
+            "mixamorig:RightForeArm": {
+              "euler_deg": [
+                -58,
+                0,
+                -12
+              ]
+            },
+            "mixamorig:RightHand": {
+              "euler_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mixamorig:RightHandIndex1": {
+              "euler_deg": [
+                -35,
+                0,
+                0
+              ]
+            },
+            "mixamorig:RightHandMiddle1": {
+              "euler_deg": [
+                -38,
+                0,
+                0
+              ]
+            },
+            "mixamorig:RightHandRing1": {
+              "euler_deg": [
+                -40,
+                0,
+                0
+              ]
+            },
+            "mixamorig:RightHandPinky1": {
+              "euler_deg": [
+                -42,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "time": 1.0,
+          "pose": {
+            "mixamorig:LeftShoulder": {
+              "euler_deg": [
+                -6,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftArm": {
+              "euler_deg": [
+                -22,
+                10,
+                0
+              ]
+            },
+            "mixamorig:LeftForeArm": {
+              "euler_deg": [
+                -58,
+                0,
+                12
+              ]
+            },
+            "mixamorig:LeftHand": {
+              "euler_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandIndex1": {
+              "euler_deg": [
+                -35,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandMiddle1": {
+              "euler_deg": [
+                -38,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandRing1": {
+              "euler_deg": [
+                -40,
+                0,
+                0
+              ]
+            },
+            "mixamorig:LeftHandPinky1": {
+              "euler_deg": [
+                -42,
+                0,
+                0
+              ]
+            },
+            "mixamorig:RightShoulder": {
+              "euler_deg": [
+                -6,
+                0,
+                0
+              ]
+            },
+            "mixamorig:RightArm": {
+              "euler_deg": [
+                -22,
+                -10,
+                0
+              ]
+            },
+            "mixamorig:RightForeArm": {
+              "euler_deg": [
+                -58,
+                0,
+                -12
+              ]
+            },
+            "mixamorig:RightHand": {
+              "euler_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mixamorig:RightHandIndex1": {
+              "euler_deg": [
+                -35,
+                0,
+                0
+              ]
+            },
+            "mixamorig:RightHandMiddle1": {
+              "euler_deg": [
+                -38,
+                0,
+                0
+              ]
+            },
+            "mixamorig:RightHandRing1": {
+              "euler_deg": [
+                -40,
+                0,
+                0
+              ]
+            },
+            "mixamorig:RightHandPinky1": {
+              "euler_deg": [
+                -42,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

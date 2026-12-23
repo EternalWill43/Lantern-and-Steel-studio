@@ -1,0 +1,859 @@
+{
+  "schema": "cs06u-stage-a-performance-summary-v1",
+  "method": "art/lab/character-studio/tools/cs06u_perf_audit.js; actual headed Chromium/X11/ANGLE NVIDIA RTX 3070; matched release binaries (CS-06R c9d51a3 vs final CS-06U UI built from wip/character-studio); 1920x1080 DPR 1; both panels expanded; dark_elf_corrected recipe; clean FPS windows separate from profile/trace runs. Final after run refreshes Stage A result with Stage B manual authoring UI enabled.",
+  "environment": {
+    "system": {
+      "uname": "Linux ted-bundy 7.3.9-arch1-1 #1 SMP PREEMPT_DYNAMIC Mon, 14 Dec 2026 17:35:41 +0000 x86_64 GNU/Linux",
+      "chromium_version": "Chromium 159.0.8154.112",
+      "xrandr": "Screen 0: minimum 8 x 8, current 5760 x 1080, maximum 32767 x 32767\nHDMI-0 disconnected (normal left inverted right x axis y axis)\nDP-0 connected 1920x1080+3840+0 (normal left inverted right x axis y axis) 527mm x 296mm\n   1920x1080     60.00 + 144.00*  119.98   119.88    99.93    74.97    59.94    50.00  \n   1280x1024     75.02    60.02  \n   1280x720      59.94    50.00  \n   1024x768     119.99    99.97    75.03    70.07    60.00  \n   800x600      119.97    99.66    75.00    72.19    60.32    56.25  \n   720x576       50.00  \n   720x480       59.94  \n   640x480      119.52    99.77    75.00    72.81    59.94    59.93  \nDP-1 disconnected (normal left inverted right x axis y axis)\nDP-2 connected primary 1920x1080+0+0 (normal left inverted right x axis y axis) 598mm x 336mm\n   1920x1080     60.00 + 239.96*  144.00   119.98   119.88    59.94    50.00  \n   1280x1024     75.02    60.02  \n   1280x720      59.94    50.00  \n   1024x768     119.99    99.97    75.03    70.07    60.00  \n   800x600      119.97    99.66    75.00    72.19    60.32    56.25  \n   720x576       50.00  \n   720x480       59.94  \n   640x480      119.52    99.77    75.00    72.81    59.94    59.93  \nDP-3 disconnected (normal left inverted right x axis y axis)\nDP-4 connected 1920x1080+1920+0 (normal left inverted right x axis y axis) 598mm x 336mm\n   1920x1080     60.00 + 239.96*  144.00   119.98   119.88    59.94    50.00  \n   1280x1024     75.02    60.02  \n   1280x720      59.94    50.00  \n   1024x768     119.99    99.97    75.03    70.07    60.00  \n   800x600      119.97    99.66    75.00    72.19    60.32    56.25  \n   720x576       50.00  \n   720x480       59.94  \n   640x480      119.52    99.77    75.00    72.81    59.94    59.93  \nDP-5 disconnected (normal left inverted right x axis y axis)",
+      "nvidia_smi": "NVIDIA GeForce RTX 3070, 620.85.02, 8192 MiB, 21 %",
+      "display": ":0",
+      "load_average": "9.49 15.25 13.84 3/4109 1615772",
+      "cpu_model": "AMD Ryzen 9 5950X 16-Core Processor"
+    },
+    "browser": {
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "platform": "Linux x86_64",
+      "hardware_concurrency": 32,
+      "device_memory_gb": 32,
+      "screen": [
+        1920,
+        1080
+      ],
+      "inner": [
+        1887,
+        950
+      ],
+      "outer": [
+        1919,
+        1079
+      ],
+      "dpr": 1,
+      "webgl": {
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "shading_language_version": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "vendor": "Google Inc. (NVIDIA Corporation)",
+        "renderer": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 3070/PCIe/SSE2, OpenGL 4.5.0)",
+        "max_texture_size": 32768,
+        "antialias": true,
+        "premultiplied_alpha": true
+      }
+    }
+  },
+  "service_before": {
+    "base": "http://127.0.0.1:8787",
+    "cdp_version": {
+      "Browser": "Chrome/159.0.8154.112",
+      "File-Path-Style": "posix",
+      "Protocol-Version": "1.3",
+      "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "V8-Version": "15.9.128.73",
+      "WebKit-Version": "537.36 (@320e043c27115e490236803d38a3bac84239eff5)",
+      "webSocketDebuggerUrl": "ws://127.0.0.1:9474/devtools/browser/e448dd39-1d03-4a7d-b13b-8c8210b9409c"
+    },
+    "health": {
+      "service": "character-studio",
+      "version": "0.0.1",
+      "status": "ok",
+      "asset_pack": "hm08-mpfb2.0.18-8e761e6624b8",
+      "topology_sha256": "276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087",
+      "asset_dir": "/home/zach/.config/blender/5.3/extensions/user_default/mpfb/data"
+    },
+    "root": {
+      "status": 200,
+      "bytes": 29075,
+      "sha256": "4ef24035970a4fa19d686206f06d23b36113ef85038baa3421be2b3ce4b826bc"
+    },
+    "app_js": {
+      "status": 200,
+      "bytes": 290847,
+      "sha256": "52ae80bbd621a7eeb7dea3a1ec83c3e1f88ccf3472f8beb93080831a2e03a280"
+    },
+    "style_css": {
+      "status": 200,
+      "bytes": 15416,
+      "sha256": "32f8ccdfed0103d4f56bccc9ea9a7977e787dcd1d7f64efbe42bd0c36ef922ba"
+    },
+    "recipe": {
+      "path": "art/preview/character-studio/cs06r/dark_elf_corrected.json",
+      "sha256": "b21d52d2bd9687e5129270300a7875372f75282b188ba1a74f9bd9267c1740f0"
+    }
+  },
+  "service_after": {
+    "base": "http://127.0.0.1:8829",
+    "cdp_version": {
+      "Browser": "Chrome/159.0.8154.112",
+      "File-Path-Style": "posix",
+      "Protocol-Version": "1.3",
+      "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "V8-Version": "15.9.128.73",
+      "WebKit-Version": "537.36 (@320e043c27115e490236803d38a3bac84239eff5)",
+      "webSocketDebuggerUrl": "ws://127.0.0.1:9661/devtools/browser/02b8f123-aa20-4ee5-9df5-bc5a61b4be53"
+    },
+    "health": {
+      "service": "character-studio",
+      "version": "0.0.1",
+      "status": "ok",
+      "asset_pack": "hm08-mpfb2.0.18-8e761e6624b8",
+      "topology_sha256": "276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087",
+      "asset_dir": "/home/zach/.config/blender/5.3/extensions/user_default/mpfb/data"
+    },
+    "root": {
+      "status": 200,
+      "bytes": 37406,
+      "sha256": "4e8d99cb899dac5d7c49a8af5857c38a06282cae2e0b1a9eb23532494749c82b"
+    },
+    "app_js": {
+      "status": 200,
+      "bytes": 376383,
+      "sha256": "bc883e573cf211858f038c6c0d31f3e03b37b69a9cb9a69575c2fe5c6c476517"
+    },
+    "style_css": {
+      "status": 200,
+      "bytes": 16888,
+      "sha256": "f0a133da86bed58450c3b29d8a64f4ccc1c12a2774d14d1e63332cf42be0373c"
+    },
+    "recipe": {
+      "path": "art/preview/character-studio/cs06r/dark_elf_corrected.json",
+      "sha256": "b21d52d2bd9687e5129270300a7875372f75282b188ba1a74f9bd9267c1740f0"
+    }
+  },
+  "trace_paths_local_ignored_out": {
+    "before": "/run/media/zach/Games/lantern-and-steel/art/lab/character-studio/out/cs06u/perf/before_walking_profile_trace.json",
+    "after": "/run/media/zach/Games/lantern-and-steel/art/lab/character-studio/out/cs06u/perf/after_walking_profile_trace.json"
+  },
+  "profile_before": {
+    "cpu_top": [
+      {
+        "fn": "(program)",
+        "url": "",
+        "line": 0,
+        "ms": 3915.51,
+        "samples": 15009
+      },
+      {
+        "fn": "solveAndSkinLocal",
+        "url": "app.js",
+        "line": 2418,
+        "ms": 46.46,
+        "samples": 184
+      },
+      {
+        "fn": "(garbage collector)",
+        "url": "",
+        "line": 0,
+        "ms": 40.96,
+        "samples": 158
+      },
+      {
+        "fn": "solveAndApplyLocalParts",
+        "url": "app.js",
+        "line": 2599,
+        "ms": 32.29,
+        "samples": 136
+      },
+      {
+        "fn": "setFromBufferAttribute",
+        "url": "three.min.js",
+        "line": 7,
+        "ms": 13.64,
+        "samples": 53
+      },
+      {
+        "fn": "renderLocalPlaybackFrame",
+        "url": "app.js",
+        "line": 2736,
+        "ms": 7.02,
+        "samples": 30
+      },
+      {
+        "fn": "fillViewerGeometry",
+        "url": "app.js",
+        "line": 5471,
+        "ms": 6.94,
+        "samples": 27
+      },
+      {
+        "fn": "computeBoundingSphere",
+        "url": "three.min.js",
+        "line": 7,
+        "ms": 4.9,
+        "samples": 19
+      },
+      {
+        "fn": "animate",
+        "url": "app.js",
+        "line": 5421,
+        "ms": 4.22,
+        "samples": 18
+      },
+      {
+        "fn": "updateRigGeometry",
+        "url": "app.js",
+        "line": 638,
+        "ms": 4.2,
+        "samples": 16
+      },
+      {
+        "fn": "bufferSubData",
+        "url": "",
+        "line": 0,
+        "ms": 4.05,
+        "samples": 19
+      },
+      {
+        "fn": "requestAnimationFrame",
+        "url": "",
+        "line": 0,
+        "ms": 2.86,
+        "samples": 14
+      }
+    ],
+    "trace_top": [
+      {
+        "name": "LocalFrameView::UpdateStyleAndLayout",
+        "count": 2808,
+        "total_ms": 2463.99,
+        "max_ms": 18.57
+      },
+      {
+        "name": "Blink.Layout.UpdateTime",
+        "count": 213,
+        "total_ms": 2452.03,
+        "max_ms": 18.55
+      },
+      {
+        "name": "Layout",
+        "count": 213,
+        "total_ms": 2447.98,
+        "max_ms": 18.53
+      },
+      {
+        "name": "LocalFrameView::performLayout",
+        "count": 213,
+        "total_ms": 2428.29,
+        "max_ms": 18.46
+      },
+      {
+        "name": "Document::UpdateStyleAndLayout",
+        "count": 2723,
+        "total_ms": 1979.29,
+        "max_ms": 18.57
+      },
+      {
+        "name": "Blink.ForcedStyleAndLayout.UpdateTime",
+        "count": 2723,
+        "total_ms": 1972.41,
+        "max_ms": 18.57
+      },
+      {
+        "name": "WebFrameWidgetImpl::UpdateLifecycle",
+        "count": 42,
+        "total_ms": 743.49,
+        "max_ms": 24.1
+      },
+      {
+        "name": "LocalFrameView::RunStyleAndLayoutLifecyclePhases",
+        "count": 85,
+        "total_ms": 499.56,
+        "max_ms": 16.72
+      },
+      {
+        "name": "PrePaint",
+        "count": 85,
+        "total_ms": 169.33,
+        "max_ms": 3.33
+      },
+      {
+        "name": "Blink.Animate.UpdateTime",
+        "count": 43,
+        "total_ms": 162.79,
+        "max_ms": 10.84
+      },
+      {
+        "name": "PageAnimator::serviceScriptedAnimations",
+        "count": 43,
+        "total_ms": 162.52,
+        "max_ms": 10.83
+      },
+      {
+        "name": "FireAnimationFrame",
+        "count": 129,
+        "total_ms": 161.47,
+        "max_ms": 7.32
+      }
+    ]
+  },
+  "profile_after": {
+    "cpu_top": [
+      {
+        "fn": "(program)",
+        "url": "",
+        "line": 0,
+        "ms": 2639.65,
+        "samples": 11260
+      },
+      {
+        "fn": "solveAndSkinLocal",
+        "url": "app.js",
+        "line": 2516,
+        "ms": 654.31,
+        "samples": 2559
+      },
+      {
+        "fn": "(idle)",
+        "url": "",
+        "line": 0,
+        "ms": 475.19,
+        "samples": 2039
+      },
+      {
+        "fn": "solveAndApplyLocalParts",
+        "url": "app.js",
+        "line": 2698,
+        "ms": 288.23,
+        "samples": 1113
+      },
+      {
+        "fn": "fillViewerGeometry",
+        "url": "app.js",
+        "line": 6993,
+        "ms": 78.73,
+        "samples": 446
+      },
+      {
+        "fn": "authoringUpdateSceneUi",
+        "url": "app.js",
+        "line": 6129,
+        "ms": 47.02,
+        "samples": 185
+      },
+      {
+        "fn": "bufferSubData",
+        "url": "",
+        "line": 0,
+        "ms": 34.45,
+        "samples": 164
+      },
+      {
+        "fn": "(anon)",
+        "url": "three.min.js",
+        "line": 7,
+        "ms": 21.91,
+        "samples": 164
+      },
+      {
+        "fn": "(garbage collector)",
+        "url": "",
+        "line": 0,
+        "ms": 17.38,
+        "samples": 67
+      },
+      {
+        "fn": "updateMatrixWorld",
+        "url": "three.min.js",
+        "line": 7,
+        "ms": 17,
+        "samples": 68
+      },
+      {
+        "fn": "requestAnimationFrame",
+        "url": "",
+        "line": 0,
+        "ms": 14.42,
+        "samples": 78
+      },
+      {
+        "fn": "partInstance",
+        "url": "app.js",
+        "line": 3665,
+        "ms": 14.13,
+        "samples": 60
+      }
+    ],
+    "allocation_top": [
+      {
+        "fn": "tick",
+        "url": "",
+        "line": 12,
+        "bytes": 32928
+      }
+    ],
+    "trace_top": [
+      {
+        "name": "WebFrameWidgetImpl::UpdateLifecycle",
+        "count": 435,
+        "total_ms": 1433.97,
+        "max_ms": 5.02
+      },
+      {
+        "name": "LocalFrameView::RunPaintLifecyclePhase",
+        "count": 435,
+        "total_ms": 1337.01,
+        "max_ms": 4.77
+      },
+      {
+        "name": "LocalFrameView::pushPaintArtifactToCompositor",
+        "count": 435,
+        "total_ms": 1281.39,
+        "max_ms": 4.63
+      },
+      {
+        "name": "Blink.CompositingCommit.UpdateTime",
+        "count": 435,
+        "total_ms": 1280.04,
+        "max_ms": 4.63
+      },
+      {
+        "name": "PaintArtifactCompositor::Update",
+        "count": 435,
+        "total_ms": 1275.63,
+        "max_ms": 4.62
+      },
+      {
+        "name": "Blink.Animate.UpdateTime",
+        "count": 435,
+        "total_ms": 1133.95,
+        "max_ms": 4.05
+      },
+      {
+        "name": "PageAnimator::serviceScriptedAnimations",
+        "count": 435,
+        "total_ms": 1131.22,
+        "max_ms": 4.04
+      },
+      {
+        "name": "FireAnimationFrame",
+        "count": 1307,
+        "total_ms": 1123.17,
+        "max_ms": 3.07
+      },
+      {
+        "name": "AsyncTask Run",
+        "count": 1308,
+        "total_ms": 1118.38,
+        "max_ms": 3.07
+      },
+      {
+        "name": "FunctionCall",
+        "count": 1308,
+        "total_ms": 1094.3,
+        "max_ms": 3.04
+      },
+      {
+        "name": "ProxyImpl::ScheduledActionDraw",
+        "count": 435,
+        "total_ms": 125.6,
+        "max_ms": 1.34
+      },
+      {
+        "name": "MainFrame.Draw",
+        "count": 435,
+        "total_ms": 124.25,
+        "max_ms": 1.34
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "scenario": "idle",
+      "before": {
+        "frames": 282,
+        "fps": 141.65,
+        "mean_ms": 7.06,
+        "p50_ms": 8.3,
+        "p95_ms": 12.5,
+        "p99_ms": 12.6,
+        "max_ms": 16.8,
+        "layout_s": 0.00104,
+        "layout_count": 5,
+        "script_s": 0.09648,
+        "task_s": 0.19479,
+        "longtasks": 0,
+        "api_requests": 0
+      },
+      "after": {
+        "frames": 283,
+        "fps": 142.08,
+        "mean_ms": 7.04,
+        "p50_ms": 8.3,
+        "p95_ms": 12.5,
+        "p99_ms": 12.6,
+        "max_ms": 16.7,
+        "layout_s": 0.00097,
+        "layout_count": 5,
+        "script_s": 0.1287,
+        "task_s": 0.22981,
+        "longtasks": 0,
+        "api_requests": 0
+      }
+    },
+    {
+      "scenario": "orbit",
+      "before": {
+        "frames": 344,
+        "fps": 143.85,
+        "mean_ms": 6.95,
+        "p50_ms": 8.3,
+        "p95_ms": 8.4,
+        "p99_ms": 12.5,
+        "max_ms": 12.6,
+        "layout_s": 0.00084,
+        "layout_count": 5,
+        "script_s": 0.11718,
+        "task_s": 0.254,
+        "longtasks": 0,
+        "api_requests": 0
+      },
+      "after": {
+        "frames": 345,
+        "fps": 143.8,
+        "mean_ms": 6.95,
+        "p50_ms": 8.3,
+        "p95_ms": 12.5,
+        "p99_ms": 12.6,
+        "max_ms": 16.7,
+        "layout_s": 0.00098,
+        "layout_count": 5,
+        "script_s": 0.15214,
+        "task_s": 0.39809,
+        "longtasks": 0,
+        "api_requests": 0
+      }
+    },
+    {
+      "scenario": "walking",
+      "before": {
+        "frames": 54,
+        "fps": 13.54,
+        "mean_ms": 73.85,
+        "p50_ms": 70.9,
+        "p95_ms": 95.8,
+        "p99_ms": 95.9,
+        "max_ms": 100,
+        "layout_s": 3.39108,
+        "layout_count": 290,
+        "script_s": 0.21291,
+        "task_s": 4.26767,
+        "longtasks": 17,
+        "api_requests": 0
+      },
+      "after": {
+        "frames": 575,
+        "fps": 143.74,
+        "mean_ms": 6.96,
+        "p50_ms": 8.3,
+        "p95_ms": 12.5,
+        "p99_ms": 12.6,
+        "max_ms": 12.6,
+        "layout_s": 0.00885,
+        "layout_count": 46,
+        "script_s": 1.3888,
+        "task_s": 3.26287,
+        "longtasks": 0,
+        "api_requests": 0
+      }
+    },
+    {
+      "scenario": "walking_profile",
+      "before": {
+        "frames": 40,
+        "fps": 13.5,
+        "mean_ms": 74.07,
+        "p50_ms": 70.9,
+        "p95_ms": 87.5,
+        "p99_ms": 91.6,
+        "max_ms": 91.8,
+        "layout_s": 3.42038,
+        "layout_count": 295,
+        "script_s": 0.22254,
+        "task_s": 4.48666,
+        "longtasks": 10,
+        "api_requests": 0
+      },
+      "after": {
+        "frames": 433,
+        "fps": 144.12,
+        "mean_ms": 6.94,
+        "p50_ms": 8.3,
+        "p95_ms": 12.5,
+        "p99_ms": 12.5,
+        "max_ms": 12.6,
+        "layout_s": 0.01553,
+        "layout_count": 52,
+        "script_s": 1.65489,
+        "task_s": 4.04771,
+        "longtasks": 0,
+        "api_requests": 0
+      }
+    },
+    {
+      "scenario": "scrub",
+      "before": {
+        "frames": 93,
+        "fps": 42.92,
+        "mean_ms": 23.3,
+        "p50_ms": 12.6,
+        "p95_ms": 66.6,
+        "p99_ms": 66.7,
+        "max_ms": 70.8,
+        "layout_s": 1.25976,
+        "layout_count": 112,
+        "script_s": 0.06542,
+        "task_s": 2.38457,
+        "longtasks": 7,
+        "api_requests": 18
+      },
+      "after": {
+        "frames": 270,
+        "fps": 122.93,
+        "mean_ms": 8.13,
+        "p50_ms": 8.3,
+        "p95_ms": 16.7,
+        "p99_ms": 41.7,
+        "max_ms": 49.9,
+        "layout_s": 0.2317,
+        "layout_count": 22,
+        "script_s": 0.153,
+        "task_s": 1.05524,
+        "longtasks": 0,
+        "api_requests": 8
+      }
+    },
+    {
+      "scenario": "pose_edit",
+      "before": {
+        "frames": 115,
+        "fps": 52.16,
+        "mean_ms": 19.17,
+        "p50_ms": 16.7,
+        "p95_ms": 37.5,
+        "p99_ms": 41.7,
+        "max_ms": 50.1,
+        "layout_s": 0.6943,
+        "layout_count": 61,
+        "script_s": 0.07576,
+        "task_s": 2.25482,
+        "longtasks": 0,
+        "api_requests": 28
+      },
+      "after": {
+        "frames": 247,
+        "fps": 112.4,
+        "mean_ms": 8.9,
+        "p50_ms": 8.3,
+        "p95_ms": 29.1,
+        "p99_ms": 41.7,
+        "max_ms": 45.9,
+        "layout_s": 0.38544,
+        "layout_count": 35,
+        "script_s": 0.12378,
+        "task_s": 1.49853,
+        "longtasks": 0,
+        "api_requests": 15
+      }
+    },
+    {
+      "scenario": "walking_cloth_secondary_off",
+      "before": {
+        "frames": 41,
+        "fps": 13.84,
+        "mean_ms": 72.26,
+        "p50_ms": 66.7,
+        "p95_ms": 95.8,
+        "p99_ms": 95.8,
+        "max_ms": 108.4,
+        "layout_s": 2.58612,
+        "layout_count": 226,
+        "script_s": 0.15798,
+        "task_s": 3.23894,
+        "longtasks": 11,
+        "api_requests": 0
+      },
+      "after": {
+        "frames": 430,
+        "fps": 143.63,
+        "mean_ms": 6.96,
+        "p50_ms": 8.3,
+        "p95_ms": 12.5,
+        "p99_ms": 12.6,
+        "max_ms": 12.6,
+        "layout_s": 0.00705,
+        "layout_count": 36,
+        "script_s": 1.01742,
+        "task_s": 2.45336,
+        "longtasks": 0,
+        "api_requests": 0
+      }
+    },
+    {
+      "scenario": "walking_body_only",
+      "before": {
+        "frames": 45,
+        "fps": 14.96,
+        "mean_ms": 66.86,
+        "p50_ms": 62.6,
+        "p95_ms": 79.2,
+        "p99_ms": 95.8,
+        "max_ms": 100,
+        "layout_s": 2.63533,
+        "layout_count": 246,
+        "script_s": 0.12364,
+        "task_s": 3.30734,
+        "longtasks": 10,
+        "api_requests": 0
+      },
+      "after": {
+        "frames": 431,
+        "fps": 143.95,
+        "mean_ms": 6.95,
+        "p50_ms": 8.3,
+        "p95_ms": 8.4,
+        "p99_ms": 12.5,
+        "max_ms": 12.6,
+        "layout_s": 0.00651,
+        "layout_count": 35,
+        "script_s": 0.72728,
+        "task_s": 0.90862,
+        "longtasks": 0,
+        "api_requests": 0
+      }
+    },
+    {
+      "scenario": "walking_qem5000",
+      "before": {
+        "frames": 41,
+        "fps": 13.8,
+        "mean_ms": 72.47,
+        "p50_ms": 70.9,
+        "p95_ms": 87.5,
+        "p99_ms": 87.6,
+        "max_ms": 91.7,
+        "layout_s": 2.5191,
+        "layout_count": 225,
+        "script_s": 0.19025,
+        "task_s": 3.22754,
+        "longtasks": 11,
+        "api_requests": 0
+      },
+      "after": {
+        "frames": 432,
+        "fps": 143.99,
+        "mean_ms": 6.95,
+        "p50_ms": 8.3,
+        "p95_ms": 8.4,
+        "p99_ms": 12.6,
+        "max_ms": 12.6,
+        "layout_s": 0.00652,
+        "layout_count": 34,
+        "script_s": 1.26701,
+        "task_s": 2.50601,
+        "longtasks": 0,
+        "api_requests": 0
+      }
+    },
+    {
+      "scenario": "walking_overlays",
+      "before": {
+        "frames": 41,
+        "fps": 13.72,
+        "mean_ms": 72.87,
+        "p50_ms": 66.7,
+        "p95_ms": 91.7,
+        "p99_ms": 95.7,
+        "max_ms": 95.8,
+        "layout_s": 2.59328,
+        "layout_count": 226,
+        "script_s": 0.21528,
+        "task_s": 3.32831,
+        "longtasks": 11,
+        "api_requests": 0
+      },
+      "after": {
+        "frames": 432,
+        "fps": 143.99,
+        "mean_ms": 6.94,
+        "p50_ms": 8.3,
+        "p95_ms": 8.4,
+        "p99_ms": 12.6,
+        "max_ms": 12.6,
+        "layout_s": 0.00692,
+        "layout_count": 36,
+        "script_s": 1.29742,
+        "task_s": 2.54155,
+        "longtasks": 0,
+        "api_requests": 0
+      }
+    },
+    {
+      "scenario": "animation_studio_idle",
+      "before": {
+        "frames": 480,
+        "fps": 240.38,
+        "mean_ms": 4.16,
+        "p50_ms": 4.2,
+        "p95_ms": 4.2,
+        "p99_ms": 4.3,
+        "max_ms": 4.3,
+        "layout_s": 0,
+        "layout_count": 0,
+        "script_s": 0.00619,
+        "task_s": 0.0438,
+        "longtasks": 0,
+        "api_requests": 0
+      },
+      "after": {
+        "frames": 480,
+        "fps": 240.41,
+        "mean_ms": 4.16,
+        "p50_ms": 4.2,
+        "p95_ms": 4.2,
+        "p99_ms": 4.3,
+        "max_ms": 4.3,
+        "layout_s": 0,
+        "layout_count": 0,
+        "script_s": 0.00411,
+        "task_s": 0.03405,
+        "longtasks": 0,
+        "api_requests": 0
+      }
+    },
+    {
+      "scenario": "animation_studio_playing",
+      "before": {
+        "frames": 388,
+        "fps": 129.68,
+        "mean_ms": 7.71,
+        "p50_ms": 8.3,
+        "p95_ms": 24.9,
+        "p99_ms": 25.1,
+        "max_ms": 29.2,
+        "layout_s": 0.38426,
+        "layout_count": 256,
+        "script_s": 1.00663,
+        "task_s": 2.07439,
+        "longtasks": 0,
+        "api_requests": 0
+      },
+      "after": {
+        "frames": 404,
+        "fps": 134.73,
+        "mean_ms": 7.42,
+        "p50_ms": 8.2,
+        "p95_ms": 20.8,
+        "p99_ms": 25,
+        "max_ms": 29.1,
+        "layout_s": 0.35324,
+        "layout_count": 256,
+        "script_s": 0.97161,
+        "task_s": 1.93712,
+        "longtasks": 0,
+        "api_requests": 0
+      }
+    }
+  ],
+  "errors": {
+    "before": [],
+    "after": []
+  }
+}

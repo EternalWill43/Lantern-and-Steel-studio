@@ -1,0 +1,179 @@
+{
+  "version": "5.3.1",
+  "files": {
+    "blackguard.glb": {
+      "bytes": 5105728,
+      "sha256": "ea3b01cb6946d054d699421d70a130969102bdf144e5bc5419c17cf5e34e43af",
+      "bones": 66,
+      "manual_channels": 32,
+      "max_weight_error": 1.3087992556393147e-07,
+      "max_bind_error": 3.5762786865234375e-07,
+      "primitives": 20,
+      "triangles": 34354,
+      "render_vertices": 75137,
+      "materials": {
+        "skin": 8934,
+        "eyes": 280,
+        "teeth": 192,
+        "lashes": 368,
+        "part_watch_belt": 1344,
+        "part_watch_boot_L": 360,
+        "part_watch_boot_R": 360,
+        "part_watch_bracer_L": 264,
+        "part_watch_bracer_R": 264,
+        "part_watch_cuirass": 1280,
+        "part_watch_gambeson": 4982,
+        "part_watch_gloves": 6866,
+        "part_watch_greave_L": 360,
+        "part_watch_greave_R": 360,
+        "part_watch_hose": 2300,
+        "part_watch_pauldron_L": 576,
+        "part_watch_pauldron_R": 576,
+        "part_ash_swept": 2496,
+        "part_watch_sword": 1148,
+        "part_watch_shield": 1044
+      },
+      "textures": {
+        "ash.png": [
+          256,
+          512
+        ],
+        "deep_eyes.png": [
+          512,
+          512
+        ],
+        "deep_skin.jpg": [
+          2048,
+          2048
+        ],
+        "forge.jpg": [
+          1024,
+          1024
+        ],
+        "watch.jpg": [
+          1024,
+          1024
+        ]
+      },
+      "actions": {
+        "watch_idle": {
+          "frames": 61,
+          "max_head_m": 6.143906154658885e-07,
+          "max_axis_difference": 2.2967615634201057e-06,
+          "max_item_m": 4.807789650840277e-07
+        },
+        "watch_march": {
+          "frames": 25,
+          "max_head_m": 5.272569064186255e-07,
+          "max_axis_difference": 2.3634669716539328e-06,
+          "max_item_m": 4.674311639973894e-07
+        },
+        "watch_advance": {
+          "frames": 25,
+          "max_head_m": 4.887944301026084e-07,
+          "max_axis_difference": 2.3634669716539328e-06,
+          "max_item_m": 4.843593615078134e-07
+        },
+        "watch_block": {
+          "frames": 49,
+          "max_head_m": 6.143906154658885e-07,
+          "max_axis_difference": 2.2967615634201057e-06,
+          "max_item_m": 5.14521786953992e-07
+        },
+        "watch_cut": {
+          "frames": 34,
+          "max_head_m": 6.143906154658885e-07,
+          "max_axis_difference": 2.3088626799877364e-06,
+          "max_item_m": 5.751955427513167e-07
+        }
+      }
+    },
+    "blackguard_qem.glb": {
+      "bytes": 3940488,
+      "sha256": "bcc11b212248e856ec739499a7c38d5b207616881675e2a3294be8065a7b99e5",
+      "bones": 66,
+      "manual_channels": 32,
+      "max_weight_error": 1.0675285011529922e-07,
+      "max_bind_error": 3.5762786865234375e-07,
+      "primitives": 20,
+      "triangles": 9692,
+      "render_vertices": 12193,
+      "materials": {
+        "body_skin": 1718,
+        "body_eyes": 152,
+        "body_teeth": 108,
+        "body_lashes": 122,
+        "part_watch_belt": 516,
+        "part_watch_boot_L": 202,
+        "part_watch_boot_R": 202,
+        "part_watch_bracer_L": 202,
+        "part_watch_bracer_R": 202,
+        "part_watch_cuirass": 562,
+        "part_watch_gambeson": 848,
+        "part_watch_gloves": 674,
+        "part_watch_greave_L": 202,
+        "part_watch_greave_R": 202,
+        "part_watch_hose": 584,
+        "part_watch_pauldron_L": 202,
+        "part_watch_pauldron_R": 202,
+        "part_ash_swept": 600,
+        "part_watch_sword": 1148,
+        "part_watch_shield": 1044
+      },
+      "textures": {
+        "ash.png": [
+          256,
+          512
+        ],
+        "deep_eyes.png": [
+          512,
+          512
+        ],
+        "deep_skin.jpg": [
+          2048,
+          2048
+        ],
+        "forge.jpg": [
+          1024,
+          1024
+        ],
+        "watch.jpg": [
+          1024,
+          1024
+        ]
+      },
+      "actions": {
+        "watch_idle": {
+          "frames": 61,
+          "max_head_m": 6.143906154658885e-07,
+          "max_axis_difference": 2.2967615634201057e-06,
+          "max_item_m": 4.807789650840277e-07
+        },
+        "watch_march": {
+          "frames": 25,
+          "max_head_m": 5.272569064186255e-07,
+          "max_axis_difference": 2.3634669716539328e-06,
+          "max_item_m": 4.674311639973894e-07
+        },
+        "watch_advance": {
+          "frames": 25,
+          "max_head_m": 4.887944301026084e-07,
+          "max_axis_difference": 2.3634669716539328e-06,
+          "max_item_m": 4.843593615078134e-07
+        },
+        "watch_block": {
+          "frames": 49,
+          "max_head_m": 6.143906154658885e-07,
+          "max_axis_difference": 2.2967615634201057e-06,
+          "max_item_m": 5.14521786953992e-07
+        },
+        "watch_cut": {
+          "frames": 34,
+          "max_head_m": 6.143906154658885e-07,
+          "max_axis_difference": 2.3088626799877364e-06,
+          "max_item_m": 5.751955427513167e-07
+        }
+      }
+    }
+  }
+}

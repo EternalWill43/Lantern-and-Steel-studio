@@ -1,0 +1,11 @@
+{
+  "schema_version":1, "id":"armor.rigid_torso", "name":"Rigid torso fit study", "revision":1,
+  "materials":{"steel":{"color":[0.43,0.46,0.52],"rough":0.31,"metal":0.9,"double_sided":true}},
+  "equipment_rig":{"schema_version":1,"contract":"las_equipment_rig_v1","base_rig":"LAS Humanoid v1"},
+  "components":[{
+    "id":"plate","material":"steel",
+    "anchor":{"type":"anatomical_joint","joint":"mixamorig:Spine2","region":"torso","layer":"plate"},
+    "geometry":{"type":"tailored_torso","layer":"plate","clearance_mm":3,"ease_mm":[4,4,7],"thickness_mm":2,"strap_width_mm":28},
+    "rig":{"mode":"rigid_single_joint","joint":"mixamorig:Spine2","driving_joint":"mixamorig:Spine2"}
+  }]
+}

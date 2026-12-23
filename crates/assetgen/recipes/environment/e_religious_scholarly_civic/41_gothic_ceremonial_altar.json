@@ -1,0 +1,2123 @@
+{
+  "schema_version": 1,
+  "id": "env.religious_scholarly.gothic_ceremonial_altar",
+  "name": "Gothic ceremonial altar",
+  "category": "environment.religious_scholarly",
+  "revision": 1,
+  "description": "Stepped dark-stone and rough-stone high altar with a carved front blind arcade of pointed niches, bronze archivolt frames, gilded inner tracery and garnet bosses, moulded plinth and cornice, broad mensa with bronze studs and gilt corner finials, a burgundy woven runner with scalloped gold-trimmed front drape and ring medallion, and a pair of turned bronze candlesticks with wax candles. Niche arch moulding thickness, scales and cloth/stone/trim colours are adjustable.",
+  "measurements": "",
+  "parameters": {
+    "width_scale": {
+      "label": "Width scale",
+      "type": "number",
+      "description": "Width scale of the complete altar and cloth.",
+      "min": 0.88,
+      "max": 1.12,
+      "step": 0.04,
+      "default": 1.0
+    },
+    "height_scale": {
+      "label": "Height scale",
+      "type": "number",
+      "description": "Height scale of the steps, altar block, mensa, cloth and candlesticks.",
+      "min": 0.88,
+      "max": 1.12,
+      "step": 0.04,
+      "default": 1.0
+    },
+    "arch_radius": {
+      "label": "Niche arch moulding radius",
+      "type": "number",
+      "description": "Section radius of the bronze pointed-arch niche mouldings.",
+      "min": 16,
+      "max": 32,
+      "step": 1,
+      "default": 23,
+      "unit": "mm"
+    },
+    "cloth_color": {
+      "label": "Altar cloth colour",
+      "type": "color",
+      "description": "Linear RGB colour of the woven altar runner and front drape.",
+      "default": [
+        0.225,
+        0.032,
+        0.045
+      ]
+    },
+    "stone_color": {
+      "label": "Stone colour",
+      "type": "color",
+      "description": "Linear RGB colour of the dark carved altar stone.",
+      "default": [
+        0.05,
+        0.052,
+        0.062
+      ]
+    },
+    "trim_color": {
+      "label": "Bronze trim colour",
+      "type": "color",
+      "description": "Linear RGB colour of the arch mouldings, studs and candle fixtures.",
+      "default": [
+        0.4,
+        0.255,
+        0.105
+      ]
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "dark_stone": {
+      "color": "$stone_color",
+      "metal": 0.0,
+      "rough": 0.66,
+      "double_sided": true
+    },
+    "rough_stone": {
+      "color": [
+        0.088,
+        0.086,
+        0.08
+      ],
+      "metal": 0.0,
+      "rough": 0.85,
+      "double_sided": true
+    },
+    "aged_bronze": {
+      "color": "$trim_color",
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    },
+    "gold_accent": {
+      "color": [
+        0.6,
+        0.45,
+        0.18
+      ],
+      "metal": 0.9,
+      "rough": 0.38,
+      "double_sided": true
+    },
+    "burgundy_fabric": {
+      "color": "$cloth_color",
+      "metal": 0.0,
+      "rough": 0.82,
+      "double_sided": true,
+      "texture_set": "burgundy_fabric_tex"
+    },
+    "garnet": {
+      "color": [
+        0.2,
+        0.015,
+        0.022
+      ],
+      "metal": 0.15,
+      "rough": 0.18,
+      "double_sided": true,
+      "coat": 0.35
+    },
+    "parchment": {
+      "color": [
+        0.6,
+        0.5,
+        0.34
+      ],
+      "metal": 0.0,
+      "rough": 0.84,
+      "double_sided": true
+    },
+    "charcoal": {
+      "color": [
+        0.03,
+        0.028,
+        0.028
+      ],
+      "metal": 0.0,
+      "rough": 0.9,
+      "double_sided": true
+    }
+  },
+  "texture_sets": {
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 550,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    },
+    "burgundy_fabric_tex": {
+      "pattern": "weave",
+      "size": 128,
+      "seed": 564,
+      "repeat": [
+        4.0,
+        4.0
+      ],
+      "relief": 0.5
+    }
+  },
+  "components": [
+    {
+      "id": "step_lower",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1900,
+          90,
+          1080
+        ],
+        "pos": [
+          0,
+          45,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "step_upper",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1740,
+          80,
+          960
+        ],
+        "pos": [
+          0,
+          130,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "altar_plinth",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1460,
+          100,
+          800
+        ],
+        "pos": [
+          0,
+          220,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "altar_block",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1340,
+          560,
+          680
+        ],
+        "pos": [
+          0,
+          550,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "block_base_moulding",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1380,
+          44,
+          720
+        ],
+        "pos": [
+          0,
+          296,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "block_cornice",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1380,
+          38,
+          720
+        ],
+        "pos": [
+          0,
+          808,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "mensa_body",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1600,
+          90,
+          840
+        ],
+        "pos": [
+          0,
+          875,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "mensa_top",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1640,
+          60,
+          880
+        ],
+        "pos": [
+          0,
+          950,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "front_pilaster_-1",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          86,
+          560,
+          70
+        ],
+        "pos": [
+          -612,
+          550,
+          365
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              112,
+              38,
+              88
+            ],
+            "pos": [
+              -612,
+              306,
+              369
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              112,
+              38,
+              88
+            ],
+            "pos": [
+              -612,
+              794,
+              369
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 28,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              -612,
+              550,
+              406
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "front_pilaster_1",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          86,
+          560,
+          70
+        ],
+        "pos": [
+          612,
+          550,
+          365
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              112,
+              38,
+              88
+            ],
+            "pos": [
+              612,
+              306,
+              369
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              112,
+              38,
+              88
+            ],
+            "pos": [
+              612,
+              794,
+              369
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 28,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              612,
+              550,
+              406
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "niche_panel_0",
+      "material": "charcoal",
+      "geometry": {
+        "type": "box",
+        "size": [
+          217.36,
+          476,
+          10
+        ],
+        "pos": [
+          -346.67,
+          536,
+          347
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "niche_arch_0",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$arch_radius",
+        "sides": 6,
+        "path": [
+          [
+            -114.4,
+            300,
+            356
+          ],
+          [
+            -114.4,
+            470.0,
+            356
+          ],
+          [
+            -106.904,
+            547.062,
+            356
+          ],
+          [
+            -84.697,
+            621.234,
+            356
+          ],
+          [
+            -48.611,
+            689.737,
+            356
+          ],
+          [
+            0.0,
+            750.0,
+            356
+          ],
+          [
+            48.611,
+            689.737,
+            356
+          ],
+          [
+            84.697,
+            621.234,
+            356
+          ],
+          [
+            106.904,
+            547.062,
+            356
+          ],
+          [
+            114.4,
+            470.0,
+            356
+          ],
+          [
+            114.4,
+            300,
+            356
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "niche_inner_arch_0",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "sweep",
+        "radius": 9,
+        "sides": 5,
+        "path": [
+          [
+            -64.06400000000001,
+            380,
+            362
+          ],
+          [
+            -64.06400000000001,
+            520.0,
+            362
+          ],
+          [
+            -56.665,
+            581.294,
+            362
+          ],
+          [
+            -34.894,
+            639.067,
+            362
+          ],
+          [
+            -0.0,
+            690.0,
+            362
+          ],
+          [
+            34.894,
+            639.067,
+            362
+          ],
+          [
+            56.665,
+            581.294,
+            362
+          ],
+          [
+            64.06400000000001,
+            520.0,
+            362
+          ],
+          [
+            64.06400000000001,
+            380,
+            362
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "niche_boss_0",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "sphere",
+        "radius": 26,
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          -346.67,
+          590,
+          366
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 13,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -346.67,
+              590,
+              382
+            ]
+          },
+          "material": "garnet"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "niche_panel_1",
+      "material": "charcoal",
+      "geometry": {
+        "type": "box",
+        "size": [
+          217.36,
+          476,
+          10
+        ],
+        "pos": [
+          0.0,
+          536,
+          347
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "niche_arch_1",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$arch_radius",
+        "sides": 6,
+        "path": [
+          [
+            -114.4,
+            300,
+            356
+          ],
+          [
+            -114.4,
+            470.0,
+            356
+          ],
+          [
+            -106.904,
+            547.062,
+            356
+          ],
+          [
+            -84.697,
+            621.234,
+            356
+          ],
+          [
+            -48.611,
+            689.737,
+            356
+          ],
+          [
+            0.0,
+            750.0,
+            356
+          ],
+          [
+            48.611,
+            689.737,
+            356
+          ],
+          [
+            84.697,
+            621.234,
+            356
+          ],
+          [
+            106.904,
+            547.062,
+            356
+          ],
+          [
+            114.4,
+            470.0,
+            356
+          ],
+          [
+            114.4,
+            300,
+            356
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "niche_inner_arch_1",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "sweep",
+        "radius": 9,
+        "sides": 5,
+        "path": [
+          [
+            -64.06400000000001,
+            380,
+            362
+          ],
+          [
+            -64.06400000000001,
+            520.0,
+            362
+          ],
+          [
+            -56.665,
+            581.294,
+            362
+          ],
+          [
+            -34.894,
+            639.067,
+            362
+          ],
+          [
+            -0.0,
+            690.0,
+            362
+          ],
+          [
+            34.894,
+            639.067,
+            362
+          ],
+          [
+            56.665,
+            581.294,
+            362
+          ],
+          [
+            64.06400000000001,
+            520.0,
+            362
+          ],
+          [
+            64.06400000000001,
+            380,
+            362
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "niche_boss_1",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "sphere",
+        "radius": 26,
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          0.0,
+          590,
+          366
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 13,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              0.0,
+              590,
+              382
+            ]
+          },
+          "material": "garnet"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "niche_panel_2",
+      "material": "charcoal",
+      "geometry": {
+        "type": "box",
+        "size": [
+          217.36,
+          476,
+          10
+        ],
+        "pos": [
+          346.67,
+          536,
+          347
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "niche_arch_2",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$arch_radius",
+        "sides": 6,
+        "path": [
+          [
+            -114.4,
+            300,
+            356
+          ],
+          [
+            -114.4,
+            470.0,
+            356
+          ],
+          [
+            -106.904,
+            547.062,
+            356
+          ],
+          [
+            -84.697,
+            621.234,
+            356
+          ],
+          [
+            -48.611,
+            689.737,
+            356
+          ],
+          [
+            0.0,
+            750.0,
+            356
+          ],
+          [
+            48.611,
+            689.737,
+            356
+          ],
+          [
+            84.697,
+            621.234,
+            356
+          ],
+          [
+            106.904,
+            547.062,
+            356
+          ],
+          [
+            114.4,
+            470.0,
+            356
+          ],
+          [
+            114.4,
+            300,
+            356
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "niche_inner_arch_2",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "sweep",
+        "radius": 9,
+        "sides": 5,
+        "path": [
+          [
+            -64.06400000000001,
+            380,
+            362
+          ],
+          [
+            -64.06400000000001,
+            520.0,
+            362
+          ],
+          [
+            -56.665,
+            581.294,
+            362
+          ],
+          [
+            -34.894,
+            639.067,
+            362
+          ],
+          [
+            -0.0,
+            690.0,
+            362
+          ],
+          [
+            34.894,
+            639.067,
+            362
+          ],
+          [
+            56.665,
+            581.294,
+            362
+          ],
+          [
+            64.06400000000001,
+            520.0,
+            362
+          ],
+          [
+            64.06400000000001,
+            380,
+            362
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "niche_boss_2",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "sphere",
+        "radius": 26,
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          346.67,
+          590,
+          366
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 13,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              346.67,
+              590,
+              382
+            ]
+          },
+          "material": "garnet"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "mensa_stud_-600",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 31,
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          -600,
+          950,
+          448
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "mensa_stud_0",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 31,
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          0,
+          950,
+          448
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "mensa_stud_600",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 31,
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          600,
+          950,
+          448
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "mensa_corner_-1",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "sphere",
+        "radius": 32,
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          -704,
+          1004,
+          -372
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "mensa_corner_1",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "sphere",
+        "radius": 32,
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          704,
+          1004,
+          -372
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "cloth_top",
+      "material": "burgundy_fabric",
+      "geometry": {
+        "type": "box",
+        "size": [
+          580,
+          16,
+          484
+        ],
+        "pos": [
+          0,
+          988,
+          200
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "cloth_front",
+      "material": "burgundy_fabric",
+      "geometry": {
+        "type": "coons",
+        "bottom": [
+          [
+            -290,
+            436,
+            464
+          ],
+          [
+            -218,
+            400,
+            464
+          ],
+          [
+            -146,
+            440,
+            464
+          ],
+          [
+            -73,
+            394,
+            464
+          ],
+          [
+            0,
+            448,
+            464
+          ],
+          [
+            73,
+            394,
+            464
+          ],
+          [
+            146,
+            440,
+            464
+          ],
+          [
+            218,
+            400,
+            464
+          ],
+          [
+            290,
+            436,
+            464
+          ]
+        ],
+        "top": [
+          [
+            -290,
+            986,
+            452
+          ],
+          [
+            -145,
+            986,
+            452
+          ],
+          [
+            0,
+            986,
+            452
+          ],
+          [
+            145,
+            986,
+            452
+          ],
+          [
+            290,
+            986,
+            452
+          ]
+        ],
+        "left": [
+          [
+            -290,
+            436,
+            464
+          ],
+          [
+            -290,
+            610,
+            458
+          ],
+          [
+            -290,
+            800,
+            454
+          ],
+          [
+            -290,
+            986,
+            452
+          ]
+        ],
+        "right": [
+          [
+            290,
+            436,
+            464
+          ],
+          [
+            290,
+            610,
+            458
+          ],
+          [
+            290,
+            800,
+            454
+          ],
+          [
+            290,
+            986,
+            452
+          ]
+        ],
+        "columns": 12,
+        "rows": 8,
+        "thickness": 9,
+        "offset": 0.0
+      },
+      "deformations": [
+        {
+          "op": "fold",
+          "y_min": 390,
+          "y_max": 990,
+          "frequency": 3.0,
+          "amplitude": 8,
+          "phase_deg": 10,
+          "direction": [
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "cloth_hem_trim",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "sweep",
+        "radius": 8,
+        "sides": 5,
+        "path": [
+          [
+            -290,
+            436,
+            470
+          ],
+          [
+            -218,
+            400,
+            470
+          ],
+          [
+            -146,
+            440,
+            470
+          ],
+          [
+            -73,
+            394,
+            470
+          ],
+          [
+            0,
+            448,
+            470
+          ],
+          [
+            73,
+            394,
+            470
+          ],
+          [
+            146,
+            440,
+            470
+          ],
+          [
+            218,
+            400,
+            470
+          ],
+          [
+            290,
+            436,
+            470
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "cloth_side_trim_R",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "sweep",
+        "radius": 7,
+        "sides": 5,
+        "path": [
+          [
+            232,
+            430,
+            468
+          ],
+          [
+            232,
+            610,
+            462
+          ],
+          [
+            232,
+            800,
+            458
+          ],
+          [
+            232,
+            986,
+            454
+          ]
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "cloth_side_trim_L"
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "cloth_medallion",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "sweep",
+        "radius": 9,
+        "sides": 5,
+        "path": [
+          [
+            96.0,
+            722.0,
+            474
+          ],
+          [
+            88.692,
+            758.738,
+            474
+          ],
+          [
+            67.882,
+            789.882,
+            474
+          ],
+          [
+            36.738,
+            810.692,
+            474
+          ],
+          [
+            0.0,
+            818.0,
+            474
+          ],
+          [
+            -36.738,
+            810.692,
+            474
+          ],
+          [
+            -67.882,
+            789.882,
+            474
+          ],
+          [
+            -88.692,
+            758.738,
+            474
+          ],
+          [
+            -96.0,
+            722.0,
+            474
+          ],
+          [
+            -88.692,
+            685.262,
+            474
+          ],
+          [
+            -67.882,
+            654.118,
+            474
+          ],
+          [
+            -36.738,
+            633.308,
+            474
+          ],
+          [
+            -0.0,
+            626.0,
+            474
+          ],
+          [
+            36.738,
+            633.308,
+            474
+          ],
+          [
+            67.882,
+            654.118,
+            474
+          ],
+          [
+            88.692,
+            685.262,
+            474
+          ],
+          [
+            96.0,
+            722.0,
+            474
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 36,
+            "seg": 8,
+            "rings": 5,
+            "position": [
+              0,
+              722,
+              478
+            ]
+          },
+          "material": "garnet"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 13,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              0,
+              606,
+              472
+            ]
+          },
+          "material": "gold_accent"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 13,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              0,
+              838,
+              472
+            ]
+          },
+          "material": "gold_accent"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 13,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -96,
+              722,
+              472
+            ]
+          },
+          "material": "gold_accent"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 13,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              96,
+              722,
+              472
+            ]
+          },
+          "material": "gold_accent"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "candlestick_R",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": 12,
+        "levels": 9,
+        "caps": true,
+        "sections": [
+          [
+            0,
+            104,
+            104,
+            104,
+            0,
+            2
+          ],
+          [
+            26,
+            96,
+            96,
+            96,
+            0,
+            2
+          ],
+          [
+            46,
+            54,
+            54,
+            54,
+            0,
+            2
+          ],
+          [
+            106,
+            38,
+            38,
+            38,
+            0,
+            2
+          ],
+          [
+            154,
+            58,
+            58,
+            58,
+            0,
+            2
+          ],
+          [
+            190,
+            32,
+            32,
+            32,
+            0,
+            2
+          ],
+          [
+            214,
+            60,
+            60,
+            60,
+            0,
+            2
+          ],
+          [
+            240,
+            78,
+            78,
+            78,
+            0,
+            2
+          ],
+          [
+            252,
+            72,
+            72,
+            72,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          520,
+          980,
+          -150
+        ],
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 8,
+            "sides": 5,
+            "path": [
+              [
+                82.0,
+                236.0,
+                0.0
+              ],
+              [
+                71.014,
+                277.0,
+                0.0
+              ],
+              [
+                41.0,
+                307.014,
+                0.0
+              ],
+              [
+                0.0,
+                318.0,
+                0.0
+              ],
+              [
+                -41.0,
+                307.014,
+                0.0
+              ],
+              [
+                -71.014,
+                277.0,
+                0.0
+              ],
+              [
+                -82.0,
+                236.0,
+                0.0
+              ],
+              [
+                -71.014,
+                195.0,
+                0.0
+              ],
+              [
+                -41.0,
+                164.986,
+                0.0
+              ],
+              [
+                -0.0,
+                154.0,
+                0.0
+              ],
+              [
+                41.0,
+                164.986,
+                0.0
+              ],
+              [
+                71.014,
+                195.0,
+                0.0
+              ],
+              [
+                82.0,
+                236.0,
+                0.0
+              ]
+            ]
+          },
+          "material": "gold_accent"
+        }
+      ]
+    },
+    {
+      "id": "candle_R",
+      "material": "parchment",
+      "geometry": {
+        "type": "sweep",
+        "radius": 27,
+        "sides": 10,
+        "path": [
+          [
+            0,
+            252,
+            0
+          ],
+          [
+            0,
+            436,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          520,
+          980,
+          -150
+        ],
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 8,
+            "seg": 5,
+            "rings": 3,
+            "position": [
+              0,
+              440,
+              0
+            ]
+          },
+          "material": "charcoal"
+        }
+      ]
+    },
+    {
+      "id": "candlestick_L",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": 12,
+        "levels": 9,
+        "caps": true,
+        "sections": [
+          [
+            0,
+            104,
+            104,
+            104,
+            0,
+            2
+          ],
+          [
+            26,
+            96,
+            96,
+            96,
+            0,
+            2
+          ],
+          [
+            46,
+            54,
+            54,
+            54,
+            0,
+            2
+          ],
+          [
+            106,
+            38,
+            38,
+            38,
+            0,
+            2
+          ],
+          [
+            154,
+            58,
+            58,
+            58,
+            0,
+            2
+          ],
+          [
+            190,
+            32,
+            32,
+            32,
+            0,
+            2
+          ],
+          [
+            214,
+            60,
+            60,
+            60,
+            0,
+            2
+          ],
+          [
+            240,
+            78,
+            78,
+            78,
+            0,
+            2
+          ],
+          [
+            252,
+            72,
+            72,
+            72,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          -520,
+          980,
+          -150
+        ],
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sweep",
+            "radius": 8,
+            "sides": 5,
+            "path": [
+              [
+                82.0,
+                236.0,
+                0.0
+              ],
+              [
+                71.014,
+                277.0,
+                0.0
+              ],
+              [
+                41.0,
+                307.014,
+                0.0
+              ],
+              [
+                0.0,
+                318.0,
+                0.0
+              ],
+              [
+                -41.0,
+                307.014,
+                0.0
+              ],
+              [
+                -71.014,
+                277.0,
+                0.0
+              ],
+              [
+                -82.0,
+                236.0,
+                0.0
+              ],
+              [
+                -71.014,
+                195.0,
+                0.0
+              ],
+              [
+                -41.0,
+                164.986,
+                0.0
+              ],
+              [
+                -0.0,
+                154.0,
+                0.0
+              ],
+              [
+                41.0,
+                164.986,
+                0.0
+              ],
+              [
+                71.014,
+                195.0,
+                0.0
+              ],
+              [
+                82.0,
+                236.0,
+                0.0
+              ]
+            ]
+          },
+          "material": "gold_accent"
+        }
+      ]
+    },
+    {
+      "id": "candle_L",
+      "material": "parchment",
+      "geometry": {
+        "type": "sweep",
+        "radius": 27,
+        "sides": 10,
+        "path": [
+          [
+            0,
+            252,
+            0
+          ],
+          [
+            0,
+            436,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          -520,
+          980,
+          -150
+        ],
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 8,
+            "seg": 5,
+            "rings": 3,
+            "position": [
+              0,
+              440,
+              0
+            ]
+          },
+          "material": "charcoal"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 41,
+    "category_code": "E",
+    "category_label": "Religious, scholarly and civic",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "floor",
+      "origin": "base_center_floor_y0",
+      "front": "+Z"
+    },
+    "ornate": true
+  }
+}

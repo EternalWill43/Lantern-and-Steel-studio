@@ -1,0 +1,205 @@
+{
+  "config": {
+    "enabled": true,
+    "stiffness": 0.72,
+    "damping": 5.0,
+    "gravity": 9.81,
+    "wind": [
+      0.8,
+      0.0,
+      0.0
+    ],
+    "collisions": true,
+    "iterations": 6,
+    "substeps": 1,
+    "mass_kg": 0.25,
+    "collision_radius_m": 0.018,
+    "max_bend_rad": 1.35,
+    "chains": [
+      "swept_ponytail",
+      "belt_pouch"
+    ]
+  },
+  "diagnostics": {
+    "base_joint_count": 66,
+    "chains": [
+      "swept_ponytail",
+      "belt_pouch"
+    ],
+    "collision_events": 2987,
+    "cost_ms": 590.152427,
+    "extension_joint_count": 10,
+    "final_length_error_m": 0.0010456980637201761,
+    "fixed_dt_s": 0.008333333333333333,
+    "internal_steps": 181,
+    "iterations": 6,
+    "max_bend_excess_rad": 0.30472984034171136,
+    "max_collision_penetration_m": 0.01888446011961223,
+    "max_length_error_m": 0.0038282360017946604,
+    "note": "Fixed 120 Hz Rust secondary simulation; kinematic anchor from evaluated pose; deterministic reset from t=0; not live gameplay physics.",
+    "schema_version": 1,
+    "substeps": 1
+  },
+  "frame_count": 46,
+  "deterministic_exact": true,
+  "extension_joint_names": [
+    "las_ext_ponytail_01",
+    "las_ext_ponytail_02",
+    "las_ext_ponytail_03",
+    "las_ext_ponytail_04",
+    "las_ext_ponytail_05",
+    "las_ext_ponytail_06",
+    "las_ext_ponytail_07",
+    "las_ext_ponytail_08",
+    "las_ext_pouch_01",
+    "las_ext_pouch_02"
+  ],
+  "max_chain_motion_m": {
+    "swept_ponytail": 0.07655984810798663,
+    "belt_pouch": 0.03253172886657237
+  },
+  "max_mesh_motion_m": {
+    "swept_ponytail": 0.05504141002893448,
+    "belt_pouch": 0.03293563425540924
+  },
+  "variants": {
+    "stiff": {
+      "diagnostics": {
+        "base_joint_count": 66,
+        "chains": [
+          "swept_ponytail",
+          "belt_pouch"
+        ],
+        "collision_events": 3060,
+        "cost_ms": 506.846598,
+        "extension_joint_count": 10,
+        "final_length_error_m": 0.0008359146547840535,
+        "fixed_dt_s": 0.008333333333333333,
+        "internal_steps": 181,
+        "iterations": 6,
+        "max_bend_excess_rad": 0.22086259820893583,
+        "max_collision_penetration_m": 0.015268816210136926,
+        "max_length_error_m": 0.0028270901981197957,
+        "note": "Fixed 120 Hz Rust secondary simulation; kinematic anchor from evaluated pose; deterministic reset from t=0; not live gameplay physics.",
+        "schema_version": 1,
+        "substeps": 1
+      },
+      "end_chain_delta_vs_default_m": 0.0027761240196020726
+    },
+    "soft": {
+      "diagnostics": {
+        "base_joint_count": 66,
+        "chains": [
+          "swept_ponytail",
+          "belt_pouch"
+        ],
+        "collision_events": 2500,
+        "cost_ms": 497.077382,
+        "extension_joint_count": 10,
+        "final_length_error_m": 0.0022572166399723245,
+        "fixed_dt_s": 0.008333333333333333,
+        "internal_steps": 181,
+        "iterations": 6,
+        "max_bend_excess_rad": 0.38206887183897953,
+        "max_collision_penetration_m": 0.008885085180561553,
+        "max_length_error_m": 0.020140835416599834,
+        "note": "Fixed 120 Hz Rust secondary simulation; kinematic anchor from evaluated pose; deterministic reset from t=0; not live gameplay physics.",
+        "schema_version": 1,
+        "substeps": 1
+      },
+      "end_chain_delta_vs_default_m": 0.036802378028249476
+    },
+    "damped": {
+      "diagnostics": {
+        "base_joint_count": 66,
+        "chains": [
+          "swept_ponytail",
+          "belt_pouch"
+        ],
+        "collision_events": 3078,
+        "cost_ms": 540.7140969999999,
+        "extension_joint_count": 10,
+        "final_length_error_m": 0.0010498363792284492,
+        "fixed_dt_s": 0.008333333333333333,
+        "internal_steps": 181,
+        "iterations": 6,
+        "max_bend_excess_rad": 0.32124639199426563,
+        "max_collision_penetration_m": 0.004744660152498956,
+        "max_length_error_m": 0.0035192833612575983,
+        "note": "Fixed 120 Hz Rust secondary simulation; kinematic anchor from evaluated pose; deterministic reset from t=0; not live gameplay physics.",
+        "schema_version": 1,
+        "substeps": 1
+      },
+      "end_chain_delta_vs_default_m": 0.2458885976434217
+    },
+    "gravity_off": {
+      "diagnostics": {
+        "base_joint_count": 66,
+        "chains": [
+          "swept_ponytail",
+          "belt_pouch"
+        ],
+        "collision_events": 1883,
+        "cost_ms": 496.731802,
+        "extension_joint_count": 10,
+        "final_length_error_m": 0.00048111249224688096,
+        "fixed_dt_s": 0.008333333333333333,
+        "internal_steps": 181,
+        "iterations": 6,
+        "max_bend_excess_rad": 0.4412730291312361,
+        "max_collision_penetration_m": 0.014614749816425174,
+        "max_length_error_m": 0.003518918469079136,
+        "note": "Fixed 120 Hz Rust secondary simulation; kinematic anchor from evaluated pose; deterministic reset from t=0; not live gameplay physics.",
+        "schema_version": 1,
+        "substeps": 1
+      },
+      "end_chain_delta_vs_default_m": 0.33051629527299453
+    },
+    "no_collision": {
+      "diagnostics": {
+        "base_joint_count": 66,
+        "chains": [
+          "swept_ponytail",
+          "belt_pouch"
+        ],
+        "collision_events": 0,
+        "cost_ms": 589.7747559999999,
+        "extension_joint_count": 10,
+        "final_length_error_m": 0.00023974269948709437,
+        "fixed_dt_s": 0.008333333333333333,
+        "internal_steps": 181,
+        "iterations": 6,
+        "max_bend_excess_rad": 0.0958050755164932,
+        "max_collision_penetration_m": 0.0,
+        "max_length_error_m": 0.0023671011345121618,
+        "note": "Fixed 120 Hz Rust secondary simulation; kinematic anchor from evaluated pose; deterministic reset from t=0; not live gameplay physics.",
+        "schema_version": 1,
+        "substeps": 1
+      },
+      "end_chain_delta_vs_default_m": 0.08503496039533427
+    },
+    "no_wind": {
+      "diagnostics": {
+        "base_joint_count": 66,
+        "chains": [
+          "swept_ponytail",
+          "belt_pouch"
+        ],
+        "collision_events": 2865,
+        "cost_ms": 523.3778209999999,
+        "extension_joint_count": 10,
+        "final_length_error_m": 0.001011667267760464,
+        "fixed_dt_s": 0.008333333333333333,
+        "internal_steps": 181,
+        "iterations": 6,
+        "max_bend_excess_rad": 0.5736639798539587,
+        "max_collision_penetration_m": 0.012018007997234306,
+        "max_length_error_m": 0.005297545736618545,
+        "note": "Fixed 120 Hz Rust secondary simulation; kinematic anchor from evaluated pose; deterministic reset from t=0; not live gameplay physics.",
+        "schema_version": 1,
+        "substeps": 1
+      },
+      "end_chain_delta_vs_default_m": 0.10855483521422382
+    }
+  }
+}

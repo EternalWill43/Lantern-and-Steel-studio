@@ -1,0 +1,1068 @@
+{
+  "schema_version": 1,
+  "id": "env.religious_scholarly.open_book_on_reading_stand",
+  "name": "Open book on reading stand",
+  "category": "environment.religious_scholarly",
+  "revision": 1,
+  "description": "Twin-upright timber trestle reading stand with sled feet, bronze toe caps, collars and rosette stretcher, supporting a slanted desk with raised lid trim and bronze corner bosses. On the desk rests an open leather-bound illuminated tome: gold corner plates, thick raised parchment page blocks with mirrored ink script lines, gilt initial block and garnet rubric, rounded leather spine and a long garnet ribbon falling over the desk lip.",
+  "measurements": "",
+  "parameters": {
+    "stand_height": {
+      "label": "Stand height",
+      "type": "number",
+      "description": "Height of the slanted desk pivot at the top of the twin trestle uprights.",
+      "min": 860,
+      "max": 1140,
+      "step": 20,
+      "default": 980,
+      "unit": "mm"
+    },
+    "desk_tilt": {
+      "label": "Desk tilt angle",
+      "type": "number",
+      "description": "Forward tilt of the reading desk and open book around their X axis.",
+      "min": 16,
+      "max": 38,
+      "step": 1,
+      "default": 26,
+      "unit": "deg"
+    },
+    "book_scale": {
+      "label": "Book scale",
+      "type": "number",
+      "description": "Uniform scale of the open leather-bound book, pages and ribbon.",
+      "min": 0.85,
+      "max": 1.15,
+      "step": 0.04,
+      "default": 1.0
+    },
+    "page_color": {
+      "label": "Page colour",
+      "type": "color",
+      "description": "Linear RGB colour of the parchment pages.",
+      "default": [
+        0.6,
+        0.5,
+        0.34
+      ]
+    },
+    "leather_color": {
+      "label": "Leather colour",
+      "type": "color",
+      "description": "Linear RGB colour of the book cover and spine.",
+      "default": [
+        0.135,
+        0.068,
+        0.045
+      ]
+    },
+    "timber_color": {
+      "label": "Timber colour",
+      "type": "color",
+      "description": "Linear RGB colour of the stand desk and trestle feet.",
+      "default": [
+        0.13,
+        0.09,
+        0.058
+      ]
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "fungal_timber": {
+      "color": "$timber_color",
+      "metal": 0.0,
+      "rough": 0.72,
+      "double_sided": true
+    },
+    "fungal_timber_dark": {
+      "color": [
+        0.065,
+        0.045,
+        0.03
+      ],
+      "metal": 0.0,
+      "rough": 0.74,
+      "double_sided": true
+    },
+    "leather": {
+      "color": "$leather_color",
+      "metal": 0.0,
+      "rough": 0.62,
+      "double_sided": true,
+      "texture_set": "leather_tex"
+    },
+    "parchment": {
+      "color": "$page_color",
+      "metal": 0.0,
+      "rough": 0.84,
+      "double_sided": true
+    },
+    "ink": {
+      "color": [
+        0.018,
+        0.014,
+        0.012
+      ],
+      "metal": 0.0,
+      "rough": 0.86,
+      "double_sided": true
+    },
+    "garnet": {
+      "color": [
+        0.2,
+        0.015,
+        0.022
+      ],
+      "metal": 0.15,
+      "rough": 0.18,
+      "double_sided": true,
+      "coat": 0.35
+    },
+    "aged_bronze": {
+      "color": [
+        0.4,
+        0.255,
+        0.105
+      ],
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    },
+    "gold_accent": {
+      "color": [
+        0.6,
+        0.45,
+        0.18
+      ],
+      "metal": 0.9,
+      "rough": 0.38,
+      "double_sided": true
+    }
+  },
+  "texture_sets": {
+    "leather_tex": {
+      "pattern": "leather",
+      "size": 128,
+      "seed": 589,
+      "repeat": [
+        3.0,
+        3.0
+      ],
+      "relief": 0.55
+    },
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 617,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    }
+  },
+  "components": [
+    {
+      "id": "foot_R",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "box",
+        "size": [
+          140,
+          84,
+          780
+        ],
+        "pos": [
+          440,
+          42,
+          0
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "foot_L"
+      }
+    },
+    {
+      "id": "foot_cap_front_R",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "box",
+        "size": [
+          150,
+          34,
+          46
+        ],
+        "pos": [
+          440,
+          30,
+          394
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "foot_cap_front_L"
+      }
+    },
+    {
+      "id": "foot_cap_back_R",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "box",
+        "size": [
+          150,
+          34,
+          46
+        ],
+        "pos": [
+          440,
+          30,
+          -394
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "foot_cap_back_L"
+      }
+    },
+    {
+      "id": "upright_R",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "loft",
+        "sides": 10,
+        "levels": 10,
+        "caps": true,
+        "sections": [
+          [
+            84,
+            102,
+            78,
+            78,
+            0,
+            3
+          ],
+          [
+            320,
+            82,
+            62,
+            62,
+            0,
+            3
+          ],
+          [
+            620,
+            64,
+            50,
+            50,
+            0,
+            3
+          ],
+          [
+            820,
+            76,
+            58,
+            58,
+            0,
+            3
+          ],
+          [
+            "$stand_height",
+            86,
+            64,
+            64,
+            0,
+            3
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          440,
+          0,
+          0
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "upright_L"
+      }
+    },
+    {
+      "id": "upright_band_R",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": 10,
+        "levels": 2,
+        "caps": true,
+        "sections": [
+          [
+            332,
+            90,
+            70,
+            70,
+            0,
+            3
+          ],
+          [
+            354,
+            90,
+            70,
+            70,
+            0,
+            3
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          440,
+          0,
+          0
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "upright_band_L"
+      }
+    },
+    {
+      "id": "upright_cap_R",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": 10,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            -62,
+            94,
+            72,
+            72,
+            0,
+            3
+          ],
+          [
+            -34,
+            96,
+            74,
+            74,
+            0,
+            3
+          ],
+          [
+            0,
+            88,
+            66,
+            66,
+            0,
+            3
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          440,
+          "$stand_height",
+          0
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "upright_cap_L"
+      }
+    },
+    {
+      "id": "stretcher",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "box",
+        "size": [
+          820,
+          90,
+          80
+        ],
+        "pos": [
+          0,
+          304,
+          0
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 58,
+            "seg": 8,
+            "rings": 5,
+            "position": [
+              0,
+              304,
+              0
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ]
+    },
+    {
+      "id": "stretcher_boss_front",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 46,
+        "seg": 8,
+        "rings": 4,
+        "position": [
+          0,
+          304,
+          54
+        ]
+      }
+    },
+    {
+      "id": "stretcher_boss_back",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 46,
+        "seg": 8,
+        "rings": 4,
+        "position": [
+          0,
+          304,
+          -54
+        ]
+      }
+    },
+    {
+      "id": "desk_board",
+      "material": "fungal_timber",
+      "geometry": {
+        "type": "box",
+        "size": [
+          920,
+          56,
+          560
+        ],
+        "pos": [
+          0,
+          0,
+          0
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$stand_height",
+          0
+        ],
+        "rotation_euler_deg": [
+          "$desk_tilt",
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "desk_front_lip",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "box",
+        "size": [
+          960,
+          70,
+          30
+        ],
+        "pos": [
+          0,
+          44,
+          286
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$stand_height",
+          0
+        ],
+        "rotation_euler_deg": [
+          "$desk_tilt",
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "desk_back_rail",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "box",
+        "size": [
+          950,
+          70,
+          30
+        ],
+        "pos": [
+          0,
+          44,
+          -286
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$stand_height",
+          0
+        ],
+        "rotation_euler_deg": [
+          "$desk_tilt",
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "desk_lip_trim",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "box",
+        "size": [
+          824,
+          16,
+          16
+        ],
+        "pos": [
+          0,
+          86,
+          286
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$stand_height",
+          0
+        ],
+        "rotation_euler_deg": [
+          "$desk_tilt",
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "desk_boss_front_R",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 28,
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          420,
+          46,
+          242
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$stand_height",
+          0
+        ],
+        "rotation_euler_deg": [
+          "$desk_tilt",
+          0,
+          0
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "desk_boss_front_L"
+      }
+    },
+    {
+      "id": "desk_boss_back_R",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 28,
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          420,
+          46,
+          -242
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$stand_height",
+          0
+        ],
+        "rotation_euler_deg": [
+          "$desk_tilt",
+          0,
+          0
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "desk_boss_back_L"
+      }
+    },
+    {
+      "id": "book_cover",
+      "material": "leather",
+      "geometry": {
+        "type": "box",
+        "size": [
+          764,
+          16,
+          494
+        ],
+        "pos": [
+          0,
+          36,
+          0
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$stand_height",
+          0
+        ],
+        "rotation_euler_deg": [
+          "$desk_tilt",
+          0,
+          0
+        ],
+        "scale": [
+          "$book_scale",
+          "$book_scale",
+          "$book_scale"
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              58,
+              8,
+              58
+            ],
+            "pos": [
+              -350,
+              45,
+              -214
+            ]
+          },
+          "material": "gold_accent"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              58,
+              8,
+              58
+            ],
+            "pos": [
+              -350,
+              45,
+              214
+            ]
+          },
+          "material": "gold_accent"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              58,
+              8,
+              58
+            ],
+            "pos": [
+              350,
+              45,
+              -214
+            ]
+          },
+          "material": "gold_accent"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              58,
+              8,
+              58
+            ],
+            "pos": [
+              350,
+              45,
+              214
+            ]
+          },
+          "material": "gold_accent"
+        }
+      ]
+    },
+    {
+      "id": "book_pages_left",
+      "material": "parchment",
+      "geometry": {
+        "type": "box",
+        "size": [
+          338,
+          42,
+          444
+        ],
+        "pos": [
+          -182,
+          64,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          4
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$stand_height",
+          0
+        ],
+        "rotation_euler_deg": [
+          "$desk_tilt",
+          0,
+          0
+        ],
+        "scale": [
+          "$book_scale",
+          "$book_scale",
+          "$book_scale"
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              170,
+              5,
+              10
+            ],
+            "pos": [
+              -194,
+              88,
+              -162
+            ],
+            "rot": [
+              0,
+              0,
+              4
+            ]
+          },
+          "material": "ink"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              226,
+              5,
+              10
+            ],
+            "pos": [
+              -194,
+              88,
+              -108
+            ],
+            "rot": [
+              0,
+              0,
+              4
+            ]
+          },
+          "material": "ink"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              226,
+              5,
+              10
+            ],
+            "pos": [
+              -194,
+              88,
+              -54
+            ],
+            "rot": [
+              0,
+              0,
+              4
+            ]
+          },
+          "material": "ink"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              226,
+              5,
+              10
+            ],
+            "pos": [
+              -194,
+              88,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              4
+            ]
+          },
+          "material": "ink"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              226,
+              5,
+              10
+            ],
+            "pos": [
+              -194,
+              88,
+              54
+            ],
+            "rot": [
+              0,
+              0,
+              4
+            ]
+          },
+          "material": "ink"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              226,
+              5,
+              10
+            ],
+            "pos": [
+              -194,
+              88,
+              108
+            ],
+            "rot": [
+              0,
+              0,
+              4
+            ]
+          },
+          "material": "ink"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              170,
+              5,
+              10
+            ],
+            "pos": [
+              -194,
+              88,
+              162
+            ],
+            "rot": [
+              0,
+              0,
+              4
+            ]
+          },
+          "material": "ink"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              38,
+              7,
+              70
+            ],
+            "pos": [
+              -292,
+              89,
+              -162
+            ],
+            "rot": [
+              0,
+              0,
+              4
+            ]
+          },
+          "material": "gold_accent"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              92,
+              7,
+              16
+            ],
+            "pos": [
+              -248,
+              89,
+              98
+            ],
+            "rot": [
+              0,
+              0,
+              4
+            ]
+          },
+          "material": "garnet"
+        }
+      ],
+      "mirror": {
+        "axis": "x",
+        "as_id": "book_pages_right"
+      }
+    },
+    {
+      "id": "book_spine",
+      "material": "leather",
+      "geometry": {
+        "type": "sweep",
+        "radius": 27,
+        "sides": 10,
+        "path": [
+          [
+            0,
+            46,
+            -240
+          ],
+          [
+            0,
+            46,
+            240
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$stand_height",
+          0
+        ],
+        "rotation_euler_deg": [
+          "$desk_tilt",
+          0,
+          0
+        ],
+        "scale": [
+          "$book_scale",
+          "$book_scale",
+          "$book_scale"
+        ]
+      }
+    },
+    {
+      "id": "book_ribbon",
+      "material": "garnet",
+      "geometry": {
+        "type": "sweep",
+        "radius": 9,
+        "sides": 5,
+        "path": [
+          [
+            0,
+            78,
+            130
+          ],
+          [
+            4,
+            74,
+            214
+          ],
+          [
+            10,
+            46,
+            274
+          ],
+          [
+            14,
+            -28,
+            302
+          ],
+          [
+            18,
+            -112,
+            284
+          ],
+          [
+            20,
+            -170,
+            250
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$stand_height",
+          0
+        ],
+        "rotation_euler_deg": [
+          "$desk_tilt",
+          0,
+          0
+        ],
+        "scale": [
+          "$book_scale",
+          "$book_scale",
+          "$book_scale"
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 44,
+    "category_code": "E",
+    "category_label": "Religious, scholarly and civic",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "floor",
+      "origin": "base_center_floor_y0",
+      "front": "+Z"
+    },
+    "scholarly": true
+  }
+}

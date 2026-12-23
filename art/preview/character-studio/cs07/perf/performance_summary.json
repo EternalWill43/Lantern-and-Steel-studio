@@ -1,0 +1,260 @@
+{
+  "schema": "cs07-salvage-headed-perf-summary-v1",
+  "method": "Same cs06u_perf_audit.js harness, headed Chromium 159.0.8154.112 on DISPLAY=:0, ANGLE NVIDIA RTX 3070/OpenGL 4.5, 1920x1080 DPR1 144 Hz, SKIP_VARIANTS=1, DURATION=3000, both panels expanded. Baseline: old release service :8787 serving CS-06U review recipe (6 visible parts, untextured skin). Candidate: rebuilt release service :8794 serving cs07/recipes/blackguard.json (16 visible parts, generated textures, deep look). Single bounded run per build, not a general hardware or runtime budget guarantee.",
+  "host": {
+    "system": "Linux ted-bundy 7.3.9-arch1-1 #1 SMP PREEMPT_DYNAMIC Mon, 14 Dec 2026 17:35:41 +0000 x86_64 GNU/Linux",
+    "cpu": "AMD Ryzen 9 5950X 16-Core Processor",
+    "gpu": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 3070/PCIe/SSE2, OpenGL 4.5.0)",
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "display": [
+      1887,
+      950
+    ]
+  },
+  "errors": {
+    "baseline": [],
+    "blackguard": []
+  },
+  "initial": {
+    "baseline_parts": [
+      "short_swept",
+      "cc0_elegant_blouse",
+      "sword_proxy",
+      "shield_proxy",
+      "belt_pouch",
+      "wrist_bracer"
+    ],
+    "blackguard_parts": [
+      "ash_swept",
+      "watch_sword",
+      "watch_shield",
+      "watch_gambeson",
+      "watch_hose",
+      "watch_gloves",
+      "watch_cuirass",
+      "watch_belt",
+      "watch_pauldron_L",
+      "watch_bracer_L",
+      "watch_greave_L",
+      "watch_boot_L",
+      "watch_pauldron_R",
+      "watch_bracer_R",
+      "watch_greave_R",
+      "watch_boot_R"
+    ],
+    "served": {
+      "app_js": [
+        {
+          "status": 200,
+          "bytes": 376383,
+          "sha256": "bc883e573cf211858f038c6c0d31f3e03b37b69a9cb9a69575c2fe5c6c476517"
+        },
+        {
+          "status": 200,
+          "bytes": 376139,
+          "sha256": "520185fe1f2ea258021905aaaae8cd40951f8008e06a3a34dfd590827e288e88"
+        }
+      ],
+      "style_css": [
+        {
+          "status": 200,
+          "bytes": 16888,
+          "sha256": "f0a133da86bed58450c3b29d8a64f4ccc1c12a2774d14d1e63332cf42be0373c"
+        },
+        {
+          "status": 200,
+          "bytes": 16888,
+          "sha256": "f0a133da86bed58450c3b29d8a64f4ccc1c12a2774d14d1e63332cf42be0373c"
+        }
+      ]
+    },
+    "load_average": [
+      "10.58 14.00 12.05 8/3769 1704382",
+      "7.53 12.51 11.65 13/3773 1705202"
+    ]
+  },
+  "scenarios": {
+    "idle": {
+      "baseline": {
+        "fps": 144.35,
+        "mean_ms": 6.93,
+        "p50_ms": 8.3,
+        "p95_ms": 8.5,
+        "p99_ms": 12.5,
+        "longtasks": 0,
+        "api_requests": 0,
+        "layout_s": 0.00089
+      },
+      "blackguard": {
+        "fps": 143.74,
+        "mean_ms": 6.96,
+        "p50_ms": 8.3,
+        "p95_ms": 8.4,
+        "p99_ms": 12.5,
+        "longtasks": 0,
+        "api_requests": 0,
+        "layout_s": 0.00087
+      },
+      "delta": {
+        "fps": -0.61,
+        "p95_ms": -0.1
+      }
+    },
+    "orbit": {
+      "baseline": {
+        "fps": 143.57,
+        "mean_ms": 6.97,
+        "p50_ms": 8.3,
+        "p95_ms": 12.5,
+        "p99_ms": 12.5,
+        "longtasks": 0,
+        "api_requests": 0,
+        "layout_s": 0.00074
+      },
+      "blackguard": {
+        "fps": 143.86,
+        "mean_ms": 6.95,
+        "p50_ms": 8.3,
+        "p95_ms": 8.4,
+        "p99_ms": 12.5,
+        "longtasks": 0,
+        "api_requests": 0,
+        "layout_s": 0.00072
+      },
+      "delta": {
+        "fps": 0.29,
+        "p95_ms": -4.1
+      }
+    },
+    "walking": {
+      "baseline": {
+        "fps": 143.99,
+        "mean_ms": 6.95,
+        "p50_ms": 8.3,
+        "p95_ms": 12.4,
+        "p99_ms": 12.5,
+        "longtasks": 0,
+        "api_requests": 0,
+        "layout_s": 0.00788
+      },
+      "blackguard": {
+        "fps": 144.28,
+        "mean_ms": 6.93,
+        "p50_ms": 8.3,
+        "p95_ms": 8.4,
+        "p99_ms": 8.5,
+        "longtasks": 0,
+        "api_requests": 0,
+        "layout_s": 0.00765
+      },
+      "delta": {
+        "fps": 0.29,
+        "p95_ms": -4.0
+      }
+    },
+    "scrub": {
+      "baseline": {
+        "fps": 132.02,
+        "mean_ms": 7.57,
+        "p50_ms": 8.3,
+        "p95_ms": 12.5,
+        "p99_ms": 37.5,
+        "longtasks": 0,
+        "api_requests": 8,
+        "layout_s": 0.20526
+      },
+      "blackguard": {
+        "fps": 85.12,
+        "mean_ms": 11.75,
+        "p50_ms": 4.2,
+        "p95_ms": 45.9,
+        "p99_ms": 54.2,
+        "longtasks": 1,
+        "api_requests": 25,
+        "layout_s": 0.65403
+      },
+      "delta": {
+        "fps": -46.9,
+        "p95_ms": 33.4
+      }
+    },
+    "pose_edit": {
+      "baseline": {
+        "fps": 138.39,
+        "mean_ms": 7.23,
+        "p50_ms": 8.3,
+        "p95_ms": 12.5,
+        "p99_ms": 16.6,
+        "longtasks": 0,
+        "api_requests": 3,
+        "layout_s": 0.10739
+      },
+      "blackguard": {
+        "fps": 82.1,
+        "mean_ms": 12.18,
+        "p50_ms": 4.3,
+        "p95_ms": 45.9,
+        "p99_ms": 50.1,
+        "longtasks": 0,
+        "api_requests": 23,
+        "layout_s": 0.62003
+      },
+      "delta": {
+        "fps": -56.29,
+        "p95_ms": 33.4
+      }
+    },
+    "animation_studio_idle": {
+      "baseline": {
+        "fps": 240.31,
+        "mean_ms": 4.16,
+        "p50_ms": 4.2,
+        "p95_ms": 4.3,
+        "p99_ms": 4.3,
+        "longtasks": 0,
+        "api_requests": 0,
+        "layout_s": 0
+      },
+      "blackguard": {
+        "fps": 239.81,
+        "mean_ms": 4.17,
+        "p50_ms": 4.2,
+        "p95_ms": 4.2,
+        "p99_ms": 4.3,
+        "longtasks": 0,
+        "api_requests": 0,
+        "layout_s": 0
+      },
+      "delta": {
+        "fps": -0.5,
+        "p95_ms": -0.1
+      }
+    },
+    "animation_studio_playing": {
+      "baseline": {
+        "fps": 133.99,
+        "mean_ms": 7.46,
+        "p50_ms": 8.2,
+        "p95_ms": 20.8,
+        "p99_ms": 25.1,
+        "longtasks": 0,
+        "api_requests": 0,
+        "layout_s": 0.36013
+      },
+      "blackguard": {
+        "fps": 126.34,
+        "mean_ms": 7.92,
+        "p50_ms": 8.3,
+        "p95_ms": 25,
+        "p99_ms": 29.2,
+        "longtasks": 0,
+        "api_requests": 0,
+        "layout_s": 0.40019
+      },
+      "delta": {
+        "fps": -7.65,
+        "p95_ms": 4.2
+      }
+    }
+  }
+}

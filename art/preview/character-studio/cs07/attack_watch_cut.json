@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "attack_id": "attack_watch_cut",
+  "name": "Ash Watch \u00b7 descending cut",
+  "status": "ca2_offline_collision_validation",
+  "source_clip_id": "authored_watch_cut",
+  "rig_id": "las_mixamo_female_v1",
+  "source_fps": 30.0,
+  "source_start_s": 0.0,
+  "source_end_s": 1.1,
+  "markers": [
+    {
+      "id": "m_windup",
+      "label": "windup",
+      "role": "windup",
+      "source_time_s": 0,
+      "attack_time_s": 0
+    },
+    {
+      "id": "m_strike",
+      "label": "strike",
+      "role": "strike",
+      "source_time_s": 0.4,
+      "attack_time_s": 0.4
+    },
+    {
+      "id": "m_recovery",
+      "label": "recovery",
+      "role": "recovery",
+      "source_time_s": 0.7,
+      "attack_time_s": 0.7
+    },
+    {
+      "id": "m_end",
+      "label": "end",
+      "role": "end",
+      "source_time_s": 1.1,
+      "attack_time_s": 1.1
+    }
+  ],
+  "active_windows": [
+    {
+      "id": "active_strike",
+      "label": "Blade descent 12\u201321",
+      "source_start_s": 0.4,
+      "source_end_s": 0.7
+    }
+  ],
+  "events": [
+    {
+      "id": "sound_whoosh",
+      "label": "Sword whoosh",
+      "kind": "sound",
+      "source_time_s": 0.44,
+      "one_shot": true,
+      "payload": "combat.sword.whoosh"
+    },
+    {
+      "id": "impact_blade",
+      "label": "Blade impact",
+      "kind": "impact",
+      "source_time_s": 0.59,
+      "one_shot": true,
+      "payload": "impact.blade"
+    }
+  ],
+  "cancel_windows": [],
+  "recovery_windows": [
+    {
+      "id": "recover",
+      "label": "Recover guard",
+      "source_start_s": 0.7,
+      "source_end_s": 1.1
+    }
+  ],
+  "collision_shapes": [
+    {
+      "id": "sword_blade_capsule",
+      "enabled": true,
+      "role": "attack_volume",
+      "shape_type": "capsule",
+      "attachment_kind": "joint",
+      "attachment_joint": "mixamorig:RightForeArm",
+      "socket": null,
+      "local_translation": [
+        0.42704060853920633,
+        0.4199327073572,
+        0.07182805821983626
+      ],
+      "local_rotation_xyzw": [
+        0.0835656331483537,
+        0.04561870961803147,
+        -0.6396647357967666,
+        0.7627350418509388
+      ],
+      "dimensions_m": [
+        0.021,
+        0.734,
+        0.021
+      ],
+      "source_windows": [
+        {
+          "id": "edge",
+          "label": "Blade descent 12\u201321",
+          "source_start_s": 0.4,
+          "source_end_s": 0.7
+        }
+      ],
+      "event_mode": "swept",
+      "one_shot": true,
+      "instant_source_time_s": null
+    }
+  ],
+  "sweep_interface": {
+    "sample_spacing_m": 0.025,
+    "max_rotation_per_step_deg": 15.0,
+    "max_substeps": 512,
+    "target_mannequins": [
+      "target_mannequin_v1"
+    ],
+    "reference_density": "dense_adaptive_8x",
+    "implementation_status": "ca2_offline_sweep",
+    "max_time_step_s": 0.05
+  },
+  "notes": "Offline CA2. Capsule in right forearm space for the Blackguard manual wrist and Watch sword. Refit after any change to rig, wrist or grip.",
+  "source_revision": 1,
+  "source_content_fingerprint": "fnv1a64:7f9305f19860038d",
+  "target_mannequin": {
+    "id": "target_mannequin_v1",
+    "position_m": [
+      0,
+      1.12,
+      0
+    ],
+    "yaw_deg": 180.0,
+    "height_scale": 1.0,
+    "width_scale": 1.0,
+    "crouch": 0.0,
+    "shield_blocking": false,
+    "velocity_m_s": [
+      0.0,
+      0.0
+    ]
+  },
+  "locomotion_policy": "full_body_override",
+  "root_motion_policy": "in_place"
+}

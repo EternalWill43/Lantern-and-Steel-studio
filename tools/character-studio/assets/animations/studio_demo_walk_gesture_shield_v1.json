@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "scenario_id": "walk_gesture_shield_v1",
+  "name": "Walk + upper-body gesture + shield raise/hold/lower",
+  "timeline": {
+    "duration_s": 4.0,
+    "looped": true,
+    "fps": 60
+  },
+  "locomotion": {
+    "source_clip": "mixamo_walking",
+    "variant": "in_place",
+    "looped": true,
+    "speed": 1.0
+  },
+  "events": [
+    {
+      "id": "gesture",
+      "label": "Upper-body reach gesture",
+      "clip_id": "manual_upper_gesture_reach_v1",
+      "start_time": 0.15,
+      "priority": 20,
+      "order": 1,
+      "blend_mode": "override",
+      "weight": 1.0,
+      "blend_in_s": 0.25,
+      "blend_out_s": 0.25,
+      "looped": false,
+      "speed": 1.0,
+      "interrupt_group": "upper_body",
+      "interrupt_previous": false,
+      "interrupt_blend_s": 0.2,
+      "suspend_locomotion": false,
+      "allow_constraints": false,
+      "mask": {
+        "default": 0.0,
+        "joints": {
+          "mixamorig:RightShoulder": 0.5,
+          "mixamorig:RightArm": 1.0,
+          "mixamorig:RightForeArm": 1.0,
+          "mixamorig:RightHand": 1.0,
+          "mixamorig:RightHandIndex1": 0.7,
+          "mixamorig:RightHandIndex2": 0.7,
+          "mixamorig:RightHandIndex3": 0.7,
+          "mixamorig:RightHandMiddle1": 0.7,
+          "mixamorig:RightHandMiddle2": 0.7,
+          "mixamorig:RightHandMiddle3": 0.7,
+          "mixamorig:RightHandRing1": 0.7,
+          "mixamorig:RightHandRing2": 0.7,
+          "mixamorig:RightHandRing3": 0.7,
+          "mixamorig:RightHandPinky1": 0.7,
+          "mixamorig:RightHandPinky2": 0.7,
+          "mixamorig:RightHandPinky3": 0.7,
+          "mixamorig:Spine1": 0.25,
+          "mixamorig:Spine2": 0.5,
+          "mixamorig:Neck": 0.35,
+          "mixamorig:Head": 0.5
+        }
+      }
+    },
+    {
+      "id": "shield_guard",
+      "label": "Shield raise / hold / lower",
+      "clip_id": "manual_shield_raise_hold_lower_v1",
+      "start_time": 0.85,
+      "priority": 40,
+      "order": 2,
+      "blend_mode": "override",
+      "weight": 1.0,
+      "blend_in_s": 0.25,
+      "blend_out_s": 0.3,
+      "looped": false,
+      "speed": 1.0,
+      "interrupt_group": "upper_body",
+      "interrupt_previous": true,
+      "interrupt_blend_s": 0.2,
+      "suspend_locomotion": false,
+      "allow_constraints": false,
+      "mask": {
+        "default": 0.0,
+        "joints": {
+          "mixamorig:LeftShoulder": 0.5,
+          "mixamorig:LeftArm": 1.0,
+          "mixamorig:LeftForeArm": 1.0,
+          "mixamorig:LeftHand": 1.0,
+          "mixamorig:LeftHandIndex1": 0.6,
+          "mixamorig:LeftHandIndex2": 0.6,
+          "mixamorig:LeftHandIndex3": 0.6,
+          "mixamorig:LeftHandMiddle1": 0.6,
+          "mixamorig:LeftHandMiddle2": 0.6,
+          "mixamorig:LeftHandMiddle3": 0.6,
+          "mixamorig:LeftHandRing1": 0.6,
+          "mixamorig:LeftHandRing2": 0.6,
+          "mixamorig:LeftHandRing3": 0.6,
+          "mixamorig:LeftHandPinky1": 0.6,
+          "mixamorig:LeftHandPinky2": 0.6,
+          "mixamorig:LeftHandPinky3": 0.6,
+          "mixamorig:Spine1": 0.25,
+          "mixamorig:Spine2": 0.5
+        }
+      }
+    }
+  ],
+  "procedural_proxy": {
+    "id": "shield_proxy",
+    "socket": "socket_shield.L",
+    "geometry": "procedural_shield_disc_v1"
+  },
+  "suggested_screenshot_times": {
+    "gesture": 0.62,
+    "interrupt": 0.98,
+    "shield_hold": 1.8,
+    "shield_lower": 2.85
+  },
+  "attention": {
+    "enabled": true,
+    "profile": "upper_body",
+    "target": [
+      0.45,
+      0.55,
+      1.62
+    ],
+    "deadzone_deg": 2.0,
+    "cone_half_angle_deg": 110.0,
+    "max_yaw_deg": 70.0,
+    "max_pitch_deg": 45.0,
+    "reaction_delay_s": 0.15,
+    "auto_orbit": false,
+    "orbit_radius_m": 0.3,
+    "orbit_period_s": 4.0,
+    "smoothing_tau_s": 0.18,
+    "smoothing_samples": 12
+  },
+  "ik_contact": {
+    "enabled": false,
+    "chain": "right_arm",
+    "target_mode": "head_relative",
+    "anchor_parent": "mixamorig:Head",
+    "local_offset": [
+      0.085,
+      0.01,
+      0.105
+    ],
+    "weight": 1.0,
+    "world_target": [
+      0.0,
+      0.5,
+      1.5
+    ],
+    "target_orientation_xyzw": null,
+    "rotation_weight": 1.0,
+    "max_rotation_deg": 180.0
+  },
+  "directional_locomotion": {
+    "family_id": "civilian",
+    "mode": "eight_directional",
+    "velocity": [
+      0.0,
+      1.2
+    ],
+    "phase_origin_cycles": 0.0,
+    "velocity_keys": [],
+    "velocity_interpolation": "linear",
+    "idle_blend_speed_m_s": 0.2
+  },
+  "shield_target": {
+    "enabled": false,
+    "target_mode": "world",
+    "anchor_parent": "mixamorig:Head",
+    "local_offset": [
+      -0.34,
+      0.08,
+      0.2
+    ],
+    "weight": 1.0,
+    "world_target": [
+      -0.38,
+      0.42,
+      1.18
+    ],
+    "facing_target": null,
+    "rotation_weight": 1.0,
+    "max_rotation_deg": 90.0
+  },
+  "equipment": {
+    "sword_grip": {
+      "local_translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "shield_grip": {
+      "local_translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "shield_facing_target": null,
+    "show_sword": false,
+    "show_shield": true,
+    "block_rotation_target": null
+  },
+  "contact_correction": {
+    "enabled": false,
+    "markers": [],
+    "max_vertical_correction_m": 0.15,
+    "max_horizontal_correction_m": 0.25,
+    "weight": 1.0
+  }
+}

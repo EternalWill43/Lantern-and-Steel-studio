@@ -1,0 +1,604 @@
+{
+  "schema_version": 1,
+  "id": "env.furniture.merchant_display_counter",
+  "name": "Merchant display counter",
+  "category": "environment.furniture",
+  "revision": 1,
+  "description": "Sturdy panelled merchant counter with wide overhanging countertop, three pointed-arch carved panel mouldings with bronze bosses, brass kick plate and countertop edge trim, and a woven runner cloth with narrow brass end bands. Origin at floor centre, front +Z.",
+  "measurements": "",
+  "parameters": {
+    "width": {
+      "label": "Counter width",
+      "type": "number",
+      "description": "Total width of the counter body, plinth and top.",
+      "min": 1400,
+      "max": 1900,
+      "step": 20,
+      "default": 1600,
+      "unit": "mm"
+    },
+    "body_height": {
+      "label": "Body height to countertop underside",
+      "type": "number",
+      "description": "Height from the floor to the underside of the heavy countertop.",
+      "min": 760,
+      "max": 980,
+      "step": 10,
+      "default": 870,
+      "unit": "mm"
+    },
+    "top_thickness": {
+      "label": "Countertop thickness",
+      "type": "number",
+      "description": "Thickness of the overhanging dark countertop.",
+      "min": 50,
+      "max": 110,
+      "step": 2,
+      "default": 70,
+      "unit": "mm"
+    },
+    "timber_color": {
+      "label": "Timber colour",
+      "type": "color",
+      "description": "Linear RGB colour of the panelled counter body.",
+      "default": [
+        0.13,
+        0.09,
+        0.058
+      ]
+    },
+    "fabric_color": {
+      "label": "Runner cloth colour",
+      "type": "color",
+      "description": "Linear RGB colour of the woven counter runner.",
+      "default": [
+        0.225,
+        0.032,
+        0.045
+      ]
+    },
+    "brass_color": {
+      "label": "Brass trim colour",
+      "type": "color",
+      "description": "Linear RGB colour of the kick plate, edge trim and bosses.",
+      "default": [
+        0.4,
+        0.255,
+        0.105
+      ]
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "fungal_timber": {
+      "color": "$timber_color",
+      "metal": 0.0,
+      "rough": 0.72,
+      "double_sided": true
+    },
+    "fungal_timber_dark": {
+      "color": [
+        0.065,
+        0.045,
+        0.03
+      ],
+      "metal": 0.0,
+      "rough": 0.74,
+      "double_sided": true
+    },
+    "aged_bronze": {
+      "color": "$brass_color",
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    },
+    "burgundy_fabric": {
+      "color": "$fabric_color",
+      "metal": 0.0,
+      "rough": 0.82,
+      "double_sided": true,
+      "texture_set": "burgundy_fabric_tex"
+    }
+  },
+  "texture_sets": {
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 394,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    },
+    "burgundy_fabric_tex": {
+      "pattern": "weave",
+      "size": 128,
+      "seed": 401,
+      "repeat": [
+        4.0,
+        4.0
+      ],
+      "relief": 0.5
+    }
+  },
+  "components": [
+    {
+      "id": "plinth",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pos": [
+          0.0,
+          0.5,
+          0.0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width",
+          100,
+          740
+        ]
+      }
+    },
+    {
+      "id": "body",
+      "material": "fungal_timber",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pos": [
+          0.0,
+          0.5,
+          0.0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width",
+          "$body_height",
+          680
+        ]
+      }
+    },
+    {
+      "id": "countertop",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pos": [
+          0.0,
+          0.5,
+          0.0
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$body_height",
+          0
+        ],
+        "scale": [
+          "$width",
+          "$top_thickness",
+          760
+        ]
+      }
+    },
+    {
+      "id": "kick_plate",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pos": [
+          0.0,
+          0.5,
+          0.0
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          18,
+          346
+        ],
+        "scale": [
+          "$width",
+          46,
+          16
+        ]
+      }
+    },
+    {
+      "id": "top_edge_trim",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pos": [
+          0.0,
+          0.5,
+          0.0
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$body_height",
+          374
+        ],
+        "scale": [
+          "$width",
+          24,
+          20
+        ]
+      }
+    },
+    {
+      "id": "front_panel_-420",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 20,
+        "sides": 6,
+        "path": [
+          [
+            -570,
+            -660,
+            344
+          ],
+          [
+            -570,
+            -600.0,
+            344
+          ],
+          [
+            -559.0699999999999,
+            -537.702,
+            344
+          ],
+          [
+            -527.5840000000001,
+            -482.846,
+            344
+          ],
+          [
+            -479.306,
+            -441.985,
+            344
+          ],
+          [
+            -420.0,
+            -420.0,
+            344
+          ],
+          [
+            -360.694,
+            -441.985,
+            344
+          ],
+          [
+            -312.416,
+            -482.846,
+            344
+          ],
+          [
+            -280.93,
+            -537.702,
+            344
+          ],
+          [
+            -270,
+            -600.0,
+            344
+          ],
+          [
+            -270,
+            -660,
+            344
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$body_height",
+          0
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 26,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              -420,
+              -485,
+              352
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ]
+    },
+    {
+      "id": "front_panel_0",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 20,
+        "sides": 6,
+        "path": [
+          [
+            -150,
+            -660,
+            344
+          ],
+          [
+            -150,
+            -600.0,
+            344
+          ],
+          [
+            -139.07,
+            -537.702,
+            344
+          ],
+          [
+            -107.584,
+            -482.846,
+            344
+          ],
+          [
+            -59.306,
+            -441.985,
+            344
+          ],
+          [
+            0.0,
+            -420.0,
+            344
+          ],
+          [
+            59.306,
+            -441.985,
+            344
+          ],
+          [
+            107.584,
+            -482.846,
+            344
+          ],
+          [
+            139.07,
+            -537.702,
+            344
+          ],
+          [
+            150,
+            -600.0,
+            344
+          ],
+          [
+            150,
+            -660,
+            344
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$body_height",
+          0
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 26,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              0,
+              -485,
+              352
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ]
+    },
+    {
+      "id": "front_panel_420",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 20,
+        "sides": 6,
+        "path": [
+          [
+            270,
+            -660,
+            344
+          ],
+          [
+            270,
+            -600.0,
+            344
+          ],
+          [
+            280.93,
+            -537.702,
+            344
+          ],
+          [
+            312.416,
+            -482.846,
+            344
+          ],
+          [
+            360.694,
+            -441.985,
+            344
+          ],
+          [
+            420.0,
+            -420.0,
+            344
+          ],
+          [
+            479.306,
+            -441.985,
+            344
+          ],
+          [
+            527.5840000000001,
+            -482.846,
+            344
+          ],
+          [
+            559.0699999999999,
+            -537.702,
+            344
+          ],
+          [
+            570,
+            -600.0,
+            344
+          ],
+          [
+            570,
+            -660,
+            344
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$body_height",
+          0
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 26,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              420,
+              -485,
+              352
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ]
+    },
+    {
+      "id": "counter_runner",
+      "material": "burgundy_fabric",
+      "geometry": {
+        "type": "box",
+        "size": [
+          500,
+          14,
+          460
+        ],
+        "pos": [
+          0,
+          "$top_thickness",
+          0
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$body_height",
+          0
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              500,
+              6,
+              26
+            ],
+            "pos": [
+              0,
+              "$top_thickness",
+              216
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              500,
+              6,
+              26
+            ],
+            "pos": [
+              0,
+              "$top_thickness",
+              -216
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 29,
+    "category_code": "C",
+    "category_label": "Furniture and interiors",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "floor",
+      "origin": "base_center_floor_y0",
+      "front": "+Z"
+    }
+  }
+}

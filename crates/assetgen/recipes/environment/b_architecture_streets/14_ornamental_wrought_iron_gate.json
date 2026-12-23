@@ -1,0 +1,1897 @@
+{
+  "schema_version": 1,
+  "id": "env.architecture.ornamental_wrought_iron_gate",
+  "name": "Ornamental wrought-iron gate",
+  "category": "environment.architecture",
+  "revision": 1,
+  "description": "Closed double-leaf blackened wrought-iron gate between carved stone piers, with vertical bars and bronze spear studs, horizontal rails, four scroll rings, central bronze lock plate and a pointed iron crest with finial.",
+  "measurements": "",
+  "parameters": {
+    "width_scale": {
+      "label": "Width scale",
+      "type": "number",
+      "description": "Horizontal scale of gate leaves, rails, ornament and stone piers.",
+      "min": 0.85,
+      "max": 1.15,
+      "step": 0.05,
+      "default": 1.0
+    },
+    "bar_radius": {
+      "label": "Bar radius",
+      "type": "number",
+      "description": "Radius of the vertical wrought-iron gate bars.",
+      "min": 13,
+      "max": 24,
+      "step": 1,
+      "default": 18,
+      "unit": "mm"
+    },
+    "crest_height": {
+      "label": "Crest apex height",
+      "type": "number",
+      "description": "Height of the central pointed crest apex; keep above the flanking crest shoulders.",
+      "min": 2400,
+      "max": 2600,
+      "step": 10,
+      "default": 2470,
+      "unit": "mm"
+    },
+    "bar_sides": {
+      "label": "Bar radial detail",
+      "type": "integer",
+      "description": "Radial segment count of bars, rails and mouldings.",
+      "min": 4,
+      "max": 10,
+      "step": 1,
+      "default": 6
+    },
+    "iron_color": {
+      "label": "Ironwork colour",
+      "type": "color",
+      "description": "Linear RGB colour of bars, rails, rings and crest.",
+      "default": [
+        0.055,
+        0.06,
+        0.072
+      ]
+    },
+    "bronze_color": {
+      "label": "Bronze ornament colour",
+      "type": "color",
+      "description": "Linear RGB colour of collars, finials and lock hardware.",
+      "default": [
+        0.4,
+        0.255,
+        0.105
+      ]
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "black_iron": {
+      "color": "$iron_color",
+      "metal": 0.86,
+      "rough": 0.52,
+      "double_sided": true,
+      "texture_set": "black_iron_tex"
+    },
+    "aged_bronze": {
+      "color": "$bronze_color",
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    },
+    "dark_stone": {
+      "color": [
+        0.042,
+        0.044,
+        0.054
+      ],
+      "metal": 0.0,
+      "rough": 0.66,
+      "double_sided": true
+    },
+    "rough_stone": {
+      "color": [
+        0.088,
+        0.086,
+        0.08
+      ],
+      "metal": 0.0,
+      "rough": 0.85,
+      "double_sided": true
+    }
+  },
+  "texture_sets": {
+    "black_iron_tex": {
+      "pattern": "blackened_steel",
+      "size": 128,
+      "seed": 185,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.55
+    },
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 192,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    }
+  },
+  "components": [
+    {
+      "id": "pier_base_R",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          380,
+          200,
+          440
+        ],
+        "pos": [
+          1050,
+          100,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "pier_R",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          270,
+          920,
+          330
+        ],
+        "pos": [
+          1050,
+          660,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "pier_cap_R",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          340,
+          90,
+          390
+        ],
+        "pos": [
+          1050,
+          1165,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "post_shaft_R",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 42,
+        "sides": "$bar_sides",
+        "path": [
+          [
+            1050,
+            1210,
+            0
+          ],
+          [
+            1050,
+            2040,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "post_collar_R",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            2030,
+            70,
+            70,
+            70,
+            0,
+            2
+          ],
+          [
+            2090,
+            58,
+            58,
+            58,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          1050,
+          0,
+          0
+        ],
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "post_finial_R",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 58,
+        "seg": 8,
+        "rings": 5,
+        "position": [
+          1050,
+          2160,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "pier_base_L",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          380,
+          200,
+          440
+        ],
+        "pos": [
+          -1050,
+          100,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "pier_L",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          270,
+          920,
+          330
+        ],
+        "pos": [
+          -1050,
+          660,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "pier_cap_L",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          340,
+          90,
+          390
+        ],
+        "pos": [
+          -1050,
+          1165,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "post_shaft_L",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 42,
+        "sides": "$bar_sides",
+        "path": [
+          [
+            -1050,
+            1210,
+            0
+          ],
+          [
+            -1050,
+            2040,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "post_collar_L",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            2030,
+            70,
+            70,
+            70,
+            0,
+            2
+          ],
+          [
+            2090,
+            58,
+            58,
+            58,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          -1050,
+          0,
+          0
+        ],
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "post_finial_L",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 58,
+        "seg": 8,
+        "rings": 5,
+        "position": [
+          -1050,
+          2160,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "gate_bar_00",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": "$bar_sides",
+        "path": [
+          [
+            -930,
+            240,
+            0
+          ],
+          [
+            -930,
+            1770,
+            0
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 26,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -930,
+              1790,
+              0
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "gate_bar_01",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": "$bar_sides",
+        "path": [
+          [
+            -775,
+            240,
+            0
+          ],
+          [
+            -775,
+            1770,
+            0
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 26,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -775,
+              1790,
+              0
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "gate_bar_02",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": "$bar_sides",
+        "path": [
+          [
+            -620,
+            240,
+            0
+          ],
+          [
+            -620,
+            1770,
+            0
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 26,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -620,
+              1790,
+              0
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "gate_bar_03",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": "$bar_sides",
+        "path": [
+          [
+            -465,
+            240,
+            0
+          ],
+          [
+            -465,
+            1770,
+            0
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 26,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -465,
+              1790,
+              0
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "gate_bar_04",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": "$bar_sides",
+        "path": [
+          [
+            -310,
+            240,
+            0
+          ],
+          [
+            -310,
+            1770,
+            0
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 26,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -310,
+              1790,
+              0
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "gate_bar_05",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": "$bar_sides",
+        "path": [
+          [
+            -155,
+            240,
+            0
+          ],
+          [
+            -155,
+            1770,
+            0
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 26,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -155,
+              1790,
+              0
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "gate_bar_06",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": "$bar_sides",
+        "path": [
+          [
+            0,
+            240,
+            0
+          ],
+          [
+            0,
+            1770,
+            0
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 26,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              0,
+              1790,
+              0
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "gate_bar_07",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": "$bar_sides",
+        "path": [
+          [
+            155,
+            240,
+            0
+          ],
+          [
+            155,
+            1770,
+            0
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 26,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              155,
+              1790,
+              0
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "gate_bar_08",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": "$bar_sides",
+        "path": [
+          [
+            310,
+            240,
+            0
+          ],
+          [
+            310,
+            1770,
+            0
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 26,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              310,
+              1790,
+              0
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "gate_bar_09",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": "$bar_sides",
+        "path": [
+          [
+            465,
+            240,
+            0
+          ],
+          [
+            465,
+            1770,
+            0
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 26,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              465,
+              1790,
+              0
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "gate_bar_10",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": "$bar_sides",
+        "path": [
+          [
+            620,
+            240,
+            0
+          ],
+          [
+            620,
+            1770,
+            0
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 26,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              620,
+              1790,
+              0
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "gate_bar_11",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": "$bar_sides",
+        "path": [
+          [
+            775,
+            240,
+            0
+          ],
+          [
+            775,
+            1770,
+            0
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 26,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              775,
+              1790,
+              0
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "gate_bar_12",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": "$bar_sides",
+        "path": [
+          [
+            930,
+            240,
+            0
+          ],
+          [
+            930,
+            1770,
+            0
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 26,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              930,
+              1790,
+              0
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "gate_rail_320",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 28,
+        "sides": "$bar_sides",
+        "path": [
+          [
+            -960,
+            320,
+            0
+          ],
+          [
+            960,
+            320,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "gate_rail_1000",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 22,
+        "sides": "$bar_sides",
+        "path": [
+          [
+            -960,
+            1000,
+            0
+          ],
+          [
+            960,
+            1000,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "gate_rail_1750",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 28,
+        "sides": "$bar_sides",
+        "path": [
+          [
+            -960,
+            1750,
+            0
+          ],
+          [
+            960,
+            1750,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "meeting_stile_-38",
+      "material": "black_iron",
+      "geometry": {
+        "type": "box",
+        "size": [
+          56,
+          1620,
+          70
+        ],
+        "pos": [
+          -38,
+          1035,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "meeting_stile_38",
+      "material": "black_iron",
+      "geometry": {
+        "type": "box",
+        "size": [
+          56,
+          1620,
+          70
+        ],
+        "pos": [
+          38,
+          1035,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "lock_plate",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "box",
+        "size": [
+          230,
+          280,
+          44
+        ],
+        "pos": [
+          0,
+          1050,
+          48
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "lock_boss",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 56,
+        "seg": 8,
+        "rings": 5,
+        "position": [
+          0,
+          1050,
+          88
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "lock_keyhole",
+      "material": "black_iron",
+      "geometry": {
+        "type": "box",
+        "size": [
+          34,
+          78,
+          16
+        ],
+        "pos": [
+          0,
+          1010,
+          108
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "scroll_ring_-660",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 20,
+        "sides": "$bar_sides",
+        "path": [
+          [
+            -532.0,
+            1390.0,
+            0.0
+          ],
+          [
+            -549.149,
+            1454.0,
+            0.0
+          ],
+          [
+            -596.0,
+            1500.851,
+            0.0
+          ],
+          [
+            -660.0,
+            1518.0,
+            0.0
+          ],
+          [
+            -724.0,
+            1500.851,
+            0.0
+          ],
+          [
+            -770.851,
+            1454.0,
+            0.0
+          ],
+          [
+            -788.0,
+            1390.0,
+            0.0
+          ],
+          [
+            -770.851,
+            1326.0,
+            0.0
+          ],
+          [
+            -724.0,
+            1279.149,
+            0.0
+          ],
+          [
+            -660.0,
+            1262.0,
+            0.0
+          ],
+          [
+            -596.0,
+            1279.149,
+            0.0
+          ],
+          [
+            -549.149,
+            1326.0,
+            0.0
+          ],
+          [
+            -532.0,
+            1390.0,
+            0.0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "scroll_boss_-660",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 42,
+        "seg": 6,
+        "rings": 4,
+        "position": [
+          -660,
+          1390,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "scroll_ring_-230",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 20,
+        "sides": "$bar_sides",
+        "path": [
+          [
+            -102.0,
+            1390.0,
+            0.0
+          ],
+          [
+            -119.149,
+            1454.0,
+            0.0
+          ],
+          [
+            -166.0,
+            1500.851,
+            0.0
+          ],
+          [
+            -230.0,
+            1518.0,
+            0.0
+          ],
+          [
+            -294.0,
+            1500.851,
+            0.0
+          ],
+          [
+            -340.851,
+            1454.0,
+            0.0
+          ],
+          [
+            -358.0,
+            1390.0,
+            0.0
+          ],
+          [
+            -340.851,
+            1326.0,
+            0.0
+          ],
+          [
+            -294.0,
+            1279.149,
+            0.0
+          ],
+          [
+            -230.0,
+            1262.0,
+            0.0
+          ],
+          [
+            -166.0,
+            1279.149,
+            0.0
+          ],
+          [
+            -119.149,
+            1326.0,
+            0.0
+          ],
+          [
+            -102.0,
+            1390.0,
+            0.0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "scroll_boss_-230",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 42,
+        "seg": 6,
+        "rings": 4,
+        "position": [
+          -230,
+          1390,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "scroll_ring_230",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 20,
+        "sides": "$bar_sides",
+        "path": [
+          [
+            358.0,
+            1390.0,
+            0.0
+          ],
+          [
+            340.851,
+            1454.0,
+            0.0
+          ],
+          [
+            294.0,
+            1500.851,
+            0.0
+          ],
+          [
+            230.0,
+            1518.0,
+            0.0
+          ],
+          [
+            166.0,
+            1500.851,
+            0.0
+          ],
+          [
+            119.149,
+            1454.0,
+            0.0
+          ],
+          [
+            102.0,
+            1390.0,
+            0.0
+          ],
+          [
+            119.149,
+            1326.0,
+            0.0
+          ],
+          [
+            166.0,
+            1279.149,
+            0.0
+          ],
+          [
+            230.0,
+            1262.0,
+            0.0
+          ],
+          [
+            294.0,
+            1279.149,
+            0.0
+          ],
+          [
+            340.851,
+            1326.0,
+            0.0
+          ],
+          [
+            358.0,
+            1390.0,
+            0.0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "scroll_boss_230",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 42,
+        "seg": 6,
+        "rings": 4,
+        "position": [
+          230,
+          1390,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "scroll_ring_660",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 20,
+        "sides": "$bar_sides",
+        "path": [
+          [
+            788.0,
+            1390.0,
+            0.0
+          ],
+          [
+            770.851,
+            1454.0,
+            0.0
+          ],
+          [
+            724.0,
+            1500.851,
+            0.0
+          ],
+          [
+            660.0,
+            1518.0,
+            0.0
+          ],
+          [
+            596.0,
+            1500.851,
+            0.0
+          ],
+          [
+            549.149,
+            1454.0,
+            0.0
+          ],
+          [
+            532.0,
+            1390.0,
+            0.0
+          ],
+          [
+            549.149,
+            1326.0,
+            0.0
+          ],
+          [
+            596.0,
+            1279.149,
+            0.0
+          ],
+          [
+            660.0,
+            1262.0,
+            0.0
+          ],
+          [
+            724.0,
+            1279.149,
+            0.0
+          ],
+          [
+            770.851,
+            1326.0,
+            0.0
+          ],
+          [
+            788.0,
+            1390.0,
+            0.0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "scroll_boss_660",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 42,
+        "seg": 6,
+        "rings": 4,
+        "position": [
+          660,
+          1390,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "crest_arch",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 30,
+        "sides": "$bar_sides",
+        "path": [
+          [
+            -1000,
+            1980,
+            0
+          ],
+          [
+            -820,
+            2160,
+            0
+          ],
+          [
+            -560,
+            2300,
+            0
+          ],
+          [
+            -280,
+            2390,
+            0
+          ],
+          [
+            0,
+            "$crest_height",
+            0
+          ],
+          [
+            280,
+            2390,
+            0
+          ],
+          [
+            560,
+            2300,
+            0
+          ],
+          [
+            820,
+            2160,
+            0
+          ],
+          [
+            1000,
+            1980,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "crest_finial",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 52,
+        "seg": 8,
+        "rings": 5,
+        "position": [
+          0,
+          "$crest_height",
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "crest_curl_-540",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 14,
+        "sides": "$bar_sides",
+        "path": [
+          [
+            -482.0,
+            2300.0,
+            0.0
+          ],
+          [
+            -493.077,
+            2334.092,
+            0.0
+          ],
+          [
+            -522.077,
+            2355.161,
+            0.0
+          ],
+          [
+            -557.923,
+            2355.161,
+            0.0
+          ],
+          [
+            -586.923,
+            2334.092,
+            0.0
+          ],
+          [
+            -598.0,
+            2300.0,
+            0.0
+          ],
+          [
+            -586.923,
+            2265.908,
+            0.0
+          ],
+          [
+            -557.923,
+            2244.839,
+            0.0
+          ],
+          [
+            -522.077,
+            2244.839,
+            0.0
+          ],
+          [
+            -493.077,
+            2265.908,
+            0.0
+          ],
+          [
+            -482.0,
+            2300.0,
+            0.0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "crest_curl_540",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 14,
+        "sides": "$bar_sides",
+        "path": [
+          [
+            598.0,
+            2300.0,
+            0.0
+          ],
+          [
+            586.923,
+            2334.092,
+            0.0
+          ],
+          [
+            557.923,
+            2355.161,
+            0.0
+          ],
+          [
+            522.077,
+            2355.161,
+            0.0
+          ],
+          [
+            493.077,
+            2334.092,
+            0.0
+          ],
+          [
+            482.0,
+            2300.0,
+            0.0
+          ],
+          [
+            493.077,
+            2265.908,
+            0.0
+          ],
+          [
+            522.077,
+            2244.839,
+            0.0
+          ],
+          [
+            557.923,
+            2244.839,
+            0.0
+          ],
+          [
+            586.923,
+            2265.908,
+            0.0
+          ],
+          [
+            598.0,
+            2300.0,
+            0.0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 14,
+    "category_code": "B",
+    "category_label": "Architecture and street furniture",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "floor_gateway",
+      "origin": "center_floor_y0",
+      "front": "+Z",
+      "opening_axis": "x"
+    },
+    "architectural": true
+  }
+}

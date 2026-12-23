@@ -1,0 +1,599 @@
+{
+  "schema_version": 1,
+  "id": "fighter.cuirass",
+  "name": "Dark Elf Fighter \u2014 fitted cuirass",
+  "category": "equipment",
+  "revision": 1,
+  "description": "Fitted front/back cuirass shells, rolled rims, surface-relative rivets, brass trim and a leather waist strap. Fitted to the selected character torso measurements via torso_shell; rigidly anchored at the actual Spine2 rest pivot.",
+  "measurements": "hm08_canonical_v1",
+  "parameters": {
+    "fit_ease": {
+      "type": "number",
+      "label": "Cuirass radial ease (mm)",
+      "default": 18.0,
+      "min": 4.0,
+      "max": 35.0,
+      "step": 0.5,
+      "unit": "mm"
+    },
+    "waist_ease": {
+      "type": "number",
+      "label": "Cuirass waist ease (mm)",
+      "default": 11.0,
+      "min": 4.0,
+      "max": 35.0,
+      "step": 0.5,
+      "unit": "mm"
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "steel": {
+      "color": [
+        0.33,
+        0.35,
+        0.38
+      ],
+      "metal": 0.92,
+      "rough": 0.42,
+      "double_sided": true,
+      "texture_set": "forged_steel"
+    },
+    "steelDark": {
+      "color": [
+        0.11,
+        0.12,
+        0.14
+      ],
+      "metal": 0.88,
+      "rough": 0.37,
+      "double_sided": true,
+      "texture_set": "blackened_steel"
+    },
+    "brass": {
+      "color": [
+        0.48,
+        0.32,
+        0.11
+      ],
+      "metal": 0.78,
+      "rough": 0.34,
+      "double_sided": true,
+      "texture_set": "brass"
+    },
+    "leather_dye": {
+      "color": [
+        0.13,
+        0.065,
+        0.032
+      ],
+      "metal": 0.0,
+      "rough": 0.64,
+      "double_sided": true,
+      "texture_set": "leather_neutral",
+      "dye_channel": 1
+    }
+  },
+  "texture_sets": {
+    "forged_steel": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 41,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "roughness": 0.42,
+      "metallic": 0.92,
+      "relief": 0.8
+    },
+    "blackened_steel": {
+      "pattern": "blackened_steel",
+      "size": 128,
+      "seed": 47,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "roughness": 0.36,
+      "metallic": 0.88,
+      "relief": 0.9
+    },
+    "brass": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 53,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "roughness": 0.34,
+      "metallic": 0.78,
+      "relief": 0.7
+    },
+    "leather_neutral": {
+      "pattern": "leather",
+      "size": 128,
+      "seed": 5,
+      "repeat": [
+        3.0,
+        3.0
+      ],
+      "base_color": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "secondary_color": [
+        0.62,
+        0.62,
+        0.62
+      ],
+      "roughness": 0.62,
+      "metallic": 0.0,
+      "relief": 1.2
+    }
+  },
+  "equipment_rig": {
+    "schema_version": 1,
+    "contract": "las_equipment_rig_v1",
+    "base_rig": "LAS Humanoid v1",
+    "auxiliary_chains": [],
+    "attachment_sockets": [],
+    "notes": "Canonical LAS66 equipment weights and recipe-declared attachment sockets."
+  },
+  "components": [
+    {
+      "id": "cuirass_front",
+      "material": "steel",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "cuirass_front",
+        "layer": "outer",
+        "deform_mode": "flexible_candidate",
+        "notes": "experimental dark elf fighter MEC-compatible attachment"
+      },
+      "rig": {
+        "mode": "flexible_weighted",
+        "deform_regions": [
+          {
+            "joint": "mixamorig:Hips",
+            "y_min": null,
+            "y_max": 1055,
+            "weight": 1.0
+          },
+          {
+            "joint": "mixamorig:Spine",
+            "y_min": 1010,
+            "y_max": 1180,
+            "weight": 1.0
+          },
+          {
+            "joint": "mixamorig:Spine1",
+            "y_min": 1080,
+            "y_max": 1300,
+            "weight": 1.0
+          },
+          {
+            "joint": "mixamorig:Spine2",
+            "y_min": 1230,
+            "y_max": 1550,
+            "weight": 1.0
+          }
+        ]
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 32,
+        "levels": 12,
+        "thickness": 3.2,
+        "roll": 2.2,
+        "angle_start": -80.0,
+        "angle_span": 160.0,
+        "closed": false,
+        "top_cap": false,
+        "sections": {
+          "op": "torso_enclosing",
+          "ys": [
+            1045,
+            1075,
+            1110,
+            1150,
+            1195,
+            1240,
+            1280,
+            1305,
+            1330,
+            1355,
+            1378
+          ],
+          "margin": "$fit_ease",
+          "power": 2.6,
+          "band": 14.0,
+          "xlim": 170.0,
+          "extra_margin_above_y": 1210.0,
+          "extra_margin": 2.0,
+          "prepend": [],
+          "append": []
+        },
+        "bumps": [
+          [
+            1240,
+            0,
+            180,
+            6.0,
+            3.5
+          ]
+        ],
+        "top": [
+          [
+            -80.0,
+            1145
+          ],
+          [
+            -58.0,
+            1188
+          ],
+          [
+            -50.0,
+            1245
+          ],
+          [
+            -40.0,
+            1295
+          ],
+          [
+            -30.0,
+            1335
+          ],
+          [
+            -20.0,
+            1362
+          ],
+          [
+            -10.0,
+            1378
+          ],
+          [
+            0.0,
+            1382
+          ],
+          [
+            10.0,
+            1378
+          ],
+          [
+            20.0,
+            1362
+          ],
+          [
+            30.0,
+            1335
+          ],
+          [
+            40.0,
+            1295
+          ],
+          [
+            50.0,
+            1245
+          ],
+          [
+            58.0,
+            1188
+          ],
+          [
+            80.0,
+            1145
+          ]
+        ],
+        "bottom": []
+      },
+      "decorations": [
+        {
+          "id": "cuirass_front_top_rim",
+          "material": "brass",
+          "geometry": {
+            "type": "sweep",
+            "radius": 2.1,
+            "sides": 6,
+            "path": {
+              "kind": "shell_border",
+              "surface": "cuirass_front",
+              "t": 1.0,
+              "offset": 1.1,
+              "samples": 24,
+              "closed": false
+            }
+          }
+        },
+        {
+          "id": "cuirass_front_bottom_rim",
+          "material": "steelDark",
+          "geometry": {
+            "type": "sweep",
+            "radius": 2.2,
+            "sides": 6,
+            "path": {
+              "kind": "shell_border",
+              "surface": "cuirass_front",
+              "t": 0.0,
+              "offset": 1.1,
+              "samples": 24,
+              "closed": false
+            }
+          }
+        },
+        {
+          "id": "cuirass_front_rivets",
+          "material": "brass",
+          "geometry": {
+            "type": "surface_rivets",
+            "surface": "cuirass_front",
+            "cols": [
+              0.08,
+              0.92
+            ],
+            "t_values": [
+              0.14,
+              0.86
+            ],
+            "offset": 1.4,
+            "radius": 2.4,
+            "seg": 6,
+            "rings": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "cuirass_back",
+      "material": "steel",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "cuirass_back",
+        "layer": "outer",
+        "deform_mode": "flexible_candidate",
+        "notes": "experimental dark elf fighter MEC-compatible attachment"
+      },
+      "rig": {
+        "mode": "flexible_weighted",
+        "deform_regions": [
+          {
+            "joint": "mixamorig:Hips",
+            "y_min": null,
+            "y_max": 1055,
+            "weight": 1.0
+          },
+          {
+            "joint": "mixamorig:Spine",
+            "y_min": 1010,
+            "y_max": 1180,
+            "weight": 1.0
+          },
+          {
+            "joint": "mixamorig:Spine1",
+            "y_min": 1080,
+            "y_max": 1300,
+            "weight": 1.0
+          },
+          {
+            "joint": "mixamorig:Spine2",
+            "y_min": 1230,
+            "y_max": 1550,
+            "weight": 1.0
+          }
+        ]
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 32,
+        "levels": 12,
+        "thickness": 3.0,
+        "roll": 2.2,
+        "angle_start": 100.0,
+        "angle_span": 160.0,
+        "closed": false,
+        "top_cap": false,
+        "sections": {
+          "op": "torso_enclosing",
+          "ys": [
+            1045,
+            1075,
+            1110,
+            1150,
+            1195,
+            1240,
+            1280,
+            1305,
+            1330,
+            1355,
+            1378
+          ],
+          "margin": "$fit_ease",
+          "power": 2.6,
+          "band": 14.0,
+          "xlim": 170.0,
+          "extra_margin_above_y": 1210.0,
+          "extra_margin": 2.0,
+          "prepend": [],
+          "append": []
+        },
+        "bumps": [
+          [
+            1240,
+            180,
+            180,
+            6.0,
+            2.5
+          ]
+        ],
+        "top": [
+          [
+            100.0,
+            1145
+          ],
+          [
+            122.0,
+            1188
+          ],
+          [
+            130.0,
+            1245
+          ],
+          [
+            140.0,
+            1295
+          ],
+          [
+            150.0,
+            1335
+          ],
+          [
+            160.0,
+            1362
+          ],
+          [
+            170.0,
+            1378
+          ],
+          [
+            180.0,
+            1382
+          ],
+          [
+            190.0,
+            1378
+          ],
+          [
+            200.0,
+            1362
+          ],
+          [
+            210.0,
+            1335
+          ],
+          [
+            220.0,
+            1295
+          ],
+          [
+            230.0,
+            1245
+          ],
+          [
+            238.0,
+            1188
+          ],
+          [
+            260.0,
+            1145
+          ]
+        ],
+        "bottom": []
+      },
+      "decorations": [
+        {
+          "id": "cuirass_back_top_rim",
+          "material": "brass",
+          "geometry": {
+            "type": "sweep",
+            "radius": 2.0,
+            "sides": 6,
+            "path": {
+              "kind": "shell_border",
+              "surface": "cuirass_back",
+              "t": 1.0,
+              "offset": 1.1,
+              "samples": 24,
+              "closed": false
+            }
+          }
+        },
+        {
+          "id": "cuirass_back_bottom_rim",
+          "material": "steelDark",
+          "geometry": {
+            "type": "sweep",
+            "radius": 2.0,
+            "sides": 6,
+            "path": {
+              "kind": "shell_border",
+              "surface": "cuirass_back",
+              "t": 0.0,
+              "offset": 1.1,
+              "samples": 24,
+              "closed": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "waist_strap",
+      "material": "leather_dye",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "cuirass_waist_strap",
+        "layer": "outer",
+        "deform_mode": "flexible_candidate",
+        "notes": "experimental dark elf fighter MEC-compatible attachment"
+      },
+      "rig": {
+        "mode": "flexible_weighted",
+        "deform_regions": [
+          {
+            "joint": "mixamorig:Hips",
+            "y_min": null,
+            "y_max": 1060,
+            "weight": 1.0
+          },
+          {
+            "joint": "mixamorig:Spine",
+            "y_min": 1020,
+            "y_max": 1120,
+            "weight": 1.0
+          }
+        ]
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 32,
+        "levels": 3,
+        "thickness": 4.0,
+        "roll": 1.5,
+        "angle_start": 0.0,
+        "angle_span": 360.0,
+        "closed": true,
+        "top_cap": false,
+        "sections": {
+          "op": "torso_enclosing",
+          "ys": [
+            1052,
+            1058,
+            1066,
+            1072
+          ],
+          "margin": "$fit_ease",
+          "power": 2.6,
+          "band": 14.0,
+          "xlim": 170.0,
+          "extra_margin_above_y": 0.0,
+          "extra_margin": 4.0,
+          "prepend": [],
+          "append": []
+        }
+      },
+      "decorations": []
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "role": "dark_elf_fighter_demo",
+    "editable": true,
+    "notes": "Generated by the native Rust Asset Generator from this editable JSON recipe; GLB is a derived artifact. Rigid plate anchored at Spine2; leather strap is dye channel 1."
+  }
+}

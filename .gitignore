@@ -1,0 +1,11 @@
+/target
+.target
+.vendor/
+__pycache__/
+*.pyc
+*.log
+# Runtime authoring stores and generated outputs
+art/lab/character-studio/out/equipment_studio/
+art/lab/character-studio/out/imported_animations/
+art/lab/character-studio/out/custom_models/
+art/test-results/

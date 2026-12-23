@@ -1,0 +1,922 @@
+{
+  "schema_version": 1,
+  "id": "env.architecture.ornamental_stone_planter",
+  "name": "Ornamental stone planter",
+  "category": "environment.architecture",
+  "revision": 1,
+  "description": "Octagonal dark-stone pedestal planter with fluted stem, thick rolled-rim rough-stone bowl, bronze rim studs, dark soil and a cultivated cluster of six pale and amber-cap mushrooms.",
+  "measurements": "",
+  "parameters": {
+    "stem_height": {
+      "label": "Pedestal height",
+      "type": "number",
+      "description": "Height of the fluted pedestal stem to the underside of the planter bowl.",
+      "min": 360,
+      "max": 520,
+      "step": 10,
+      "default": 420,
+      "unit": "mm"
+    },
+    "bowl_radius": {
+      "label": "Bowl radius",
+      "type": "number",
+      "description": "Outer radius of the octagonal planter bowl.",
+      "min": 440,
+      "max": 580,
+      "step": 10,
+      "default": 500,
+      "unit": "mm"
+    },
+    "carve_depth": {
+      "label": "Fluting depth",
+      "type": "number",
+      "description": "Radial fluting amplitude of the pedestal stem.",
+      "min": 0.0,
+      "max": 0.08,
+      "step": 0.005,
+      "default": 0.05
+    },
+    "detail": {
+      "label": "Radial detail",
+      "type": "integer",
+      "description": "Radial segment count of the pedestal and bowl.",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "default": 12
+    },
+    "stone_color": {
+      "label": "Stone colour",
+      "type": "color",
+      "description": "Linear RGB colour of the pedestal stem.",
+      "default": [
+        0.05,
+        0.052,
+        0.062
+      ]
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "dark_stone": {
+      "color": "$stone_color",
+      "metal": 0.0,
+      "rough": 0.66,
+      "double_sided": true
+    },
+    "rough_stone": {
+      "color": [
+        0.088,
+        0.086,
+        0.08
+      ],
+      "metal": 0.0,
+      "rough": 0.85,
+      "double_sided": true
+    },
+    "soil": {
+      "color": [
+        0.055,
+        0.04,
+        0.028
+      ],
+      "metal": 0.0,
+      "rough": 0.95,
+      "double_sided": true
+    },
+    "aged_bronze": {
+      "color": [
+        0.4,
+        0.255,
+        0.105
+      ],
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    },
+    "mushroom_cap": {
+      "color": [
+        0.42,
+        0.33,
+        0.23
+      ],
+      "metal": 0.0,
+      "rough": 0.62,
+      "double_sided": true
+    },
+    "mushroom_cap_amber": {
+      "color": [
+        0.42,
+        0.24,
+        0.095
+      ],
+      "metal": 0.0,
+      "rough": 0.6,
+      "double_sided": true
+    },
+    "mushroom_stem": {
+      "color": [
+        0.46,
+        0.4,
+        0.32
+      ],
+      "metal": 0.0,
+      "rough": 0.75,
+      "double_sided": true
+    }
+  },
+  "texture_sets": {
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 284,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    }
+  },
+  "components": [
+    {
+      "id": "plinth",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            0,
+            430,
+            430,
+            430,
+            0,
+            2
+          ],
+          [
+            95,
+            430,
+            430,
+            430,
+            0,
+            2
+          ],
+          [
+            150,
+            390,
+            390,
+            390,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "stem",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "loft",
+        "sides": "$detail",
+        "levels": 9,
+        "caps": true,
+        "sections": [
+          [
+            150,
+            310,
+            310,
+            310,
+            0,
+            2
+          ],
+          [
+            280,
+            255,
+            255,
+            255,
+            0,
+            2
+          ],
+          [
+            "$stem_height",
+            225,
+            225,
+            225,
+            0,
+            2
+          ]
+        ],
+        "folds": [
+          [
+            5,
+            "$carve_depth",
+            0,
+            25,
+            0.06,
+            0.98
+          ]
+        ]
+      }
+    },
+    {
+      "id": "stem_collar",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "loft",
+        "sides": "$detail",
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            -40,
+            260,
+            260,
+            260,
+            0,
+            2
+          ],
+          [
+            0,
+            290,
+            290,
+            290,
+            0,
+            2
+          ],
+          [
+            35,
+            250,
+            250,
+            250,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$stem_height",
+          0
+        ]
+      }
+    },
+    {
+      "id": "bowl",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "shell",
+        "sides": "$detail",
+        "levels": 6,
+        "sections": [
+          [
+            0,
+            250,
+            250,
+            250,
+            0,
+            2
+          ],
+          [
+            90,
+            350,
+            350,
+            350,
+            0,
+            2
+          ],
+          [
+            240,
+            "$bowl_radius",
+            "$bowl_radius",
+            "$bowl_radius",
+            0,
+            2
+          ],
+          [
+            400,
+            "$bowl_radius",
+            "$bowl_radius",
+            "$bowl_radius",
+            0,
+            2
+          ],
+          [
+            520,
+            "$bowl_radius",
+            "$bowl_radius",
+            "$bowl_radius",
+            0,
+            2
+          ]
+        ],
+        "thickness": 58,
+        "roll": 20,
+        "angle_start": 0,
+        "angle_span": 360,
+        "closed": true,
+        "top_cap": false
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$stem_height",
+          0
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "surface_rivets",
+            "surface": "bowl",
+            "cols": [
+              0.125,
+              0.375,
+              0.625,
+              0.875
+            ],
+            "t_values": [
+              0.92
+            ],
+            "offset": 16,
+            "radius": 22,
+            "seg": 6,
+            "rings": 4
+          },
+          "material": "aged_bronze"
+        }
+      ]
+    },
+    {
+      "id": "soil",
+      "material": "soil",
+      "geometry": {
+        "type": "loft",
+        "sides": "$detail",
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            435,
+            372,
+            372,
+            372,
+            0,
+            2
+          ],
+          [
+            485,
+            372,
+            372,
+            372,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$stem_height",
+          0
+        ]
+      }
+    },
+    {
+      "id": "mush_stem_1",
+      "material": "mushroom_stem",
+      "geometry": {
+        "type": "loft",
+        "sides": 7,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            478,
+            49.559999999999995,
+            49.559999999999995,
+            49.559999999999995,
+            0,
+            2
+          ],
+          [
+            670,
+            35.4,
+            35.4,
+            35.4,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$stem_height",
+          -90
+        ]
+      }
+    },
+    {
+      "id": "mush_cap_1",
+      "material": "mushroom_cap",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            672,
+            57.2,
+            57.2,
+            57.2,
+            0,
+            2
+          ],
+          [
+            686,
+            110,
+            110,
+            110,
+            0,
+            2.4
+          ],
+          [
+            710,
+            79.2,
+            79.2,
+            79.2,
+            0,
+            2
+          ],
+          [
+            722,
+            10,
+            10,
+            10,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$stem_height",
+          -90
+        ]
+      }
+    },
+    {
+      "id": "mush_stem_2",
+      "material": "mushroom_stem",
+      "geometry": {
+        "type": "loft",
+        "sides": 7,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            478,
+            36.96,
+            36.96,
+            36.96,
+            0,
+            2
+          ],
+          [
+            630,
+            26.4,
+            26.4,
+            26.4,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          190,
+          "$stem_height",
+          120
+        ]
+      }
+    },
+    {
+      "id": "mush_cap_2",
+      "material": "mushroom_cap_amber",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            632,
+            45.760000000000005,
+            45.760000000000005,
+            45.760000000000005,
+            0,
+            2
+          ],
+          [
+            646,
+            88,
+            88,
+            88,
+            0,
+            2.4
+          ],
+          [
+            670,
+            63.36,
+            63.36,
+            63.36,
+            0,
+            2
+          ],
+          [
+            682,
+            10,
+            10,
+            10,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          190,
+          "$stem_height",
+          120
+        ]
+      }
+    },
+    {
+      "id": "mush_stem_3",
+      "material": "mushroom_stem",
+      "geometry": {
+        "type": "loft",
+        "sides": 7,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            478,
+            32.76,
+            32.76,
+            32.76,
+            0,
+            2
+          ],
+          [
+            610,
+            23.4,
+            23.4,
+            23.4,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          -210,
+          "$stem_height",
+          100
+        ]
+      }
+    },
+    {
+      "id": "mush_cap_3",
+      "material": "mushroom_cap",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            612,
+            39.52,
+            39.52,
+            39.52,
+            0,
+            2
+          ],
+          [
+            626,
+            76,
+            76,
+            76,
+            0,
+            2.4
+          ],
+          [
+            650,
+            54.72,
+            54.72,
+            54.72,
+            0,
+            2
+          ],
+          [
+            662,
+            10,
+            10,
+            10,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          -210,
+          "$stem_height",
+          100
+        ]
+      }
+    },
+    {
+      "id": "mush_stem_4",
+      "material": "mushroom_stem",
+      "geometry": {
+        "type": "loft",
+        "sides": 7,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            478,
+            26.04,
+            26.04,
+            26.04,
+            0,
+            2
+          ],
+          [
+            590,
+            18.599999999999998,
+            18.599999999999998,
+            18.599999999999998,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          135,
+          "$stem_height",
+          -230
+        ]
+      }
+    },
+    {
+      "id": "mush_cap_4",
+      "material": "mushroom_cap_amber",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            592,
+            33.28,
+            33.28,
+            33.28,
+            0,
+            2
+          ],
+          [
+            606,
+            64,
+            64,
+            64,
+            0,
+            2.4
+          ],
+          [
+            630,
+            46.08,
+            46.08,
+            46.08,
+            0,
+            2
+          ],
+          [
+            642,
+            10,
+            10,
+            10,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          135,
+          "$stem_height",
+          -230
+        ]
+      }
+    },
+    {
+      "id": "mush_stem_5",
+      "material": "mushroom_stem",
+      "geometry": {
+        "type": "loft",
+        "sides": 7,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            478,
+            22.68,
+            22.68,
+            22.68,
+            0,
+            2
+          ],
+          [
+            575,
+            16.2,
+            16.2,
+            16.2,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          -140,
+          "$stem_height",
+          -220
+        ]
+      }
+    },
+    {
+      "id": "mush_cap_5",
+      "material": "mushroom_cap",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            577,
+            28.080000000000002,
+            28.080000000000002,
+            28.080000000000002,
+            0,
+            2
+          ],
+          [
+            591,
+            54,
+            54,
+            54,
+            0,
+            2.4
+          ],
+          [
+            615,
+            38.879999999999995,
+            38.879999999999995,
+            38.879999999999995,
+            0,
+            2
+          ],
+          [
+            627,
+            10,
+            10,
+            10,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          -140,
+          "$stem_height",
+          -220
+        ]
+      }
+    },
+    {
+      "id": "mush_stem_6",
+      "material": "mushroom_stem",
+      "geometry": {
+        "type": "loft",
+        "sides": 7,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            478,
+            19.32,
+            19.32,
+            19.32,
+            0,
+            2
+          ],
+          [
+            565,
+            13.799999999999999,
+            13.799999999999999,
+            13.799999999999999,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          -30,
+          "$stem_height",
+          250
+        ]
+      }
+    },
+    {
+      "id": "mush_cap_6",
+      "material": "mushroom_cap_amber",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            567,
+            23.92,
+            23.92,
+            23.92,
+            0,
+            2
+          ],
+          [
+            581,
+            46,
+            46,
+            46,
+            0,
+            2.4
+          ],
+          [
+            605,
+            33.12,
+            33.12,
+            33.12,
+            0,
+            2
+          ],
+          [
+            617,
+            10,
+            10,
+            10,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          -30,
+          "$stem_height",
+          250
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 20,
+    "category_code": "B",
+    "category_label": "Architecture and street furniture",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "floor",
+      "origin": "base_center_floor_y0",
+      "footprint_radius_mm": 430
+    },
+    "farming_theme": true
+  }
+}

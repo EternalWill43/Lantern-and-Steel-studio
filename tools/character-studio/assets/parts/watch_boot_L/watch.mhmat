@@ -1,0 +1,5 @@
+name watch_boot_L
+diffuseTexture watch.jpg
+roughness 0.76
+metallic 0.03
+backfaceCull False

@@ -1,0 +1,3372 @@
+{
+  "recipe": "art/preview/character-studio/cs06r/dark_elf_corrected.json",
+  "tiers": [
+    {
+      "algorithm": "qem",
+      "algorithm_label": "constrained attribute-aware QEM edge collapse (candidate)",
+      "target": 7500,
+      "request_seconds": 2.292,
+      "canonical_source_humanoid_excl_weapons": 32916,
+      "canonical_visible_submitted_triangles": 29964,
+      "canonical_masked_body_triangles": 4016,
+      "canonical_hiding_parts": [],
+      "canonical_category_triangles": {
+        "body_source": 27596,
+        "hair": 768,
+        "clothing": 3848,
+        "armor_worn": 704,
+        "weapon": 232,
+        "shield": 832
+      },
+      "reduced_humanoid_triangles_excl_weapons": 7500,
+      "reduced_untouched_parts": [
+        "sword_proxy",
+        "shield_proxy"
+      ],
+      "reduced_untouched_triangles": 1064,
+      "reduced_visible_submitted_triangles": 8564,
+      "reduced_render_vertices": 10348,
+      "canonical_render_vertices": 18712,
+      "body_triangles": 4272,
+      "body_source_triangles": 27596,
+      "body_render_vertices": 7023,
+      "parts": [
+        {
+          "part_id": "short_swept",
+          "source_triangles": 768,
+          "triangles": 600,
+          "render_vertices": 482,
+          "source_vertices": 394
+        },
+        {
+          "part_id": "knee_cloak",
+          "source_triangles": 384,
+          "triangles": 374,
+          "render_vertices": 221,
+          "source_vertices": 221
+        },
+        {
+          "part_id": "belt_pouch",
+          "source_triangles": 192,
+          "triangles": 192,
+          "render_vertices": 102,
+          "source_vertices": 102
+        },
+        {
+          "part_id": "wrist_bracer",
+          "source_triangles": 512,
+          "triangles": 412,
+          "render_vertices": 206,
+          "source_vertices": 256
+        },
+        {
+          "part_id": "cc0_elegant_blouse",
+          "source_triangles": 3464,
+          "triangles": 1650,
+          "render_vertices": 1770,
+          "source_vertices": 1810
+        }
+      ],
+      "material_count": 11,
+      "draw_primitives": 11,
+      "texture_bytes": 4743044,
+      "neutral_body_surface_error_m": [
+        0.0001398451188275159,
+        0.0005346558435428823,
+        0.0013997818015077307
+      ],
+      "walking_body_surface_error_m": [
+        0.00015531682764948225,
+        0.0005588360040906051,
+        0.0014328807363355087
+      ],
+      "neutral_region_surface_error_m": {
+        "ears_temples": [
+          0.0007190794081847772,
+          0.0017449338332291568,
+          0.0026396723445573614
+        ],
+        "feet": [
+          0.0012847187576043352,
+          0.0034676423724881744,
+          0.0050821230952514
+        ],
+        "hands_fingers": [
+          0.0008083292461534434,
+          0.0019956999731975122,
+          0.0055109342738687075
+        ],
+        "head_face": [
+          0.0006983876190752268,
+          0.0016843152757040913,
+          0.0028204186897006194
+        ],
+        "torso_limbs": [
+          0.0005992590400383426,
+          0.0016588385033957877,
+          0.0035963175754602098
+        ]
+      },
+      "neutral_part_surface_error_m": {
+        "belt_pouch": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cc0_elegant_blouse": [
+          0.001725563541269048,
+          0.007302987012424721,
+          0.05927723111755778
+        ],
+        "knee_cloak": [
+          2.8811115042706663e-10,
+          0.0,
+          1.4227442437310383e-08
+        ],
+        "short_swept": [
+          0.0013029738134954253,
+          0.008244648333307153,
+          0.01665533938729042
+        ],
+        "wrist_bracer": [
+          3.9140940119924775e-09,
+          2.68212316416131e-08,
+          5.0195851141503905e-08
+        ]
+      },
+      "neutral_normal_error_deg": [
+        16.140604144607366,
+        45.89996937122105,
+        89.39470083807784
+      ],
+      "uv_degenerate_triangles": 604,
+      "canonical_uv_degenerate_triangles": 1768,
+      "uv_min_triangle_area": 0.0,
+      "uv_seam_clusters": 2024,
+      "uv_nonfinite_components": 0,
+      "all_weights_normalized": true,
+      "max_weight_sum_error": 1.7881393432617188e-07,
+      "unweighted_vertices": 0,
+      "min_triangle_area_m2": 2.167886717095176e-07,
+      "degenerate_triangles": 0,
+      "nonmanifold_edges": 0,
+      "folded_edge_pairs": 45,
+      "flipped_triangles": 0,
+      "topology_memory_bytes": 973227,
+      "generation_ms": 751.2256699999999,
+      "glb_static_bytes": 2778792,
+      "glb_animated_bytes": 2816452,
+      "notes": [
+        "Constrained attribute-aware QEM edge collapse (constrained attribute-aware QEM edge collapse (candidate)); body source 27596 triangles (23580 visible after stable garment mask; 4016 masked source faces omitted) -> 4272 triangles, locked 342 exposed-boundary / 0 material-boundary vertices, 9654 collapses.",
+        "Protected-region quadric weights: head/face 8x + ear/temple guard, fingers up to 12x, hands 2x, blended joint loops 1\u20135x, feet 3.5x, eyes/teeth/lashes 6x; flattened regions collapse first. Face material assignments and per-corner UVs are preserved; original hm08 vertices, source part geometry and rig remain untouched.",
+        "Reduced vertices carry normalized linear source maps over canonical hm08 vertices so compatible morphs, weights and skinning reuse the same derivative topology. Rigid weapons/shields remain untouched and are reported separately from the humanoid tier budget.",
+        "Offline authored derivative only; no runtime LOD selection or renderer integration (R3D-6/F6 boundary).",
+        "Part targets (original -> target -> actual): [(\"short_swept\", 768, 600, 600), (\"knee_cloak\", 384, 375, 374), (\"belt_pouch\", 192, 192, 192), (\"wrist_bracer\", 512, 413, 412), (\"cc0_elegant_blouse\", 3464, 1650, 1650)]"
+      ]
+    },
+    {
+      "algorithm": "qem",
+      "algorithm_label": "constrained attribute-aware QEM edge collapse (candidate)",
+      "target": 5000,
+      "request_seconds": 1.972,
+      "canonical_source_humanoid_excl_weapons": 32916,
+      "canonical_visible_submitted_triangles": 29964,
+      "canonical_masked_body_triangles": 4016,
+      "canonical_hiding_parts": [],
+      "canonical_category_triangles": {
+        "body_source": 27596,
+        "hair": 768,
+        "clothing": 3848,
+        "armor_worn": 704,
+        "weapon": 232,
+        "shield": 832
+      },
+      "reduced_humanoid_triangles_excl_weapons": 5000,
+      "reduced_untouched_parts": [
+        "sword_proxy",
+        "shield_proxy"
+      ],
+      "reduced_untouched_triangles": 1064,
+      "reduced_visible_submitted_triangles": 6064,
+      "reduced_render_vertices": 8342,
+      "canonical_render_vertices": 18712,
+      "body_triangles": 2784,
+      "body_source_triangles": 27596,
+      "body_render_vertices": 5370,
+      "parts": [
+        {
+          "part_id": "short_swept",
+          "source_triangles": 768,
+          "triangles": 400,
+          "render_vertices": 440,
+          "source_vertices": 394
+        },
+        {
+          "part_id": "knee_cloak",
+          "source_triangles": 384,
+          "triangles": 250,
+          "render_vertices": 221,
+          "source_vertices": 221
+        },
+        {
+          "part_id": "belt_pouch",
+          "source_triangles": 192,
+          "triangles": 192,
+          "render_vertices": 102,
+          "source_vertices": 102
+        },
+        {
+          "part_id": "wrist_bracer",
+          "source_triangles": 512,
+          "triangles": 274,
+          "render_vertices": 137,
+          "source_vertices": 256
+        },
+        {
+          "part_id": "cc0_elegant_blouse",
+          "source_triangles": 3464,
+          "triangles": 1100,
+          "render_vertices": 1528,
+          "source_vertices": 1810
+        }
+      ],
+      "material_count": 11,
+      "draw_primitives": 11,
+      "texture_bytes": 4743044,
+      "neutral_body_surface_error_m": [
+        0.0002729530720809295,
+        0.000951231365297869,
+        0.0026324231896176246
+      ],
+      "walking_body_surface_error_m": [
+        0.0002944994953923305,
+        0.0010259082524243948,
+        0.0038086514173078815
+      ],
+      "neutral_region_surface_error_m": {
+        "ears_temples": [
+          0.001012493162881744,
+          0.0025268651882251383,
+          0.004530862164578645
+        ],
+        "feet": [
+          0.0019485622429020184,
+          0.004848871472955113,
+          0.009833513578235286
+        ],
+        "hands_fingers": [
+          0.0012948268659328916,
+          0.003210498729044694,
+          0.006880652299054638
+        ],
+        "head_face": [
+          0.0010207807971176997,
+          0.0026340428605609745,
+          0.004537133116422162
+        ],
+        "torso_limbs": [
+          0.001057663452531982,
+          0.002775010376710882,
+          0.009038605526163309
+        ]
+      },
+      "neutral_part_surface_error_m": {
+        "belt_pouch": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cc0_elegant_blouse": [
+          0.0019992302079993303,
+          0.007434234800826458,
+          0.05927723111755778
+        ],
+        "knee_cloak": [
+          4.7286579926599416e-07,
+          4.081187836458704e-08,
+          3.379363411089165e-05
+        ],
+        "short_swept": [
+          0.0015657012569552393,
+          0.009043317870622012,
+          0.01665533938729042
+        ],
+        "wrist_bracer": [
+          1.5586957662542325e-05,
+          0.00026062576410225934,
+          0.0002850980052350348
+        ]
+      },
+      "neutral_normal_error_deg": [
+        19.42967280329013,
+        56.583693540279995,
+        89.8213848026264
+      ],
+      "uv_degenerate_triangles": 466,
+      "canonical_uv_degenerate_triangles": 1768,
+      "uv_min_triangle_area": 0.0,
+      "uv_seam_clusters": 1370,
+      "uv_nonfinite_components": 0,
+      "all_weights_normalized": true,
+      "max_weight_sum_error": 1.7881393432617188e-07,
+      "unweighted_vertices": 0,
+      "min_triangle_area_m2": 2.167886717095176e-07,
+      "degenerate_triangles": 0,
+      "nonmanifold_edges": 0,
+      "folded_edge_pairs": 53,
+      "flipped_triangles": 0,
+      "topology_memory_bytes": 810428,
+      "generation_ms": 712.469611,
+      "glb_static_bytes": 2651456,
+      "glb_animated_bytes": 2689112,
+      "notes": [
+        "Constrained attribute-aware QEM edge collapse (constrained attribute-aware QEM edge collapse (candidate)); body source 27596 triangles (23580 visible after stable garment mask; 4016 masked source faces omitted) -> 2784 triangles, locked 342 exposed-boundary / 0 material-boundary vertices, 10398 collapses.",
+        "Protected-region quadric weights: head/face 8x + ear/temple guard, fingers up to 12x, hands 2x, blended joint loops 1\u20135x, feet 3.5x, eyes/teeth/lashes 6x; flattened regions collapse first. Face material assignments and per-corner UVs are preserved; original hm08 vertices, source part geometry and rig remain untouched.",
+        "Reduced vertices carry normalized linear source maps over canonical hm08 vertices so compatible morphs, weights and skinning reuse the same derivative topology. Rigid weapons/shields remain untouched and are reported separately from the humanoid tier budget.",
+        "Offline authored derivative only; no runtime LOD selection or renderer integration (R3D-6/F6 boundary).",
+        "Part targets (original -> target -> actual): [(\"short_swept\", 768, 400, 400), (\"knee_cloak\", 384, 250, 250), (\"belt_pouch\", 192, 192, 192), (\"wrist_bracer\", 512, 275, 274), (\"cc0_elegant_blouse\", 3464, 1100, 1100)]"
+      ]
+    },
+    {
+      "algorithm": "qem",
+      "algorithm_label": "constrained attribute-aware QEM edge collapse (candidate)",
+      "target": 2500,
+      "request_seconds": 1.532,
+      "canonical_source_humanoid_excl_weapons": 32916,
+      "canonical_visible_submitted_triangles": 29964,
+      "canonical_masked_body_triangles": 4016,
+      "canonical_hiding_parts": [],
+      "canonical_category_triangles": {
+        "body_source": 27596,
+        "hair": 768,
+        "clothing": 3848,
+        "armor_worn": 704,
+        "weapon": 232,
+        "shield": 832
+      },
+      "reduced_humanoid_triangles_excl_weapons": 2500,
+      "reduced_untouched_parts": [
+        "sword_proxy",
+        "shield_proxy"
+      ],
+      "reduced_untouched_triangles": 1064,
+      "reduced_visible_submitted_triangles": 3564,
+      "reduced_render_vertices": 5394,
+      "canonical_render_vertices": 18712,
+      "body_triangles": 1350,
+      "body_source_triangles": 27596,
+      "body_render_vertices": 3136,
+      "parts": [
+        {
+          "part_id": "short_swept",
+          "source_triangles": 768,
+          "triangles": 200,
+          "render_vertices": 327,
+          "source_vertices": 394
+        },
+        {
+          "part_id": "knee_cloak",
+          "source_triangles": 384,
+          "triangles": 124,
+          "render_vertices": 193,
+          "source_vertices": 221
+        },
+        {
+          "part_id": "belt_pouch",
+          "source_triangles": 192,
+          "triangles": 138,
+          "render_vertices": 75,
+          "source_vertices": 102
+        },
+        {
+          "part_id": "wrist_bracer",
+          "source_triangles": 512,
+          "triangles": 138,
+          "render_vertices": 69,
+          "source_vertices": 256
+        },
+        {
+          "part_id": "cc0_elegant_blouse",
+          "source_triangles": 3464,
+          "triangles": 550,
+          "render_vertices": 1050,
+          "source_vertices": 1810
+        }
+      ],
+      "material_count": 11,
+      "draw_primitives": 11,
+      "texture_bytes": 4743044,
+      "neutral_body_surface_error_m": [
+        0.0006108966285170929,
+        0.0018851013846171315,
+        0.005554700178039642
+      ],
+      "walking_body_surface_error_m": [
+        0.0006290641133744627,
+        0.001949621856333796,
+        0.00555469658798114
+      ],
+      "neutral_region_surface_error_m": {
+        "ears_temples": [
+          0.0021168540986411274,
+          0.00545785021521152,
+          0.018468731197277176
+        ],
+        "feet": [
+          0.004092471169206682,
+          0.010364339013335068,
+          0.017044684172318525
+        ],
+        "hands_fingers": [
+          0.00274086195338396,
+          0.006575050948510278,
+          0.012698272443657064
+        ],
+        "head_face": [
+          0.0025295287396316234,
+          0.005904198572605553,
+          0.013277828202679778
+        ],
+        "torso_limbs": [
+          0.0024927937924525117,
+          0.006464221429852591,
+          0.01285023936889096
+        ]
+      },
+      "neutral_part_surface_error_m": {
+        "belt_pouch": [
+          1.0241980272019523e-09,
+          7.909940659315023e-09,
+          1.448877590964364e-08
+        ],
+        "cc0_elegant_blouse": [
+          0.002492022845031775,
+          0.010104451050807524,
+          0.05927723111755778
+        ],
+        "knee_cloak": [
+          0.0001491203883379908,
+          0.0007609255574910491,
+          0.002270254561934781
+        ],
+        "short_swept": [
+          0.001964277304116778,
+          0.010513453725240856,
+          0.014495778074805251
+        ],
+        "wrist_bracer": [
+          0.00012743365324757822,
+          0.000516196906594705,
+          0.001905144223057591
+        ]
+      },
+      "neutral_normal_error_deg": [
+        27.017456146765145,
+        72.3940723960674,
+        89.94173311197011
+      ],
+      "uv_degenerate_triangles": 276,
+      "canonical_uv_degenerate_triangles": 1768,
+      "uv_min_triangle_area": 0.0,
+      "uv_seam_clusters": 666,
+      "uv_nonfinite_components": 0,
+      "all_weights_normalized": true,
+      "max_weight_sum_error": 1.1920928955078125e-07,
+      "unweighted_vertices": 0,
+      "min_triangle_area_m2": 2.167886717095176e-07,
+      "degenerate_triangles": 0,
+      "nonmanifold_edges": 0,
+      "folded_edge_pairs": 81,
+      "flipped_triangles": 0,
+      "topology_memory_bytes": 604870,
+      "generation_ms": 711.450779,
+      "glb_static_bytes": 2471336,
+      "glb_animated_bytes": 2508992,
+      "notes": [
+        "Constrained attribute-aware QEM edge collapse (constrained attribute-aware QEM edge collapse (candidate)); body source 27596 triangles (23580 visible after stable garment mask; 4016 masked source faces omitted) -> 1350 triangles, locked 342 exposed-boundary / 0 material-boundary vertices, 11115 collapses.",
+        "Protected-region quadric weights: head/face 8x + ear/temple guard, fingers up to 12x, hands 2x, blended joint loops 1\u20135x, feet 3.5x, eyes/teeth/lashes 6x; flattened regions collapse first. Face material assignments and per-corner UVs are preserved; original hm08 vertices, source part geometry and rig remain untouched.",
+        "Reduced vertices carry normalized linear source maps over canonical hm08 vertices so compatible morphs, weights and skinning reuse the same derivative topology. Rigid weapons/shields remain untouched and are reported separately from the humanoid tier budget.",
+        "Offline authored derivative only; no runtime LOD selection or renderer integration (R3D-6/F6 boundary).",
+        "Part targets (original -> target -> actual): [(\"short_swept\", 768, 200, 200), (\"knee_cloak\", 384, 125, 124), (\"belt_pouch\", 192, 138, 138), (\"wrist_bracer\", 512, 138, 138), (\"cc0_elegant_blouse\", 3464, 550, 550)]"
+      ]
+    },
+    {
+      "algorithm": "qem",
+      "algorithm_label": "constrained attribute-aware QEM edge collapse (candidate)",
+      "target": 1000,
+      "request_seconds": 1.147,
+      "canonical_source_humanoid_excl_weapons": 32916,
+      "canonical_visible_submitted_triangles": 29964,
+      "canonical_masked_body_triangles": 4016,
+      "canonical_hiding_parts": [],
+      "canonical_category_triangles": {
+        "body_source": 27596,
+        "hair": 768,
+        "clothing": 3848,
+        "armor_worn": 704,
+        "weapon": 232,
+        "shield": 832
+      },
+      "reduced_humanoid_triangles_excl_weapons": 1000,
+      "reduced_untouched_parts": [
+        "sword_proxy",
+        "shield_proxy"
+      ],
+      "reduced_untouched_triangles": 1064,
+      "reduced_visible_submitted_triangles": 2064,
+      "reduced_render_vertices": 2569,
+      "canonical_render_vertices": 18712,
+      "body_triangles": 538,
+      "body_source_triangles": 27596,
+      "body_render_vertices": 1198,
+      "parts": [
+        {
+          "part_id": "short_swept",
+          "source_triangles": 768,
+          "triangles": 80,
+          "render_vertices": 190,
+          "source_vertices": 394
+        },
+        {
+          "part_id": "knee_cloak",
+          "source_triangles": 384,
+          "triangles": 54,
+          "render_vertices": 102,
+          "source_vertices": 221
+        },
+        {
+          "part_id": "belt_pouch",
+          "source_triangles": 192,
+          "triangles": 54,
+          "render_vertices": 33,
+          "source_vertices": 102
+        },
+        {
+          "part_id": "wrist_bracer",
+          "source_triangles": 512,
+          "triangles": 54,
+          "render_vertices": 27,
+          "source_vertices": 256
+        },
+        {
+          "part_id": "cc0_elegant_blouse",
+          "source_triangles": 3464,
+          "triangles": 220,
+          "render_vertices": 475,
+          "source_vertices": 1810
+        }
+      ],
+      "material_count": 11,
+      "draw_primitives": 11,
+      "texture_bytes": 4743044,
+      "neutral_body_surface_error_m": [
+        0.0014105747218397682,
+        0.005294020029109001,
+        0.009075787296286983
+      ],
+      "walking_body_surface_error_m": [
+        0.0013696903135154142,
+        0.005180132139282251,
+        0.012192382855389152
+      ],
+      "neutral_region_surface_error_m": {
+        "ears_temples": [
+          0.005709864498819809,
+          0.013983907256225676,
+          0.024569959733001617
+        ],
+        "feet": [
+          0.012328267137749217,
+          0.02695707452733557,
+          0.04024243047178777
+        ],
+        "hands_fingers": [
+          0.009183703675343513,
+          0.023128052769679282,
+          0.036387067265088884
+        ],
+        "head_face": [
+          0.007347860596219194,
+          0.01738980902829101,
+          0.02897623054585099
+        ],
+        "torso_limbs": [
+          0.00891674255645555,
+          0.023704387888593716,
+          0.03425808490506717
+        ]
+      },
+      "neutral_part_surface_error_m": {
+        "belt_pouch": [
+          1.3872871787825991e-05,
+          0.00015435888992823126,
+          0.00015438269715571396
+        ],
+        "cc0_elegant_blouse": [
+          0.0034361060015953523,
+          0.023956675814678415,
+          0.05927723111755778
+        ],
+        "knee_cloak": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "short_swept": [
+          0.002906379416765244,
+          0.010062074793109657,
+          0.01199241761680188
+        ],
+        "wrist_bracer": [
+          0.0012883482126607162,
+          0.0028734035599161426,
+          0.0032618598366436612
+        ]
+      },
+      "neutral_normal_error_deg": [
+        38.81834253716042,
+        83.67202852774479,
+        89.9988658037854
+      ],
+      "uv_degenerate_triangles": 108,
+      "canonical_uv_degenerate_triangles": 1768,
+      "uv_min_triangle_area": 0.0,
+      "uv_seam_clusters": 281,
+      "uv_nonfinite_components": 0,
+      "all_weights_normalized": true,
+      "max_weight_sum_error": 1.1920928955078125e-07,
+      "unweighted_vertices": 0,
+      "min_triangle_area_m2": 2.167886717095176e-07,
+      "degenerate_triangles": 0,
+      "nonmanifold_edges": 0,
+      "folded_edge_pairs": 87,
+      "flipped_triangles": 0,
+      "topology_memory_bytes": 431153,
+      "generation_ms": 722.392629,
+      "glb_static_bytes": 2304164,
+      "glb_animated_bytes": 2341824,
+      "notes": [
+        "Constrained attribute-aware QEM edge collapse (constrained attribute-aware QEM edge collapse (candidate)); body source 27596 triangles (23580 visible after stable garment mask; 4016 masked source faces omitted) -> 538 triangles, locked 342 exposed-boundary / 0 material-boundary vertices, 11521 collapses.",
+        "knee_cloak QEM stopped at 54 triangles (target 50) due to topology/boundary constraints.",
+        "Protected-region quadric weights: head/face 8x + ear/temple guard, fingers up to 12x, hands 2x, blended joint loops 1\u20135x, feet 3.5x, eyes/teeth/lashes 6x; flattened regions collapse first. Face material assignments and per-corner UVs are preserved; original hm08 vertices, source part geometry and rig remain untouched.",
+        "Reduced vertices carry normalized linear source maps over canonical hm08 vertices so compatible morphs, weights and skinning reuse the same derivative topology. Rigid weapons/shields remain untouched and are reported separately from the humanoid tier budget.",
+        "Offline authored derivative only; no runtime LOD selection or renderer integration (R3D-6/F6 boundary).",
+        "Part targets (original -> target -> actual): [(\"short_swept\", 768, 80, 80), (\"knee_cloak\", 384, 50, 54), (\"belt_pouch\", 192, 55, 54), (\"wrist_bracer\", 512, 55, 54), (\"cc0_elegant_blouse\", 3464, 220, 220)]"
+      ]
+    },
+    {
+      "algorithm": "qem",
+      "algorithm_label": "constrained attribute-aware QEM edge collapse (candidate)",
+      "target": 400,
+      "request_seconds": 1.103,
+      "canonical_source_humanoid_excl_weapons": 32916,
+      "canonical_visible_submitted_triangles": 29964,
+      "canonical_masked_body_triangles": 4016,
+      "canonical_hiding_parts": [],
+      "canonical_category_triangles": {
+        "body_source": 27596,
+        "hair": 768,
+        "clothing": 3848,
+        "armor_worn": 704,
+        "weapon": 232,
+        "shield": 832
+      },
+      "reduced_humanoid_triangles_excl_weapons": 634,
+      "reduced_untouched_parts": [
+        "sword_proxy",
+        "shield_proxy"
+      ],
+      "reduced_untouched_triangles": 1064,
+      "reduced_visible_submitted_triangles": 1698,
+      "reduced_render_vertices": 1733,
+      "canonical_render_vertices": 18712,
+      "body_triangles": 340,
+      "body_source_triangles": 27596,
+      "body_render_vertices": 638,
+      "parts": [
+        {
+          "part_id": "short_swept",
+          "source_triangles": 768,
+          "triangles": 32,
+          "render_vertices": 86,
+          "source_vertices": 394
+        },
+        {
+          "part_id": "knee_cloak",
+          "source_triangles": 384,
+          "triangles": 54,
+          "render_vertices": 102,
+          "source_vertices": 221
+        },
+        {
+          "part_id": "belt_pouch",
+          "source_triangles": 192,
+          "triangles": 22,
+          "render_vertices": 17,
+          "source_vertices": 102
+        },
+        {
+          "part_id": "wrist_bracer",
+          "source_triangles": 512,
+          "triangles": 22,
+          "render_vertices": 11,
+          "source_vertices": 256
+        },
+        {
+          "part_id": "cc0_elegant_blouse",
+          "source_triangles": 3464,
+          "triangles": 164,
+          "render_vertices": 335,
+          "source_vertices": 1810
+        }
+      ],
+      "material_count": 11,
+      "draw_primitives": 11,
+      "texture_bytes": 4743044,
+      "neutral_body_surface_error_m": [
+        0.006510516992642306,
+        0.007032468004184493,
+        0.14819010416579237
+      ],
+      "walking_body_surface_error_m": [
+        0.009945716219361158,
+        0.0070324059040469174,
+        0.22936136331675236
+      ],
+      "neutral_region_surface_error_m": {
+        "ears_temples": [
+          0.07264390635837334,
+          0.10449696780926261,
+          0.125444078389874
+        ],
+        "feet": [
+          0.27646704128458205,
+          0.31943688882331017,
+          0.32915309244929325
+        ],
+        "hands_fingers": [
+          0.12008051195031506,
+          0.2536470641466784,
+          0.2757895278642393
+        ],
+        "head_face": [
+          0.02404477279601411,
+          0.10169327966655867,
+          0.17671459964884156
+        ],
+        "torso_limbs": [
+          0.06609162521454398,
+          0.19081827857405,
+          0.24401008285324355
+        ]
+      },
+      "neutral_part_surface_error_m": {
+        "belt_pouch": [
+          7.443196106434217e-05,
+          0.0008191585932782084,
+          0.0008191585932782084
+        ],
+        "cc0_elegant_blouse": [
+          0.004041687061529852,
+          0.03415603892949304,
+          0.05927723111755778
+        ],
+        "knee_cloak": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "short_swept": [
+          0.0028760803967260986,
+          0.009456426613292103,
+          0.011189644282566984
+        ],
+        "wrist_bracer": [
+          0.0025683130665598566,
+          0.0063102468801996305,
+          0.0063102468801996305
+        ]
+      },
+      "neutral_normal_error_deg": [
+        58.117829540362344,
+        87.69265097449974,
+        89.98540280090263
+      ],
+      "uv_degenerate_triangles": 44,
+      "canonical_uv_degenerate_triangles": 1768,
+      "uv_min_triangle_area": 0.0,
+      "uv_seam_clusters": 217,
+      "uv_nonfinite_components": 0,
+      "all_weights_normalized": true,
+      "max_weight_sum_error": 1.1920928955078125e-07,
+      "unweighted_vertices": 0,
+      "min_triangle_area_m2": 2.167886717095176e-07,
+      "degenerate_triangles": 0,
+      "nonmanifold_edges": 0,
+      "folded_edge_pairs": 57,
+      "flipped_triangles": 0,
+      "topology_memory_bytes": 227862,
+      "generation_ms": 803.073947,
+      "glb_static_bytes": 2255316,
+      "glb_animated_bytes": 2292972,
+      "notes": [
+        "Constrained attribute-aware QEM edge collapse (constrained attribute-aware QEM edge collapse (candidate)); body source 27596 triangles (23580 visible after stable garment mask; 4016 masked source faces omitted) -> 340 triangles, locked 342 exposed-boundary / 0 material-boundary vertices, 11620 collapses.",
+        "knee_cloak QEM stopped at 54 triangles (target 20) due to topology/boundary constraints.",
+        "cc0_elegant_blouse QEM stopped at 164 triangles (target 88) due to topology/boundary constraints.",
+        "Body QEM stopped at 340 triangles (target 106) due to boundary/topology constraints.",
+        "Protected-region quadric weights: head/face 8x + ear/temple guard, fingers up to 12x, hands 2x, blended joint loops 1\u20135x, feet 3.5x, eyes/teeth/lashes 6x; flattened regions collapse first. Face material assignments and per-corner UVs are preserved; original hm08 vertices, source part geometry and rig remain untouched.",
+        "Reduced vertices carry normalized linear source maps over canonical hm08 vertices so compatible morphs, weights and skinning reuse the same derivative topology. Rigid weapons/shields remain untouched and are reported separately from the humanoid tier budget.",
+        "Offline authored derivative only; no runtime LOD selection or renderer integration (R3D-6/F6 boundary).",
+        "Part targets (original -> target -> actual): [(\"short_swept\", 768, 32, 32), (\"knee_cloak\", 384, 20, 54), (\"belt_pouch\", 192, 22, 22), (\"wrist_bracer\", 512, 22, 22), (\"cc0_elegant_blouse\", 3464, 88, 164)]"
+      ]
+    },
+    {
+      "algorithm": "clustering",
+      "algorithm_label": "legacy spatial clustering (rejected production baseline)",
+      "target": 5000,
+      "request_seconds": 1.022,
+      "canonical_source_humanoid_excl_weapons": 32916,
+      "canonical_visible_submitted_triangles": 29964,
+      "canonical_masked_body_triangles": 4016,
+      "canonical_hiding_parts": [],
+      "canonical_category_triangles": {
+        "body_source": 27596,
+        "hair": 768,
+        "clothing": 3848,
+        "armor_worn": 704,
+        "weapon": 232,
+        "shield": 832
+      },
+      "reduced_humanoid_triangles_excl_weapons": 4970,
+      "reduced_untouched_parts": [
+        "sword_proxy",
+        "shield_proxy"
+      ],
+      "reduced_untouched_triangles": 1064,
+      "reduced_visible_submitted_triangles": 6034,
+      "reduced_render_vertices": 7101,
+      "canonical_render_vertices": 18712,
+      "body_triangles": 2482,
+      "body_source_triangles": 27596,
+      "body_render_vertices": 4237,
+      "parts": [
+        {
+          "part_id": "short_swept",
+          "source_triangles": 768,
+          "triangles": 700,
+          "render_vertices": 490,
+          "source_vertices": 394
+        },
+        {
+          "part_id": "knee_cloak",
+          "source_triangles": 384,
+          "triangles": 250,
+          "render_vertices": 213,
+          "source_vertices": 221
+        },
+        {
+          "part_id": "belt_pouch",
+          "source_triangles": 192,
+          "triangles": 164,
+          "render_vertices": 88,
+          "source_vertices": 102
+        },
+        {
+          "part_id": "wrist_bracer",
+          "source_triangles": 512,
+          "triangles": 274,
+          "render_vertices": 131,
+          "source_vertices": 256
+        },
+        {
+          "part_id": "cc0_elegant_blouse",
+          "source_triangles": 3464,
+          "triangles": 1100,
+          "render_vertices": 1398,
+          "source_vertices": 1810
+        }
+      ],
+      "material_count": 8,
+      "draw_primitives": 8,
+      "texture_bytes": 4743044,
+      "neutral_body_surface_error_m": [
+        0.03036393638114226,
+        0.18747972492557521,
+        0.2605720233243856
+      ],
+      "walking_body_surface_error_m": [
+        0.029327455140230246,
+        0.17935395993383488,
+        0.27658697013983635
+      ],
+      "neutral_region_surface_error_m": {
+        "ears_temples": [
+          0.0029089819069582864,
+          0.008433086147920113,
+          0.01016986910773604
+        ],
+        "feet": [
+          0.006404372679471344,
+          0.014684392684645638,
+          0.018988580885686505
+        ],
+        "hands_fingers": [
+          0.004930402909084713,
+          0.010783758127994725,
+          0.021339009774530158
+        ],
+        "head_face": [
+          0.0036050580346802972,
+          0.008704414079507243,
+          0.0149924885348428
+        ],
+        "torso_limbs": [
+          0.003839140096336899,
+          0.011398503323128561,
+          0.021880429718177736
+        ]
+      },
+      "neutral_part_surface_error_m": {
+        "belt_pouch": [
+          4.1624915205864495e-10,
+          1.8268074128876756e-09,
+          8.947881747704974e-09
+        ],
+        "cc0_elegant_blouse": [
+          0.0018114525395309736,
+          0.00810760779927735,
+          0.03984785202275336
+        ],
+        "knee_cloak": [
+          4.601497539039646e-05,
+          0.00012926779180634314,
+          0.0032612356881051483
+        ],
+        "short_swept": [
+          0.001246238376098446,
+          0.008454894704308609,
+          0.01665533938729042
+        ],
+        "wrist_bracer": [
+          0.0002818437875972808,
+          0.0025896354108517696,
+          0.0033987991808606204
+        ]
+      },
+      "neutral_normal_error_deg": [
+        35.613583762427126,
+        81.4865849148316,
+        89.99829343689356
+      ],
+      "uv_degenerate_triangles": 438,
+      "canonical_uv_degenerate_triangles": 1768,
+      "uv_min_triangle_area": 0.0,
+      "uv_seam_clusters": 1072,
+      "uv_nonfinite_components": 0,
+      "all_weights_normalized": true,
+      "max_weight_sum_error": 1.7881393432617188e-07,
+      "unweighted_vertices": 0,
+      "min_triangle_area_m2": 1.0471890794339028e-06,
+      "degenerate_triangles": 0,
+      "nonmanifold_edges": 279,
+      "folded_edge_pairs": 217,
+      "flipped_triangles": 0,
+      "topology_memory_bytes": 555829,
+      "generation_ms": 49.639300999999996,
+      "glb_static_bytes": 2577204,
+      "glb_animated_bytes": 2614824,
+      "notes": [
+        "Adaptive attribute-preserving spatial clustering; body cell 0.0581 m with finer protected head/hand/foot cells.",
+        "Original UV corners are retained per surviving triangle via separate render vertices; canonical hm08, rig and weights remain unchanged.",
+        "Weapon/shield rigid proxies remain untouched and are tracked separately from the complete-humanoid tier budget.",
+        "Offline authored derivative only; no runtime LOD selection or renderer integration (R3D-6/F6 boundary).",
+        "Part targets (original -> target): [(\"short_swept\", 768, 700), (\"knee_cloak\", 384, 250), (\"belt_pouch\", 192, 192), (\"wrist_bracer\", 512, 275), (\"cc0_elegant_blouse\", 3464, 1100)]"
+      ]
+    }
+  ],
+  "pose_previews": {
+    "neutral": {
+      "qem_7500": {
+        "seconds": 2.403,
+        "preview_total_ms": 2222.375775,
+        "counts": {
+          "algorithm": "qem",
+          "algorithm_label": "constrained attribute-aware QEM edge collapse (candidate)",
+          "canonical": {
+            "armor_worn_triangles": 704,
+            "body_masked_triangles": 4016,
+            "body_render_vertices": 15063,
+            "body_source_triangles": 27596,
+            "body_submitted_triangles": 23580,
+            "clothing_triangles": 3848,
+            "hair_triangles": 768,
+            "hidden_part_triangles": 0,
+            "hidden_parts": [],
+            "humanoid_triangles_excl_weapons": 32916,
+            "shield_triangles": 832,
+            "visible_parts": [
+              {
+                "category": "clothing",
+                "part_id": "cc0_elegant_blouse",
+                "render_vertices": 2026,
+                "triangles": 3464
+              },
+              {
+                "category": "hair",
+                "part_id": "short_swept",
+                "render_vertices": 500,
+                "triangles": 768
+              },
+              {
+                "category": "armor_worn",
+                "part_id": "wrist_bracer",
+                "render_vertices": 256,
+                "triangles": 512
+              },
+              {
+                "category": "armor_worn",
+                "part_id": "belt_pouch",
+                "render_vertices": 102,
+                "triangles": 192
+              },
+              {
+                "category": "weapon",
+                "part_id": "sword_proxy",
+                "render_vertices": 124,
+                "triangles": 232
+              },
+              {
+                "category": "shield",
+                "part_id": "shield_proxy",
+                "render_vertices": 420,
+                "triangles": 832
+              },
+              {
+                "category": "clothing",
+                "part_id": "knee_cloak",
+                "render_vertices": 221,
+                "triangles": 384
+              }
+            ],
+            "visible_submitted_triangles": 29964,
+            "weapon_triangles": 232
+          },
+          "reduced": {
+            "armor_worn_triangles": 604,
+            "body_render_vertices": 7023,
+            "body_triangles": 4272,
+            "clothing_triangles": 2024,
+            "hair_triangles": 600,
+            "humanoid_triangles_excl_weapons": 7500,
+            "reduced_part_triangles": 3228,
+            "render_vertices": 10348,
+            "shield_triangles": 832,
+            "untouched_parts": [
+              "sword_proxy",
+              "shield_proxy"
+            ],
+            "untouched_render_vertices": 544,
+            "untouched_triangles": 1064,
+            "visible_submitted_triangles": 8564,
+            "weapon_triangles": 232
+          },
+          "target": 7500
+        },
+        "measurement_summary": {
+          "neutral_body_surface_error_m": [
+            0.0001398451188275159,
+            0.0005346558435428823,
+            0.0013997818015077307
+          ],
+          "walking_body_surface_error_m": [
+            0.00015531682764948225,
+            0.0005588360040906051,
+            0.0014328807363355087
+          ],
+          "neutral_region_surface_error_m": {
+            "ears_temples": [
+              0.0007190794081847772,
+              0.0017449338332291568,
+              0.0026396723445573614
+            ],
+            "feet": [
+              0.0012847187576043352,
+              0.0034676423724881744,
+              0.0050821230952514
+            ],
+            "hands_fingers": [
+              0.0008083292461534434,
+              0.0019956999731975122,
+              0.0055109342738687075
+            ],
+            "head_face": [
+              0.0006983876190752268,
+              0.0016843152757040913,
+              0.0028204186897006194
+            ],
+            "torso_limbs": [
+              0.0005992590400383426,
+              0.0016588385033957877,
+              0.0035963175754602098
+            ]
+          },
+          "neutral_normal_error_deg": [
+            16.140604144607366,
+            45.89996937122105,
+            89.39470083807784
+          ],
+          "nonmanifold_edges": 0,
+          "degenerate_triangles": 0,
+          "folded_edge_pairs": 45,
+          "generation_ms": 718.800679,
+          "topology_memory_bytes": 973220
+        },
+        "reduced_mesh_count": 11
+      },
+      "qem_5000": {
+        "seconds": 2.2,
+        "preview_total_ms": 2011.6537700000001,
+        "counts": {
+          "algorithm": "qem",
+          "algorithm_label": "constrained attribute-aware QEM edge collapse (candidate)",
+          "canonical": {
+            "armor_worn_triangles": 704,
+            "body_masked_triangles": 4016,
+            "body_render_vertices": 15063,
+            "body_source_triangles": 27596,
+            "body_submitted_triangles": 23580,
+            "clothing_triangles": 3848,
+            "hair_triangles": 768,
+            "hidden_part_triangles": 0,
+            "hidden_parts": [],
+            "humanoid_triangles_excl_weapons": 32916,
+            "shield_triangles": 832,
+            "visible_parts": [
+              {
+                "category": "clothing",
+                "part_id": "cc0_elegant_blouse",
+                "render_vertices": 2026,
+                "triangles": 3464
+              },
+              {
+                "category": "hair",
+                "part_id": "short_swept",
+                "render_vertices": 500,
+                "triangles": 768
+              },
+              {
+                "category": "armor_worn",
+                "part_id": "wrist_bracer",
+                "render_vertices": 256,
+                "triangles": 512
+              },
+              {
+                "category": "armor_worn",
+                "part_id": "belt_pouch",
+                "render_vertices": 102,
+                "triangles": 192
+              },
+              {
+                "category": "weapon",
+                "part_id": "sword_proxy",
+                "render_vertices": 124,
+                "triangles": 232
+              },
+              {
+                "category": "shield",
+                "part_id": "shield_proxy",
+                "render_vertices": 420,
+                "triangles": 832
+              },
+              {
+                "category": "clothing",
+                "part_id": "knee_cloak",
+                "render_vertices": 221,
+                "triangles": 384
+              }
+            ],
+            "visible_submitted_triangles": 29964,
+            "weapon_triangles": 232
+          },
+          "reduced": {
+            "armor_worn_triangles": 466,
+            "body_render_vertices": 5370,
+            "body_triangles": 2784,
+            "clothing_triangles": 1350,
+            "hair_triangles": 400,
+            "humanoid_triangles_excl_weapons": 5000,
+            "reduced_part_triangles": 2216,
+            "render_vertices": 8342,
+            "shield_triangles": 832,
+            "untouched_parts": [
+              "sword_proxy",
+              "shield_proxy"
+            ],
+            "untouched_render_vertices": 544,
+            "untouched_triangles": 1064,
+            "visible_submitted_triangles": 6064,
+            "weapon_triangles": 232
+          },
+          "target": 5000
+        },
+        "measurement_summary": {
+          "neutral_body_surface_error_m": [
+            0.0002729530720809295,
+            0.000951231365297869,
+            0.0026324231896176246
+          ],
+          "walking_body_surface_error_m": [
+            0.0002944994953923305,
+            0.0010259082524243948,
+            0.0038086514173078815
+          ],
+          "neutral_region_surface_error_m": {
+            "ears_temples": [
+              0.001012493162881744,
+              0.0025268651882251383,
+              0.004530862164578645
+            ],
+            "feet": [
+              0.0019485622429020184,
+              0.004848871472955113,
+              0.009833513578235286
+            ],
+            "hands_fingers": [
+              0.0012948268659328916,
+              0.003210498729044694,
+              0.006880652299054638
+            ],
+            "head_face": [
+              0.0010207807971176997,
+              0.0026340428605609745,
+              0.004537133116422162
+            ],
+            "torso_limbs": [
+              0.001057663452531982,
+              0.002775010376710882,
+              0.009038605526163309
+            ]
+          },
+          "neutral_normal_error_deg": [
+            19.42967280329013,
+            56.583693540279995,
+            89.8213848026264
+          ],
+          "nonmanifold_edges": 0,
+          "degenerate_triangles": 0,
+          "folded_edge_pairs": 53,
+          "generation_ms": 752.860566,
+          "topology_memory_bytes": 810428
+        },
+        "reduced_mesh_count": 11
+      },
+      "clustering_5000": {
+        "seconds": 1.156,
+        "preview_total_ms": 1024.099042,
+        "counts": {
+          "algorithm": "clustering",
+          "algorithm_label": "legacy spatial clustering (rejected production baseline)",
+          "canonical": {
+            "armor_worn_triangles": 704,
+            "body_masked_triangles": 4016,
+            "body_render_vertices": 15063,
+            "body_source_triangles": 27596,
+            "body_submitted_triangles": 23580,
+            "clothing_triangles": 3848,
+            "hair_triangles": 768,
+            "hidden_part_triangles": 0,
+            "hidden_parts": [],
+            "humanoid_triangles_excl_weapons": 32916,
+            "shield_triangles": 832,
+            "visible_parts": [
+              {
+                "category": "clothing",
+                "part_id": "cc0_elegant_blouse",
+                "render_vertices": 2026,
+                "triangles": 3464
+              },
+              {
+                "category": "hair",
+                "part_id": "short_swept",
+                "render_vertices": 500,
+                "triangles": 768
+              },
+              {
+                "category": "armor_worn",
+                "part_id": "wrist_bracer",
+                "render_vertices": 256,
+                "triangles": 512
+              },
+              {
+                "category": "armor_worn",
+                "part_id": "belt_pouch",
+                "render_vertices": 102,
+                "triangles": 192
+              },
+              {
+                "category": "weapon",
+                "part_id": "sword_proxy",
+                "render_vertices": 124,
+                "triangles": 232
+              },
+              {
+                "category": "shield",
+                "part_id": "shield_proxy",
+                "render_vertices": 420,
+                "triangles": 832
+              },
+              {
+                "category": "clothing",
+                "part_id": "knee_cloak",
+                "render_vertices": 221,
+                "triangles": 384
+              }
+            ],
+            "visible_submitted_triangles": 29964,
+            "weapon_triangles": 232
+          },
+          "reduced": {
+            "armor_worn_triangles": 438,
+            "body_render_vertices": 4237,
+            "body_triangles": 2482,
+            "clothing_triangles": 1350,
+            "hair_triangles": 700,
+            "humanoid_triangles_excl_weapons": 4970,
+            "reduced_part_triangles": 2488,
+            "render_vertices": 7101,
+            "shield_triangles": 832,
+            "untouched_parts": [
+              "sword_proxy",
+              "shield_proxy"
+            ],
+            "untouched_render_vertices": 544,
+            "untouched_triangles": 1064,
+            "visible_submitted_triangles": 6034,
+            "weapon_triangles": 232
+          },
+          "target": 5000
+        },
+        "measurement_summary": {
+          "neutral_body_surface_error_m": [
+            0.03036393638114226,
+            0.18747972492557521,
+            0.2605720233243856
+          ],
+          "walking_body_surface_error_m": [
+            0.029327455140230246,
+            0.17935395993383488,
+            0.27658697013983635
+          ],
+          "neutral_region_surface_error_m": {
+            "ears_temples": [
+              0.0029089819069582864,
+              0.008433086147920113,
+              0.01016986910773604
+            ],
+            "feet": [
+              0.006404372679471344,
+              0.014684392684645638,
+              0.018988580885686505
+            ],
+            "hands_fingers": [
+              0.004930402909084713,
+              0.010783758127994725,
+              0.021339009774530158
+            ],
+            "head_face": [
+              0.0036050580346802972,
+              0.008704414079507243,
+              0.0149924885348428
+            ],
+            "torso_limbs": [
+              0.003839140096336899,
+              0.011398503323128561,
+              0.021880429718177736
+            ]
+          },
+          "neutral_normal_error_deg": [
+            35.613583762427126,
+            81.4865849148316,
+            89.99829343689356
+          ],
+          "nonmanifold_edges": 279,
+          "degenerate_triangles": 0,
+          "folded_edge_pairs": 217,
+          "generation_ms": 56.935431,
+          "topology_memory_bytes": 555820
+        },
+        "reduced_mesh_count": 8
+      }
+    },
+    "grip_hold": {
+      "qem_7500": {
+        "seconds": 2.612,
+        "preview_total_ms": 2423.063953,
+        "counts": {
+          "algorithm": "qem",
+          "algorithm_label": "constrained attribute-aware QEM edge collapse (candidate)",
+          "canonical": {
+            "armor_worn_triangles": 704,
+            "body_masked_triangles": 4016,
+            "body_render_vertices": 15063,
+            "body_source_triangles": 27596,
+            "body_submitted_triangles": 23580,
+            "clothing_triangles": 3848,
+            "hair_triangles": 768,
+            "hidden_part_triangles": 0,
+            "hidden_parts": [],
+            "humanoid_triangles_excl_weapons": 32916,
+            "shield_triangles": 832,
+            "visible_parts": [
+              {
+                "category": "clothing",
+                "part_id": "cc0_elegant_blouse",
+                "render_vertices": 2026,
+                "triangles": 3464
+              },
+              {
+                "category": "hair",
+                "part_id": "short_swept",
+                "render_vertices": 500,
+                "triangles": 768
+              },
+              {
+                "category": "armor_worn",
+                "part_id": "wrist_bracer",
+                "render_vertices": 256,
+                "triangles": 512
+              },
+              {
+                "category": "armor_worn",
+                "part_id": "belt_pouch",
+                "render_vertices": 102,
+                "triangles": 192
+              },
+              {
+                "category": "weapon",
+                "part_id": "sword_proxy",
+                "render_vertices": 124,
+                "triangles": 232
+              },
+              {
+                "category": "shield",
+                "part_id": "shield_proxy",
+                "render_vertices": 420,
+                "triangles": 832
+              },
+              {
+                "category": "clothing",
+                "part_id": "knee_cloak",
+                "render_vertices": 221,
+                "triangles": 384
+              }
+            ],
+            "visible_submitted_triangles": 29964,
+            "weapon_triangles": 232
+          },
+          "reduced": {
+            "armor_worn_triangles": 604,
+            "body_render_vertices": 7023,
+            "body_triangles": 4272,
+            "clothing_triangles": 2024,
+            "hair_triangles": 600,
+            "humanoid_triangles_excl_weapons": 7500,
+            "reduced_part_triangles": 3228,
+            "render_vertices": 10348,
+            "shield_triangles": 832,
+            "untouched_parts": [
+              "sword_proxy",
+              "shield_proxy"
+            ],
+            "untouched_render_vertices": 544,
+            "untouched_triangles": 1064,
+            "visible_submitted_triangles": 8564,
+            "weapon_triangles": 232
+          },
+          "target": 7500
+        },
+        "measurement_summary": {
+          "neutral_body_surface_error_m": [
+            0.0001398451188275159,
+            0.0005346558435428823,
+            0.0013997818015077307
+          ],
+          "walking_body_surface_error_m": [
+            0.00015531682764948225,
+            0.0005588360040906051,
+            0.0014328807363355087
+          ],
+          "neutral_region_surface_error_m": {
+            "ears_temples": [
+              0.0007190794081847772,
+              0.0017449338332291568,
+              0.0026396723445573614
+            ],
+            "feet": [
+              0.0012847187576043352,
+              0.0034676423724881744,
+              0.0050821230952514
+            ],
+            "hands_fingers": [
+              0.0008083292461534434,
+              0.0019956999731975122,
+              0.0055109342738687075
+            ],
+            "head_face": [
+              0.0006983876190752268,
+              0.0016843152757040913,
+              0.0028204186897006194
+            ],
+            "torso_limbs": [
+              0.0005992590400383426,
+              0.0016588385033957877,
+              0.0035963175754602098
+            ]
+          },
+          "neutral_normal_error_deg": [
+            16.140604144607366,
+            45.89996937122105,
+            89.39470083807784
+          ],
+          "nonmanifold_edges": 0,
+          "degenerate_triangles": 0,
+          "folded_edge_pairs": 45,
+          "generation_ms": 740.5275310000001,
+          "topology_memory_bytes": 973227
+        },
+        "reduced_mesh_count": 11
+      },
+      "qem_5000": {
+        "seconds": 2.256,
+        "preview_total_ms": 2055.517305,
+        "counts": {
+          "algorithm": "qem",
+          "algorithm_label": "constrained attribute-aware QEM edge collapse (candidate)",
+          "canonical": {
+            "armor_worn_triangles": 704,
+            "body_masked_triangles": 4016,
+            "body_render_vertices": 15063,
+            "body_source_triangles": 27596,
+            "body_submitted_triangles": 23580,
+            "clothing_triangles": 3848,
+            "hair_triangles": 768,
+            "hidden_part_triangles": 0,
+            "hidden_parts": [],
+            "humanoid_triangles_excl_weapons": 32916,
+            "shield_triangles": 832,
+            "visible_parts": [
+              {
+                "category": "clothing",
+                "part_id": "cc0_elegant_blouse",
+                "render_vertices": 2026,
+                "triangles": 3464
+              },
+              {
+                "category": "hair",
+                "part_id": "short_swept",
+                "render_vertices": 500,
+                "triangles": 768
+              },
+              {
+                "category": "armor_worn",
+                "part_id": "wrist_bracer",
+                "render_vertices": 256,
+                "triangles": 512
+              },
+              {
+                "category": "armor_worn",
+                "part_id": "belt_pouch",
+                "render_vertices": 102,
+                "triangles": 192
+              },
+              {
+                "category": "weapon",
+                "part_id": "sword_proxy",
+                "render_vertices": 124,
+                "triangles": 232
+              },
+              {
+                "category": "shield",
+                "part_id": "shield_proxy",
+                "render_vertices": 420,
+                "triangles": 832
+              },
+              {
+                "category": "clothing",
+                "part_id": "knee_cloak",
+                "render_vertices": 221,
+                "triangles": 384
+              }
+            ],
+            "visible_submitted_triangles": 29964,
+            "weapon_triangles": 232
+          },
+          "reduced": {
+            "armor_worn_triangles": 466,
+            "body_render_vertices": 5370,
+            "body_triangles": 2784,
+            "clothing_triangles": 1350,
+            "hair_triangles": 400,
+            "humanoid_triangles_excl_weapons": 5000,
+            "reduced_part_triangles": 2216,
+            "render_vertices": 8342,
+            "shield_triangles": 832,
+            "untouched_parts": [
+              "sword_proxy",
+              "shield_proxy"
+            ],
+            "untouched_render_vertices": 544,
+            "untouched_triangles": 1064,
+            "visible_submitted_triangles": 6064,
+            "weapon_triangles": 232
+          },
+          "target": 5000
+        },
+        "measurement_summary": {
+          "neutral_body_surface_error_m": [
+            0.0002729530720809295,
+            0.000951231365297869,
+            0.0026324231896176246
+          ],
+          "walking_body_surface_error_m": [
+            0.0002944994953923305,
+            0.0010259082524243948,
+            0.0038086514173078815
+          ],
+          "neutral_region_surface_error_m": {
+            "ears_temples": [
+              0.001012493162881744,
+              0.0025268651882251383,
+              0.004530862164578645
+            ],
+            "feet": [
+              0.0019485622429020184,
+              0.004848871472955113,
+              0.009833513578235286
+            ],
+            "hands_fingers": [
+              0.0012948268659328916,
+              0.003210498729044694,
+              0.006880652299054638
+            ],
+            "head_face": [
+              0.0010207807971176997,
+              0.0026340428605609745,
+              0.004537133116422162
+            ],
+            "torso_limbs": [
+              0.001057663452531982,
+              0.002775010376710882,
+              0.009038605526163309
+            ]
+          },
+          "neutral_normal_error_deg": [
+            19.42967280329013,
+            56.583693540279995,
+            89.8213848026264
+          ],
+          "nonmanifold_edges": 0,
+          "degenerate_triangles": 0,
+          "folded_edge_pairs": 53,
+          "generation_ms": 792.237917,
+          "topology_memory_bytes": 810428
+        },
+        "reduced_mesh_count": 11
+      },
+      "clustering_5000": {
+        "seconds": 1.195,
+        "preview_total_ms": 1053.787147,
+        "counts": {
+          "algorithm": "clustering",
+          "algorithm_label": "legacy spatial clustering (rejected production baseline)",
+          "canonical": {
+            "armor_worn_triangles": 704,
+            "body_masked_triangles": 4016,
+            "body_render_vertices": 15063,
+            "body_source_triangles": 27596,
+            "body_submitted_triangles": 23580,
+            "clothing_triangles": 3848,
+            "hair_triangles": 768,
+            "hidden_part_triangles": 0,
+            "hidden_parts": [],
+            "humanoid_triangles_excl_weapons": 32916,
+            "shield_triangles": 832,
+            "visible_parts": [
+              {
+                "category": "clothing",
+                "part_id": "cc0_elegant_blouse",
+                "render_vertices": 2026,
+                "triangles": 3464
+              },
+              {
+                "category": "hair",
+                "part_id": "short_swept",
+                "render_vertices": 500,
+                "triangles": 768
+              },
+              {
+                "category": "armor_worn",
+                "part_id": "wrist_bracer",
+                "render_vertices": 256,
+                "triangles": 512
+              },
+              {
+                "category": "armor_worn",
+                "part_id": "belt_pouch",
+                "render_vertices": 102,
+                "triangles": 192
+              },
+              {
+                "category": "weapon",
+                "part_id": "sword_proxy",
+                "render_vertices": 124,
+                "triangles": 232
+              },
+              {
+                "category": "shield",
+                "part_id": "shield_proxy",
+                "render_vertices": 420,
+                "triangles": 832
+              },
+              {
+                "category": "clothing",
+                "part_id": "knee_cloak",
+                "render_vertices": 221,
+                "triangles": 384
+              }
+            ],
+            "visible_submitted_triangles": 29964,
+            "weapon_triangles": 232
+          },
+          "reduced": {
+            "armor_worn_triangles": 438,
+            "body_render_vertices": 4237,
+            "body_triangles": 2482,
+            "clothing_triangles": 1350,
+            "hair_triangles": 700,
+            "humanoid_triangles_excl_weapons": 4970,
+            "reduced_part_triangles": 2488,
+            "render_vertices": 7101,
+            "shield_triangles": 832,
+            "untouched_parts": [
+              "sword_proxy",
+              "shield_proxy"
+            ],
+            "untouched_render_vertices": 544,
+            "untouched_triangles": 1064,
+            "visible_submitted_triangles": 6034,
+            "weapon_triangles": 232
+          },
+          "target": 5000
+        },
+        "measurement_summary": {
+          "neutral_body_surface_error_m": [
+            0.03036393638114226,
+            0.18747972492557521,
+            0.2605720233243856
+          ],
+          "walking_body_surface_error_m": [
+            0.029327455140230246,
+            0.17935395993383488,
+            0.27658697013983635
+          ],
+          "neutral_region_surface_error_m": {
+            "ears_temples": [
+              0.0029089819069582864,
+              0.008433086147920113,
+              0.01016986910773604
+            ],
+            "feet": [
+              0.006404372679471344,
+              0.014684392684645638,
+              0.018988580885686505
+            ],
+            "hands_fingers": [
+              0.004930402909084713,
+              0.010783758127994725,
+              0.021339009774530158
+            ],
+            "head_face": [
+              0.0036050580346802972,
+              0.008704414079507243,
+              0.0149924885348428
+            ],
+            "torso_limbs": [
+              0.003839140096336899,
+              0.011398503323128561,
+              0.021880429718177736
+            ]
+          },
+          "neutral_normal_error_deg": [
+            35.613583762427126,
+            81.4865849148316,
+            89.99829343689356
+          ],
+          "nonmanifold_edges": 279,
+          "degenerate_triangles": 0,
+          "folded_edge_pairs": 217,
+          "generation_ms": 52.726269,
+          "topology_memory_bytes": 555820
+        },
+        "reduced_mesh_count": 8
+      }
+    },
+    "walking": {
+      "qem_7500": {
+        "seconds": 2.556,
+        "preview_total_ms": 2323.496883,
+        "counts": {
+          "algorithm": "qem",
+          "algorithm_label": "constrained attribute-aware QEM edge collapse (candidate)",
+          "canonical": {
+            "armor_worn_triangles": 704,
+            "body_masked_triangles": 4016,
+            "body_render_vertices": 15063,
+            "body_source_triangles": 27596,
+            "body_submitted_triangles": 23580,
+            "clothing_triangles": 3848,
+            "hair_triangles": 768,
+            "hidden_part_triangles": 0,
+            "hidden_parts": [],
+            "humanoid_triangles_excl_weapons": 32916,
+            "shield_triangles": 832,
+            "visible_parts": [
+              {
+                "category": "clothing",
+                "part_id": "cc0_elegant_blouse",
+                "render_vertices": 2026,
+                "triangles": 3464
+              },
+              {
+                "category": "hair",
+                "part_id": "short_swept",
+                "render_vertices": 500,
+                "triangles": 768
+              },
+              {
+                "category": "armor_worn",
+                "part_id": "wrist_bracer",
+                "render_vertices": 256,
+                "triangles": 512
+              },
+              {
+                "category": "armor_worn",
+                "part_id": "belt_pouch",
+                "render_vertices": 102,
+                "triangles": 192
+              },
+              {
+                "category": "weapon",
+                "part_id": "sword_proxy",
+                "render_vertices": 124,
+                "triangles": 232
+              },
+              {
+                "category": "shield",
+                "part_id": "shield_proxy",
+                "render_vertices": 420,
+                "triangles": 832
+              },
+              {
+                "category": "clothing",
+                "part_id": "knee_cloak",
+                "render_vertices": 221,
+                "triangles": 384
+              }
+            ],
+            "visible_submitted_triangles": 29964,
+            "weapon_triangles": 232
+          },
+          "reduced": {
+            "armor_worn_triangles": 604,
+            "body_render_vertices": 7023,
+            "body_triangles": 4272,
+            "clothing_triangles": 2024,
+            "hair_triangles": 600,
+            "humanoid_triangles_excl_weapons": 7500,
+            "reduced_part_triangles": 3228,
+            "render_vertices": 10348,
+            "shield_triangles": 832,
+            "untouched_parts": [
+              "sword_proxy",
+              "shield_proxy"
+            ],
+            "untouched_render_vertices": 544,
+            "untouched_triangles": 1064,
+            "visible_submitted_triangles": 8564,
+            "weapon_triangles": 232
+          },
+          "target": 7500
+        },
+        "measurement_summary": {
+          "neutral_body_surface_error_m": [
+            0.0001398451188275159,
+            0.0005346558435428823,
+            0.0013997818015077307
+          ],
+          "walking_body_surface_error_m": [
+            0.00015531682764948225,
+            0.0005588360040906051,
+            0.0014328807363355087
+          ],
+          "neutral_region_surface_error_m": {
+            "ears_temples": [
+              0.0007190794081847772,
+              0.0017449338332291568,
+              0.0026396723445573614
+            ],
+            "feet": [
+              0.0012847187576043352,
+              0.0034676423724881744,
+              0.0050821230952514
+            ],
+            "hands_fingers": [
+              0.0008083292461534434,
+              0.0019956999731975122,
+              0.0055109342738687075
+            ],
+            "head_face": [
+              0.0006983876190752268,
+              0.0016843152757040913,
+              0.0028204186897006194
+            ],
+            "torso_limbs": [
+              0.0005992590400383426,
+              0.0016588385033957877,
+              0.0035963175754602098
+            ]
+          },
+          "neutral_normal_error_deg": [
+            16.140604144607366,
+            45.89996937122105,
+            89.39470083807784
+          ],
+          "nonmanifold_edges": 0,
+          "degenerate_triangles": 0,
+          "folded_edge_pairs": 45,
+          "generation_ms": 773.376554,
+          "topology_memory_bytes": 973220
+        },
+        "reduced_mesh_count": 11
+      },
+      "qem_5000": {
+        "seconds": 2.343,
+        "preview_total_ms": 2166.9159809999996,
+        "counts": {
+          "algorithm": "qem",
+          "algorithm_label": "constrained attribute-aware QEM edge collapse (candidate)",
+          "canonical": {
+            "armor_worn_triangles": 704,
+            "body_masked_triangles": 4016,
+            "body_render_vertices": 15063,
+            "body_source_triangles": 27596,
+            "body_submitted_triangles": 23580,
+            "clothing_triangles": 3848,
+            "hair_triangles": 768,
+            "hidden_part_triangles": 0,
+            "hidden_parts": [],
+            "humanoid_triangles_excl_weapons": 32916,
+            "shield_triangles": 832,
+            "visible_parts": [
+              {
+                "category": "clothing",
+                "part_id": "cc0_elegant_blouse",
+                "render_vertices": 2026,
+                "triangles": 3464
+              },
+              {
+                "category": "hair",
+                "part_id": "short_swept",
+                "render_vertices": 500,
+                "triangles": 768
+              },
+              {
+                "category": "armor_worn",
+                "part_id": "wrist_bracer",
+                "render_vertices": 256,
+                "triangles": 512
+              },
+              {
+                "category": "armor_worn",
+                "part_id": "belt_pouch",
+                "render_vertices": 102,
+                "triangles": 192
+              },
+              {
+                "category": "weapon",
+                "part_id": "sword_proxy",
+                "render_vertices": 124,
+                "triangles": 232
+              },
+              {
+                "category": "shield",
+                "part_id": "shield_proxy",
+                "render_vertices": 420,
+                "triangles": 832
+              },
+              {
+                "category": "clothing",
+                "part_id": "knee_cloak",
+                "render_vertices": 221,
+                "triangles": 384
+              }
+            ],
+            "visible_submitted_triangles": 29964,
+            "weapon_triangles": 232
+          },
+          "reduced": {
+            "armor_worn_triangles": 466,
+            "body_render_vertices": 5370,
+            "body_triangles": 2784,
+            "clothing_triangles": 1350,
+            "hair_triangles": 400,
+            "humanoid_triangles_excl_weapons": 5000,
+            "reduced_part_triangles": 2216,
+            "render_vertices": 8342,
+            "shield_triangles": 832,
+            "untouched_parts": [
+              "sword_proxy",
+              "shield_proxy"
+            ],
+            "untouched_render_vertices": 544,
+            "untouched_triangles": 1064,
+            "visible_submitted_triangles": 6064,
+            "weapon_triangles": 232
+          },
+          "target": 5000
+        },
+        "measurement_summary": {
+          "neutral_body_surface_error_m": [
+            0.0002729530720809295,
+            0.000951231365297869,
+            0.0026324231896176246
+          ],
+          "walking_body_surface_error_m": [
+            0.0002944994953923305,
+            0.0010259082524243948,
+            0.0038086514173078815
+          ],
+          "neutral_region_surface_error_m": {
+            "ears_temples": [
+              0.001012493162881744,
+              0.0025268651882251383,
+              0.004530862164578645
+            ],
+            "feet": [
+              0.0019485622429020184,
+              0.004848871472955113,
+              0.009833513578235286
+            ],
+            "hands_fingers": [
+              0.0012948268659328916,
+              0.003210498729044694,
+              0.006880652299054638
+            ],
+            "head_face": [
+              0.0010207807971176997,
+              0.0026340428605609745,
+              0.004537133116422162
+            ],
+            "torso_limbs": [
+              0.001057663452531982,
+              0.002775010376710882,
+              0.009038605526163309
+            ]
+          },
+          "neutral_normal_error_deg": [
+            19.42967280329013,
+            56.583693540279995,
+            89.8213848026264
+          ],
+          "nonmanifold_edges": 0,
+          "degenerate_triangles": 0,
+          "folded_edge_pairs": 53,
+          "generation_ms": 884.90014,
+          "topology_memory_bytes": 810427
+        },
+        "reduced_mesh_count": 11
+      },
+      "clustering_5000": {
+        "seconds": 1.204,
+        "preview_total_ms": 1069.984273,
+        "counts": {
+          "algorithm": "clustering",
+          "algorithm_label": "legacy spatial clustering (rejected production baseline)",
+          "canonical": {
+            "armor_worn_triangles": 704,
+            "body_masked_triangles": 4016,
+            "body_render_vertices": 15063,
+            "body_source_triangles": 27596,
+            "body_submitted_triangles": 23580,
+            "clothing_triangles": 3848,
+            "hair_triangles": 768,
+            "hidden_part_triangles": 0,
+            "hidden_parts": [],
+            "humanoid_triangles_excl_weapons": 32916,
+            "shield_triangles": 832,
+            "visible_parts": [
+              {
+                "category": "clothing",
+                "part_id": "cc0_elegant_blouse",
+                "render_vertices": 2026,
+                "triangles": 3464
+              },
+              {
+                "category": "hair",
+                "part_id": "short_swept",
+                "render_vertices": 500,
+                "triangles": 768
+              },
+              {
+                "category": "armor_worn",
+                "part_id": "wrist_bracer",
+                "render_vertices": 256,
+                "triangles": 512
+              },
+              {
+                "category": "armor_worn",
+                "part_id": "belt_pouch",
+                "render_vertices": 102,
+                "triangles": 192
+              },
+              {
+                "category": "weapon",
+                "part_id": "sword_proxy",
+                "render_vertices": 124,
+                "triangles": 232
+              },
+              {
+                "category": "shield",
+                "part_id": "shield_proxy",
+                "render_vertices": 420,
+                "triangles": 832
+              },
+              {
+                "category": "clothing",
+                "part_id": "knee_cloak",
+                "render_vertices": 221,
+                "triangles": 384
+              }
+            ],
+            "visible_submitted_triangles": 29964,
+            "weapon_triangles": 232
+          },
+          "reduced": {
+            "armor_worn_triangles": 438,
+            "body_render_vertices": 4237,
+            "body_triangles": 2482,
+            "clothing_triangles": 1350,
+            "hair_triangles": 700,
+            "humanoid_triangles_excl_weapons": 4970,
+            "reduced_part_triangles": 2488,
+            "render_vertices": 7101,
+            "shield_triangles": 832,
+            "untouched_parts": [
+              "sword_proxy",
+              "shield_proxy"
+            ],
+            "untouched_render_vertices": 544,
+            "untouched_triangles": 1064,
+            "visible_submitted_triangles": 6034,
+            "weapon_triangles": 232
+          },
+          "target": 5000
+        },
+        "measurement_summary": {
+          "neutral_body_surface_error_m": [
+            0.03036393638114226,
+            0.18747972492557521,
+            0.2605720233243856
+          ],
+          "walking_body_surface_error_m": [
+            0.029327455140230246,
+            0.17935395993383488,
+            0.27658697013983635
+          ],
+          "neutral_region_surface_error_m": {
+            "ears_temples": [
+              0.0029089819069582864,
+              0.008433086147920113,
+              0.01016986910773604
+            ],
+            "feet": [
+              0.006404372679471344,
+              0.014684392684645638,
+              0.018988580885686505
+            ],
+            "hands_fingers": [
+              0.004930402909084713,
+              0.010783758127994725,
+              0.021339009774530158
+            ],
+            "head_face": [
+              0.0036050580346802972,
+              0.008704414079507243,
+              0.0149924885348428
+            ],
+            "torso_limbs": [
+              0.003839140096336899,
+              0.011398503323128561,
+              0.021880429718177736
+            ]
+          },
+          "neutral_normal_error_deg": [
+            35.613583762427126,
+            81.4865849148316,
+            89.99829343689356
+          ],
+          "nonmanifold_edges": 279,
+          "degenerate_triangles": 0,
+          "folded_edge_pairs": 217,
+          "generation_ms": 49.969631,
+          "topology_memory_bytes": 555820
+        },
+        "reduced_mesh_count": 8
+      }
+    },
+    "shield_raised": {
+      "qem_7500": {
+        "seconds": 2.47,
+        "preview_total_ms": 2257.680408,
+        "counts": {
+          "algorithm": "qem",
+          "algorithm_label": "constrained attribute-aware QEM edge collapse (candidate)",
+          "canonical": {
+            "armor_worn_triangles": 704,
+            "body_masked_triangles": 4016,
+            "body_render_vertices": 15063,
+            "body_source_triangles": 27596,
+            "body_submitted_triangles": 23580,
+            "clothing_triangles": 3848,
+            "hair_triangles": 768,
+            "hidden_part_triangles": 0,
+            "hidden_parts": [],
+            "humanoid_triangles_excl_weapons": 32916,
+            "shield_triangles": 832,
+            "visible_parts": [
+              {
+                "category": "clothing",
+                "part_id": "cc0_elegant_blouse",
+                "render_vertices": 2026,
+                "triangles": 3464
+              },
+              {
+                "category": "hair",
+                "part_id": "short_swept",
+                "render_vertices": 500,
+                "triangles": 768
+              },
+              {
+                "category": "armor_worn",
+                "part_id": "wrist_bracer",
+                "render_vertices": 256,
+                "triangles": 512
+              },
+              {
+                "category": "armor_worn",
+                "part_id": "belt_pouch",
+                "render_vertices": 102,
+                "triangles": 192
+              },
+              {
+                "category": "weapon",
+                "part_id": "sword_proxy",
+                "render_vertices": 124,
+                "triangles": 232
+              },
+              {
+                "category": "shield",
+                "part_id": "shield_proxy",
+                "render_vertices": 420,
+                "triangles": 832
+              },
+              {
+                "category": "clothing",
+                "part_id": "knee_cloak",
+                "render_vertices": 221,
+                "triangles": 384
+              }
+            ],
+            "visible_submitted_triangles": 29964,
+            "weapon_triangles": 232
+          },
+          "reduced": {
+            "armor_worn_triangles": 604,
+            "body_render_vertices": 7023,
+            "body_triangles": 4272,
+            "clothing_triangles": 2024,
+            "hair_triangles": 600,
+            "humanoid_triangles_excl_weapons": 7500,
+            "reduced_part_triangles": 3228,
+            "render_vertices": 10348,
+            "shield_triangles": 832,
+            "untouched_parts": [
+              "sword_proxy",
+              "shield_proxy"
+            ],
+            "untouched_render_vertices": 544,
+            "untouched_triangles": 1064,
+            "visible_submitted_triangles": 8564,
+            "weapon_triangles": 232
+          },
+          "target": 7500
+        },
+        "measurement_summary": {
+          "neutral_body_surface_error_m": [
+            0.0001398451188275159,
+            0.0005346558435428823,
+            0.0013997818015077307
+          ],
+          "walking_body_surface_error_m": [
+            0.00015531682764948225,
+            0.0005588360040906051,
+            0.0014328807363355087
+          ],
+          "neutral_region_surface_error_m": {
+            "ears_temples": [
+              0.0007190794081847772,
+              0.0017449338332291568,
+              0.0026396723445573614
+            ],
+            "feet": [
+              0.0012847187576043352,
+              0.0034676423724881744,
+              0.0050821230952514
+            ],
+            "hands_fingers": [
+              0.0008083292461534434,
+              0.0019956999731975122,
+              0.0055109342738687075
+            ],
+            "head_face": [
+              0.0006983876190752268,
+              0.0016843152757040913,
+              0.0028204186897006194
+            ],
+            "torso_limbs": [
+              0.0005992590400383426,
+              0.0016588385033957877,
+              0.0035963175754602098
+            ]
+          },
+          "neutral_normal_error_deg": [
+            16.140604144607366,
+            45.89996937122105,
+            89.39470083807784
+          ],
+          "nonmanifold_edges": 0,
+          "degenerate_triangles": 0,
+          "folded_edge_pairs": 45,
+          "generation_ms": 707.005477,
+          "topology_memory_bytes": 973220
+        },
+        "reduced_mesh_count": 11
+      },
+      "qem_5000": {
+        "seconds": 2.299,
+        "preview_total_ms": 2110.7619240000004,
+        "counts": {
+          "algorithm": "qem",
+          "algorithm_label": "constrained attribute-aware QEM edge collapse (candidate)",
+          "canonical": {
+            "armor_worn_triangles": 704,
+            "body_masked_triangles": 4016,
+            "body_render_vertices": 15063,
+            "body_source_triangles": 27596,
+            "body_submitted_triangles": 23580,
+            "clothing_triangles": 3848,
+            "hair_triangles": 768,
+            "hidden_part_triangles": 0,
+            "hidden_parts": [],
+            "humanoid_triangles_excl_weapons": 32916,
+            "shield_triangles": 832,
+            "visible_parts": [
+              {
+                "category": "clothing",
+                "part_id": "cc0_elegant_blouse",
+                "render_vertices": 2026,
+                "triangles": 3464
+              },
+              {
+                "category": "hair",
+                "part_id": "short_swept",
+                "render_vertices": 500,
+                "triangles": 768
+              },
+              {
+                "category": "armor_worn",
+                "part_id": "wrist_bracer",
+                "render_vertices": 256,
+                "triangles": 512
+              },
+              {
+                "category": "armor_worn",
+                "part_id": "belt_pouch",
+                "render_vertices": 102,
+                "triangles": 192
+              },
+              {
+                "category": "weapon",
+                "part_id": "sword_proxy",
+                "render_vertices": 124,
+                "triangles": 232
+              },
+              {
+                "category": "shield",
+                "part_id": "shield_proxy",
+                "render_vertices": 420,
+                "triangles": 832
+              },
+              {
+                "category": "clothing",
+                "part_id": "knee_cloak",
+                "render_vertices": 221,
+                "triangles": 384
+              }
+            ],
+            "visible_submitted_triangles": 29964,
+            "weapon_triangles": 232
+          },
+          "reduced": {
+            "armor_worn_triangles": 466,
+            "body_render_vertices": 5370,
+            "body_triangles": 2784,
+            "clothing_triangles": 1350,
+            "hair_triangles": 400,
+            "humanoid_triangles_excl_weapons": 5000,
+            "reduced_part_triangles": 2216,
+            "render_vertices": 8342,
+            "shield_triangles": 832,
+            "untouched_parts": [
+              "sword_proxy",
+              "shield_proxy"
+            ],
+            "untouched_render_vertices": 544,
+            "untouched_triangles": 1064,
+            "visible_submitted_triangles": 6064,
+            "weapon_triangles": 232
+          },
+          "target": 5000
+        },
+        "measurement_summary": {
+          "neutral_body_surface_error_m": [
+            0.0002729530720809295,
+            0.000951231365297869,
+            0.0026324231896176246
+          ],
+          "walking_body_surface_error_m": [
+            0.0002944994953923305,
+            0.0010259082524243948,
+            0.0038086514173078815
+          ],
+          "neutral_region_surface_error_m": {
+            "ears_temples": [
+              0.001012493162881744,
+              0.0025268651882251383,
+              0.004530862164578645
+            ],
+            "feet": [
+              0.0019485622429020184,
+              0.004848871472955113,
+              0.009833513578235286
+            ],
+            "hands_fingers": [
+              0.0012948268659328916,
+              0.003210498729044694,
+              0.006880652299054638
+            ],
+            "head_face": [
+              0.0010207807971176997,
+              0.0026340428605609745,
+              0.004537133116422162
+            ],
+            "torso_limbs": [
+              0.001057663452531982,
+              0.002775010376710882,
+              0.009038605526163309
+            ]
+          },
+          "neutral_normal_error_deg": [
+            19.42967280329013,
+            56.583693540279995,
+            89.8213848026264
+          ],
+          "nonmanifold_edges": 0,
+          "degenerate_triangles": 0,
+          "folded_edge_pairs": 53,
+          "generation_ms": 769.112403,
+          "topology_memory_bytes": 810428
+        },
+        "reduced_mesh_count": 11
+      },
+      "clustering_5000": {
+        "seconds": 1.104,
+        "preview_total_ms": 966.1545689999999,
+        "counts": {
+          "algorithm": "clustering",
+          "algorithm_label": "legacy spatial clustering (rejected production baseline)",
+          "canonical": {
+            "armor_worn_triangles": 704,
+            "body_masked_triangles": 4016,
+            "body_render_vertices": 15063,
+            "body_source_triangles": 27596,
+            "body_submitted_triangles": 23580,
+            "clothing_triangles": 3848,
+            "hair_triangles": 768,
+            "hidden_part_triangles": 0,
+            "hidden_parts": [],
+            "humanoid_triangles_excl_weapons": 32916,
+            "shield_triangles": 832,
+            "visible_parts": [
+              {
+                "category": "clothing",
+                "part_id": "cc0_elegant_blouse",
+                "render_vertices": 2026,
+                "triangles": 3464
+              },
+              {
+                "category": "hair",
+                "part_id": "short_swept",
+                "render_vertices": 500,
+                "triangles": 768
+              },
+              {
+                "category": "armor_worn",
+                "part_id": "wrist_bracer",
+                "render_vertices": 256,
+                "triangles": 512
+              },
+              {
+                "category": "armor_worn",
+                "part_id": "belt_pouch",
+                "render_vertices": 102,
+                "triangles": 192
+              },
+              {
+                "category": "weapon",
+                "part_id": "sword_proxy",
+                "render_vertices": 124,
+                "triangles": 232
+              },
+              {
+                "category": "shield",
+                "part_id": "shield_proxy",
+                "render_vertices": 420,
+                "triangles": 832
+              },
+              {
+                "category": "clothing",
+                "part_id": "knee_cloak",
+                "render_vertices": 221,
+                "triangles": 384
+              }
+            ],
+            "visible_submitted_triangles": 29964,
+            "weapon_triangles": 232
+          },
+          "reduced": {
+            "armor_worn_triangles": 438,
+            "body_render_vertices": 4237,
+            "body_triangles": 2482,
+            "clothing_triangles": 1350,
+            "hair_triangles": 700,
+            "humanoid_triangles_excl_weapons": 4970,
+            "reduced_part_triangles": 2488,
+            "render_vertices": 7101,
+            "shield_triangles": 832,
+            "untouched_parts": [
+              "sword_proxy",
+              "shield_proxy"
+            ],
+            "untouched_render_vertices": 544,
+            "untouched_triangles": 1064,
+            "visible_submitted_triangles": 6034,
+            "weapon_triangles": 232
+          },
+          "target": 5000
+        },
+        "measurement_summary": {
+          "neutral_body_surface_error_m": [
+            0.03036393638114226,
+            0.18747972492557521,
+            0.2605720233243856
+          ],
+          "walking_body_surface_error_m": [
+            0.029327455140230246,
+            0.17935395993383488,
+            0.27658697013983635
+          ],
+          "neutral_region_surface_error_m": {
+            "ears_temples": [
+              0.0029089819069582864,
+              0.008433086147920113,
+              0.01016986910773604
+            ],
+            "feet": [
+              0.006404372679471344,
+              0.014684392684645638,
+              0.018988580885686505
+            ],
+            "hands_fingers": [
+              0.004930402909084713,
+              0.010783758127994725,
+              0.021339009774530158
+            ],
+            "head_face": [
+              0.0036050580346802972,
+              0.008704414079507243,
+              0.0149924885348428
+            ],
+            "torso_limbs": [
+              0.003839140096336899,
+              0.011398503323128561,
+              0.021880429718177736
+            ]
+          },
+          "neutral_normal_error_deg": [
+            35.613583762427126,
+            81.4865849148316,
+            89.99829343689356
+          ],
+          "nonmanifold_edges": 279,
+          "degenerate_triangles": 0,
+          "folded_edge_pairs": 217,
+          "generation_ms": 46.692982,
+          "topology_memory_bytes": 555820
+        },
+        "reduced_mesh_count": 8
+      }
+    }
+  },
+  "exports": {
+    "canonical_static_glb": {
+      "file": "art/lab/character-studio/out/cs06r/geometry/cs06r_canonical_static.glb",
+      "bytes": 6295768,
+      "sha256": "7389c1906b826d8ade70838a2569d358d74c6aa26a8fcd5a6538cad0a353d760",
+      "seconds": 0.02,
+      "headers": {
+        "x-character-studio-glb-bytes": "6295768",
+        "x-character-studio-four-influence-max-error-m": "0.000660028",
+        "x-character-studio-part-four-influence-max-error-m": "0.000001344",
+        "x-character-studio-modular-part-count": "7",
+        "x-character-studio-animation-count": "0",
+        "x-character-studio-unsupported-effects": "live_cloth_solver_not_exported: knee_cloak exported as static skinned geometry; use Character Studio offline cloth frames/cache | live_secondary_solver_not_exported: 1 chains (2 optional extension joints) are lab/baked API data, not live glTF physics | pose_driven_corrective_offsets_are_studio_only: blouse.fit.v1 rest clearance is baked into bind positions; pose-driven offsets are not a portable glTF morph driver"
+      }
+    },
+    "canonical_animated_glb": {
+      "file": "art/lab/character-studio/out/cs06r/geometry/cs06r_canonical_animated.glb",
+      "bytes": 6377424,
+      "sha256": "f03d0324d71e05a12e84407f8305c2959081c313ea82bcf51e8949d87dc7fe76",
+      "seconds": 0.031,
+      "headers": {
+        "x-character-studio-glb-bytes": "6377424",
+        "x-character-studio-four-influence-max-error-m": "0.000660028",
+        "x-character-studio-part-four-influence-max-error-m": "0.000001344",
+        "x-character-studio-modular-part-count": "7",
+        "x-character-studio-animation-count": "2",
+        "x-character-studio-unsupported-effects": "live_cloth_solver_not_exported: knee_cloak exported as static skinned geometry; use Character Studio offline cloth frames/cache | live_secondary_solver_not_exported: 1 chains (2 optional extension joints) are lab/baked API data, not live glTF physics | pose_driven_corrective_offsets_are_studio_only: blouse.fit.v1 rest clearance is baked into bind positions; pose-driven offsets are not a portable glTF morph driver",
+        "x-character-studio-animation-names": "mixamo_walking__root_motion,mixamo_walking__in_place"
+      }
+    },
+    "qem_7500_static_glb": {
+      "file": "art/lab/character-studio/out/cs06r/geometry/cs06r_reduced_7500_qem_static.glb",
+      "bytes": 2778792,
+      "sha256": "ef36feba784a1ab2e68ccc5723f15a3fefbe7e25f71f68516d7e14f8480050b6",
+      "seconds": 0.782,
+      "headers": {
+        "x-character-studio-reduced-triangles": "7500",
+        "x-character-studio-reduction-target": "7500",
+        "x-character-studio-reduction-algorithm": "qem"
+      }
+    },
+    "qem_7500_animated_glb": {
+      "file": "art/lab/character-studio/out/cs06r/geometry/cs06r_reduced_7500_qem_animated.glb",
+      "bytes": 2854432,
+      "sha256": "8e12fb209a3e8736b00736e60cb0dba0adb42a8b846981d7ca1db7be8e0d1af2",
+      "seconds": 0.792,
+      "headers": {
+        "x-character-studio-reduced-triangles": "7500",
+        "x-character-studio-reduction-target": "7500",
+        "x-character-studio-reduction-algorithm": "qem"
+      }
+    },
+    "qem_5000_static_glb": {
+      "file": "art/lab/character-studio/out/cs06r/geometry/cs06r_reduced_5000_qem_static.glb",
+      "bytes": 2651456,
+      "sha256": "516467148f8834313e8e2441530cae299d607f8c4ec75929e1f096957bdfcfb6",
+      "seconds": 0.746,
+      "headers": {
+        "x-character-studio-reduced-triangles": "5000",
+        "x-character-studio-reduction-target": "5000",
+        "x-character-studio-reduction-algorithm": "qem"
+      }
+    },
+    "qem_5000_animated_glb": {
+      "file": "art/lab/character-studio/out/cs06r/geometry/cs06r_reduced_5000_qem_animated.glb",
+      "bytes": 2727096,
+      "sha256": "e5f13fb9b97508c447610a731defac1b7c54fdc98e7ade4e20894ed61a7438ba",
+      "seconds": 0.72,
+      "headers": {
+        "x-character-studio-reduced-triangles": "5000",
+        "x-character-studio-reduction-target": "5000",
+        "x-character-studio-reduction-algorithm": "qem"
+      }
+    },
+    "clustering_5000_animated_glb": {
+      "file": "art/lab/character-studio/out/cs06r/geometry/cs06r_reduced_5000_clustering_animated.glb",
+      "bytes": 2652804,
+      "sha256": "16c87151b0d669078e68aeca92c562c30c2c57962619bef738794f93cbf6e4c1",
+      "seconds": 0.083,
+      "headers": {
+        "x-character-studio-reduced-triangles": "4970",
+        "x-character-studio-reduction-target": "5000",
+        "x-character-studio-reduction-algorithm": "clustering"
+      }
+    }
+  },
+  "browser_workflow": {
+    "recipe": "art/preview/character-studio/cs06r/dark_elf_corrected.json",
+    "generated_ms": 2763,
+    "saw_generating": true,
+    "generating_label": "qem@5000 \u00b7 Rust reducing \u00b7 0.0 s",
+    "qem_5000": {
+      "status": "Geometry: READY \u2014 REDUCED (B) \u00b7 qem@5000",
+      "progress": "ready \u00b7 2399 ms preview (Rust 914 ms)",
+      "state": {
+        "status": "ready",
+        "algorithm": "qem",
+        "tier": 5000,
+        "previewTotalMs": 2398.732351,
+        "counts": {
+          "algorithm": "qem",
+          "algorithm_label": "constrained attribute-aware QEM edge collapse (candidate)",
+          "canonical": {
+            "armor_worn_triangles": 704,
+            "body_masked_triangles": 4016,
+            "body_render_vertices": 15063,
+            "body_source_triangles": 27596,
+            "body_submitted_triangles": 23580,
+            "clothing_triangles": 3848,
+            "hair_triangles": 768,
+            "hidden_part_triangles": 0,
+            "hidden_parts": [],
+            "humanoid_triangles_excl_weapons": 32916,
+            "shield_triangles": 832,
+            "visible_parts": [
+              {
+                "category": "clothing",
+                "part_id": "cc0_elegant_blouse",
+                "render_vertices": 2026,
+                "triangles": 3464
+              },
+              {
+                "category": "hair",
+                "part_id": "short_swept",
+                "render_vertices": 500,
+                "triangles": 768
+              },
+              {
+                "category": "armor_worn",
+                "part_id": "wrist_bracer",
+                "render_vertices": 256,
+                "triangles": 512
+              },
+              {
+                "category": "armor_worn",
+                "part_id": "belt_pouch",
+                "render_vertices": 102,
+                "triangles": 192
+              },
+              {
+                "category": "weapon",
+                "part_id": "sword_proxy",
+                "render_vertices": 124,
+                "triangles": 232
+              },
+              {
+                "category": "shield",
+                "part_id": "shield_proxy",
+                "render_vertices": 420,
+                "triangles": 832
+              },
+              {
+                "category": "clothing",
+                "part_id": "knee_cloak",
+                "render_vertices": 221,
+                "triangles": 384
+              }
+            ],
+            "visible_submitted_triangles": 29964,
+            "weapon_triangles": 232
+          },
+          "reduced": {
+            "armor_worn_triangles": 466,
+            "body_render_vertices": 5370,
+            "body_triangles": 2784,
+            "clothing_triangles": 1350,
+            "hair_triangles": 400,
+            "humanoid_triangles_excl_weapons": 5000,
+            "reduced_part_triangles": 2216,
+            "render_vertices": 8342,
+            "shield_triangles": 832,
+            "untouched_parts": [
+              "sword_proxy",
+              "shield_proxy"
+            ],
+            "untouched_render_vertices": 544,
+            "untouched_triangles": 1064,
+            "visible_submitted_triangles": 6064,
+            "weapon_triangles": 232
+          },
+          "target": 5000
+        },
+        "measurement": {
+          "tier": 5000,
+          "algorithm": "qem",
+          "reduced_triangles_excl_weapons": 5000,
+          "reduced_visible_submitted_triangles": 6064,
+          "neutral_body_surface_error_m": [
+            0.0002729530720809295,
+            0.000951231365297869,
+            0.0026324231896176246
+          ],
+          "walking_body_surface_error_m": [
+            0.0002944994953923305,
+            0.0010259082524243948,
+            0.0038086514173078815
+          ],
+          "neutral_region_surface_error_m": {
+            "ears_temples": [
+              0.001012493162881744,
+              0.0025268651882251383,
+              0.004530862164578645
+            ],
+            "feet": [
+              0.0019485622429020184,
+              0.004848871472955113,
+              0.009833513578235286
+            ],
+            "hands_fingers": [
+              0.0012948268659328916,
+              0.003210498729044694,
+              0.006880652299054638
+            ],
+            "head_face": [
+              0.0010207807971176997,
+              0.0026340428605609745,
+              0.004537133116422162
+            ],
+            "torso_limbs": [
+              0.001057663452531982,
+              0.002775010376710882,
+              0.009038605526163309
+            ]
+          },
+          "neutral_part_surface_error_m": {
+            "belt_pouch": [
+              0,
+              0,
+              0
+            ],
+            "cc0_elegant_blouse": [
+              0.0019992302079993303,
+              0.007434234800826458,
+              0.05927723111755778
+            ],
+            "knee_cloak": [
+              4.7286579926599416e-07,
+              4.081187836458704e-08,
+              3.379363411089165e-05
+            ],
+            "short_swept": [
+              0.0015657012569552393,
+              0.009043317870622012,
+              0.01665533938729042
+            ],
+            "wrist_bracer": [
+              1.5586957662542325e-05,
+              0.00026062576410225934,
+              0.0002850980052350348
+            ]
+          },
+          "neutral_normal_error_deg": [
+            19.42967280329013,
+            56.583693540279995,
+            89.8213848026264
+          ],
+          "uv_degenerate_triangles": 466,
+          "uv_min_triangle_area": 0,
+          "uv_seam_clusters": 1370,
+          "uv_nonfinite_components": 0,
+          "nonmanifold_edges": 0,
+          "degenerate_triangles": 0,
+          "folded_edge_pairs": 53,
+          "all_weights_normalized": true,
+          "max_weight_sum_error": 1.7881393432617188e-07,
+          "generation_ms": 914.463684,
+          "glb_static_bytes": 0,
+          "glb_animated_bytes": 0
+        }
+      },
+      "displayed_triangle_count": 6064,
+      "displayed_body_vertices": 5370,
+      "quality": "balanced ~5k candidate (owner selects target/quality; compact preview, not production acceptance).\nSurface error vs visible canonical (mean/p95/max mm): body 0.273/0.951/2.632 \u00b7 walking 0.294/1.026/3.809\nRegions source\u2192derivative (mean/p95/max mm): ears_temples 1.012/2.527/4.531 mm \u00b7 feet 1.949/4.849/9.834 mm \u00b7 hands_fingers 1.295/3.210/6.881 mm \u00b7 head_face 1.021/2.634/4.537 mm \u00b7 torso_limbs 1.058/2.775/9.039 mm\nGarment/part error (mean mm): belt_pouch 0.000 mm \u00b7 cc0_elegant_blouse 1.999 mm \u00b7 knee_cloak 0.000 mm \u00b7 short_swept 1.566 mm \u00b7 wrist_bracer 0.016 mm\nTopology: nonmanifold edges 0 \u00b7 degenerate tris 0 \u00b7 folded edge pairs 53 \u00b7 weights normalized yes (max sum error 1.79e-7) \u00b7 min tri area 2.17e-7 m\u00b2 \u00b7 normal error (unsigned nearest face) 19.43/56.58/89.82\u00b0 mean/p95/max \u00b7 UV degenerate 466/1768 (reduced/source) \u00b7 UV seam clusters 1370 \u00b7 UV non-finite 0\nCost: 914.5 ms Rust (preview round-trip 2399 ms) \u00b7 topology 791 KiB \u00b7 GLB static not generated in preview / animated not generated in preview",
+      "counts_text": "Canonical source: body 27596 body render tris (skin + eyes/teeth/lashes; not collision or submitted count) \u00b7 15063 body render verts. Visible parts 6384 tris / 3649 render verts: hair 768, clothing 3848, armor/worn 704, weapon 232, shield 832. Hidden parts 0.\nCanonical visible submitted: 29964 tris = body 23580 (4016 of 27596 source body tris masked under stable garment coverage) + 6384 visible part tris; humanoid excl. weapon/shield source 32916; canonical render vertices 18712.\nSelected derivative qem@5000: humanoid 5000 tris (target 5000) = body 2784 (5370 render verts) + hair 400 + clothing 1350 + armor/worn 466; untouched rigid parts sword_proxy, shield_proxy (1064 tris incl. weapon 232, shield 832); visible submitted 6064 tris; render vertices 8342. Mask/hidden accounting: 4016 body source tris omitted under stable garment masks; hidden parts 0 not submitted. Preview and export use the same qem@5000 derivative; reduced preview does not run live cloth/secondary solvers.\nOld HUD label \"27,596 visible tris\" = canonical body render-triangle count from the hm08 render mesh (including eyes/teeth/lashes); it is not physical collision faces, not the equipped/submitted total and not a reduced count.",
+      "diagnostics": "Constrained attribute-aware QEM edge collapse (constrained attribute-aware QEM edge collapse (candidate)); body source 27596 triangles (23580 visible after stable garment mask; 4016 masked source faces omitted) -> 2784 triangles, locked 342 exposed-boundary / 0 material-boundary vertices, 10398 collapses.\nProtected-region quadric weights: head/face 8x + ear/temple guard, fingers up to 12x, hands 2x, blended joint loops 1\u20135x, feet 3.5x, eyes/teeth/lashes 6x; flattened regions collapse first. Face material assignments and per-corner UVs are preserved; original hm08 vertices, source part geometry and rig remain untouched.\nReduced vertices carry normalized linear source maps over canonical hm08 vertices so compatible morphs, weights and skinning reuse the same derivative topology. Rigid weapons/shields remain untouched and are reported separately from the humanoid tier budget.\nOffline authored derivative only; no runtime LOD selection or renderer integration (R3D-6/F6 boundary).\nPart targets (original -> target -> actual): [(\"short_swept\", 768, 400, 400), (\"knee_cloak\", 384, 250, 250), (\"belt_pouch\", 192, 192, 192), (\"wrist_bracer\", 512, 275, 274), (\"cc0_elegant_blouse\", 3464, 1100, 1100)]\nReduced preview/export keeps untouched rigid parts: sword_proxy, shield_proxy. Live cloth/secondary solvers are omitted and reported as unsupported effects in reduced GLB metadata.",
+      "panel_screenshot": "art/lab/character-studio/out/cs06r/geometry_review/ui-panel-qem5000.png",
+      "viewport_screenshot": "art/lab/character-studio/out/cs06r/geometry_review/ui-reduced-qem5000-viewport.png"
+    },
+    "wireframe_checked": {
+      "wire": true,
+      "topActive": true,
+      "allMaterialsWire": []
+    },
+    "ab_toggle": {
+      "show_canonical": true,
+      "status": "ready",
+      "canonical_viewport": "art/lab/character-studio/out/cs06r/geometry_review/ui-ab-canonical-viewport.png"
+    },
+    "reduced_animation": {
+      "delta_m": 0.048258423805236816,
+      "t1": 0.6908999999880799,
+      "t2": 0.05763333298807981,
+      "status": "Geometry: READY \u2014 REDUCED (B) \u00b7 qem@5000 \u00b7 animation synced",
+      "viewport": "art/lab/character-studio/out/cs06r/geometry_review/ui-reduced-animation-viewport.png"
+    },
+    "stale_state": {
+      "saw_stale": true,
+      "label": "Geometry: STALE \u00b7 clustering@5000 \u00b7 state/selection changed \u2014 regeneration queued"
+    },
+    "clustering_5000": {
+      "state": {
+        "status": "ready",
+        "algorithm": "clustering",
+        "counts": {
+          "algorithm": "clustering",
+          "algorithm_label": "legacy spatial clustering (rejected production baseline)",
+          "canonical": {
+            "armor_worn_triangles": 704,
+            "body_masked_triangles": 4016,
+            "body_render_vertices": 15063,
+            "body_source_triangles": 27596,
+            "body_submitted_triangles": 23580,
+            "clothing_triangles": 3848,
+            "hair_triangles": 768,
+            "hidden_part_triangles": 0,
+            "hidden_parts": [],
+            "humanoid_triangles_excl_weapons": 32916,
+            "shield_triangles": 832,
+            "visible_parts": [
+              {
+                "category": "clothing",
+                "part_id": "cc0_elegant_blouse",
+                "render_vertices": 2026,
+                "triangles": 3464
+              },
+              {
+                "category": "hair",
+                "part_id": "short_swept",
+                "render_vertices": 500,
+                "triangles": 768
+              },
+              {
+                "category": "armor_worn",
+                "part_id": "wrist_bracer",
+                "render_vertices": 256,
+                "triangles": 512
+              },
+              {
+                "category": "armor_worn",
+                "part_id": "belt_pouch",
+                "render_vertices": 102,
+                "triangles": 192
+              },
+              {
+                "category": "weapon",
+                "part_id": "sword_proxy",
+                "render_vertices": 124,
+                "triangles": 232
+              },
+              {
+                "category": "shield",
+                "part_id": "shield_proxy",
+                "render_vertices": 420,
+                "triangles": 832
+              },
+              {
+                "category": "clothing",
+                "part_id": "knee_cloak",
+                "render_vertices": 221,
+                "triangles": 384
+              }
+            ],
+            "visible_submitted_triangles": 29964,
+            "weapon_triangles": 232
+          },
+          "reduced": {
+            "armor_worn_triangles": 438,
+            "body_render_vertices": 4237,
+            "body_triangles": 2482,
+            "clothing_triangles": 1350,
+            "hair_triangles": 700,
+            "humanoid_triangles_excl_weapons": 4970,
+            "reduced_part_triangles": 2488,
+            "render_vertices": 7101,
+            "shield_triangles": 832,
+            "untouched_parts": [
+              "sword_proxy",
+              "shield_proxy"
+            ],
+            "untouched_render_vertices": 544,
+            "untouched_triangles": 1064,
+            "visible_submitted_triangles": 6034,
+            "weapon_triangles": 232
+          },
+          "target": 5000
+        },
+        "measurement": {
+          "tier": 5000,
+          "algorithm": "clustering",
+          "reduced_triangles_excl_weapons": 4970,
+          "reduced_visible_submitted_triangles": 6034,
+          "neutral_body_surface_error_m": [
+            0.03036393638114226,
+            0.18747972492557521,
+            0.2605720233243856
+          ],
+          "walking_body_surface_error_m": [
+            0.029327455140230246,
+            0.17935395993383488,
+            0.27658697013983635
+          ],
+          "neutral_region_surface_error_m": {
+            "ears_temples": [
+              0.0029089819069582864,
+              0.008433086147920113,
+              0.01016986910773604
+            ],
+            "feet": [
+              0.006404372679471344,
+              0.014684392684645638,
+              0.018988580885686505
+            ],
+            "hands_fingers": [
+              0.004930402909084713,
+              0.010783758127994725,
+              0.021339009774530158
+            ],
+            "head_face": [
+              0.0036050580346802972,
+              0.008704414079507243,
+              0.0149924885348428
+            ],
+            "torso_limbs": [
+              0.003839140096336899,
+              0.011398503323128561,
+              0.021880429718177736
+            ]
+          },
+          "neutral_part_surface_error_m": {
+            "belt_pouch": [
+              4.1624915205864495e-10,
+              1.8268074128876756e-09,
+              8.947881747704974e-09
+            ],
+            "cc0_elegant_blouse": [
+              0.0018114525395309736,
+              0.00810760779927735,
+              0.03984785202275336
+            ],
+            "knee_cloak": [
+              4.601497539039646e-05,
+              0.00012926779180634314,
+              0.0032612356881051483
+            ],
+            "short_swept": [
+              0.001246238376098446,
+              0.008454894704308609,
+              0.01665533938729042
+            ],
+            "wrist_bracer": [
+              0.0002818437875972808,
+              0.0025896354108517696,
+              0.0033987991808606204
+            ]
+          },
+          "neutral_normal_error_deg": [
+            35.613583762427126,
+            81.4865849148316,
+            89.99829343689356
+          ],
+          "uv_degenerate_triangles": 438,
+          "uv_min_triangle_area": 0,
+          "uv_seam_clusters": 1072,
+          "uv_nonfinite_components": 0,
+          "nonmanifold_edges": 279,
+          "degenerate_triangles": 0,
+          "folded_edge_pairs": 217,
+          "all_weights_normalized": true,
+          "max_weight_sum_error": 1.7881393432617188e-07,
+          "generation_ms": 65.09749500000001,
+          "glb_static_bytes": 0,
+          "glb_animated_bytes": 0
+        }
+      },
+      "quality": "REJECTED F6 spatial-clustering comparison baseline (not a production candidate; no preserved face/ear/finger/UV seams or helper shells).\nSurface error vs visible canonical (mean/p95/max mm): body 30.364/187.480/260.572 \u00b7 walking 29.327/179.354/276.587\nRegions source\u2192derivative (mean/p95/max mm): ears_temples 2.909/8.433/10.170 mm \u00b7 feet 6.404/14.684/18.989 mm \u00b7 hands_fingers 4.930/10.784/21.339 mm \u00b7 head_face 3.605/8.704/14.992 mm \u00b7 torso_limbs 3.839/11.399/21.880 mm\nGarment/part error (mean mm): belt_pouch 0.000 mm \u00b7 cc0_elegant_blouse 1.811 mm \u00b7 knee_cloak 0.046 mm \u00b7 short_swept 1.246 mm \u00b7 wrist_bracer 0.282 mm\nTopology: nonmanifold edges 279 \u00b7 degenerate tris 0 \u00b7 folded edge pairs 217 \u00b7 weights normalized yes (max sum error 1.79e-7) \u00b7 min tri area 1.05e-6 m\u00b2 \u00b7 normal error (unsigned nearest face) 35.61/81.49/90.00\u00b0 mean/p95/max \u00b7 UV degenerate 438/1768 (reduced/source) \u00b7 UV seam clusters 1072 \u00b7 UV non-finite 0\nCost: 65.1 ms Rust (preview round-trip 1201 ms) \u00b7 topology 543 KiB \u00b7 GLB static not generated in preview / animated not generated in preview",
+      "viewport": "art/lab/character-studio/out/cs06r/geometry_review/ui-reduced-clustering5000-viewport.png"
+    },
+    "qem_7500": {
+      "status": "Geometry: READY \u2014 REDUCED (B) \u00b7 qem@7500",
+      "quality": "closeup quality candidate (higher-count option; owner selects target/quality).\nSurface error vs visible canonical (mean/p95/max mm): body 0.140/0.535/1.400 \u00b7 walking 0.155/0.559/1.433\nRegions source\u2192derivative (mean/p95/max mm): ears_temples 0.719/1.745/2.640 mm \u00b7 feet 1.285/3.468/5.082 mm \u00b7 hands_fingers 0.808/1.996/5.511 mm \u00b7 head_face 0.698/1.684/2.820 mm \u00b7 torso_limbs 0.599/1.659/3.596 mm\nGarment/part error (mean mm): belt_pouch 0.000 mm \u00b7 cc0_elegant_blouse 1.726 mm \u00b7 knee_cloak 0.000 mm \u00b7 short_swept 1.303 mm \u00b7 wrist_bracer 0.000 mm\nTopology: nonmanifold edges 0 \u00b7 degenerate tris 0 \u00b7 folded edge pairs 45 \u00b7 weights normalized yes (max sum error 1.79e-7) \u00b7 min tri area 2.17e-7 m\u00b2 \u00b7 normal error (unsigned nearest face) 16.14/45.90/89.39\u00b0 mean/p95/max \u00b7 UV degenerate 604/1768 (reduced/source) \u00b7 UV seam clusters 2024 \u00b7 UV non-finite 0\nCost: 924.3 ms Rust (preview round-trip 2757 ms) \u00b7 topology 950 KiB \u00b7 GLB static not generated in preview / animated not generated in preview",
+      "counts_text": "Canonical source: body 27596 body render tris (skin + eyes/teeth/lashes; not collision or submitted count) \u00b7 15063 body render verts. Visible parts 6384 tris / 3649 render verts: hair 768, clothing 3848, armor/worn 704, weapon 232, shield 832. Hidden parts 0.\nCanonical visible submitted: 29964 tris = body 23580 (4016 of 27596 source body tris masked under stable garment coverage) + 6384 visible part tris; humanoid excl. weapon/shield source 32916; canonical render vertices 18712.\nSelected derivative qem@7500: humanoid 7500 tris (target 7500) = body 4272 (7023 render verts) + hair 600 + clothing 2024 + armor/worn 604; untouched rigid parts sword_proxy, shield_proxy (1064 tris incl. weapon 232, shield 832); visible submitted 8564 tris; render vertices 10348. Mask/hidden accounting: 4016 body source tris omitted under stable garment masks; hidden parts 0 not submitted. Preview and export use the same qem@7500 derivative; reduced preview does not run live cloth/secondary solvers.\nOld HUD label \"27,596 visible tris\" = canonical body render-triangle count from the hm08 render mesh (including eyes/teeth/lashes); it is not physical collision faces, not the equipped/submitted total and not a reduced count.",
+      "state": {
+        "status": "ready",
+        "algorithm": "qem",
+        "tier": 7500,
+        "previewTotalMs": 2756.694902,
+        "counts": {
+          "algorithm": "qem",
+          "algorithm_label": "constrained attribute-aware QEM edge collapse (candidate)",
+          "canonical": {
+            "armor_worn_triangles": 704,
+            "body_masked_triangles": 4016,
+            "body_render_vertices": 15063,
+            "body_source_triangles": 27596,
+            "body_submitted_triangles": 23580,
+            "clothing_triangles": 3848,
+            "hair_triangles": 768,
+            "hidden_part_triangles": 0,
+            "hidden_parts": [],
+            "humanoid_triangles_excl_weapons": 32916,
+            "shield_triangles": 832,
+            "visible_parts": [
+              {
+                "category": "clothing",
+                "part_id": "cc0_elegant_blouse",
+                "render_vertices": 2026,
+                "triangles": 3464
+              },
+              {
+                "category": "hair",
+                "part_id": "short_swept",
+                "render_vertices": 500,
+                "triangles": 768
+              },
+              {
+                "category": "armor_worn",
+                "part_id": "wrist_bracer",
+                "render_vertices": 256,
+                "triangles": 512
+              },
+              {
+                "category": "armor_worn",
+                "part_id": "belt_pouch",
+                "render_vertices": 102,
+                "triangles": 192
+              },
+              {
+                "category": "weapon",
+                "part_id": "sword_proxy",
+                "render_vertices": 124,
+                "triangles": 232
+              },
+              {
+                "category": "shield",
+                "part_id": "shield_proxy",
+                "render_vertices": 420,
+                "triangles": 832
+              },
+              {
+                "category": "clothing",
+                "part_id": "knee_cloak",
+                "render_vertices": 221,
+                "triangles": 384
+              }
+            ],
+            "visible_submitted_triangles": 29964,
+            "weapon_triangles": 232
+          },
+          "reduced": {
+            "armor_worn_triangles": 604,
+            "body_render_vertices": 7023,
+            "body_triangles": 4272,
+            "clothing_triangles": 2024,
+            "hair_triangles": 600,
+            "humanoid_triangles_excl_weapons": 7500,
+            "reduced_part_triangles": 3228,
+            "render_vertices": 10348,
+            "shield_triangles": 832,
+            "untouched_parts": [
+              "sword_proxy",
+              "shield_proxy"
+            ],
+            "untouched_render_vertices": 544,
+            "untouched_triangles": 1064,
+            "visible_submitted_triangles": 8564,
+            "weapon_triangles": 232
+          },
+          "target": 7500
+        },
+        "measurement": {
+          "tier": 7500,
+          "algorithm": "qem",
+          "reduced_triangles_excl_weapons": 7500,
+          "reduced_visible_submitted_triangles": 8564,
+          "neutral_body_surface_error_m": [
+            0.0001398451188275159,
+            0.0005346558435428823,
+            0.0013997818015077307
+          ],
+          "walking_body_surface_error_m": [
+            0.00015531682764948225,
+            0.0005588360040906051,
+            0.0014328807363355087
+          ],
+          "neutral_region_surface_error_m": {
+            "ears_temples": [
+              0.0007190794081847772,
+              0.0017449338332291568,
+              0.0026396723445573614
+            ],
+            "feet": [
+              0.0012847187576043352,
+              0.0034676423724881744,
+              0.0050821230952514
+            ],
+            "hands_fingers": [
+              0.0008083292461534434,
+              0.0019956999731975122,
+              0.0055109342738687075
+            ],
+            "head_face": [
+              0.0006983876190752268,
+              0.0016843152757040913,
+              0.0028204186897006194
+            ],
+            "torso_limbs": [
+              0.0005992590400383426,
+              0.0016588385033957877,
+              0.0035963175754602098
+            ]
+          },
+          "neutral_part_surface_error_m": {
+            "belt_pouch": [
+              0,
+              0,
+              0
+            ],
+            "cc0_elegant_blouse": [
+              0.001725563541269048,
+              0.007302987012424721,
+              0.05927723111755778
+            ],
+            "knee_cloak": [
+              2.8811115042706663e-10,
+              0,
+              1.4227442437310383e-08
+            ],
+            "short_swept": [
+              0.0013029738134954253,
+              0.008244648333307153,
+              0.01665533938729042
+            ],
+            "wrist_bracer": [
+              3.9140940119924775e-09,
+              2.68212316416131e-08,
+              5.0195851141503905e-08
+            ]
+          },
+          "neutral_normal_error_deg": [
+            16.140604144607366,
+            45.89996937122105,
+            89.39470083807784
+          ],
+          "uv_degenerate_triangles": 604,
+          "uv_min_triangle_area": 0,
+          "uv_seam_clusters": 2024,
+          "uv_nonfinite_components": 0,
+          "nonmanifold_edges": 0,
+          "degenerate_triangles": 0,
+          "folded_edge_pairs": 45,
+          "all_weights_normalized": true,
+          "max_weight_sum_error": 1.7881393432617188e-07,
+          "generation_ms": 924.256422,
+          "glb_static_bytes": 0,
+          "glb_animated_bytes": 0
+        }
+      },
+      "displayed_triangle_count": 8564,
+      "panel_screenshot": "art/lab/character-studio/out/cs06r/geometry_review/ui-panel-qem7500.png",
+      "viewport_screenshot": "art/lab/character-studio/out/cs06r/geometry_review/ui-reduced-qem7500-viewport.png"
+    },
+    "export": {
+      "filename": "cs_06r_corrected_dark_elf_engineering_proof_reduced_7500_qem.glb",
+      "bytes": 2778840,
+      "elapsed_ms": 1045,
+      "sha256": "e324ab245ab1f861743847625eb7c2d13c9bdc7ccef1e2d636929793c252e39a",
+      "gltf_humanoid_triangles": 7500,
+      "gltf_submitted_triangles": 8564,
+      "extras": {
+        "algorithm": "qem",
+        "target": 7500,
+        "humanoid": 7500,
+        "submitted": 8564,
+        "untouched_parts": [
+          "sword_proxy",
+          "shield_proxy"
+        ],
+        "untouched_triangles": 1064
+      },
+      "local_path": "art/lab/character-studio/out/cs06r/geometry_review/selected_qem_7500.glb"
+    },
+    "reset": {
+      "state": {
+        "active": false,
+        "status": "canonical",
+        "algorithm": "qem",
+        "tier": 7500,
+        "selection": {
+          "algorithm": "qem",
+          "tier": 7500
+        },
+        "ready": false,
+        "stale": false,
+        "showCanonicalSide": false,
+        "wireframe": false,
+        "error": "",
+        "previewTotalMs": 2756.694902,
+        "counts": null,
+        "measurement": null,
+        "meshes": [],
+        "displayedTriangleCount": 0,
+        "reducedGroupVisible": false,
+        "canonicalMeshVisible": true
+      },
+      "status": "Geometry: CANONICAL \u00b7 no derivative selected"
+    },
+    "error_state": {
+      "status": "Geometry: ERROR \u00b7 synthetic preview failure \u00b7 canonical shown (no reduced fallback)",
+      "error": "synthetic preview failure",
+      "quality": "No derivative ready. closeup quality candidate (higher-count option; owner selects target/quality).",
+      "canonical_visible": true,
+      "export_disabled": true,
+      "panel_screenshot": "art/lab/character-studio/out/cs06r/geometry_review/ui-panel-error.png"
+    },
+    "screenshots": {
+      "canonical_viewport": "art/lab/character-studio/out/cs06r/geometry_review/ui-canonical-viewport.png",
+      "canonical_panel": "art/lab/character-studio/out/cs06r/geometry_review/ui-panel-canonical.png",
+      "qem5000_viewport": "art/lab/character-studio/out/cs06r/geometry_review/ui-reduced-qem5000-viewport.png",
+      "qem5000_panel": "art/lab/character-studio/out/cs06r/geometry_review/ui-panel-qem5000.png",
+      "wireframe_viewport": "art/lab/character-studio/out/cs06r/geometry_review/ui-reduced-wireframe-viewport.png",
+      "wireframe_panel": "art/lab/character-studio/out/cs06r/geometry_review/ui-panel-wireframe.png",
+      "ab_canonical_viewport": "art/lab/character-studio/out/cs06r/geometry_review/ui-ab-canonical-viewport.png",
+      "reduced_animation_viewport": "art/lab/character-studio/out/cs06r/geometry_review/ui-reduced-animation-viewport.png",
+      "clustering_viewport": "art/lab/character-studio/out/cs06r/geometry_review/ui-reduced-clustering5000-viewport.png",
+      "clustering_panel": "art/lab/character-studio/out/cs06r/geometry_review/ui-panel-clustering5000.png",
+      "qem7500_viewport": "art/lab/character-studio/out/cs06r/geometry_review/ui-reduced-qem7500-viewport.png",
+      "qem7500_panel": "art/lab/character-studio/out/cs06r/geometry_review/ui-panel-qem7500.png",
+      "error_panel": "art/lab/character-studio/out/cs06r/geometry_review/ui-panel-error.png"
+    },
+    "errors": []
+  }
+}

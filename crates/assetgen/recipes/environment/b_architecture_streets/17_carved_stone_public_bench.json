@@ -1,0 +1,970 @@
+{
+  "schema_version": 1,
+  "id": "env.architecture.carved_stone_public_bench",
+  "name": "Carved stone public bench",
+  "category": "environment.architecture",
+  "revision": 1,
+  "description": "Substantial dark-basalt and rough-stone public bench with two stepped carved stone supports, thick seat slab with projecting lip, scrolled armrests, tall backrest with three pointed-arch reliefs, bronze rosettes and finials.",
+  "measurements": "",
+  "parameters": {
+    "width_scale": {
+      "label": "Bench length scale",
+      "type": "number",
+      "description": "Horizontal scale of the complete stone bench.",
+      "min": 0.85,
+      "max": 1.15,
+      "step": 0.05,
+      "default": 1.0
+    },
+    "height_scale": {
+      "label": "Bench height scale",
+      "type": "number",
+      "description": "Vertical scale of supports, seat and carved back.",
+      "min": 0.88,
+      "max": 1.12,
+      "step": 0.04,
+      "default": 1.0
+    },
+    "stone_color": {
+      "label": "Dark carved stone colour",
+      "type": "color",
+      "description": "Linear RGB colour of the seat, back and armrests.",
+      "default": [
+        0.05,
+        0.052,
+        0.062
+      ]
+    },
+    "rosette_radius": {
+      "label": "Rosette boss radius",
+      "type": "number",
+      "description": "Radius of the bronze rosette bosses on the backrest.",
+      "min": 32,
+      "max": 64,
+      "step": 2,
+      "default": 46,
+      "unit": "mm"
+    },
+    "arch_radius": {
+      "label": "Relief moulding radius",
+      "type": "number",
+      "description": "Radius of the pointed-arch relief sweeps on the backrest.",
+      "min": 12,
+      "max": 30,
+      "step": 1,
+      "default": 20,
+      "unit": "mm"
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "dark_stone": {
+      "color": "$stone_color",
+      "metal": 0.0,
+      "rough": 0.66,
+      "double_sided": true
+    },
+    "rough_stone": {
+      "color": [
+        0.088,
+        0.086,
+        0.08
+      ],
+      "metal": 0.0,
+      "rough": 0.85,
+      "double_sided": true
+    },
+    "aged_bronze": {
+      "color": [
+        0.4,
+        0.255,
+        0.105
+      ],
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    }
+  },
+  "texture_sets": {
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 238,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    }
+  },
+  "components": [
+    {
+      "id": "leg_plinth_R",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          290,
+          110,
+          660
+        ],
+        "pos": [
+          720,
+          55,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "leg_pier_R",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          220,
+          360,
+          560
+        ],
+        "pos": [
+          720,
+          290,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "leg_cap_R",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          265,
+          65,
+          610
+        ],
+        "pos": [
+          720,
+          465,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "leg_panel_R",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          130,
+          235,
+          18
+        ],
+        "pos": [
+          720,
+          285,
+          286
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "back_post_R",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          140,
+          470,
+          150
+        ],
+        "pos": [
+          780,
+          815,
+          -250
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "back_capital_R",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          185,
+          70,
+          195
+        ],
+        "pos": [
+          780,
+          1085,
+          -250
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "back_finial_R",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 44,
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          780,
+          1155,
+          -250
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "armrest_R",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "sweep",
+        "radius": 38,
+        "sides": 7,
+        "path": [
+          [
+            865,
+            560,
+            290
+          ],
+          [
+            900,
+            680,
+            250
+          ],
+          [
+            900,
+            690,
+            -80
+          ],
+          [
+            865,
+            640,
+            -230
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "arm_scroll_R",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 42,
+        "seg": 6,
+        "rings": 4,
+        "position": [
+          860,
+          565,
+          305
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "leg_plinth_L",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          290,
+          110,
+          660
+        ],
+        "pos": [
+          -720,
+          55,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "leg_pier_L",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          220,
+          360,
+          560
+        ],
+        "pos": [
+          -720,
+          290,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "leg_cap_L",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          265,
+          65,
+          610
+        ],
+        "pos": [
+          -720,
+          465,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "leg_panel_L",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          130,
+          235,
+          18
+        ],
+        "pos": [
+          -720,
+          285,
+          286
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "back_post_L",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          140,
+          470,
+          150
+        ],
+        "pos": [
+          -780,
+          815,
+          -250
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "back_capital_L",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          185,
+          70,
+          195
+        ],
+        "pos": [
+          -780,
+          1085,
+          -250
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "back_finial_L",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 44,
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          -780,
+          1155,
+          -250
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "armrest_L",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "sweep",
+        "radius": 38,
+        "sides": 7,
+        "path": [
+          [
+            -865,
+            560,
+            290
+          ],
+          [
+            -900,
+            680,
+            250
+          ],
+          [
+            -900,
+            690,
+            -80
+          ],
+          [
+            -865,
+            640,
+            -230
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "arm_scroll_L",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 42,
+        "seg": 6,
+        "rings": 4,
+        "position": [
+          -860,
+          565,
+          305
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "seat_slab",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1820,
+          110,
+          640
+        ],
+        "pos": [
+          0,
+          525,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "seat_front_lip",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1850,
+          86,
+          56
+        ],
+        "pos": [
+          0,
+          540,
+          334
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "back_panel",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1430,
+          420,
+          86
+        ],
+        "pos": [
+          0,
+          820,
+          -250
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "back_top_rail",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1520,
+          80,
+          130
+        ],
+        "pos": [
+          0,
+          1100,
+          -250
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "back_crest",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          420,
+          90,
+          110
+        ],
+        "pos": [
+          0,
+          1180,
+          -250
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "back_crest_boss",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 58,
+        "seg": 7,
+        "rings": 5,
+        "position": [
+          0,
+          1190,
+          -180
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "back_relief_-450",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$arch_radius",
+        "sides": 5,
+        "path": [
+          [
+            -605,
+            690.0,
+            -194
+          ],
+          [
+            -594.548,
+            774.745,
+            -194
+          ],
+          [
+            -563.819,
+            854.412,
+            -194
+          ],
+          [
+            -514.654,
+            924.225,
+            -194
+          ],
+          [
+            -450.0,
+            980.0,
+            -194
+          ],
+          [
+            -385.346,
+            924.225,
+            -194
+          ],
+          [
+            -336.181,
+            854.412,
+            -194
+          ],
+          [
+            -305.452,
+            774.745,
+            -194
+          ],
+          [
+            -295,
+            690.0,
+            -194
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "back_rosette_-450",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": "$rosette_radius",
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          -450,
+          850,
+          -180
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "back_relief_0",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$arch_radius",
+        "sides": 5,
+        "path": [
+          [
+            -155,
+            690.0,
+            -194
+          ],
+          [
+            -144.548,
+            774.745,
+            -194
+          ],
+          [
+            -113.819,
+            854.412,
+            -194
+          ],
+          [
+            -64.654,
+            924.225,
+            -194
+          ],
+          [
+            0.0,
+            980.0,
+            -194
+          ],
+          [
+            64.654,
+            924.225,
+            -194
+          ],
+          [
+            113.819,
+            854.412,
+            -194
+          ],
+          [
+            144.548,
+            774.745,
+            -194
+          ],
+          [
+            155,
+            690.0,
+            -194
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "back_rosette_0",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": "$rosette_radius",
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          0,
+          850,
+          -180
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "back_relief_450",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$arch_radius",
+        "sides": 5,
+        "path": [
+          [
+            295,
+            690.0,
+            -194
+          ],
+          [
+            305.452,
+            774.745,
+            -194
+          ],
+          [
+            336.181,
+            854.412,
+            -194
+          ],
+          [
+            385.346,
+            924.225,
+            -194
+          ],
+          [
+            450.0,
+            980.0,
+            -194
+          ],
+          [
+            514.654,
+            924.225,
+            -194
+          ],
+          [
+            563.819,
+            854.412,
+            -194
+          ],
+          [
+            594.548,
+            774.745,
+            -194
+          ],
+          [
+            605,
+            690.0,
+            -194
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "back_rosette_450",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": "$rosette_radius",
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          450,
+          850,
+          -180
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 17,
+    "category_code": "B",
+    "category_label": "Architecture and street furniture",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "floor",
+      "origin": "base_center_floor_y0",
+      "front": "+Z",
+      "seating_height_mm": 580
+    },
+    "functional_description": "Seating prop with metadata seat height."
+  }
+}

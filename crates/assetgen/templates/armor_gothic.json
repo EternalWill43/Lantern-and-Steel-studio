@@ -1,0 +1,2990 @@
+{
+ "schema_version": 1,
+ "id": "armor.gothic",
+ "name": "Modular armor \u2014 Gothic blackened steel",
+ "category": "armor",
+ "revision": 1,
+ "description": "Composable modular armor recipe (cuirass, lames, vambraces, greaves, helmet) with parametric shell surfaces, trim decorations and exact limb mirroring; experimental data recipe.",
+ "measurements": "hm08_canonical_v1",
+ "parameters": {
+  "plate_color": {
+   "label": "Primary plate colour (linear RGB)",
+   "type": "color",
+   "default": [
+    0.055,
+    0.06,
+    0.078
+   ]
+  },
+  "plate_roughness": {
+   "label": "Primary plate roughness",
+   "type": "number",
+   "default": 0.31,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01
+  },
+  "fit_ease": {
+   "label": "Cuirass torso radial ease",
+   "type": "number",
+   "default": 12.0,
+   "min": 2.0,
+   "max": 40.0,
+   "step": 0.5,
+   "unit": "mm"
+  },
+  "waist_ease": {
+   "label": "Cuirass waist radial ease",
+   "type": "number",
+   "default": 9.5,
+   "min": 2.0,
+   "max": 40.0,
+   "step": 0.5,
+   "unit": "mm"
+  }
+ },
+ "parameter_values": {},
+ "materials": {
+  "blackSteel": {
+   "color": "$plate_color",
+   "metal": 1.0,
+   "rough": "$plate_roughness",
+   "double_sided": true,
+   "coat": 0.1
+  },
+  "blackSteelEdge": {
+   "color": [
+    0.115,
+    0.12,
+    0.15
+   ],
+   "metal": 1.0,
+   "rough": 0.25,
+   "double_sided": true
+  },
+  "leather": {
+   "color": [
+    0.045,
+    0.032,
+    0.038
+   ],
+   "metal": 0.0,
+   "rough": 0.62,
+   "double_sided": true
+  },
+  "silver": {
+   "color": [
+    0.8,
+    0.82,
+    0.86
+   ],
+   "metal": 1.0,
+   "rough": 0.17,
+   "double_sided": true
+  },
+  "silverDark": {
+   "color": [
+    0.36,
+    0.38,
+    0.43
+   ],
+   "metal": 1.0,
+   "rough": 0.25,
+   "double_sided": true
+  },
+  "lining": {
+   "color": [
+    0.025,
+    0.023,
+    0.035
+   ],
+   "metal": 0.0,
+   "rough": 0.78,
+   "double_sided": true
+  }
+ },
+ "components": [
+  {
+   "id": "cuirass_front",
+   "enabled": true,
+   "material": "blackSteel",
+   "anchor": {
+    "type": "anatomical_joint",
+    "joint": "mixamorig:Spine2",
+    "region": "breastplate",
+    "layer": "outer",
+    "deform_mode": "rigid_single_bone",
+    "notes": "hm08 torso-derived shell with rolled rim, thickness 3.2mm"
+   },
+   "transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_euler_deg": [
+     0,
+     0,
+     0
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "geometry": {
+    "type": "shell",
+    "sides": 88,
+    "levels": 34,
+    "sections": {
+     "op": "torso_shell",
+     "ys": [
+      985,
+      1010,
+      1035,
+      1065,
+      1100,
+      1140,
+      1180,
+      1220,
+      1260,
+      1295,
+      1320
+     ],
+     "ease": "$fit_ease",
+     "waist_ease": "$waist_ease",
+     "waist_y_min": 1005.0,
+     "waist_y_max": 1075.0,
+     "upper_y_min": 1180.0,
+     "upper_rx_ease_scale": 1.05,
+     "upper_front_ease_scale": 0.72,
+     "upper_back_ease_scale": 0.78,
+     "power_bias": 0.6,
+     "angular": 2.85,
+     "angular_y_min": 1080.0,
+     "angular_y_max": 1320.0,
+     "power_min": 2.0,
+     "power_max": 3.4,
+     "first_y_add": [
+      3.0,
+      2.0,
+      2.0
+     ],
+     "extra_rows": [
+      {
+       "y": 1345.0,
+       "rx_delta": -2.0,
+       "front_delta": -4.0,
+       "back_delta": -3.0,
+       "cz_delta": 1.0
+      },
+      {
+       "y": 1365.0,
+       "rx_delta": -6.0,
+       "front_delta": -8.0,
+       "back_delta": -7.0,
+       "cz_delta": 2.5
+      }
+     ],
+     "widen_y_min": 1220.0,
+     "widen_add": [
+      5.0,
+      3.0,
+      3.0
+     ],
+     "back_adjust": null
+    },
+    "top": [
+     [
+      0,
+      1288
+     ],
+     [
+      9,
+      1302
+     ],
+     [
+      18,
+      1324
+     ],
+     [
+      28,
+      1338
+     ],
+     [
+      36,
+      1340
+     ],
+     [
+      44,
+      1328
+     ],
+     [
+      52,
+      1290
+     ],
+     [
+      60,
+      1240
+     ],
+     [
+      68,
+      1190
+     ],
+     [
+      78,
+      1158
+     ],
+     [
+      90,
+      1142
+     ],
+     [
+      102,
+      1158
+     ],
+     [
+      112,
+      1186
+     ],
+     [
+      122,
+      1218
+     ],
+     [
+      132,
+      1252
+     ],
+     [
+      142,
+      1288
+     ],
+     [
+      152,
+      1318
+     ],
+     [
+      162,
+      1332
+     ],
+     [
+      180,
+      1316
+     ],
+     [
+      198,
+      1332
+     ],
+     [
+      208,
+      1318
+     ],
+     [
+      218,
+      1288
+     ],
+     [
+      228,
+      1252
+     ],
+     [
+      238,
+      1218
+     ],
+     [
+      248,
+      1186
+     ],
+     [
+      258,
+      1158
+     ],
+     [
+      270,
+      1142
+     ],
+     [
+      282,
+      1158
+     ],
+     [
+      292,
+      1190
+     ],
+     [
+      300,
+      1240
+     ],
+     [
+      308,
+      1290
+     ],
+     [
+      316,
+      1328
+     ],
+     [
+      324,
+      1340
+     ],
+     [
+      332,
+      1338
+     ],
+     [
+      342,
+      1324
+     ],
+     [
+      351,
+      1302
+     ]
+    ],
+    "bottom": [
+     [
+      0,
+      986
+     ],
+     [
+      28,
+      994
+     ],
+     [
+      56,
+      1005
+     ],
+     [
+      90,
+      1020
+     ],
+     [
+      124,
+      1010
+     ],
+     [
+      152,
+      1000
+     ],
+     [
+      180,
+      996
+     ],
+     [
+      208,
+      1000
+     ],
+     [
+      236,
+      1010
+     ],
+     [
+      270,
+      1020
+     ],
+     [
+      304,
+      1005
+     ],
+     [
+      332,
+      994
+     ]
+    ],
+    "folds": [
+     [
+      12,
+      0.007,
+      90,
+      0,
+      0.1,
+      0.9
+     ],
+     [
+      14,
+      0.0105,
+      90,
+      0,
+      0.16,
+      0.9
+     ],
+     [
+      7,
+      0.0055,
+      90,
+      0,
+      0.25,
+      0.86
+     ]
+    ],
+    "bumps": [
+     [
+      1158,
+      38,
+      50,
+      26,
+      17.0
+     ],
+     [
+      1158,
+      -38,
+      50,
+      26,
+      17.0
+     ],
+     [
+      1246,
+      76,
+      44,
+      14,
+      18.0
+     ],
+     [
+      1246,
+      -76,
+      44,
+      14,
+      18.0
+     ],
+     [
+      1230,
+      0,
+      300,
+      5.5,
+      9.0
+     ]
+    ],
+    "thickness": 3.2,
+    "roll": 2.4,
+    "angle_start": -86.0,
+    "angle_span": 172.0,
+    "closed": false,
+    "top_cap": false
+   },
+   "decorations": [
+    {
+     "id": null,
+     "material": "silver",
+     "geometry": {
+      "type": "sweep",
+      "radius": 1.75,
+      "sides": 8,
+      "path": {
+       "kind": "shell_border",
+       "surface": "cuirass_front",
+       "t": 0.992,
+       "offset": 1.4875,
+       "samples": 56,
+       "col_start": 0.015,
+       "col_end": 0.985,
+       "closed": false
+      }
+     }
+    },
+    {
+     "id": null,
+     "material": "silver",
+     "geometry": {
+      "type": "sweep",
+      "radius": 1.75,
+      "sides": 8,
+      "path": {
+       "kind": "shell_border",
+       "surface": "cuirass_front",
+       "t": 0.008,
+       "offset": 1.4875,
+       "samples": 56,
+       "col_start": 0.015,
+       "col_end": 0.985,
+       "closed": false
+      }
+     }
+    },
+    {
+     "id": null,
+     "material": "silver",
+     "geometry": {
+      "type": "surface_rivets",
+      "surface": "cuirass_front",
+      "cols": [
+       0.08,
+       0.3,
+       0.5,
+       0.7,
+       0.92
+      ],
+      "t_values": [
+       0.08,
+       0.93
+      ],
+      "offset": 1.9250000000000003,
+      "radius": 2.8,
+      "seg": 16,
+      "rings": 10
+     }
+    },
+    {
+     "id": null,
+     "material": "silver",
+     "geometry": {
+      "type": "surface_rivets",
+      "surface": "cuirass_front",
+      "cols": [
+       0.5
+      ],
+      "t_values": [
+       0.3,
+       0.58,
+       0.82
+      ],
+      "offset": 10.8,
+      "radius": 2.8,
+      "seg": 16,
+      "rings": 10
+     }
+    },
+    {
+     "id": "sideStrap1050",
+     "material": "silver",
+     "geometry": {
+      "type": "sweep",
+      "radius": 4.2,
+      "sides": 8,
+      "path": {
+       "kind": "shell_bridge",
+       "front_surface": "cuirass_front",
+       "back_surface": "cuirass_back",
+       "y": 1050.0,
+       "front_col": 0.985,
+       "back_col": 0.015,
+       "front_offset": 0.8,
+       "back_offset": 0.8,
+       "mid_x_add": 3.0
+      }
+     }
+    },
+    {
+     "id": "sideBuckleF1050",
+     "material": "silver",
+     "geometry": {
+      "type": "sphere",
+      "radius": 4.6,
+      "seg": 16,
+      "rings": 10,
+      "position": {
+       "kind": "shell_point_at_y",
+       "surface": "cuirass_front",
+       "col": 0.985,
+       "y": 1050.0,
+       "offset": 0.8
+      }
+     }
+    },
+    {
+     "id": "sideBuckleB1050",
+     "material": "silver",
+     "geometry": {
+      "type": "sphere",
+      "radius": 4.6,
+      "seg": 16,
+      "rings": 10,
+      "position": {
+       "kind": "shell_point_at_y",
+       "surface": "cuirass_back",
+       "col": 0.015,
+       "y": 1050.0,
+       "offset": 0.8
+      }
+     }
+    },
+    {
+     "id": "sideStrap1140",
+     "material": "silver",
+     "geometry": {
+      "type": "sweep",
+      "radius": 4.2,
+      "sides": 8,
+      "path": {
+       "kind": "shell_bridge",
+       "front_surface": "cuirass_front",
+       "back_surface": "cuirass_back",
+       "y": 1140.0,
+       "front_col": 0.985,
+       "back_col": 0.015,
+       "front_offset": 0.8,
+       "back_offset": 0.8,
+       "mid_x_add": 3.0
+      }
+     }
+    },
+    {
+     "id": "sideBuckleF1140",
+     "material": "silver",
+     "geometry": {
+      "type": "sphere",
+      "radius": 4.6,
+      "seg": 16,
+      "rings": 10,
+      "position": {
+       "kind": "shell_point_at_y",
+       "surface": "cuirass_front",
+       "col": 0.985,
+       "y": 1140.0,
+       "offset": 0.8
+      }
+     }
+    },
+    {
+     "id": "sideBuckleB1140",
+     "material": "silver",
+     "geometry": {
+      "type": "sphere",
+      "radius": 4.6,
+      "seg": 16,
+      "rings": 10,
+      "position": {
+       "kind": "shell_point_at_y",
+       "surface": "cuirass_back",
+       "col": 0.015,
+       "y": 1140.0,
+       "offset": 0.8
+      }
+     }
+    },
+    {
+     "id": "sideStrap1230",
+     "material": "silver",
+     "geometry": {
+      "type": "sweep",
+      "radius": 4.2,
+      "sides": 8,
+      "path": {
+       "kind": "shell_bridge",
+       "front_surface": "cuirass_front",
+       "back_surface": "cuirass_back",
+       "y": 1230.0,
+       "front_col": 0.985,
+       "back_col": 0.015,
+       "front_offset": 0.8,
+       "back_offset": 0.8,
+       "mid_x_add": 3.0
+      }
+     }
+    },
+    {
+     "id": "sideBuckleF1230",
+     "material": "silver",
+     "geometry": {
+      "type": "sphere",
+      "radius": 4.6,
+      "seg": 16,
+      "rings": 10,
+      "position": {
+       "kind": "shell_point_at_y",
+       "surface": "cuirass_front",
+       "col": 0.985,
+       "y": 1230.0,
+       "offset": 0.8
+      }
+     }
+    },
+    {
+     "id": "sideBuckleB1230",
+     "material": "silver",
+     "geometry": {
+      "type": "sphere",
+      "radius": 4.6,
+      "seg": 16,
+      "rings": 10,
+      "position": {
+       "kind": "shell_point_at_y",
+       "surface": "cuirass_back",
+       "col": 0.015,
+       "y": 1230.0,
+       "offset": 0.8
+      }
+     }
+    }
+   ],
+   "metadata": {
+    "kind": "breastplate",
+    "group": "cuirass_front",
+    "notes": "hm08 torso-derived shell with rolled rim, thickness 3.2mm",
+    "evidence": "phase-2 Prisma modular armor port",
+    "style": "gothic"
+   },
+   "tags": [
+    "armor",
+    "experimental",
+    "gothic"
+   ]
+  },
+  {
+   "id": "cuirass_back",
+   "enabled": true,
+   "material": "blackSteel",
+   "anchor": {
+    "type": "anatomical_joint",
+    "joint": "mixamorig:Spine2",
+    "region": "backplate",
+    "layer": "outer",
+    "deform_mode": "rigid_single_bone",
+    "notes": "hm08 torso-derived shell with rolled rim, thickness 3.0mm"
+   },
+   "transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_euler_deg": [
+     0,
+     0,
+     0
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "geometry": {
+    "type": "shell",
+    "sides": 88,
+    "levels": 28,
+    "sections": {
+     "op": "torso_shell",
+     "ys": [
+      985,
+      1010,
+      1035,
+      1065,
+      1100,
+      1140,
+      1180,
+      1220,
+      1260,
+      1295,
+      1320
+     ],
+     "ease": "$fit_ease",
+     "waist_ease": "$waist_ease",
+     "waist_y_min": 1005.0,
+     "waist_y_max": 1075.0,
+     "upper_y_min": 1180.0,
+     "upper_rx_ease_scale": 1.05,
+     "upper_front_ease_scale": 0.72,
+     "upper_back_ease_scale": 0.78,
+     "power_bias": 0.6,
+     "angular": 2.85,
+     "angular_y_min": 1080.0,
+     "angular_y_max": 1320.0,
+     "power_min": 2.0,
+     "power_max": 3.4,
+     "first_y_add": [
+      3.0,
+      2.0,
+      2.0
+     ],
+     "extra_rows": [
+      {
+       "y": 1345.0,
+       "rx_delta": -2.0,
+       "front_delta": -4.0,
+       "back_delta": -3.0,
+       "cz_delta": 1.0
+      },
+      {
+       "y": 1365.0,
+       "rx_delta": -6.0,
+       "front_delta": -8.0,
+       "back_delta": -7.0,
+       "cz_delta": 2.5
+      }
+     ],
+     "widen_y_min": 1220.0,
+     "widen_add": [
+      5.0,
+      3.0,
+      3.0
+     ],
+     "back_adjust": {
+      "y_min": 1220.0,
+      "upper_rx_add": 8.0,
+      "upper_front_add": -1.0,
+      "upper_back_add": 9.0,
+      "lower_rx_add": -1.5,
+      "lower_front_add": -2.0,
+      "lower_back_add": 1.5
+     }
+    },
+    "top": [
+     [
+      0,
+      1288
+     ],
+     [
+      9,
+      1302
+     ],
+     [
+      18,
+      1324
+     ],
+     [
+      28,
+      1338
+     ],
+     [
+      36,
+      1340
+     ],
+     [
+      44,
+      1328
+     ],
+     [
+      52,
+      1290
+     ],
+     [
+      60,
+      1240
+     ],
+     [
+      68,
+      1190
+     ],
+     [
+      78,
+      1158
+     ],
+     [
+      90,
+      1142
+     ],
+     [
+      102,
+      1158
+     ],
+     [
+      112,
+      1186
+     ],
+     [
+      122,
+      1218
+     ],
+     [
+      132,
+      1252
+     ],
+     [
+      142,
+      1288
+     ],
+     [
+      152,
+      1318
+     ],
+     [
+      162,
+      1332
+     ],
+     [
+      180,
+      1316
+     ],
+     [
+      198,
+      1332
+     ],
+     [
+      208,
+      1318
+     ],
+     [
+      218,
+      1288
+     ],
+     [
+      228,
+      1252
+     ],
+     [
+      238,
+      1218
+     ],
+     [
+      248,
+      1186
+     ],
+     [
+      258,
+      1158
+     ],
+     [
+      270,
+      1142
+     ],
+     [
+      282,
+      1158
+     ],
+     [
+      292,
+      1190
+     ],
+     [
+      300,
+      1240
+     ],
+     [
+      308,
+      1290
+     ],
+     [
+      316,
+      1328
+     ],
+     [
+      324,
+      1340
+     ],
+     [
+      332,
+      1338
+     ],
+     [
+      342,
+      1324
+     ],
+     [
+      351,
+      1302
+     ]
+    ],
+    "bottom": [
+     [
+      0,
+      986
+     ],
+     [
+      28,
+      994
+     ],
+     [
+      56,
+      1005
+     ],
+     [
+      90,
+      1020
+     ],
+     [
+      124,
+      1010
+     ],
+     [
+      152,
+      1000
+     ],
+     [
+      180,
+      996
+     ],
+     [
+      208,
+      1000
+     ],
+     [
+      236,
+      1010
+     ],
+     [
+      270,
+      1020
+     ],
+     [
+      304,
+      1005
+     ],
+     [
+      332,
+      994
+     ]
+    ],
+    "folds": [
+     [
+      10,
+      0.006,
+      90,
+      0,
+      0.15,
+      0.9
+     ],
+     [
+      14,
+      0.0105,
+      90,
+      0,
+      0.16,
+      0.9
+     ]
+    ],
+    "bumps": [
+     [
+      1242,
+      120,
+      42,
+      17,
+      13.5
+     ],
+     [
+      1242,
+      -120,
+      42,
+      17,
+      13.5
+     ],
+     [
+      1148,
+      130,
+      42,
+      16,
+      9.5
+     ],
+     [
+      1148,
+      -130,
+      42,
+      16,
+      9.5
+     ],
+     [
+      1230,
+      0,
+      300,
+      4.5,
+      4.95
+     ]
+    ],
+    "thickness": 3.0,
+    "roll": 2.2,
+    "angle_start": 94.0,
+    "angle_span": 172.0,
+    "closed": false,
+    "top_cap": false
+   },
+   "decorations": [
+    {
+     "id": null,
+     "material": "silver",
+     "geometry": {
+      "type": "sweep",
+      "radius": 1.75,
+      "sides": 8,
+      "path": {
+       "kind": "shell_border",
+       "surface": "cuirass_back",
+       "t": 0.992,
+       "offset": 1.4875,
+       "samples": 56,
+       "col_start": 0.015,
+       "col_end": 0.985,
+       "closed": false
+      }
+     }
+    },
+    {
+     "id": null,
+     "material": "silver",
+     "geometry": {
+      "type": "sweep",
+      "radius": 1.75,
+      "sides": 8,
+      "path": {
+       "kind": "shell_border",
+       "surface": "cuirass_back",
+       "t": 0.008,
+       "offset": 1.4875,
+       "samples": 56,
+       "col_start": 0.015,
+       "col_end": 0.985,
+       "closed": false
+      }
+     }
+    },
+    {
+     "id": null,
+     "material": "silver",
+     "geometry": {
+      "type": "surface_rivets",
+      "surface": "cuirass_back",
+      "cols": [
+       0.08,
+       0.3,
+       0.5,
+       0.7,
+       0.92
+      ],
+      "t_values": [
+       0.08,
+       0.93
+      ],
+      "offset": 1.9250000000000003,
+      "radius": 2.8,
+      "seg": 16,
+      "rings": 10
+     }
+    }
+   ],
+   "metadata": {
+    "kind": "backplate",
+    "group": "cuirass_back",
+    "notes": "hm08 torso-derived shell with rolled rim, thickness 3.0mm",
+    "evidence": "phase-2 Prisma modular armor port",
+    "style": "gothic"
+   },
+   "tags": [
+    "armor",
+    "experimental",
+    "gothic"
+   ]
+  },
+  {
+   "id": "pauldron_L_lame1",
+   "enabled": true,
+   "material": "blackSteel",
+   "anchor": {
+    "type": "anatomical_joint",
+    "joint": "mixamorig:LeftArm",
+    "region": "pauldron_lame",
+    "layer": "outer",
+    "deform_mode": "rigid_single_bone",
+    "notes": "upper-arm-derived articulated shoulder lame; gothic"
+   },
+   "transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_euler_deg": [
+     0,
+     0,
+     0
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "geometry": {
+    "type": "shell",
+    "sides": 56,
+    "levels": 20,
+    "sections": [
+     [
+      -68.0,
+      65.92,
+      54.86,
+      54.86,
+      -2.0,
+      2.7
+     ],
+     [
+      -50.0,
+      70.04,
+      61.19,
+      61.19,
+      -1.0,
+      2.7
+     ],
+     [
+      -30.0,
+      73.13,
+      61.19,
+      61.19,
+      3.0,
+      2.7
+     ],
+     [
+      -15.0,
+      75.19,
+      60.135,
+      60.135,
+      6.0,
+      2.7
+     ],
+     [
+      5.0,
+      76.22,
+      60.135,
+      60.135,
+      6.0,
+      2.7
+     ],
+     [
+      25.0,
+      77.25,
+      56.97,
+      56.97,
+      5.0,
+      2.7
+     ],
+     [
+      45.0,
+      72.10000000000001,
+      53.805,
+      53.805,
+      5.0,
+      2.7
+     ],
+     [
+      65.0,
+      61.800000000000004,
+      46.419999999999995,
+      46.419999999999995,
+      4.0,
+      2.7
+     ],
+     [
+      85.0,
+      51.5,
+      37.98,
+      37.98,
+      4.0,
+      2.7
+     ],
+     [
+      100.0,
+      37.08,
+      27.43,
+      27.43,
+      4.0,
+      2.7
+     ]
+    ],
+    "top": [
+     [
+      -108.0,
+      42
+     ],
+     [
+      -96.0,
+      60
+     ],
+     [
+      -76.0,
+      78
+     ],
+     [
+      -52.0,
+      88
+     ],
+     [
+      -26.0,
+      92
+     ],
+     [
+      0.0,
+      94
+     ],
+     [
+      26.0,
+      92
+     ],
+     [
+      52.0,
+      88
+     ],
+     [
+      76.0,
+      78
+     ],
+     [
+      96.0,
+      60
+     ],
+     [
+      108.0,
+      42
+     ]
+    ],
+    "bottom": [
+     [
+      -108.0,
+      2
+     ],
+     [
+      -92.0,
+      -8
+     ],
+     [
+      -70.0,
+      -20
+     ],
+     [
+      -42.0,
+      -32
+     ],
+     [
+      -18.0,
+      -39
+     ],
+     [
+      0.0,
+      -51.0
+     ],
+     [
+      18.0,
+      -39
+     ],
+     [
+      42.0,
+      -32
+     ],
+     [
+      70.0,
+      -20
+     ],
+     [
+      92.0,
+      -8
+     ],
+     [
+      108.0,
+      2
+     ]
+    ],
+    "folds": [
+     [
+      8,
+      0.011,
+      90,
+      0,
+      0.15,
+      0.85
+     ]
+    ],
+    "bumps": [
+     [
+      20,
+      0,
+      75,
+      20,
+      6.0
+     ]
+    ],
+    "thickness": 2.6,
+    "roll": 2.2,
+    "angle_start": -102.0,
+    "angle_span": 204.0,
+    "closed": false,
+    "top_cap": false
+   },
+   "decorations": [
+    {
+     "id": null,
+     "material": "silver",
+     "geometry": {
+      "type": "sweep",
+      "radius": 1.75,
+      "sides": 8,
+      "path": {
+       "kind": "shell_border",
+       "surface": "pauldron_L_lame1",
+       "t": 0.992,
+       "offset": 1.4875,
+       "samples": 56,
+       "col_start": 0.015,
+       "col_end": 0.985,
+       "closed": false
+      }
+     }
+    },
+    {
+     "id": null,
+     "material": "silver",
+     "geometry": {
+      "type": "sweep",
+      "radius": 1.75,
+      "sides": 8,
+      "path": {
+       "kind": "shell_border",
+       "surface": "pauldron_L_lame1",
+       "t": 0.008,
+       "offset": 1.4875,
+       "samples": 56,
+       "col_start": 0.015,
+       "col_end": 0.985,
+       "closed": false
+      }
+     }
+    },
+    {
+     "id": null,
+     "material": "silver",
+     "geometry": {
+      "type": "surface_rivets",
+      "surface": "pauldron_L_lame1",
+      "cols": [
+       0.1,
+       0.32,
+       0.68,
+       0.9
+      ],
+      "t_values": [
+       0.88
+      ],
+      "offset": 1.9250000000000003,
+      "radius": 2.8,
+      "seg": 16,
+      "rings": 10
+     }
+    }
+   ],
+   "metadata": {
+    "kind": "pauldron_lame",
+    "group": "pauldron_L",
+    "notes": "upper-arm-derived articulated shoulder lame; gothic",
+    "evidence": "phase-2 Prisma modular armor port",
+    "style": "gothic"
+   },
+   "tags": [
+    "armor",
+    "experimental",
+    "gothic"
+   ],
+   "frame": {
+    "source": "limb_frame",
+    "proximal": "mixamorig:LeftArm",
+    "distal": "mixamorig:LeftForeArm",
+    "out_vec": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "origin_shift": 10.0,
+    "ez_shift": 22.0
+   },
+   "mirror": {
+    "axis": "x",
+    "as_id": "pauldron_R_lame1"
+   }
+  },
+  {
+   "id": "pauldron_L_lame2",
+   "enabled": true,
+   "material": "blackSteel",
+   "anchor": {
+    "type": "anatomical_joint",
+    "joint": "mixamorig:LeftArm",
+    "region": "pauldron_lame",
+    "layer": "outer",
+    "deform_mode": "rigid_single_bone",
+    "notes": "upper-arm-derived articulated shoulder lame; gothic"
+   },
+   "transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_euler_deg": [
+     0,
+     0,
+     0
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "geometry": {
+    "type": "shell",
+    "sides": 52,
+    "levels": 18,
+    "sections": [
+     [
+      -118.0,
+      59.59,
+      42.0,
+      42.0,
+      0.0,
+      2.85
+     ],
+     [
+      -100.0,
+      61.61,
+      46.0,
+      46.0,
+      0.0,
+      2.85
+     ],
+     [
+      -80.0,
+      63.63,
+      52.0,
+      52.0,
+      0.5,
+      2.85
+     ],
+     [
+      -60.0,
+      65.65,
+      55.0,
+      55.0,
+      -2.0,
+      2.85
+     ],
+     [
+      -40.0,
+      64.64,
+      55.0,
+      55.0,
+      -1.0,
+      2.85
+     ],
+     [
+      -28.0,
+      63.63,
+      52.0,
+      52.0,
+      3.0,
+      2.85
+     ],
+     [
+      -15.0,
+      61.61,
+      48.0,
+      48.0,
+      3.0,
+      2.85
+     ]
+    ],
+    "top": [
+     [
+      -98.0,
+      -34
+     ],
+     [
+      -84.0,
+      -31
+     ],
+     [
+      -58.0,
+      -29
+     ],
+     [
+      -29.0,
+      -28
+     ],
+     [
+      0.0,
+      -28
+     ],
+     [
+      29.0,
+      -28
+     ],
+     [
+      58.0,
+      -29
+     ],
+     [
+      84.0,
+      -31
+     ],
+     [
+      98.0,
+      -34
+     ]
+    ],
+    "bottom": [
+     [
+      -98.0,
+      -58
+     ],
+     [
+      -84.0,
+      -66
+     ],
+     [
+      -58.0,
+      -74
+     ],
+     [
+      -29.0,
+      -82
+     ],
+     [
+      0.0,
+      -89.75
+     ],
+     [
+      29.0,
+      -82
+     ],
+     [
+      58.0,
+      -74
+     ],
+     [
+      84.0,
+      -66
+     ],
+     [
+      98.0,
+      -58
+     ]
+    ],
+    "folds": [
+     [
+      8,
+      0.011,
+      90,
+      0,
+      0.15,
+      0.85
+     ]
+    ],
+    "bumps": [
+     [
+      -70,
+      0,
+      55,
+      24,
+      4.199999999999999
+     ]
+    ],
+    "thickness": 2.1,
+    "roll": 2.0,
+    "angle_start": -98.0,
+    "angle_span": 196.0,
+    "closed": false,
+    "top_cap": false
+   },
+   "decorations": [
+    {
+     "id": null,
+     "material": "silver",
+     "geometry": {
+      "type": "sweep",
+      "radius": 1.75,
+      "sides": 8,
+      "path": {
+       "kind": "shell_border",
+       "surface": "pauldron_L_lame2",
+       "t": 0.992,
+       "offset": 1.4875,
+       "samples": 56,
+       "col_start": 0.015,
+       "col_end": 0.985,
+       "closed": false
+      }
+     }
+    },
+    {
+     "id": null,
+     "material": "silver",
+     "geometry": {
+      "type": "sweep",
+      "radius": 1.75,
+      "sides": 8,
+      "path": {
+       "kind": "shell_border",
+       "surface": "pauldron_L_lame2",
+       "t": 0.008,
+       "offset": 1.4875,
+       "samples": 56,
+       "col_start": 0.015,
+       "col_end": 0.985,
+       "closed": false
+      }
+     }
+    },
+    {
+     "id": null,
+     "material": "silver",
+     "geometry": {
+      "type": "surface_rivets",
+      "surface": "pauldron_L_lame2",
+      "cols": [
+       0.1,
+       0.32,
+       0.68,
+       0.9
+      ],
+      "t_values": [
+       0.86
+      ],
+      "offset": 1.9250000000000003,
+      "radius": 2.8,
+      "seg": 16,
+      "rings": 10
+     }
+    }
+   ],
+   "metadata": {
+    "kind": "pauldron_lame",
+    "group": "pauldron_L",
+    "notes": "upper-arm-derived articulated shoulder lame; gothic",
+    "evidence": "phase-2 Prisma modular armor port",
+    "style": "gothic"
+   },
+   "tags": [
+    "armor",
+    "experimental",
+    "gothic"
+   ],
+   "frame": {
+    "source": "limb_frame",
+    "proximal": "mixamorig:LeftArm",
+    "distal": "mixamorig:LeftForeArm",
+    "out_vec": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "origin_shift": 10.0,
+    "ez_shift": 22.0
+   },
+   "mirror": {
+    "axis": "x",
+    "as_id": "pauldron_R_lame2"
+   }
+  },
+  {
+   "id": "pauldron_L_lame3",
+   "enabled": true,
+   "material": "blackSteel",
+   "anchor": {
+    "type": "anatomical_joint",
+    "joint": "mixamorig:LeftArm",
+    "region": "pauldron_lame",
+    "layer": "outer",
+    "deform_mode": "rigid_single_bone",
+    "notes": "upper-arm-derived articulated shoulder lame; gothic"
+   },
+   "transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_euler_deg": [
+     0,
+     0,
+     0
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "geometry": {
+    "type": "shell",
+    "sides": 48,
+    "levels": 16,
+    "sections": [
+     [
+      -154.0,
+      51.94,
+      38.199999999999996,
+      38.199999999999996,
+      0.0,
+      2.85
+     ],
+     [
+      -145.0,
+      53.9,
+      40.11,
+      40.11,
+      0.0,
+      2.85
+     ],
+     [
+      -125.0,
+      54.879999999999995,
+      42.019999999999996,
+      42.019999999999996,
+      0.0,
+      2.85
+     ],
+     [
+      -105.0,
+      55.86,
+      43.93,
+      43.93,
+      0.0,
+      2.85
+     ],
+     [
+      -85.0,
+      56.839999999999996,
+      45.839999999999996,
+      45.839999999999996,
+      0.0,
+      2.85
+     ],
+     [
+      -68.0,
+      55.86,
+      42.975,
+      42.975,
+      0.5,
+      2.85
+     ],
+     [
+      -45.0,
+      53.9,
+      42.019999999999996,
+      42.019999999999996,
+      1.0,
+      2.85
+     ]
+    ],
+    "top": [
+     [
+      -90.0,
+      -66
+     ],
+     [
+      -76.0,
+      -71
+     ],
+     [
+      -52.0,
+      -76
+     ],
+     [
+      -25.0,
+      -80
+     ],
+     [
+      0.0,
+      -83
+     ],
+     [
+      25.0,
+      -80
+     ],
+     [
+      52.0,
+      -76
+     ],
+     [
+      76.0,
+      -71
+     ],
+     [
+      90.0,
+      -66
+     ]
+    ],
+    "bottom": [
+     [
+      -90.0,
+      -98
+     ],
+     [
+      -76.0,
+      -104
+     ],
+     [
+      -52.0,
+      -109
+     ],
+     [
+      -25.0,
+      -116
+     ],
+     [
+      0.0,
+      -137.0
+     ],
+     [
+      25.0,
+      -116
+     ],
+     [
+      52.0,
+      -109
+     ],
+     [
+      76.0,
+      -104
+     ],
+     [
+      90.0,
+      -98
+     ]
+    ],
+    "folds": [
+     [
+      8,
+      0.011,
+      90,
+      0,
+      0.15,
+      0.85
+     ]
+    ],
+    "bumps": [
+     [
+      -108,
+      0,
+      42,
+      28,
+      3.3000000000000003
+     ]
+    ],
+    "thickness": 2.0,
+    "roll": 1.9,
+    "angle_start": -90.0,
+    "angle_span": 180.0,
+    "closed": false,
+    "top_cap": false
+   },
+   "decorations": [
+    {
+     "id": null,
+     "material": "silver",
+     "geometry": {
+      "type": "sweep",
+      "radius": 1.75,
+      "sides": 8,
+      "path": {
+       "kind": "shell_border",
+       "surface": "pauldron_L_lame3",
+       "t": 0.992,
+       "offset": 1.4875,
+       "samples": 56,
+       "col_start": 0.015,
+       "col_end": 0.985,
+       "closed": false
+      }
+     }
+    },
+    {
+     "id": null,
+     "material": "silver",
+     "geometry": {
+      "type": "sweep",
+      "radius": 1.75,
+      "sides": 8,
+      "path": {
+       "kind": "shell_border",
+       "surface": "pauldron_L_lame3",
+       "t": 0.008,
+       "offset": 1.4875,
+       "samples": 56,
+       "col_start": 0.015,
+       "col_end": 0.985,
+       "closed": false
+      }
+     }
+    },
+    {
+     "id": null,
+     "material": "silver",
+     "geometry": {
+      "type": "surface_rivets",
+      "surface": "pauldron_L_lame3",
+      "cols": [
+       0.1,
+       0.32,
+       0.68,
+       0.9
+      ],
+      "t_values": [
+       0.86
+      ],
+      "offset": 1.9250000000000003,
+      "radius": 2.8,
+      "seg": 16,
+      "rings": 10
+     }
+    }
+   ],
+   "metadata": {
+    "kind": "pauldron_lame",
+    "group": "pauldron_L",
+    "notes": "upper-arm-derived articulated shoulder lame; gothic",
+    "evidence": "phase-2 Prisma modular armor port",
+    "style": "gothic"
+   },
+   "tags": [
+    "armor",
+    "experimental",
+    "gothic"
+   ],
+   "frame": {
+    "source": "limb_frame",
+    "proximal": "mixamorig:LeftArm",
+    "distal": "mixamorig:LeftForeArm",
+    "out_vec": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "origin_shift": 10.0,
+    "ez_shift": 22.0
+   },
+   "mirror": {
+    "axis": "x",
+    "as_id": "pauldron_R_lame3"
+   }
+  },
+  {
+   "id": "vambrace_L",
+   "enabled": true,
+   "material": "blackSteel",
+   "anchor": {
+    "type": "anatomical_joint",
+    "joint": "mixamorig:LeftForeArm",
+    "region": "vambrace",
+    "layer": "outer",
+    "deform_mode": "rigid_single_bone",
+    "notes": "forearm-derived closed shell with wall thickness and rolled cuffs; gothic"
+   },
+   "transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_euler_deg": [
+     0,
+     0,
+     0
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "geometry": {
+    "type": "shell",
+    "sides": 48,
+    "levels": 20,
+    "sections": [
+     [
+      -198.0,
+      28.683999999999997,
+      31.108,
+      31.108,
+      -2.4,
+      2.65
+     ],
+     [
+      -184.0,
+      29.694,
+      32.219,
+      32.219,
+      -2.4,
+      2.65
+     ],
+     [
+      -162.0,
+      31.108,
+      33.128,
+      33.128,
+      -2.5,
+      2.65
+     ],
+     [
+      -125.0,
+      34.845,
+      35.855,
+      35.855,
+      -3.0,
+      2.65
+     ],
+     [
+      -85.0,
+      40.198,
+      39.187999999999995,
+      39.187999999999995,
+      -3.0,
+      2.65
+     ],
+     [
+      -45.0,
+      43.935,
+      42.42,
+      42.42,
+      -1.5,
+      2.65
+     ],
+     [
+      -10.0,
+      45.45,
+      48.480000000000004,
+      48.480000000000004,
+      2.0,
+      2.65
+     ],
+     [
+      8.0,
+      44.44,
+      47.47,
+      47.47,
+      3.0,
+      2.65
+     ],
+     [
+      20.0,
+      43.935,
+      46.46,
+      46.46,
+      3.2,
+      2.65
+     ]
+    ],
+    "top": [
+     [
+      0,
+      -4
+     ],
+     [
+      45,
+      -10
+     ],
+     [
+      90,
+      -16
+     ],
+     [
+      135,
+      -18
+     ],
+     [
+      180,
+      -20
+     ],
+     [
+      225,
+      -18
+     ],
+     [
+      270,
+      -16
+     ],
+     [
+      315,
+      -10
+     ]
+    ],
+    "bottom": [
+     [
+      0,
+      -197
+     ],
+     [
+      45,
+      -190
+     ],
+     [
+      90,
+      -184
+     ],
+     [
+      135,
+      -186
+     ],
+     [
+      180,
+      -190
+     ],
+     [
+      225,
+      -186
+     ],
+     [
+      270,
+      -184
+     ],
+     [
+      315,
+      -190
+     ]
+    ],
+    "folds": [
+     [
+      4,
+      0.01,
+      90,
+      0,
+      0.08,
+      0.92
+     ],
+     [
+      8,
+      0.004,
+      90,
+      0,
+      0.1,
+      0.9
+     ]
+    ],
+    "bumps": [
+     [
+      -82,
+      0,
+      118,
+      15,
+      6.0
+     ]
+    ],
+    "thickness": 2.2,
+    "roll": 1.8,
+    "angle_start": 0.0,
+    "angle_span": 360.0,
+    "closed": true,
+    "top_cap": false
+   },
+   "decorations": [
+    {
+     "id": null,
+     "material": "silver",
+     "geometry": {
+      "type": "sweep",
+      "radius": 1.75,
+      "sides": 8,
+      "path": {
+       "kind": "shell_border",
+       "surface": "vambrace_L",
+       "t": 0.992,
+       "offset": 1.4875,
+       "samples": 64,
+       "col_start": 0.0,
+       "col_end": 1.0,
+       "closed": true
+      }
+     }
+    },
+    {
+     "id": null,
+     "material": "silver",
+     "geometry": {
+      "type": "sweep",
+      "radius": 1.75,
+      "sides": 8,
+      "path": {
+       "kind": "shell_border",
+       "surface": "vambrace_L",
+       "t": 0.008,
+       "offset": 1.4875,
+       "samples": 64,
+       "col_start": 0.0,
+       "col_end": 1.0,
+       "closed": true
+      }
+     }
+    },
+    {
+     "id": null,
+     "material": "silver",
+     "geometry": {
+      "type": "surface_rivets",
+      "surface": "vambrace_L",
+      "cols": [
+       0.125,
+       0.375,
+       0.625,
+       0.875
+      ],
+      "t_values": [
+       0.06,
+       0.94
+      ],
+      "offset": 1.9250000000000003,
+      "radius": 2.8,
+      "seg": 16,
+      "rings": 10
+     }
+    }
+   ],
+   "metadata": {
+    "kind": "vambrace",
+    "group": "vambrace_L",
+    "notes": "forearm-derived closed shell with wall thickness and rolled cuffs; gothic",
+    "evidence": "phase-2 Prisma modular armor port",
+    "style": "gothic"
+   },
+   "tags": [
+    "armor",
+    "experimental",
+    "gothic"
+   ],
+   "frame": {
+    "source": "limb_frame",
+    "proximal": "mixamorig:LeftForeArm",
+    "distal": "mixamorig:LeftHand",
+    "out_vec": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "origin_shift": -3.0,
+    "ez_shift": 0.0
+   },
+   "mirror": {
+    "axis": "x",
+    "as_id": "vambrace_R"
+   }
+  },
+  {
+   "id": "greave_L",
+   "enabled": true,
+   "material": "blackSteel",
+   "anchor": {
+    "type": "anatomical_joint",
+    "joint": "mixamorig:LeftLeg",
+    "region": "greave",
+    "layer": "outer",
+    "deform_mode": "rigid_single_bone",
+    "notes": "shin/calf-derived partial shell, 284 degree wrap, open knee/ankle and rear gap; gothic"
+   },
+   "transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_euler_deg": [
+     0,
+     0,
+     0
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "geometry": {
+    "type": "shell",
+    "sides": 56,
+    "levels": 28,
+    "sections": [
+     [
+      -350.0,
+      42.925,
+      41.410000000000004,
+      41.410000000000004,
+      -11.5,
+      2.55
+     ],
+     [
+      -310.0,
+      43.43,
+      42.42,
+      42.42,
+      -12.5,
+      2.55
+     ],
+     [
+      -260.0,
+      50.5,
+      48.480000000000004,
+      48.480000000000004,
+      -17.5,
+      2.55
+     ],
+     [
+      -200.0,
+      59.59,
+      57.57,
+      57.57,
+      -22.5,
+      2.8
+     ],
+     [
+      -140.0,
+      64.64,
+      64.64,
+      64.64,
+      -25.5,
+      2.8
+     ],
+     [
+      -85.0,
+      63.63,
+      62.62,
+      62.62,
+      -21.5,
+      2.8
+     ],
+     [
+      -40.0,
+      59.59,
+      59.59,
+      59.59,
+      -18.5,
+      2.8
+     ],
+     [
+      10.0,
+      59.59,
+      57.57,
+      57.57,
+      -15.0,
+      2.8
+     ],
+     [
+      30.0,
+      58.58,
+      55.55,
+      55.55,
+      -10.0,
+      2.8
+     ],
+     [
+      38.0,
+      57.57,
+      54.54,
+      54.54,
+      -9.0,
+      2.8
+     ]
+    ],
+    "top": [
+     [
+      -142,
+      -44
+     ],
+     [
+      -118,
+      -47
+     ],
+     [
+      -85,
+      -53
+     ],
+     [
+      -45,
+      -72
+     ],
+     [
+      0,
+      -82
+     ],
+     [
+      45,
+      -72
+     ],
+     [
+      85,
+      -53
+     ],
+     [
+      118,
+      -47
+     ],
+     [
+      142,
+      -44
+     ]
+    ],
+    "bottom": [
+     [
+      -142,
+      -318
+     ],
+     [
+      -118,
+      -306
+     ],
+     [
+      -85,
+      -300
+     ],
+     [
+      -45,
+      -312
+     ],
+     [
+      0,
+      -328
+     ],
+     [
+      45,
+      -312
+     ],
+     [
+      85,
+      -300
+     ],
+     [
+      118,
+      -306
+     ],
+     [
+      142,
+      -318
+     ]
+    ],
+    "folds": [
+     [
+      6,
+      0.01,
+      90,
+      0,
+      0.12,
+      0.88
+     ]
+    ],
+    "bumps": [
+     [
+      -145,
+      0,
+      190,
+      5.5,
+      8.0
+     ]
+    ],
+    "thickness": 2.4,
+    "roll": 2.0,
+    "angle_start": -142.0,
+    "angle_span": 284.0,
+    "closed": false,
+    "top_cap": false
+   },
+   "decorations": [
+    {
+     "id": null,
+     "material": "silver",
+     "geometry": {
+      "type": "sweep",
+      "radius": 1.75,
+      "sides": 8,
+      "path": {
+       "kind": "shell_border",
+       "surface": "greave_L",
+       "t": 0.992,
+       "offset": 1.4875,
+       "samples": 56,
+       "col_start": 0.015,
+       "col_end": 0.985,
+       "closed": false
+      }
+     }
+    },
+    {
+     "id": null,
+     "material": "silver",
+     "geometry": {
+      "type": "sweep",
+      "radius": 1.75,
+      "sides": 8,
+      "path": {
+       "kind": "shell_border",
+       "surface": "greave_L",
+       "t": 0.008,
+       "offset": 1.4875,
+       "samples": 56,
+       "col_start": 0.015,
+       "col_end": 0.985,
+       "closed": false
+      }
+     }
+    },
+    {
+     "id": null,
+     "material": "silver",
+     "geometry": {
+      "type": "surface_rivets",
+      "surface": "greave_L",
+      "cols": [
+       0.06,
+       0.28,
+       0.5,
+       0.72,
+       0.94
+      ],
+      "t_values": [
+       0.07,
+       0.92
+      ],
+      "offset": 1.9250000000000003,
+      "radius": 2.8,
+      "seg": 16,
+      "rings": 10
+     }
+    }
+   ],
+   "metadata": {
+    "kind": "greave",
+    "group": "greave_L",
+    "notes": "shin/calf-derived partial shell, 284 degree wrap, open knee/ankle and rear gap; gothic",
+    "evidence": "phase-2 Prisma modular armor port",
+    "style": "gothic"
+   },
+   "tags": [
+    "armor",
+    "experimental",
+    "gothic"
+   ],
+   "frame": {
+    "source": "limb_frame",
+    "proximal": "mixamorig:LeftLeg",
+    "distal": "mixamorig:LeftFoot",
+    "out_vec": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "origin_shift": 10.0,
+    "ez_shift": 0.0
+   },
+   "mirror": {
+    "axis": "x",
+    "as_id": "greave_R"
+   }
+  },
+  {
+   "id": "helmet",
+   "enabled": true,
+   "material": "blackSteel",
+   "anchor": {
+    "type": "anatomical_joint",
+    "joint": "mixamorig:Head",
+    "region": "helmet",
+    "layer": "outer",
+    "deform_mode": "rigid_single_bone",
+    "notes": "hm08 skull-derived open-faced shell (face opening in bottom boundary) + nasal guard; gothic"
+   },
+   "transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_euler_deg": [
+     0,
+     0,
+     0
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "geometry": {
+    "type": "shell",
+    "sides": 64,
+    "levels": 30,
+    "sections": [
+     [
+      1398.0,
+      83.0,
+      97.0,
+      90.0,
+      45.0,
+      2.6
+     ],
+     [
+      1428.0,
+      86.0,
+      101.0,
+      94.0,
+      45.0,
+      2.65
+     ],
+     [
+      1458.0,
+      91.0,
+      106.0,
+      99.0,
+      44.0,
+      2.72
+     ],
+     [
+      1488.0,
+      93.0,
+      110.0,
+      100.0,
+      44.0,
+      2.8
+     ],
+     [
+      1515.0,
+      90.0,
+      108.0,
+      96.0,
+      43.0,
+      2.8
+     ],
+     [
+      1540.0,
+      85.0,
+      100.0,
+      92.0,
+      43.0,
+      2.85
+     ],
+     [
+      1560.0,
+      76.0,
+      87.0,
+      80.0,
+      43.0,
+      2.85
+     ],
+     [
+      1580.0,
+      60.0,
+      68.0,
+      62.0,
+      44.0,
+      2.8
+     ],
+     [
+      1591.0,
+      40.0,
+      46.0,
+      40.0,
+      44.5,
+      2.75
+     ],
+     [
+      1602.0,
+      21.0,
+      24.0,
+      21.0,
+      45.0,
+      2.6
+     ],
+     [
+      1612.0,
+      8.0,
+      9.0,
+      8.0,
+      45.0,
+      2.4
+     ]
+    ],
+    "top": [],
+    "bottom": [
+     [
+      0,
+      1518
+     ],
+     [
+      15,
+      1514
+     ],
+     [
+      32,
+      1500
+     ],
+     [
+      50,
+      1468
+     ],
+     [
+      68,
+      1444
+     ],
+     [
+      84,
+      1418
+     ],
+     [
+      106,
+      1415
+     ],
+     [
+      128,
+      1422
+     ],
+     [
+      144,
+      1408
+     ],
+     [
+      156,
+      1424
+     ],
+     [
+      180,
+      1432
+     ],
+     [
+      204,
+      1424
+     ],
+     [
+      216,
+      1408
+     ],
+     [
+      232,
+      1422
+     ],
+     [
+      254,
+      1415
+     ],
+     [
+      276,
+      1418
+     ],
+     [
+      292,
+      1444
+     ],
+     [
+      310,
+      1468
+     ],
+     [
+      328,
+      1500
+     ],
+     [
+      345,
+      1514
+     ]
+    ],
+    "folds": [
+     [
+      10,
+      0.008,
+      0,
+      0,
+      0.12,
+      0.8
+     ]
+    ],
+    "bumps": [
+     [
+      1555,
+      0,
+      95,
+      6.5,
+      8.0
+     ]
+    ],
+    "thickness": 2.5,
+    "roll": 2.2,
+    "angle_start": 0.0,
+    "angle_span": 360.0,
+    "closed": true,
+    "top_cap": true
+   },
+   "decorations": [
+    {
+     "id": null,
+     "material": "silver",
+     "geometry": {
+      "type": "sweep",
+      "radius": 1.75,
+      "sides": 8,
+      "path": {
+       "kind": "shell_border",
+       "surface": "helmet",
+       "t": 0.992,
+       "offset": 1.4875,
+       "samples": 64,
+       "col_start": 0.0,
+       "col_end": 1.0,
+       "closed": true
+      }
+     }
+    },
+    {
+     "id": null,
+     "material": "silver",
+     "geometry": {
+      "type": "sweep",
+      "radius": 1.75,
+      "sides": 8,
+      "path": {
+       "kind": "shell_border",
+       "surface": "helmet",
+       "t": 0.008,
+       "offset": 1.4875,
+       "samples": 64,
+       "col_start": 0.0,
+       "col_end": 1.0,
+       "closed": true
+      }
+     }
+    },
+    {
+     "id": null,
+     "material": "silver",
+     "geometry": {
+      "type": "surface_rivets",
+      "surface": "helmet",
+      "cols": [
+       0.08,
+       0.22,
+       0.36,
+       0.64,
+       0.78,
+       0.92
+      ],
+      "t_values": [
+       0.06,
+       0.86
+      ],
+      "offset": 1.9250000000000003,
+      "radius": 2.8,
+      "seg": 16,
+      "rings": 10
+     }
+    },
+    {
+     "id": "nasal",
+     "material": "blackSteel",
+     "geometry": {
+      "type": "box",
+      "size": [
+       13.0,
+       66.0,
+       9.0
+      ],
+      "pos": [
+       0.0,
+       1488.0,
+       157.0
+      ],
+      "rot": [
+       8.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "metadata": {
+    "kind": "helmet",
+    "group": "helmet",
+    "notes": "hm08 skull-derived open-faced shell (face opening in bottom boundary) + nasal guard; gothic",
+    "evidence": "phase-2 Prisma modular armor port",
+    "style": "gothic"
+   },
+   "tags": [
+    "armor",
+    "experimental",
+    "gothic"
+   ]
+  }
+ ],
+ "metadata": {
+  "status": "experimental",
+  "source_template": "phase-2 Prisma laboratory reference port",
+  "notes": "Experimental procedural construction; fitting/binding/animation/optimization/owner review pending."
+ }
+}

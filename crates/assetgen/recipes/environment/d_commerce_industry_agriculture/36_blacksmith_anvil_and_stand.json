@@ -1,0 +1,647 @@
+{
+  "schema_version": 1,
+  "id": "env.commerce_storage.blacksmith_anvil_and_stand",
+  "name": "Blacksmith's anvil and stand",
+  "category": "environment.commerce_storage",
+  "revision": 1,
+  "description": "Forged blacksmith's anvil with stepped waist, broad body, bright steel face plate, heel block and three-stage tapered horn, seated on a faceted timber stand block bound by three blackened-iron bands and a top cap plate.",
+  "measurements": "",
+  "parameters": {
+    "stand_height": {
+      "label": "Stand height",
+      "type": "number",
+      "description": "Height from the floor to the top of the timber anvil block.",
+      "min": 520,
+      "max": 740,
+      "step": 10,
+      "default": 620,
+      "unit": "mm"
+    },
+    "stand_width": {
+      "label": "Stand radius",
+      "type": "number",
+      "description": "Outer radius of the octagonal timber stand.",
+      "min": 230,
+      "max": 320,
+      "step": 5,
+      "default": 270,
+      "unit": "mm"
+    },
+    "anvil_scale": {
+      "label": "Anvil scale",
+      "type": "number",
+      "description": "Uniform scale of the anvil, face and horn.",
+      "min": 0.88,
+      "max": 1.12,
+      "step": 0.02,
+      "default": 1.0
+    },
+    "horn_length": {
+      "label": "Horn reach",
+      "type": "number",
+      "description": "Length of the tapered horn from the anvil centreline.",
+      "min": 560,
+      "max": 760,
+      "step": 10,
+      "default": 650,
+      "unit": "mm"
+    },
+    "iron_color": {
+      "label": "Anvil iron colour",
+      "type": "color",
+      "description": "Linear RGB colour of the forged anvil body and horn.",
+      "default": [
+        0.06,
+        0.065,
+        0.078
+      ]
+    },
+    "timber_color": {
+      "label": "Timber colour",
+      "type": "color",
+      "description": "Linear RGB colour of the timber stand block.",
+      "default": [
+        0.11,
+        0.076,
+        0.048
+      ]
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "black_iron": {
+      "color": "$iron_color",
+      "metal": 0.86,
+      "rough": 0.52,
+      "double_sided": true,
+      "texture_set": "black_iron_tex"
+    },
+    "forged_steel": {
+      "color": [
+        0.33,
+        0.35,
+        0.39
+      ],
+      "metal": 0.92,
+      "rough": 0.36,
+      "double_sided": true,
+      "texture_set": "forged_steel_tex"
+    },
+    "fungal_timber": {
+      "color": "$timber_color",
+      "metal": 0.0,
+      "rough": 0.72,
+      "double_sided": true
+    },
+    "aged_bronze": {
+      "color": [
+        0.4,
+        0.255,
+        0.105
+      ],
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    }
+  },
+  "texture_sets": {
+    "black_iron_tex": {
+      "pattern": "blackened_steel",
+      "size": 128,
+      "seed": 471,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.55
+    },
+    "forged_steel_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 478,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.5
+    },
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 492,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    }
+  },
+  "components": [
+    {
+      "id": "stand_block",
+      "material": "fungal_timber",
+      "geometry": {
+        "type": "loft",
+        "sides": 12,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            0,
+            "$stand_width",
+            "$stand_width",
+            "$stand_width",
+            0,
+            2
+          ],
+          [
+            "$stand_height",
+            "$stand_width",
+            "$stand_width",
+            "$stand_width",
+            0,
+            2
+          ]
+        ],
+        "folds": [
+          [
+            5,
+            0.025,
+            0,
+            12,
+            0.1,
+            0.9
+          ]
+        ]
+      }
+    },
+    {
+      "id": "stand_band_low",
+      "material": "black_iron",
+      "geometry": {
+        "type": "loft",
+        "sides": 12,
+        "levels": 2,
+        "caps": false,
+        "sections": [
+          [
+            0.09,
+            1.055,
+            1.055,
+            1.055,
+            0,
+            2
+          ],
+          [
+            0.145,
+            1.055,
+            1.055,
+            1.055,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$stand_width",
+          "$stand_height",
+          "$stand_width"
+        ]
+      }
+    },
+    {
+      "id": "stand_band_high",
+      "material": "black_iron",
+      "geometry": {
+        "type": "loft",
+        "sides": 12,
+        "levels": 2,
+        "caps": false,
+        "sections": [
+          [
+            0.9,
+            1.055,
+            1.055,
+            1.055,
+            0,
+            2
+          ],
+          [
+            0.955,
+            1.055,
+            1.055,
+            1.055,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$stand_width",
+          "$stand_height",
+          "$stand_width"
+        ]
+      }
+    },
+    {
+      "id": "stand_cap_plate",
+      "material": "black_iron",
+      "geometry": {
+        "type": "loft",
+        "sides": 12,
+        "levels": 2,
+        "caps": true,
+        "sections": [
+          [
+            0.945,
+            1.04,
+            1.04,
+            1.04,
+            0,
+            2
+          ],
+          [
+            1.0,
+            1.04,
+            1.04,
+            1.04,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$stand_width",
+          "$stand_height",
+          "$stand_width"
+        ]
+      }
+    },
+    {
+      "id": "anvil_base",
+      "material": "black_iron",
+      "geometry": {
+        "type": "box",
+        "size": [
+          620,
+          76,
+          420
+        ],
+        "pos": [
+          0,
+          38,
+          0
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$stand_height",
+          0
+        ],
+        "scale": [
+          "$anvil_scale",
+          "$anvil_scale",
+          "$anvil_scale"
+        ]
+      }
+    },
+    {
+      "id": "anvil_waist",
+      "material": "black_iron",
+      "geometry": {
+        "type": "loft",
+        "sides": 12,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            72,
+            232,
+            148,
+            148,
+            0,
+            4
+          ],
+          [
+            140,
+            190,
+            118,
+            118,
+            0,
+            4
+          ],
+          [
+            224,
+            150,
+            102,
+            102,
+            0,
+            4
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$stand_height",
+          0
+        ],
+        "scale": [
+          "$anvil_scale",
+          "$anvil_scale",
+          "$anvil_scale"
+        ]
+      }
+    },
+    {
+      "id": "anvil_body",
+      "material": "black_iron",
+      "geometry": {
+        "type": "loft",
+        "sides": 12,
+        "levels": 5,
+        "caps": true,
+        "sections": [
+          [
+            210,
+            162,
+            108,
+            108,
+            0,
+            4
+          ],
+          [
+            286,
+            250,
+            156,
+            156,
+            0,
+            4
+          ],
+          [
+            350,
+            322,
+            188,
+            188,
+            0,
+            4
+          ],
+          [
+            392,
+            350,
+            194,
+            194,
+            0,
+            4
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$stand_height",
+          0
+        ],
+        "scale": [
+          "$anvil_scale",
+          "$anvil_scale",
+          "$anvil_scale"
+        ]
+      }
+    },
+    {
+      "id": "anvil_face",
+      "material": "black_iron",
+      "geometry": {
+        "type": "box",
+        "size": [
+          810,
+          64,
+          388
+        ],
+        "pos": [
+          0,
+          402,
+          0
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$stand_height",
+          0
+        ],
+        "scale": [
+          "$anvil_scale",
+          "$anvil_scale",
+          "$anvil_scale"
+        ]
+      }
+    },
+    {
+      "id": "anvil_face_plate",
+      "material": "forged_steel",
+      "geometry": {
+        "type": "box",
+        "size": [
+          812,
+          16,
+          388
+        ],
+        "pos": [
+          0,
+          442,
+          0
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$stand_height",
+          0
+        ],
+        "scale": [
+          "$anvil_scale",
+          "$anvil_scale",
+          "$anvil_scale"
+        ]
+      }
+    },
+    {
+      "id": "anvil_heel_block",
+      "material": "black_iron",
+      "geometry": {
+        "type": "box",
+        "size": [
+          120,
+          110,
+          330
+        ],
+        "pos": [
+          -440,
+          376,
+          0
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$stand_height",
+          0
+        ],
+        "scale": [
+          "$anvil_scale",
+          "$anvil_scale",
+          "$anvil_scale"
+        ]
+      }
+    },
+    {
+      "id": "horn_base",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 84,
+        "sides": 8,
+        "path": [
+          [
+            330,
+            378,
+            0
+          ],
+          [
+            438,
+            376,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$stand_height",
+          0
+        ],
+        "scale": [
+          "$anvil_scale",
+          "$anvil_scale",
+          "$anvil_scale"
+        ]
+      }
+    },
+    {
+      "id": "horn_mid",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 59,
+        "sides": 8,
+        "path": [
+          [
+            426,
+            374,
+            0
+          ],
+          [
+            532,
+            362,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$stand_height",
+          0
+        ],
+        "scale": [
+          "$anvil_scale",
+          "$anvil_scale",
+          "$anvil_scale"
+        ]
+      }
+    },
+    {
+      "id": "horn_tip",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 34,
+        "sides": 8,
+        "path": [
+          [
+            520,
+            364,
+            0
+          ],
+          [
+            "$horn_length",
+            350,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$stand_height",
+          0
+        ],
+        "scale": [
+          "$anvil_scale",
+          "$anvil_scale",
+          "$anvil_scale"
+        ]
+      }
+    },
+    {
+      "id": "horn_boss",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 30,
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          444,
+          420,
+          0
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$stand_height",
+          0
+        ],
+        "scale": [
+          "$anvil_scale",
+          "$anvil_scale",
+          "$anvil_scale"
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 36,
+    "category_code": "D",
+    "category_label": "Commerce, storage, industry and agriculture",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "floor",
+      "origin": "base_center_floor_y0",
+      "front": "+Z"
+    }
+  }
+}

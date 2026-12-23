@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "attack_id": "attack_sword_slash_ca1_v1",
+  "name": "Sword slash \u2014 CA2 offline collision validation attack (0.7 s windup + 0.3 s strike = 1.0 s; baseline 1.1 s)",
+  "status": "ca2_offline_collision_validation",
+  "source_clip_id": "authored_sword_attack_v1",
+  "rig_id": "las_mixamo_female_v1",
+  "source_fps": 30.0,
+  "source_start_s": 0.0,
+  "source_end_s": 1.0,
+  "markers": [
+    {
+      "id": "m_start",
+      "label": "windup start",
+      "role": "windup",
+      "source_time_s": 0.0,
+      "attack_time_s": 0.0
+    },
+    {
+      "id": "m_strike",
+      "label": "strike start (windup end)",
+      "role": "strike",
+      "source_time_s": 0.7,
+      "attack_time_s": 0.7
+    },
+    {
+      "id": "m_end",
+      "label": "strike end",
+      "role": "end",
+      "source_time_s": 1.0,
+      "attack_time_s": 1.0
+    }
+  ],
+  "active_windows": [
+    {
+      "id": "active_strike",
+      "label": "Blade motion active interval (source frames 9-24, measured sword movement)",
+      "source_start_s": 0.3,
+      "source_end_s": 0.8
+    }
+  ],
+  "events": [
+    {
+      "id": "sound_whoosh",
+      "label": "Sword whoosh",
+      "kind": "sound",
+      "source_time_s": 0.35,
+      "one_shot": true,
+      "payload": "combat.sword.whoosh"
+    },
+    {
+      "id": "impact_blade",
+      "label": "Blade impact",
+      "kind": "impact",
+      "source_time_s": 0.4,
+      "one_shot": true,
+      "payload": "impact.blade"
+    },
+    {
+      "id": "sound_impact",
+      "label": "Impact sound",
+      "kind": "sound",
+      "source_time_s": 0.4,
+      "one_shot": true,
+      "payload": "combat.sword.impact"
+    },
+    {
+      "id": "sound_follow_through",
+      "label": "Follow-through swish",
+      "kind": "sound",
+      "source_time_s": 0.75,
+      "one_shot": true,
+      "payload": "combat.sword.swish"
+    }
+  ],
+  "cancel_windows": [
+    {
+      "id": "cancel_late_strike",
+      "label": "Late strike cancel window",
+      "source_start_s": 0.62,
+      "source_end_s": 0.8
+    }
+  ],
+  "recovery_windows": [
+    {
+      "id": "recovery_tail",
+      "label": "Recovery tail (optional phase)",
+      "source_start_s": 0.72,
+      "source_end_s": 0.8
+    }
+  ],
+  "collision_shapes": [
+    {
+      "id": "sword_blade_capsule",
+      "enabled": true,
+      "role": "attack_volume",
+      "shape_type": "capsule",
+      "attachment_kind": "equipment_socket",
+      "attachment_joint": "mixamorig:RightHand",
+      "socket": "socket_grip.R",
+      "local_translation": [
+        0.0,
+        0.45,
+        0.0
+      ],
+      "local_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "dimensions_m": [
+        0.045,
+        0.78,
+        0.045
+      ],
+      "source_windows": [
+        {
+          "id": "blade_active_window",
+          "label": "Blade actual movement interval (frames 9-24)",
+          "source_start_s": 0.3,
+          "source_end_s": 0.8
+        }
+      ],
+      "event_mode": "swept",
+      "one_shot": true,
+      "instant_source_time_s": null
+    },
+    {
+      "id": "sword_impact_sphere",
+      "enabled": false,
+      "role": "attack_volume",
+      "shape_type": "sphere",
+      "attachment_kind": "equipment_socket",
+      "attachment_joint": "mixamorig:RightHand",
+      "socket": "socket_grip.R",
+      "local_translation": [
+        0.0,
+        0.8,
+        0.0
+      ],
+      "local_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "dimensions_m": [
+        0.1,
+        0.2,
+        0.2
+      ],
+      "source_windows": [],
+      "event_mode": "instant",
+      "one_shot": true,
+      "instant_source_time_s": 0.55
+    },
+    {
+      "id": "attacker_shield_block_box",
+      "enabled": true,
+      "role": "block_volume",
+      "shape_type": "box",
+      "attachment_kind": "equipment_socket",
+      "attachment_joint": "mixamorig:LeftForeArm",
+      "socket": "socket_shield.L",
+      "local_translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "dimensions_m": [
+        0.42,
+        0.5,
+        0.045
+      ],
+      "source_windows": [],
+      "event_mode": "swept",
+      "one_shot": true,
+      "instant_source_time_s": null
+    }
+  ],
+  "sweep_interface": {
+    "sample_spacing_m": 0.025,
+    "max_rotation_per_step_deg": 15.0,
+    "max_substeps": 512,
+    "target_mannequins": [
+      "target_mannequin_v1"
+    ],
+    "reference_density": "dense_adaptive_8x",
+    "implementation_status": "ca2_offline_sweep",
+    "max_time_step_s": 0.05
+  },
+  "notes": "CA2 offline collision-authoring validation attack over immutable 1.0 s / 30 fps authored_sword_attack_v1. Tracked retime: 0.7 s windup + 0.3 s strike = 1.0 s (documented baseline 0.7 + 0.4 = 1.1 s). Active collision window aligned to actual measured blade motion (0.3\u20130.8 s source, frames 9\u201324, half-open [start,end)). Collision shapes attach to final composed FK/IK + equipment socket transforms (grip offsets included). Target mannequin is a procedural proxy; solver is an offline adaptive sweep experiment, not production hit detection/damage.",
+  "source_revision": 1,
+  "source_content_fingerprint": "fnv1a64:16efe12129aaa253",
+  "target_mannequin": {
+    "id": "target_mannequin_v1",
+    "position_m": [
+      0.0,
+      1.25,
+      0.0
+    ],
+    "yaw_deg": 180.0,
+    "height_scale": 1.0,
+    "width_scale": 1.0,
+    "crouch": 0.0,
+    "shield_blocking": false,
+    "velocity_m_s": [
+      0.0,
+      0.0
+    ]
+  },
+  "locomotion_policy": "upper_body_with_locomotion",
+  "root_motion_policy": "preserve_source"
+}

@@ -1,0 +1,130 @@
+{
+  "attachment": {
+    "adjustment": {
+      "offset_m": [
+        0.005,
+        -0.003,
+        0.002
+      ],
+      "rotation_deg": [
+        0,
+        -4,
+        6
+      ],
+      "scale": 1
+    },
+    "attachment_params": {
+      "mode_offsets": {},
+      "version": 1
+    },
+    "finger_closure": 1,
+    "grip_parameters": {
+      "handle_seat_offset_m": [
+        0,
+        0,
+        0
+      ],
+      "thumb_opposition": 1,
+      "version": 1
+    }
+  },
+  "compatibility": {
+    "attachment_mode": "hand_gripped",
+    "attachment_types": [
+      "hand_gripped"
+    ],
+    "hand": "mixamorig:RightHand",
+    "hand_compatibility": [
+      "mixamorig:RightHand"
+    ],
+    "notes": "LAS Humanoid v1 named joints; local transform / support offsets / hand angles are rig-local and transfer across compatible proportions.",
+    "required_joints": [
+      "mixamorig:RightHand",
+      "mixamorig:RightHandIndex1",
+      "mixamorig:RightHandIndex2",
+      "mixamorig:RightHandIndex3",
+      "mixamorig:RightHandMiddle1",
+      "mixamorig:RightHandMiddle2",
+      "mixamorig:RightHandMiddle3",
+      "mixamorig:RightHandRing1",
+      "mixamorig:RightHandRing2",
+      "mixamorig:RightHandRing3",
+      "mixamorig:RightHandPinky1",
+      "mixamorig:RightHandPinky2",
+      "mixamorig:RightHandPinky3",
+      "mixamorig:RightHandThumb1",
+      "mixamorig:RightHandThumb2",
+      "mixamorig:RightHandThumb3"
+    ],
+    "rig_id": "las_mixamo_female_v1"
+  },
+  "description": "Shared item preset for Sword proxy · R (sword_proxy v1); character tints/visibility and later edits stay in the recipe.",
+  "grip": {
+    "constraints": {
+      "allowed_joints": [
+        "mixamorig:RightHand",
+        "mixamorig:RightHandIndex1",
+        "mixamorig:RightHandIndex2",
+        "mixamorig:RightHandIndex3",
+        "mixamorig:RightHandMiddle1",
+        "mixamorig:RightHandMiddle2",
+        "mixamorig:RightHandMiddle3",
+        "mixamorig:RightHandRing1",
+        "mixamorig:RightHandRing2",
+        "mixamorig:RightHandRing3",
+        "mixamorig:RightHandPinky1",
+        "mixamorig:RightHandPinky2",
+        "mixamorig:RightHandPinky3",
+        "mixamorig:RightHandThumb1",
+        "mixamorig:RightHandThumb2",
+        "mixamorig:RightHandThumb3"
+      ],
+      "finger_closure_range": [
+        0,
+        1
+      ],
+      "hand": "mixamorig:RightHand",
+      "offset_limit_m": 0.1,
+      "policy": "authored joints win over procedural and animation claims; anatomical limit warnings are reported and values are never silently clamped; manual overrides require grip_mode manual",
+      "rotation_limit_deg": 180,
+      "support_offset_limit_m": 0.2
+    },
+    "manual_pose": {
+      "joint_rotations_deg": {
+        "mixamorig:RightHand": [
+          8,
+          -6,
+          4
+        ],
+        "mixamorig:RightHandIndex1": [
+          55,
+          5,
+          -5
+        ],
+        "mixamorig:RightHandMiddle1": [
+          62,
+          3,
+          -2
+        ],
+        "mixamorig:RightHandThumb2": [
+          15,
+          0,
+          20
+        ]
+      },
+      "version": 1
+    },
+    "mode": "manual"
+  },
+  "item": {
+    "contract_version": 1,
+    "equipment_id": "sword_proxy",
+    "revision": 1,
+    "semantic": "weapon_grip"
+  },
+  "name": "Sword manual review",
+  "preset_id": "sword_proxy_sword_manual_review",
+  "preset_revision": 1,
+  "schema_version": 1,
+  "source": "character_studio_ui"
+}

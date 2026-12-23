@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "part_id": "watch_pauldron_L",
+  "revision": 1,
+  "display_name": "Watch \u00b7 pauldron L",
+  "category": "armor",
+  "slots": [
+    "armor.shoulder.L"
+  ],
+  "asset_pack": "hm08-mpfb2.0.18-8e761e6624b8",
+  "topology_sha256": "276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087",
+  "commercial_status": "experimental",
+  "license": "Original LAS",
+  "rigid_joint": "mixamorig:LeftArm",
+  "source": "Original LAS pattern; hm08 MPFB 2.0.18 CC0 fitting surface and UV correspondence",
+  "derivation_script": "art/lab/character-studio/tools/cs07_harness.py",
+  "source_hashes": {
+    "watch.jpg": "4869ff08e86c3a41b0b789875021aabc137bab17b0c58c0d75039bbbc9f7e34e",
+    "watch.mhclo": "3565aa73d451cff38a1e8577009df9d41f9be14d6d865434edaa12d2c1405bb7",
+    "watch.mhmat": "5fee6fdac184e941d3acac010f18b86d4868c117ac5113edc3442144e5a73caa",
+    "watch.obj": "be57517b9e57864234f2b785fd9c9196770dd9a85521f060d83552ad5311850a"
+  },
+  "mhclo": "watch.mhclo",
+  "material": "watch.mhmat",
+  "default_tint": "#FFFFFF"
+}

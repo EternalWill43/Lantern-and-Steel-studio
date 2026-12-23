@@ -1,0 +1,103 @@
+{
+  "asset_pack": "hm08-mpfb2.0.18-8e761e6624b8",
+  "detail": {
+    "custom/elf-ear-point:left": 1,
+    "ears/ear-trans-down-up:left": 1,
+    "ears/ear-trans-backward-forward:left": 1,
+    "ears/ear-scale-decr-incr:left": 1,
+    "ears/ear-trans-down-up:right": -1,
+    "ears/ear-trans-backward-forward:right": -1,
+    "ears/ear-scale-decr-incr:right": -1
+  },
+  "macro": {
+    "age": 0.5,
+    "cupsize": 0.5,
+    "firmness": 0.5,
+    "gender": 0,
+    "height": 0.5,
+    "muscle": 0.5,
+    "proportions": 0.5,
+    "race": {
+      "african": 0.3333333333333333,
+      "asian": 0.3333333333333333,
+      "caucasian": 0.3333333333333333
+    },
+    "weight": 0.5
+  },
+  "materials": {
+    "eyes_srgb": "#D9D3C7",
+    "look": "skin",
+    "skin_srgb": "#566478"
+  },
+  "name": "Dark elf female",
+  "parts": {
+    "short_swept": {
+      "version": 1,
+      "visible": true,
+      "tint": "#A96743",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": true,
+      "fit_profile": "short_swept.exposed.v1"
+    },
+    "wrist_bracer": {
+      "version": 1,
+      "visible": true,
+      "tint": "#C59354",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": true
+    },
+    "belt_pouch": {
+      "version": 1,
+      "visible": true,
+      "tint": "#97532F",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": true
+    },
+    "sword_proxy": {
+      "version": 1,
+      "visible": true,
+      "tint": "#ADC2DA",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": true
+    },
+    "shield_proxy": {
+      "version": 1,
+      "visible": true,
+      "tint": "#677E98",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": true
+    },
+    "cc0_elegant_blouse": {
+      "version": 1,
+      "visible": true,
+      "tint": "#FFFFFF",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": true
+    }
+  },
+  "preset": null,
+  "rig": {
+    "rig_id": "las_mixamo_female_v1",
+    "pose": {}
+  },
+  "schema_version": 1,
+  "topology_sha256": "276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087"
+}

@@ -1,0 +1,6819 @@
+{
+  "schema_version": 1,
+  "id": "armor.plate_full",
+  "name": "Full Plate Harness \u2014 Milestone 2",
+  "category": "armor",
+  "revision": 1,
+  "description": "Owner-directed M2 full plate harness: closed helmet with eye slit, gorget, shaped front/rear cuirass over gambeson and mail underlayers, articulated pauldrons, rerebraces, couters, vambraces, articulated gauntlets, fauld, tassets, cuisses, poleyns, greaves and sabatons. Independent rigid plates with pivots, overlap bands and auxiliary tasset chains; high-resolution reference recipe.",
+  "measurements": "hm08_canonical_v1",
+  "parameters": {
+    "plate_color": {
+      "label": "Primary plate colour (linear RGB)",
+      "type": "color",
+      "default": [
+        0.285,
+        0.3,
+        0.33
+      ]
+    },
+    "plate_roughness": {
+      "label": "Primary plate roughness",
+      "type": "number",
+      "default": 0.47,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+    },
+    "fit_ease": {
+      "label": "Cuirass torso radial ease",
+      "type": "number",
+      "default": 14.0,
+      "min": 2.0,
+      "max": 40.0,
+      "step": 0.5,
+      "unit": "mm"
+    },
+    "waist_ease": {
+      "label": "Cuirass waist radial ease",
+      "type": "number",
+      "default": 12.5,
+      "min": 2.0,
+      "max": 40.0,
+      "step": 0.5,
+      "unit": "mm"
+    }
+  },
+  "parameter_values": {
+    "fit_ease": 21.0,
+    "waist_ease": 15.0
+  },
+  "materials": {
+    "steel": {
+      "color": "$plate_color",
+      "metal": 1.0,
+      "rough": "$plate_roughness",
+      "double_sided": true,
+      "texture_set": "forged_steel"
+    },
+    "steelDark": {
+      "color": [
+        0.17,
+        0.19,
+        0.22
+      ],
+      "metal": 1.0,
+      "rough": 0.5,
+      "double_sided": true,
+      "texture_set": "blackened_steel"
+    },
+    "leather": {
+      "color": [
+        0.105,
+        0.052,
+        0.025
+      ],
+      "metal": 0.0,
+      "rough": 0.66,
+      "double_sided": true,
+      "texture_set": "leather_grain"
+    },
+    "brass": {
+      "color": [
+        0.72,
+        0.51,
+        0.22
+      ],
+      "metal": 1.0,
+      "rough": 0.28,
+      "double_sided": true,
+      "texture_set": "gold_metal"
+    },
+    "lining": {
+      "color": [
+        0.11,
+        0.09,
+        0.075
+      ],
+      "metal": 0.0,
+      "rough": 0.8,
+      "double_sided": true,
+      "texture_set": "padded_weave"
+    },
+    "gambeson": {
+      "color": [
+        0.27,
+        0.235,
+        0.18
+      ],
+      "metal": 0.0,
+      "rough": 0.82,
+      "double_sided": true,
+      "texture_set": "padded_weave"
+    },
+    "mail": {
+      "color": [
+        0.3,
+        0.31,
+        0.33
+      ],
+      "metal": 0.82,
+      "rough": 0.42,
+      "double_sided": true,
+      "texture_set": "mail_rings"
+    }
+  },
+  "components": [
+    {
+      "id": "cuirass_front",
+      "enabled": true,
+      "material": "steel",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "cuirass_front",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "transform": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation_euler_deg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 88,
+        "levels": 34,
+        "sections": {
+          "op": "torso_shell",
+          "ys": [
+            985,
+            1010,
+            1035,
+            1065,
+            1100,
+            1140,
+            1180,
+            1220,
+            1260,
+            1295,
+            1320
+          ],
+          "ease": "$fit_ease",
+          "waist_ease": "$waist_ease",
+          "waist_y_min": 1005.0,
+          "waist_y_max": 1075.0,
+          "upper_y_min": 1180.0,
+          "upper_rx_ease_scale": 1.05,
+          "upper_front_ease_scale": 0.72,
+          "upper_back_ease_scale": 0.78,
+          "power_bias": 0.0,
+          "angular": 2.25,
+          "angular_y_min": 1080.0,
+          "angular_y_max": 1320.0,
+          "power_min": 2.0,
+          "power_max": 3.4,
+          "first_y_add": [
+            3.0,
+            2.0,
+            2.0
+          ],
+          "extra_rows": [
+            {
+              "y": 1345.0,
+              "rx_delta": -2.0,
+              "front_delta": -4.0,
+              "back_delta": -3.0,
+              "cz_delta": 1.0
+            },
+            {
+              "y": 1365.0,
+              "rx_delta": -6.0,
+              "front_delta": -8.0,
+              "back_delta": -7.0,
+              "cz_delta": 2.5
+            }
+          ],
+          "widen_y_min": 1220.0,
+          "widen_add": [
+            5.0,
+            3.0,
+            3.0
+          ],
+          "back_adjust": null
+        },
+        "top": [
+          [
+            0,
+            1310
+          ],
+          [
+            12,
+            1318
+          ],
+          [
+            22,
+            1328
+          ],
+          [
+            32,
+            1336
+          ],
+          [
+            40,
+            1330
+          ],
+          [
+            48,
+            1300
+          ],
+          [
+            56,
+            1255
+          ],
+          [
+            64,
+            1205
+          ],
+          [
+            72,
+            1170
+          ],
+          [
+            82,
+            1150
+          ],
+          [
+            90,
+            1146
+          ],
+          [
+            98,
+            1150
+          ],
+          [
+            108,
+            1168
+          ],
+          [
+            118,
+            1195
+          ],
+          [
+            128,
+            1230
+          ],
+          [
+            138,
+            1270
+          ],
+          [
+            148,
+            1300
+          ],
+          [
+            158,
+            1318
+          ],
+          [
+            168,
+            1326
+          ],
+          [
+            180,
+            1318
+          ],
+          [
+            192,
+            1326
+          ],
+          [
+            202,
+            1318
+          ],
+          [
+            212,
+            1300
+          ],
+          [
+            222,
+            1270
+          ],
+          [
+            232,
+            1230
+          ],
+          [
+            242,
+            1195
+          ],
+          [
+            252,
+            1168
+          ],
+          [
+            262,
+            1150
+          ],
+          [
+            270,
+            1146
+          ],
+          [
+            278,
+            1150
+          ],
+          [
+            288,
+            1170
+          ],
+          [
+            296,
+            1205
+          ],
+          [
+            304,
+            1255
+          ],
+          [
+            312,
+            1300
+          ],
+          [
+            320,
+            1330
+          ],
+          [
+            328,
+            1336
+          ],
+          [
+            338,
+            1328
+          ],
+          [
+            348,
+            1318
+          ]
+        ],
+        "bottom": [
+          [
+            0,
+            996
+          ],
+          [
+            38,
+            1001
+          ],
+          [
+            68,
+            1010
+          ],
+          [
+            90,
+            1018
+          ],
+          [
+            112,
+            1012
+          ],
+          [
+            150,
+            1004
+          ],
+          [
+            180,
+            1001
+          ],
+          [
+            210,
+            1004
+          ],
+          [
+            248,
+            1012
+          ],
+          [
+            270,
+            1018
+          ],
+          [
+            292,
+            1010
+          ],
+          [
+            322,
+            1001
+          ]
+        ],
+        "folds": [],
+        "bumps": [
+          [
+            1158,
+            38,
+            50,
+            26,
+            20.0
+          ],
+          [
+            1158,
+            -38,
+            50,
+            26,
+            20.0
+          ],
+          [
+            1246,
+            76,
+            44,
+            14,
+            19.0
+          ],
+          [
+            1246,
+            -76,
+            44,
+            14,
+            19.0
+          ],
+          [
+            1200,
+            0,
+            250,
+            5.0,
+            4.0
+          ]
+        ],
+        "thickness": 3.2,
+        "roll": 2.4,
+        "angle_start": -88.0,
+        "angle_span": 176.0,
+        "closed": false,
+        "top_cap": false
+      },
+      "decorations": [
+        {
+          "id": null,
+          "material": "brass",
+          "geometry": {
+            "type": "surface_rivets",
+            "surface": "cuirass_front",
+            "cols": [
+              0.08,
+              0.25,
+              0.5,
+              0.75,
+              0.92
+            ],
+            "t_values": [
+              0.075,
+              0.925
+            ],
+            "offset": 1.7600000000000002,
+            "radius": 3.1,
+            "seg": 16,
+            "rings": 10
+          }
+        },
+        {
+          "id": null,
+          "material": "brass",
+          "geometry": {
+            "type": "surface_rivets",
+            "surface": "cuirass_front",
+            "cols": [
+              0.5
+            ],
+            "t_values": [
+              0.3,
+              0.58,
+              0.82
+            ],
+            "offset": 4.5,
+            "radius": 3.1,
+            "seg": 16,
+            "rings": 10
+          }
+        },
+        {
+          "id": "sideStrap1050",
+          "material": "leather",
+          "geometry": {
+            "type": "sweep",
+            "radius": 4.2,
+            "sides": 8,
+            "path": {
+              "kind": "shell_bridge",
+              "front_surface": "cuirass_front",
+              "back_surface": "cuirass_back",
+              "y": 1050.0,
+              "front_col": 0.985,
+              "back_col": 0.015,
+              "front_offset": 0.8,
+              "back_offset": 0.8,
+              "mid_x_add": 3.0
+            }
+          }
+        },
+        {
+          "id": "sideBuckleF1050",
+          "material": "brass",
+          "geometry": {
+            "type": "sphere",
+            "radius": 4.6,
+            "seg": 16,
+            "rings": 10,
+            "position": {
+              "kind": "shell_point_at_y",
+              "surface": "cuirass_front",
+              "col": 0.985,
+              "y": 1050.0,
+              "offset": 0.8
+            }
+          }
+        },
+        {
+          "id": "sideBuckleB1050",
+          "material": "brass",
+          "geometry": {
+            "type": "sphere",
+            "radius": 4.6,
+            "seg": 16,
+            "rings": 10,
+            "position": {
+              "kind": "shell_point_at_y",
+              "surface": "cuirass_back",
+              "col": 0.015,
+              "y": 1050.0,
+              "offset": 0.8
+            }
+          }
+        },
+        {
+          "id": "sideStrap1140",
+          "material": "leather",
+          "geometry": {
+            "type": "sweep",
+            "radius": 4.2,
+            "sides": 8,
+            "path": {
+              "kind": "shell_bridge",
+              "front_surface": "cuirass_front",
+              "back_surface": "cuirass_back",
+              "y": 1140.0,
+              "front_col": 0.985,
+              "back_col": 0.015,
+              "front_offset": 0.8,
+              "back_offset": 0.8,
+              "mid_x_add": 3.0
+            }
+          }
+        },
+        {
+          "id": "sideBuckleF1140",
+          "material": "brass",
+          "geometry": {
+            "type": "sphere",
+            "radius": 4.6,
+            "seg": 16,
+            "rings": 10,
+            "position": {
+              "kind": "shell_point_at_y",
+              "surface": "cuirass_front",
+              "col": 0.985,
+              "y": 1140.0,
+              "offset": 0.8
+            }
+          }
+        },
+        {
+          "id": "sideBuckleB1140",
+          "material": "brass",
+          "geometry": {
+            "type": "sphere",
+            "radius": 4.6,
+            "seg": 16,
+            "rings": 10,
+            "position": {
+              "kind": "shell_point_at_y",
+              "surface": "cuirass_back",
+              "col": 0.015,
+              "y": 1140.0,
+              "offset": 0.8
+            }
+          }
+        },
+        {
+          "id": "sideStrap1230",
+          "material": "leather",
+          "geometry": {
+            "type": "sweep",
+            "radius": 4.2,
+            "sides": 8,
+            "path": {
+              "kind": "shell_bridge",
+              "front_surface": "cuirass_front",
+              "back_surface": "cuirass_back",
+              "y": 1230.0,
+              "front_col": 0.985,
+              "back_col": 0.015,
+              "front_offset": 0.8,
+              "back_offset": 0.8,
+              "mid_x_add": 3.0
+            }
+          }
+        },
+        {
+          "id": "sideBuckleF1230",
+          "material": "brass",
+          "geometry": {
+            "type": "sphere",
+            "radius": 4.6,
+            "seg": 16,
+            "rings": 10,
+            "position": {
+              "kind": "shell_point_at_y",
+              "surface": "cuirass_front",
+              "col": 0.985,
+              "y": 1230.0,
+              "offset": 0.8
+            }
+          }
+        },
+        {
+          "id": "sideBuckleB1230",
+          "material": "brass",
+          "geometry": {
+            "type": "sphere",
+            "radius": 4.6,
+            "seg": 16,
+            "rings": 10,
+            "position": {
+              "kind": "shell_point_at_y",
+              "surface": "cuirass_back",
+              "col": 0.015,
+              "y": 1230.0,
+              "offset": 0.8
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "kind": "breastplate",
+        "group": "cuirass_front",
+        "notes": "hm08 torso-derived shell with rolled rim, thickness 3.2mm",
+        "evidence": "phase-2 Prisma modular armor port",
+        "style": "steel"
+      },
+      "tags": [
+        "armor",
+        "experimental",
+        "steel"
+      ],
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:Spine2",
+        "driving_joint": "mixamorig:Spine2",
+        "pivot": [
+          -0.0,
+          1202.66,
+          12.56
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -8,
+          8
+        ],
+        "overlap_band_mm": 8.0
+      }
+    },
+    {
+      "id": "cuirass_back",
+      "enabled": true,
+      "material": "steel",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "cuirass_back",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "transform": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation_euler_deg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 88,
+        "levels": 28,
+        "sections": {
+          "op": "torso_shell",
+          "ys": [
+            985,
+            1010,
+            1035,
+            1065,
+            1100,
+            1140,
+            1180,
+            1220,
+            1260,
+            1295,
+            1320
+          ],
+          "ease": "$fit_ease",
+          "waist_ease": "$waist_ease",
+          "waist_y_min": 1005.0,
+          "waist_y_max": 1075.0,
+          "upper_y_min": 1180.0,
+          "upper_rx_ease_scale": 1.05,
+          "upper_front_ease_scale": 0.72,
+          "upper_back_ease_scale": 0.78,
+          "power_bias": 0.0,
+          "angular": 2.25,
+          "angular_y_min": 1080.0,
+          "angular_y_max": 1320.0,
+          "power_min": 2.0,
+          "power_max": 3.4,
+          "first_y_add": [
+            3.0,
+            2.0,
+            2.0
+          ],
+          "extra_rows": [
+            {
+              "y": 1345.0,
+              "rx_delta": -2.0,
+              "front_delta": -4.0,
+              "back_delta": -3.0,
+              "cz_delta": 1.0
+            },
+            {
+              "y": 1365.0,
+              "rx_delta": -6.0,
+              "front_delta": -8.0,
+              "back_delta": -7.0,
+              "cz_delta": 2.5
+            }
+          ],
+          "widen_y_min": 1220.0,
+          "widen_add": [
+            5.0,
+            3.0,
+            3.0
+          ],
+          "back_adjust": {
+            "y_min": 1220.0,
+            "upper_rx_add": 8.0,
+            "upper_front_add": -1.0,
+            "upper_back_add": 9.0,
+            "lower_rx_add": -1.5,
+            "lower_front_add": -2.0,
+            "lower_back_add": 1.5
+          }
+        },
+        "top": [
+          [
+            0,
+            1310
+          ],
+          [
+            12,
+            1318
+          ],
+          [
+            22,
+            1328
+          ],
+          [
+            32,
+            1336
+          ],
+          [
+            40,
+            1330
+          ],
+          [
+            48,
+            1300
+          ],
+          [
+            56,
+            1255
+          ],
+          [
+            64,
+            1205
+          ],
+          [
+            72,
+            1170
+          ],
+          [
+            82,
+            1150
+          ],
+          [
+            90,
+            1146
+          ],
+          [
+            98,
+            1150
+          ],
+          [
+            108,
+            1168
+          ],
+          [
+            118,
+            1195
+          ],
+          [
+            128,
+            1230
+          ],
+          [
+            138,
+            1270
+          ],
+          [
+            148,
+            1300
+          ],
+          [
+            158,
+            1318
+          ],
+          [
+            168,
+            1326
+          ],
+          [
+            180,
+            1318
+          ],
+          [
+            192,
+            1326
+          ],
+          [
+            202,
+            1318
+          ],
+          [
+            212,
+            1300
+          ],
+          [
+            222,
+            1270
+          ],
+          [
+            232,
+            1230
+          ],
+          [
+            242,
+            1195
+          ],
+          [
+            252,
+            1168
+          ],
+          [
+            262,
+            1150
+          ],
+          [
+            270,
+            1146
+          ],
+          [
+            278,
+            1150
+          ],
+          [
+            288,
+            1170
+          ],
+          [
+            296,
+            1205
+          ],
+          [
+            304,
+            1255
+          ],
+          [
+            312,
+            1300
+          ],
+          [
+            320,
+            1330
+          ],
+          [
+            328,
+            1336
+          ],
+          [
+            338,
+            1328
+          ],
+          [
+            348,
+            1318
+          ]
+        ],
+        "bottom": [
+          [
+            0,
+            996
+          ],
+          [
+            38,
+            1001
+          ],
+          [
+            68,
+            1010
+          ],
+          [
+            90,
+            1018
+          ],
+          [
+            112,
+            1012
+          ],
+          [
+            150,
+            1004
+          ],
+          [
+            180,
+            1001
+          ],
+          [
+            210,
+            1004
+          ],
+          [
+            248,
+            1012
+          ],
+          [
+            270,
+            1018
+          ],
+          [
+            292,
+            1010
+          ],
+          [
+            322,
+            1001
+          ]
+        ],
+        "folds": [],
+        "bumps": [
+          [
+            1242,
+            120,
+            42,
+            17,
+            15.5
+          ],
+          [
+            1242,
+            -120,
+            42,
+            17,
+            15.5
+          ],
+          [
+            1148,
+            130,
+            42,
+            16,
+            11.5
+          ],
+          [
+            1148,
+            -130,
+            42,
+            16,
+            11.5
+          ],
+          [
+            1200,
+            0,
+            250,
+            4.5,
+            2.2
+          ]
+        ],
+        "thickness": 3.0,
+        "roll": 2.2,
+        "angle_start": 92.0,
+        "angle_span": 176.0,
+        "closed": false,
+        "top_cap": false
+      },
+      "decorations": [
+        {
+          "id": null,
+          "material": "brass",
+          "geometry": {
+            "type": "surface_rivets",
+            "surface": "cuirass_back",
+            "cols": [
+              0.08,
+              0.25,
+              0.5,
+              0.75,
+              0.92
+            ],
+            "t_values": [
+              0.075,
+              0.925
+            ],
+            "offset": 1.7600000000000002,
+            "radius": 3.1,
+            "seg": 16,
+            "rings": 10
+          }
+        }
+      ],
+      "metadata": {
+        "kind": "backplate",
+        "group": "cuirass_back",
+        "notes": "hm08 torso-derived shell with rolled rim, thickness 3.0mm",
+        "evidence": "phase-2 Prisma modular armor port",
+        "style": "steel"
+      },
+      "tags": [
+        "armor",
+        "experimental",
+        "steel"
+      ],
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:Spine2",
+        "driving_joint": "mixamorig:Spine2",
+        "pivot": [
+          -0.0,
+          1202.66,
+          12.56
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -8,
+          8
+        ],
+        "overlap_band_mm": 8.0
+      }
+    },
+    {
+      "id": "pauldron_L_lame1",
+      "enabled": true,
+      "material": "steel",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftArm",
+        "region": "pauldron_lame",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "transform": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation_euler_deg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 56,
+        "levels": 20,
+        "sections": [
+          [
+            -68.0,
+            64.0,
+            52.0,
+            52.0,
+            -2.0,
+            2.15
+          ],
+          [
+            -50.0,
+            68.0,
+            58.0,
+            58.0,
+            -1.0,
+            2.15
+          ],
+          [
+            -30.0,
+            71.0,
+            58.0,
+            58.0,
+            3.0,
+            2.15
+          ],
+          [
+            -15.0,
+            73.0,
+            57.0,
+            57.0,
+            6.0,
+            2.15
+          ],
+          [
+            5.0,
+            74.0,
+            57.0,
+            57.0,
+            6.0,
+            2.15
+          ],
+          [
+            25.0,
+            75.0,
+            54.0,
+            54.0,
+            5.0,
+            2.15
+          ],
+          [
+            45.0,
+            70.0,
+            51.0,
+            51.0,
+            5.0,
+            2.15
+          ],
+          [
+            65.0,
+            60.0,
+            44.0,
+            44.0,
+            4.0,
+            2.12
+          ],
+          [
+            85.0,
+            50.0,
+            36.0,
+            36.0,
+            4.0,
+            2.1
+          ],
+          [
+            100.0,
+            36.0,
+            26.0,
+            26.0,
+            4.0,
+            2.1
+          ]
+        ],
+        "top": [
+          [
+            -108.0,
+            42
+          ],
+          [
+            -96.0,
+            60
+          ],
+          [
+            -76.0,
+            78
+          ],
+          [
+            -52.0,
+            88
+          ],
+          [
+            -26.0,
+            92
+          ],
+          [
+            0.0,
+            94
+          ],
+          [
+            26.0,
+            92
+          ],
+          [
+            52.0,
+            88
+          ],
+          [
+            76.0,
+            78
+          ],
+          [
+            96.0,
+            60
+          ],
+          [
+            108.0,
+            42
+          ]
+        ],
+        "bottom": [
+          [
+            -108.0,
+            2
+          ],
+          [
+            -92.0,
+            -8
+          ],
+          [
+            -70.0,
+            -20
+          ],
+          [
+            -42.0,
+            -32
+          ],
+          [
+            -18.0,
+            -39
+          ],
+          [
+            0.0,
+            -42.0
+          ],
+          [
+            18.0,
+            -39
+          ],
+          [
+            42.0,
+            -32
+          ],
+          [
+            70.0,
+            -20
+          ],
+          [
+            92.0,
+            -8
+          ],
+          [
+            108.0,
+            2
+          ]
+        ],
+        "folds": [],
+        "bumps": [
+          [
+            20,
+            0,
+            75,
+            20,
+            3.0
+          ]
+        ],
+        "thickness": 2.6,
+        "roll": 2.2,
+        "angle_start": -108.0,
+        "angle_span": 216.0,
+        "closed": false,
+        "top_cap": false
+      },
+      "decorations": [
+        {
+          "id": null,
+          "material": "brass",
+          "geometry": {
+            "type": "surface_rivets",
+            "surface": "pauldron_L_lame1",
+            "cols": [
+              0.1,
+              0.32,
+              0.68,
+              0.9
+            ],
+            "t_values": [
+              0.88
+            ],
+            "offset": 1.7600000000000002,
+            "radius": 3.1,
+            "seg": 16,
+            "rings": 10
+          }
+        },
+        {
+          "id": null,
+          "material": "steelDark",
+          "geometry": {
+            "type": "sweep",
+            "radius": 1.8,
+            "sides": 8,
+            "path": [
+              [
+                -73.779,
+                0.397,
+                -7.059
+              ],
+              [
+                -74.55,
+                -2.849,
+                -2.244
+              ],
+              [
+                -74.883,
+                -5.975,
+                2.848
+              ],
+              [
+                -74.793,
+                -8.422,
+                8.583
+              ],
+              [
+                -74.25,
+                -10.841,
+                13.717
+              ],
+              [
+                -73.253,
+                -13.205,
+                18.554
+              ],
+              [
+                -71.803,
+                -15.517,
+                23.154
+              ],
+              [
+                -69.908,
+                -17.699,
+                27.363
+              ],
+              [
+                -67.589,
+                -19.77,
+                31.325
+              ],
+              [
+                -64.872,
+                -21.772,
+                35.057
+              ],
+              [
+                -61.787,
+                -23.695,
+                38.571
+              ],
+              [
+                -58.361,
+                -25.532,
+                41.868
+              ],
+              [
+                -54.621,
+                -27.277,
+                44.945
+              ],
+              [
+                -50.595,
+                -28.926,
+                47.795
+              ],
+              [
+                -46.307,
+                -30.485,
+                50.407
+              ],
+              [
+                -41.787,
+                -31.9,
+                52.752
+              ],
+              [
+                -37.054,
+                -33.193,
+                54.857
+              ],
+              [
+                -32.116,
+                -34.384,
+                56.735
+              ],
+              [
+                -26.969,
+                -35.491,
+                58.389
+              ],
+              [
+                -21.586,
+                -36.544,
+                59.797
+              ],
+              [
+                -15.932,
+                -37.557,
+                60.908
+              ],
+              [
+                -9.968,
+                -38.387,
+                61.68
+              ],
+              [
+                -3.593,
+                -38.877,
+                62.073
+              ],
+              [
+                3.593,
+                -38.877,
+                62.073
+              ],
+              [
+                9.968,
+                -38.387,
+                61.68
+              ],
+              [
+                15.932,
+                -37.557,
+                60.908
+              ],
+              [
+                21.586,
+                -36.544,
+                59.797
+              ],
+              [
+                26.969,
+                -35.491,
+                58.389
+              ],
+              [
+                32.116,
+                -34.384,
+                56.735
+              ],
+              [
+                37.054,
+                -33.193,
+                54.857
+              ],
+              [
+                41.787,
+                -31.9,
+                52.752
+              ],
+              [
+                46.307,
+                -30.485,
+                50.407
+              ],
+              [
+                50.595,
+                -28.926,
+                47.795
+              ],
+              [
+                54.621,
+                -27.277,
+                44.945
+              ],
+              [
+                58.361,
+                -25.532,
+                41.868
+              ],
+              [
+                61.787,
+                -23.695,
+                38.571
+              ],
+              [
+                64.872,
+                -21.772,
+                35.057
+              ],
+              [
+                67.589,
+                -19.77,
+                31.325
+              ],
+              [
+                69.908,
+                -17.699,
+                27.363
+              ],
+              [
+                71.803,
+                -15.517,
+                23.154
+              ],
+              [
+                73.253,
+                -13.205,
+                18.554
+              ],
+              [
+                74.25,
+                -10.841,
+                13.717
+              ],
+              [
+                74.793,
+                -8.422,
+                8.583
+              ],
+              [
+                74.883,
+                -5.975,
+                2.848
+              ],
+              [
+                74.55,
+                -2.849,
+                -2.244
+              ],
+              [
+                73.779,
+                0.397,
+                -7.059
+              ]
+            ]
+          }
+        }
+      ],
+      "metadata": {
+        "kind": "pauldron_lame",
+        "group": "pauldron_L",
+        "notes": "upper-arm-derived articulated shoulder lame; steel",
+        "evidence": "phase-2 Prisma modular armor port",
+        "style": "steel"
+      },
+      "tags": [
+        "armor",
+        "experimental",
+        "steel"
+      ],
+      "frame": {
+        "source": "limb_frame",
+        "proximal": "mixamorig:LeftArm",
+        "distal": "mixamorig:LeftForeArm",
+        "out_vec": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin_shift": 10.0,
+        "ez_shift": 22.0
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "pauldron_R_lame1"
+      },
+      "rig": {
+        "mode": "articulated_rigid",
+        "joint": "mixamorig:LeftArm",
+        "driving_joint": "mixamorig:LeftArm",
+        "pivot": [
+          153.73,
+          1262.55,
+          20.73
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -35,
+          70
+        ],
+        "overlap_band_mm": 10.0
+      }
+    },
+    {
+      "id": "pauldron_L_lame2",
+      "enabled": true,
+      "material": "steel",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftArm",
+        "region": "pauldron_lame",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "transform": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation_euler_deg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 52,
+        "levels": 18,
+        "sections": [
+          [
+            -118.0,
+            59.0,
+            42.0,
+            42.0,
+            0.0,
+            2.15
+          ],
+          [
+            -100.0,
+            61.0,
+            46.0,
+            46.0,
+            0.0,
+            2.15
+          ],
+          [
+            -80.0,
+            63.0,
+            52.0,
+            52.0,
+            0.5,
+            2.15
+          ],
+          [
+            -60.0,
+            65.0,
+            55.0,
+            55.0,
+            -2.0,
+            2.15
+          ],
+          [
+            -40.0,
+            64.0,
+            55.0,
+            55.0,
+            -1.0,
+            2.15
+          ],
+          [
+            -28.0,
+            63.0,
+            52.0,
+            52.0,
+            3.0,
+            2.15
+          ],
+          [
+            -15.0,
+            61.0,
+            48.0,
+            48.0,
+            3.0,
+            2.15
+          ]
+        ],
+        "top": [
+          [
+            -98.0,
+            -34
+          ],
+          [
+            -84.0,
+            -31
+          ],
+          [
+            -58.0,
+            -29
+          ],
+          [
+            -29.0,
+            -28
+          ],
+          [
+            0.0,
+            -28
+          ],
+          [
+            29.0,
+            -28
+          ],
+          [
+            58.0,
+            -29
+          ],
+          [
+            84.0,
+            -31
+          ],
+          [
+            98.0,
+            -34
+          ]
+        ],
+        "bottom": [
+          [
+            -98.0,
+            -58
+          ],
+          [
+            -84.0,
+            -66
+          ],
+          [
+            -58.0,
+            -74
+          ],
+          [
+            -29.0,
+            -82
+          ],
+          [
+            0.0,
+            -86.0
+          ],
+          [
+            29.0,
+            -82
+          ],
+          [
+            58.0,
+            -74
+          ],
+          [
+            84.0,
+            -66
+          ],
+          [
+            98.0,
+            -58
+          ]
+        ],
+        "folds": [],
+        "bumps": [
+          [
+            -70,
+            0,
+            55,
+            24,
+            2.0999999999999996
+          ]
+        ],
+        "thickness": 2.1,
+        "roll": 2.0,
+        "angle_start": -98.0,
+        "angle_span": 196.0,
+        "closed": false,
+        "top_cap": false
+      },
+      "decorations": [
+        {
+          "id": null,
+          "material": "brass",
+          "geometry": {
+            "type": "surface_rivets",
+            "surface": "pauldron_L_lame2",
+            "cols": [
+              0.1,
+              0.32,
+              0.68,
+              0.9
+            ],
+            "t_values": [
+              0.86
+            ],
+            "offset": 1.7600000000000002,
+            "radius": 3.1,
+            "seg": 16,
+            "rings": 10
+          }
+        },
+        {
+          "id": null,
+          "material": "steelDark",
+          "geometry": {
+            "type": "sweep",
+            "radius": 1.8,
+            "sides": 8,
+            "path": [
+              [
+                -66.358,
+                -59.875,
+                -4.609
+              ],
+              [
+                -66.235,
+                -62.905,
+                0.627
+              ],
+              [
+                -65.749,
+                -65.254,
+                5.36
+              ],
+              [
+                -64.988,
+                -66.738,
+                9.761
+              ],
+              [
+                -63.92,
+                -68.053,
+                13.964
+              ],
+              [
+                -62.552,
+                -69.246,
+                17.988
+              ],
+              [
+                -60.89,
+                -70.365,
+                21.834
+              ],
+              [
+                -58.939,
+                -71.455,
+                25.5
+              ],
+              [
+                -56.707,
+                -72.564,
+                28.978
+              ],
+              [
+                -54.204,
+                -73.726,
+                32.256
+              ],
+              [
+                -51.448,
+                -74.924,
+                35.318
+              ],
+              [
+                -48.461,
+                -76.13,
+                38.152
+              ],
+              [
+                -45.262,
+                -77.32,
+                40.75
+              ],
+              [
+                -41.872,
+                -78.467,
+                43.113
+              ],
+              [
+                -38.307,
+                -79.543,
+                45.251
+              ],
+              [
+                -34.572,
+                -80.576,
+                47.155
+              ],
+              [
+                -30.678,
+                -81.437,
+                48.856
+              ],
+              [
+                -26.608,
+                -82.267,
+                50.366
+              ],
+              [
+                -22.349,
+                -83.044,
+                51.68
+              ],
+              [
+                -17.884,
+                -83.734,
+                52.784
+              ],
+              [
+                -13.194,
+                -84.302,
+                53.654
+              ],
+              [
+                -8.251,
+                -84.715,
+                54.256
+              ],
+              [
+                -2.973,
+                -84.937,
+                54.565
+              ],
+              [
+                2.973,
+                -84.937,
+                54.565
+              ],
+              [
+                8.251,
+                -84.715,
+                54.256
+              ],
+              [
+                13.194,
+                -84.302,
+                53.654
+              ],
+              [
+                17.884,
+                -83.734,
+                52.784
+              ],
+              [
+                22.349,
+                -83.044,
+                51.68
+              ],
+              [
+                26.608,
+                -82.267,
+                50.366
+              ],
+              [
+                30.678,
+                -81.437,
+                48.856
+              ],
+              [
+                34.572,
+                -80.576,
+                47.155
+              ],
+              [
+                38.307,
+                -79.543,
+                45.251
+              ],
+              [
+                41.872,
+                -78.467,
+                43.113
+              ],
+              [
+                45.262,
+                -77.32,
+                40.75
+              ],
+              [
+                48.461,
+                -76.13,
+                38.152
+              ],
+              [
+                51.448,
+                -74.924,
+                35.318
+              ],
+              [
+                54.204,
+                -73.726,
+                32.256
+              ],
+              [
+                56.707,
+                -72.564,
+                28.978
+              ],
+              [
+                58.939,
+                -71.455,
+                25.5
+              ],
+              [
+                60.89,
+                -70.365,
+                21.834
+              ],
+              [
+                62.552,
+                -69.246,
+                17.988
+              ],
+              [
+                63.92,
+                -68.053,
+                13.964
+              ],
+              [
+                64.988,
+                -66.738,
+                9.761
+              ],
+              [
+                65.749,
+                -65.254,
+                5.36
+              ],
+              [
+                66.235,
+                -62.905,
+                0.627
+              ],
+              [
+                66.358,
+                -59.875,
+                -4.609
+              ]
+            ]
+          }
+        }
+      ],
+      "metadata": {
+        "kind": "pauldron_lame",
+        "group": "pauldron_L",
+        "notes": "upper-arm-derived articulated shoulder lame; steel",
+        "evidence": "phase-2 Prisma modular armor port",
+        "style": "steel"
+      },
+      "tags": [
+        "armor",
+        "experimental",
+        "steel"
+      ],
+      "frame": {
+        "source": "limb_frame",
+        "proximal": "mixamorig:LeftArm",
+        "distal": "mixamorig:LeftForeArm",
+        "out_vec": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin_shift": 10.0,
+        "ez_shift": 22.0
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "pauldron_R_lame2"
+      },
+      "rig": {
+        "mode": "articulated_rigid",
+        "joint": "mixamorig:LeftArm",
+        "driving_joint": "mixamorig:LeftArm",
+        "pivot": [
+          153.73,
+          1262.55,
+          20.73
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -25,
+          55
+        ],
+        "overlap_band_mm": 10.0,
+        "parent_component": "pauldron_L_lame1"
+      }
+    },
+    {
+      "id": "pauldron_L_lame3",
+      "enabled": true,
+      "material": "steel",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftArm",
+        "region": "pauldron_lame",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "transform": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation_euler_deg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 48,
+        "levels": 16,
+        "sections": [
+          [
+            -154.0,
+            53.0,
+            40.0,
+            40.0,
+            0.0,
+            2.1
+          ],
+          [
+            -145.0,
+            55.0,
+            42.0,
+            42.0,
+            0.0,
+            2.1
+          ],
+          [
+            -125.0,
+            56.0,
+            44.0,
+            44.0,
+            0.0,
+            2.1
+          ],
+          [
+            -105.0,
+            57.0,
+            46.0,
+            46.0,
+            0.0,
+            2.1
+          ],
+          [
+            -85.0,
+            58.0,
+            48.0,
+            48.0,
+            0.0,
+            2.12
+          ],
+          [
+            -68.0,
+            57.0,
+            45.0,
+            45.0,
+            0.5,
+            2.15
+          ],
+          [
+            -45.0,
+            55.0,
+            44.0,
+            44.0,
+            1.0,
+            2.15
+          ]
+        ],
+        "top": [
+          [
+            -90.0,
+            -66
+          ],
+          [
+            -76.0,
+            -71
+          ],
+          [
+            -52.0,
+            -76
+          ],
+          [
+            -25.0,
+            -80
+          ],
+          [
+            0.0,
+            -83
+          ],
+          [
+            25.0,
+            -80
+          ],
+          [
+            52.0,
+            -76
+          ],
+          [
+            76.0,
+            -71
+          ],
+          [
+            90.0,
+            -66
+          ]
+        ],
+        "bottom": [
+          [
+            -90.0,
+            -98
+          ],
+          [
+            -76.0,
+            -104
+          ],
+          [
+            -52.0,
+            -109
+          ],
+          [
+            -25.0,
+            -116
+          ],
+          [
+            0.0,
+            -122.0
+          ],
+          [
+            25.0,
+            -116
+          ],
+          [
+            52.0,
+            -109
+          ],
+          [
+            76.0,
+            -104
+          ],
+          [
+            90.0,
+            -98
+          ]
+        ],
+        "folds": [],
+        "bumps": [
+          [
+            -108,
+            0,
+            42,
+            28,
+            1.6500000000000001
+          ]
+        ],
+        "thickness": 2.0,
+        "roll": 1.9,
+        "angle_start": -90.0,
+        "angle_span": 180.0,
+        "closed": false,
+        "top_cap": false
+      },
+      "decorations": [
+        {
+          "id": null,
+          "material": "brass",
+          "geometry": {
+            "type": "surface_rivets",
+            "surface": "pauldron_L_lame3",
+            "cols": [
+              0.1,
+              0.32,
+              0.68,
+              0.9
+            ],
+            "t_values": [
+              0.86
+            ],
+            "offset": 1.7600000000000002,
+            "radius": 3.1,
+            "seg": 16,
+            "rings": 10
+          }
+        },
+        {
+          "id": null,
+          "material": "steelDark",
+          "geometry": {
+            "type": "sweep",
+            "radius": 1.8,
+            "sides": 8,
+            "path": [
+              [
+                -58.519,
+                -98.969,
+                5.092
+              ],
+              [
+                -57.915,
+                -101.056,
+                8.344
+              ],
+              [
+                -57.095,
+                -102.901,
+                11.471
+              ],
+              [
+                -56.09,
+                -103.985,
+                14.514
+              ],
+              [
+                -54.871,
+                -104.848,
+                17.463
+              ],
+              [
+                -53.434,
+                -105.592,
+                20.314
+              ],
+              [
+                -51.782,
+                -106.282,
+                23.056
+              ],
+              [
+                -49.92,
+                -106.97,
+                25.679
+              ],
+              [
+                -47.855,
+                -107.715,
+                28.174
+              ],
+              [
+                -45.596,
+                -108.57,
+                30.531
+              ],
+              [
+                -43.155,
+                -109.496,
+                32.747
+              ],
+              [
+                -40.546,
+                -110.461,
+                34.822
+              ],
+              [
+                -37.78,
+                -111.45,
+                36.754
+              ],
+              [
+                -34.865,
+                -112.45,
+                38.545
+              ],
+              [
+                -31.809,
+                -113.447,
+                40.195
+              ],
+              [
+                -28.613,
+                -114.427,
+                41.702
+              ],
+              [
+                -25.281,
+                -115.379,
+                43.063
+              ],
+              [
+                -21.806,
+                -116.444,
+                44.252
+              ],
+              [
+                -18.188,
+                -117.622,
+                45.254
+              ],
+              [
+                -14.43,
+                -118.796,
+                46.061
+              ],
+              [
+                -10.534,
+                -119.85,
+                46.666
+              ],
+              [
+                -6.498,
+                -120.667,
+                47.065
+              ],
+              [
+                -2.283,
+                -121.131,
+                47.262
+              ],
+              [
+                2.283,
+                -121.131,
+                47.262
+              ],
+              [
+                6.498,
+                -120.667,
+                47.065
+              ],
+              [
+                10.534,
+                -119.85,
+                46.666
+              ],
+              [
+                14.43,
+                -118.796,
+                46.061
+              ],
+              [
+                18.188,
+                -117.622,
+                45.254
+              ],
+              [
+                21.806,
+                -116.444,
+                44.252
+              ],
+              [
+                25.281,
+                -115.379,
+                43.063
+              ],
+              [
+                28.613,
+                -114.427,
+                41.702
+              ],
+              [
+                31.809,
+                -113.447,
+                40.195
+              ],
+              [
+                34.865,
+                -112.45,
+                38.545
+              ],
+              [
+                37.78,
+                -111.45,
+                36.754
+              ],
+              [
+                40.546,
+                -110.461,
+                34.822
+              ],
+              [
+                43.155,
+                -109.496,
+                32.747
+              ],
+              [
+                45.596,
+                -108.57,
+                30.531
+              ],
+              [
+                47.855,
+                -107.715,
+                28.174
+              ],
+              [
+                49.92,
+                -106.97,
+                25.679
+              ],
+              [
+                51.782,
+                -106.282,
+                23.056
+              ],
+              [
+                53.434,
+                -105.592,
+                20.314
+              ],
+              [
+                54.871,
+                -104.848,
+                17.463
+              ],
+              [
+                56.09,
+                -103.985,
+                14.514
+              ],
+              [
+                57.095,
+                -102.901,
+                11.471
+              ],
+              [
+                57.915,
+                -101.056,
+                8.344
+              ],
+              [
+                58.519,
+                -98.969,
+                5.092
+              ]
+            ]
+          }
+        }
+      ],
+      "metadata": {
+        "kind": "pauldron_lame",
+        "group": "pauldron_L",
+        "notes": "upper-arm-derived articulated shoulder lame; steel",
+        "evidence": "phase-2 Prisma modular armor port",
+        "style": "steel"
+      },
+      "tags": [
+        "armor",
+        "experimental",
+        "steel"
+      ],
+      "frame": {
+        "source": "limb_frame",
+        "proximal": "mixamorig:LeftArm",
+        "distal": "mixamorig:LeftForeArm",
+        "out_vec": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin_shift": 10.0,
+        "ez_shift": 22.0
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "pauldron_R_lame3"
+      },
+      "rig": {
+        "mode": "articulated_rigid",
+        "joint": "mixamorig:LeftArm",
+        "driving_joint": "mixamorig:LeftArm",
+        "pivot": [
+          153.73,
+          1262.55,
+          20.73
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -20,
+          45
+        ],
+        "overlap_band_mm": 10.0,
+        "parent_component": "pauldron_L_lame1"
+      }
+    },
+    {
+      "id": "vambrace_L",
+      "enabled": true,
+      "material": "steel",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftForeArm",
+        "region": "vambrace",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "forearm-derived closed shell with wall thickness and rolled cuffs; steel"
+      },
+      "transform": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation_euler_deg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.07,
+          0.98,
+          1.07
+        ]
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 48,
+        "levels": 20,
+        "sections": [
+          [
+            -198.0,
+            28.4,
+            30.8,
+            30.8,
+            -2.4,
+            2.1
+          ],
+          [
+            -184.0,
+            29.4,
+            31.9,
+            31.9,
+            -2.4,
+            2.1
+          ],
+          [
+            -162.0,
+            30.8,
+            32.8,
+            32.8,
+            -2.5,
+            2.1
+          ],
+          [
+            -125.0,
+            34.5,
+            35.5,
+            35.5,
+            -3.0,
+            2.12
+          ],
+          [
+            -85.0,
+            39.8,
+            38.8,
+            38.8,
+            -3.0,
+            2.15
+          ],
+          [
+            -45.0,
+            43.5,
+            42.0,
+            42.0,
+            -1.5,
+            2.18
+          ],
+          [
+            -10.0,
+            45.0,
+            48.0,
+            47.0,
+            2.0,
+            2.18
+          ],
+          [
+            8.0,
+            44.0,
+            47.0,
+            47.0,
+            3.0,
+            2.18
+          ],
+          [
+            20.0,
+            43.5,
+            46.0,
+            46.0,
+            3.2,
+            2.18
+          ]
+        ],
+        "top": [
+          [
+            0,
+            -12
+          ],
+          [
+            90,
+            -14
+          ],
+          [
+            180,
+            -16
+          ],
+          [
+            270,
+            -14
+          ]
+        ],
+        "bottom": [
+          [
+            0,
+            -184
+          ],
+          [
+            90,
+            -184
+          ],
+          [
+            180,
+            -184
+          ],
+          [
+            270,
+            -184
+          ]
+        ],
+        "folds": [],
+        "bumps": [
+          [
+            -82,
+            0,
+            110,
+            15,
+            3.2
+          ]
+        ],
+        "thickness": 2.2,
+        "roll": 1.8,
+        "angle_start": 0.0,
+        "angle_span": 360.0,
+        "closed": true,
+        "top_cap": false
+      },
+      "decorations": [
+        {
+          "id": null,
+          "material": "steelDark",
+          "geometry": {
+            "type": "sweep",
+            "radius": 2.2,
+            "sides": 8,
+            "path": {
+              "kind": "shell_border",
+              "surface": "vambrace_L",
+              "t": 0.14,
+              "offset": 0.8,
+              "samples": 48,
+              "col_start": 0.0,
+              "col_end": 1.0,
+              "closed": true
+            }
+          }
+        },
+        {
+          "id": null,
+          "material": "steelDark",
+          "geometry": {
+            "type": "sweep",
+            "radius": 2.2,
+            "sides": 8,
+            "path": {
+              "kind": "shell_border",
+              "surface": "vambrace_L",
+              "t": 0.86,
+              "offset": 0.8,
+              "samples": 48,
+              "col_start": 0.0,
+              "col_end": 1.0,
+              "closed": true
+            }
+          }
+        },
+        {
+          "id": null,
+          "material": "brass",
+          "geometry": {
+            "type": "surface_rivets",
+            "surface": "vambrace_L",
+            "cols": [
+              0.12,
+              0.38,
+              0.62,
+              0.88
+            ],
+            "t_values": [
+              0.14,
+              0.86
+            ],
+            "offset": 1.7600000000000002,
+            "radius": 3.1,
+            "seg": 16,
+            "rings": 10
+          }
+        }
+      ],
+      "metadata": {
+        "kind": "vambrace",
+        "group": "vambrace_L",
+        "notes": "forearm-derived closed shell with wall thickness and rolled cuffs; steel",
+        "evidence": "phase-2 Prisma modular armor port",
+        "style": "steel"
+      },
+      "tags": [
+        "armor",
+        "experimental",
+        "steel"
+      ],
+      "frame": {
+        "source": "limb_frame",
+        "proximal": "mixamorig:LeftForeArm",
+        "distal": "mixamorig:LeftHand",
+        "out_vec": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin_shift": -3.0,
+        "ez_shift": 0.0
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "vambrace_R"
+      },
+      "rig": {
+        "mode": "articulated_rigid",
+        "joint": "mixamorig:LeftForeArm",
+        "driving_joint": "mixamorig:LeftForeArm",
+        "pivot": [
+          310.52,
+          1091.17,
+          24.5
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -20,
+          110
+        ],
+        "overlap_band_mm": 8.0
+      }
+    },
+    {
+      "id": "greave_L",
+      "enabled": true,
+      "material": "steel",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftLeg",
+        "region": "greave",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "shin/calf-derived partial shell, 284 degree wrap, open knee/ankle and rear gap; steel"
+      },
+      "transform": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation_euler_deg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.06,
+          0.98,
+          1.06
+        ]
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 56,
+        "levels": 28,
+        "sections": [
+          [
+            -350.0,
+            42.5,
+            41.0,
+            41.0,
+            -11.5,
+            2.15
+          ],
+          [
+            -310.0,
+            43.0,
+            42.0,
+            42.0,
+            -12.5,
+            2.15
+          ],
+          [
+            -260.0,
+            50.0,
+            48.0,
+            48.0,
+            -17.5,
+            2.15
+          ],
+          [
+            -200.0,
+            59.0,
+            57.0,
+            57.0,
+            -22.5,
+            2.15
+          ],
+          [
+            -140.0,
+            64.0,
+            64.0,
+            64.0,
+            -25.5,
+            2.15
+          ],
+          [
+            -85.0,
+            63.0,
+            62.0,
+            62.0,
+            -21.5,
+            2.18
+          ],
+          [
+            -40.0,
+            59.0,
+            59.0,
+            59.0,
+            -18.5,
+            2.2
+          ],
+          [
+            10.0,
+            59.0,
+            57.0,
+            57.0,
+            -15.0,
+            2.2
+          ],
+          [
+            30.0,
+            58.0,
+            55.0,
+            52.0,
+            -10.0,
+            2.2
+          ],
+          [
+            38.0,
+            57.0,
+            54.0,
+            51.0,
+            -9.0,
+            2.2
+          ]
+        ],
+        "top": [
+          [
+            -142,
+            -40
+          ],
+          [
+            -118,
+            -47
+          ],
+          [
+            -85,
+            -53
+          ],
+          [
+            -45,
+            -66
+          ],
+          [
+            0,
+            -74
+          ],
+          [
+            45,
+            -66
+          ],
+          [
+            85,
+            -53
+          ],
+          [
+            118,
+            -47
+          ],
+          [
+            142,
+            -40
+          ]
+        ],
+        "bottom": [
+          [
+            -142,
+            -318
+          ],
+          [
+            -118,
+            -306
+          ],
+          [
+            -85,
+            -300
+          ],
+          [
+            -45,
+            -312
+          ],
+          [
+            0,
+            -320
+          ],
+          [
+            45,
+            -312
+          ],
+          [
+            85,
+            -300
+          ],
+          [
+            118,
+            -306
+          ],
+          [
+            142,
+            -318
+          ]
+        ],
+        "folds": [],
+        "bumps": [
+          [
+            -145,
+            0,
+            190,
+            5.5,
+            4.5
+          ]
+        ],
+        "thickness": 2.4,
+        "roll": 2.0,
+        "angle_start": -142.0,
+        "angle_span": 284.0,
+        "closed": false,
+        "top_cap": false
+      },
+      "decorations": [
+        {
+          "id": null,
+          "material": "brass",
+          "geometry": {
+            "type": "surface_rivets",
+            "surface": "greave_L",
+            "cols": [
+              0.06,
+              0.28,
+              0.5,
+              0.72,
+              0.94
+            ],
+            "t_values": [
+              0.07,
+              0.92
+            ],
+            "offset": 1.7600000000000002,
+            "radius": 3.1,
+            "seg": 16,
+            "rings": 10
+          }
+        },
+        {
+          "id": null,
+          "material": "steelDark",
+          "geometry": {
+            "type": "sweep",
+            "radius": 2.3,
+            "sides": 8,
+            "path": {
+              "kind": "shell_border",
+              "surface": "greave_L",
+              "t": 0.24,
+              "offset": 0.9,
+              "samples": 35,
+              "col_start": 0.25,
+              "col_end": 0.75,
+              "closed": false
+            }
+          }
+        },
+        {
+          "id": null,
+          "material": "leather",
+          "geometry": {
+            "type": "sweep",
+            "radius": 3.6,
+            "sides": 8,
+            "path": [
+              [
+                33.288,
+                -267.637,
+                -53.452
+              ],
+              [
+                6.0,
+                -267.637,
+                -61.452
+              ],
+              [
+                -33.288,
+                -267.637,
+                -53.452
+              ]
+            ]
+          }
+        },
+        {
+          "id": null,
+          "material": "leather",
+          "geometry": {
+            "type": "sweep",
+            "radius": 3.6,
+            "sides": 8,
+            "path": [
+              [
+                41.666,
+                -178.966,
+                -70.7
+              ],
+              [
+                6.0,
+                -178.966,
+                -78.7
+              ],
+              [
+                -41.666,
+                -178.966,
+                -70.7
+              ]
+            ]
+          }
+        },
+        {
+          "id": null,
+          "material": "leather",
+          "geometry": {
+            "type": "sweep",
+            "radius": 3.6,
+            "sides": 8,
+            "path": [
+              [
+                43.204,
+                -90.152,
+                -70.555
+              ],
+              [
+                6.0,
+                -90.152,
+                -78.555
+              ],
+              [
+                -43.204,
+                -90.152,
+                -70.555
+              ]
+            ]
+          }
+        }
+      ],
+      "metadata": {
+        "kind": "greave",
+        "group": "greave_L",
+        "notes": "shin/calf-derived partial shell, 284 degree wrap, open knee/ankle and rear gap; steel",
+        "evidence": "phase-2 Prisma modular armor port",
+        "style": "steel"
+      },
+      "tags": [
+        "armor",
+        "experimental",
+        "steel"
+      ],
+      "frame": {
+        "source": "limb_frame",
+        "proximal": "mixamorig:LeftLeg",
+        "distal": "mixamorig:LeftFoot",
+        "out_vec": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin_shift": 10.0,
+        "ez_shift": 0.0
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "greave_R"
+      },
+      "rig": {
+        "mode": "articulated_rigid",
+        "joint": "mixamorig:LeftLeg",
+        "driving_joint": "mixamorig:LeftLeg",
+        "pivot": [
+          133.9,
+          445.75,
+          47.72
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -15,
+          45
+        ],
+        "overlap_band_mm": 8.0
+      }
+    },
+    {
+      "id": "helmet",
+      "enabled": true,
+      "material": "steel",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Head",
+        "region": "helmet",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "transform": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation_euler_deg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 64,
+        "levels": 22,
+        "thickness": 2.5,
+        "roll": 2.2,
+        "angle_start": 0.0,
+        "angle_span": 360.0,
+        "closed": true,
+        "top_cap": true,
+        "sections": [
+          [
+            1508,
+            90,
+            107,
+            95,
+            44,
+            2.2
+          ],
+          [
+            1525,
+            87,
+            103,
+            93,
+            43.5,
+            2.2
+          ],
+          [
+            1548,
+            80,
+            93,
+            84,
+            43.5,
+            2.18
+          ],
+          [
+            1570,
+            65,
+            73,
+            66,
+            44,
+            2.15
+          ],
+          [
+            1587,
+            40,
+            44,
+            39,
+            44.5,
+            2.12
+          ],
+          [
+            1598,
+            22,
+            24,
+            22,
+            45,
+            2.1
+          ],
+          [
+            1604,
+            4.5,
+            5,
+            4.5,
+            45,
+            2.05
+          ]
+        ],
+        "top": [],
+        "bottom": [],
+        "folds": [],
+        "bumps": [
+          [
+            1550,
+            0,
+            80,
+            7.0,
+            3.2
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "id": null,
+          "material": "brass",
+          "geometry": {
+            "type": "surface_rivets",
+            "surface": "helmet",
+            "cols": [
+              0.08,
+              0.22,
+              0.36,
+              0.64,
+              0.78,
+              0.92
+            ],
+            "t_values": [
+              0.06,
+              0.86
+            ],
+            "offset": 1.2,
+            "radius": 2.8,
+            "seg": 12,
+            "rings": 8
+          }
+        },
+        {
+          "id": "helmet_brow_trim",
+          "material": "brass",
+          "geometry": {
+            "type": "sweep",
+            "radius": 2.2,
+            "sides": 8,
+            "path": [
+              [
+                -71,
+                1508,
+                110
+              ],
+              [
+                -40,
+                1510,
+                133
+              ],
+              [
+                0,
+                1512,
+                151
+              ],
+              [
+                40,
+                1510,
+                133
+              ],
+              [
+                71,
+                1508,
+                110
+              ]
+            ]
+          }
+        }
+      ],
+      "metadata": {
+        "kind": "helmet",
+        "group": "helmet",
+        "notes": "hm08 skull-derived open-faced shell (face opening in bottom boundary) + nasal guard; steel",
+        "evidence": "phase-2 Prisma modular armor port",
+        "style": "steel"
+      },
+      "tags": [
+        "armor",
+        "experimental",
+        "steel"
+      ],
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:Head",
+        "driving_joint": "mixamorig:Head",
+        "pivot": [
+          0.4,
+          1404.6,
+          24.19
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -25,
+          25
+        ]
+      }
+    },
+    {
+      "id": "helmet_backside",
+      "material": "steelDark",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Head",
+        "region": "helmet_backside",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 rear/side close of helmet leaving genuine front eye slit"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:Head",
+        "driving_joint": "mixamorig:Head",
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -25,
+          25
+        ],
+        "overlap_band_mm": 6.0
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 48,
+        "levels": 26,
+        "thickness": 2.4,
+        "roll": 1.6,
+        "angle_start": 62.0,
+        "angle_span": 236.0,
+        "closed": false,
+        "sections": [
+          [
+            1387,
+            88,
+            106,
+            92,
+            44,
+            2.2
+          ],
+          [
+            1420,
+            91,
+            110,
+            96,
+            44,
+            2.2
+          ],
+          [
+            1460,
+            91,
+            110,
+            96,
+            44,
+            2.2
+          ],
+          [
+            1500,
+            91,
+            109,
+            95,
+            44,
+            2.2
+          ],
+          [
+            1535,
+            86,
+            101,
+            92,
+            44,
+            2.2
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "id": "helmet_backside_lower_rim",
+          "material": "steel",
+          "geometry": {
+            "type": "sweep",
+            "radius": 1.6,
+            "sides": 6,
+            "path": {
+              "kind": "shell_border",
+              "surface": "helmet_backside",
+              "t": 0.0,
+              "offset": 1.0,
+              "samples": 56,
+              "closed": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gambeson_torso",
+      "material": "gambeson",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "gambeson_torso",
+        "layer": "underlayer",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "flexible_weighted",
+        "deform_regions": [
+          {
+            "joint": "mixamorig:Hips",
+            "weight": 1.0,
+            "y_min": 850,
+            "y_max": 1030,
+            "region": "pelvis"
+          },
+          {
+            "joint": "mixamorig:Spine",
+            "weight": 1.0,
+            "y_min": 1030,
+            "y_max": 1100,
+            "region": "waist"
+          },
+          {
+            "joint": "mixamorig:Spine1",
+            "weight": 1.0,
+            "y_min": 1100,
+            "y_max": 1170,
+            "region": "ribs"
+          },
+          {
+            "joint": "mixamorig:Spine2",
+            "weight": 1.0,
+            "y_min": 1170,
+            "y_max": 1350,
+            "region": "chest"
+          }
+        ]
+      },
+      "geometry": {
+        "type": "loft",
+        "sides": 72,
+        "levels": 38,
+        "caps": false,
+        "sections": {
+          "op": "torso_shell",
+          "ys": [
+            920,
+            955,
+            990,
+            1030,
+            1075,
+            1120,
+            1165,
+            1205,
+            1245,
+            1285,
+            1315,
+            1340
+          ],
+          "ease": 8.0,
+          "waist_ease": 6.5,
+          "waist_y_min": 980.0,
+          "waist_y_max": 1045.0,
+          "upper_y_min": 1170.0,
+          "upper_rx_ease_scale": 1.0,
+          "upper_front_ease_scale": 1.0,
+          "upper_back_ease_scale": 1.0,
+          "power_bias": 0.0,
+          "angular": 2.2,
+          "angular_y_min": 1050.0,
+          "angular_y_max": 1320.0,
+          "power_min": 1.9,
+          "power_max": 3.0,
+          "first_y_add": [
+            0,
+            0,
+            0
+          ],
+          "extra_rows": [],
+          "widen_y_min": 1190.0,
+          "widen_add": [
+            3,
+            2,
+            2
+          ],
+          "back_adjust": null
+        }
+      },
+      "deformations": [
+        {
+          "op": "fold",
+          "y_min": 920,
+          "y_max": 1340,
+          "frequency": 2.4,
+          "amplitude": 3.0,
+          "phase_deg": 15.0
+        }
+      ],
+      "decorations": []
+    },
+    {
+      "id": "mail_shirt",
+      "material": "mail",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "mail_shirt",
+        "layer": "underlayer",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "flexible_weighted",
+        "deform_regions": [
+          {
+            "joint": "mixamorig:Hips",
+            "weight": 1.0,
+            "y_min": 850,
+            "y_max": 1030,
+            "region": "pelvis"
+          },
+          {
+            "joint": "mixamorig:Spine",
+            "weight": 1.0,
+            "y_min": 1030,
+            "y_max": 1100,
+            "region": "waist"
+          },
+          {
+            "joint": "mixamorig:Spine1",
+            "weight": 1.0,
+            "y_min": 1100,
+            "y_max": 1170,
+            "region": "ribs"
+          },
+          {
+            "joint": "mixamorig:Spine2",
+            "weight": 1.0,
+            "y_min": 1170,
+            "y_max": 1330,
+            "region": "chest"
+          }
+        ]
+      },
+      "geometry": {
+        "type": "loft",
+        "sides": 72,
+        "levels": 34,
+        "caps": false,
+        "sections": {
+          "op": "torso_shell",
+          "ys": [
+            930,
+            970,
+            1010,
+            1050,
+            1095,
+            1140,
+            1180,
+            1220,
+            1260,
+            1290
+          ],
+          "ease": 5.0,
+          "waist_ease": 4.0,
+          "waist_y_min": 990.0,
+          "waist_y_max": 1040.0,
+          "upper_y_min": 1170.0,
+          "upper_rx_ease_scale": 1.0,
+          "upper_front_ease_scale": 1.0,
+          "upper_back_ease_scale": 1.0,
+          "power_bias": 0.0,
+          "angular": 2.2,
+          "angular_y_min": 1050.0,
+          "angular_y_max": 1300.0,
+          "power_min": 1.9,
+          "power_max": 3.0,
+          "first_y_add": [
+            0,
+            0,
+            0
+          ],
+          "extra_rows": [],
+          "widen_y_min": 1180.0,
+          "widen_add": [
+            2,
+            1,
+            1
+          ],
+          "back_adjust": null
+        }
+      }
+    },
+    {
+      "id": "gambeson_arm_L",
+      "material": "gambeson",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftArm",
+        "region": "gambeson_arm",
+        "layer": "underlayer",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "gambeson_arm_R"
+      },
+      "frame": {
+        "source": "limb_frame",
+        "proximal": "mixamorig:LeftArm",
+        "distal": "mixamorig:LeftForeArm",
+        "out_vec": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin_shift": 8.0,
+        "ez_shift": 15.0
+      },
+      "rig": {
+        "mode": "flexible_weighted",
+        "deform_regions": [
+          {
+            "joint": "mixamorig:LeftArm",
+            "weight": 1.0,
+            "y_min": 1135,
+            "y_max": 1320,
+            "region": "upper_arm"
+          },
+          {
+            "joint": "mixamorig:LeftForeArm",
+            "weight": 1.0,
+            "y_min": 1040,
+            "y_max": 1135,
+            "region": "elbow"
+          }
+        ]
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 40,
+        "levels": 22,
+        "thickness": 2.0,
+        "roll": 1.2,
+        "angle_start": 0.0,
+        "angle_span": 360.0,
+        "closed": true,
+        "sections": [
+          [
+            -205,
+            47,
+            46,
+            46,
+            0,
+            2.1
+          ],
+          [
+            -150,
+            51,
+            50,
+            50,
+            0,
+            2.1
+          ],
+          [
+            -90,
+            55,
+            54,
+            54,
+            0,
+            2.1
+          ],
+          [
+            -45,
+            56,
+            56,
+            56,
+            0,
+            2.1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gambeson_leg_L",
+      "material": "gambeson",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftUpLeg",
+        "region": "gambeson_leg",
+        "layer": "underlayer",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "gambeson_leg_R"
+      },
+      "frame": {
+        "source": "limb_frame",
+        "proximal": "mixamorig:LeftUpLeg",
+        "distal": "mixamorig:LeftLeg",
+        "out_vec": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin_shift": 10.0,
+        "ez_shift": 0.0
+      },
+      "rig": {
+        "mode": "flexible_weighted",
+        "deform_regions": [
+          {
+            "joint": "mixamorig:LeftUpLeg",
+            "weight": 1.0,
+            "y_min": 640,
+            "y_max": 900,
+            "region": "thigh"
+          },
+          {
+            "joint": "mixamorig:LeftLeg",
+            "weight": 1.0,
+            "y_min": 60,
+            "y_max": 640,
+            "region": "shin"
+          }
+        ]
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 40,
+        "levels": 24,
+        "thickness": 2.0,
+        "roll": 1.2,
+        "angle_start": 0.0,
+        "angle_span": 360.0,
+        "closed": true,
+        "sections": [
+          [
+            -340,
+            60,
+            58,
+            58,
+            -4,
+            2.15
+          ],
+          [
+            -230,
+            72,
+            69,
+            69,
+            -2,
+            2.15
+          ],
+          [
+            -120,
+            86,
+            82,
+            82,
+            -1,
+            2.15
+          ],
+          [
+            -35,
+            90,
+            86,
+            86,
+            -1,
+            2.15
+          ]
+        ]
+      }
+    },
+    {
+      "id": "mail_skirt",
+      "material": "mail",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Hips",
+        "region": "mail_skirt",
+        "layer": "underlayer",
+        "deform_mode": "flexible_candidate",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "flexible_weighted",
+        "deform_regions": [
+          {
+            "joint": "mixamorig:Hips",
+            "weight": 1.0,
+            "y_min": 600,
+            "y_max": 1000,
+            "region": "hips"
+          }
+        ]
+      },
+      "geometry": {
+        "type": "loft",
+        "sides": 64,
+        "levels": 28,
+        "caps": false,
+        "sections": [
+          [
+            650,
+            172,
+            84,
+            92,
+            8,
+            2.1
+          ],
+          [
+            760,
+            164,
+            78,
+            88,
+            12,
+            2.15
+          ],
+          [
+            870,
+            154,
+            72,
+            82,
+            20,
+            2.2
+          ],
+          [
+            938,
+            146,
+            68,
+            78,
+            28,
+            2.2
+          ]
+        ],
+        "bottom": [
+          [
+            0,
+            658
+          ],
+          [
+            60,
+            620
+          ],
+          [
+            120,
+            678
+          ],
+          [
+            180,
+            628
+          ],
+          [
+            240,
+            672
+          ],
+          [
+            300,
+            624
+          ]
+        ],
+        "folds": [
+          [
+            13,
+            0.03,
+            20,
+            18,
+            0.5,
+            0.05
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gorget",
+      "material": "steel",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Spine2",
+        "region": "gorget",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:Spine2",
+        "driving_joint": "mixamorig:Spine2",
+        "pivot": [
+          -0.0,
+          1202.66,
+          12.56
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -8,
+          8
+        ],
+        "overlap_band_mm": 8.0
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 64,
+        "levels": 26,
+        "thickness": 3.0,
+        "roll": 1.8,
+        "angle_start": -155.0,
+        "angle_span": 310.0,
+        "closed": false,
+        "sections": [
+          [
+            1305,
+            148,
+            122,
+            116,
+            18,
+            2.35
+          ],
+          [
+            1335,
+            128,
+            110,
+            104,
+            20,
+            2.35
+          ],
+          [
+            1370,
+            108,
+            94,
+            88,
+            22,
+            2.3
+          ],
+          [
+            1405,
+            94,
+            84,
+            78,
+            24,
+            2.25
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "id": "gorget_rim",
+          "material": "brass",
+          "geometry": {
+            "type": "sweep",
+            "radius": 2.2,
+            "sides": 8,
+            "path": {
+              "kind": "shell_border",
+              "surface": "gorget",
+              "t": 0.0,
+              "offset": 1.4,
+              "samples": 72,
+              "closed": false
+            }
+          }
+        },
+        {
+          "id": "gorget_lower_rim",
+          "material": "steelDark",
+          "geometry": {
+            "type": "sweep",
+            "radius": 1.7,
+            "sides": 8,
+            "path": {
+              "kind": "shell_border",
+              "surface": "gorget",
+              "t": 1.0,
+              "offset": 1.4,
+              "samples": 72,
+              "closed": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "helmet_visor",
+      "material": "steelDark",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Head",
+        "region": "helmet_visor",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:Head",
+        "driving_joint": "mixamorig:Head",
+        "pivot": [
+          0.4,
+          1404.6,
+          24.19
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -25,
+          25
+        ],
+        "overlap_band_mm": 6.0
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 48,
+        "levels": 18,
+        "thickness": 2.8,
+        "roll": 1.6,
+        "angle_start": -62.0,
+        "angle_span": 124.0,
+        "closed": false,
+        "sections": [
+          [
+            1387,
+            88,
+            106,
+            92,
+            44,
+            2.25
+          ],
+          [
+            1410,
+            90,
+            108,
+            94,
+            44,
+            2.25
+          ],
+          [
+            1440,
+            90,
+            107,
+            93,
+            44,
+            2.25
+          ],
+          [
+            1478,
+            87,
+            103,
+            91,
+            44,
+            2.25
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "id": "visor_brow_rim",
+          "material": "brass",
+          "geometry": {
+            "type": "sweep",
+            "radius": 2.0,
+            "sides": 8,
+            "path": [
+              [
+                -68,
+                1481,
+                109
+              ],
+              [
+                -39,
+                1482,
+                138
+              ],
+              [
+                0,
+                1483,
+                148
+              ],
+              [
+                39,
+                1482,
+                138
+              ],
+              [
+                68,
+                1481,
+                109
+              ]
+            ]
+          }
+        },
+        {
+          "id": "visor_breath_seam",
+          "material": "steel",
+          "geometry": {
+            "type": "sweep",
+            "radius": 1.4,
+            "sides": 6,
+            "path": [
+              [
+                0,
+                1400,
+                152
+              ],
+              [
+                0,
+                1425,
+                154
+              ],
+              [
+                0,
+                1450,
+                153
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "helmet_cheek_L",
+      "material": "steel",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Head",
+        "region": "helmet_cheek",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:Head",
+        "driving_joint": "mixamorig:Head",
+        "pivot": [
+          0.4,
+          1404.6,
+          24.19
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -18,
+          18
+        ],
+        "overlap_band_mm": 6.0
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 28,
+        "levels": 14,
+        "thickness": 2.4,
+        "roll": 1.4,
+        "angle_start": -68.0,
+        "angle_span": 40.0,
+        "closed": false,
+        "sections": [
+          [
+            1400,
+            89,
+            106,
+            94,
+            44,
+            2.2
+          ],
+          [
+            1440,
+            89,
+            106,
+            94,
+            44,
+            2.2
+          ],
+          [
+            1482,
+            86,
+            102,
+            91,
+            44,
+            2.2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "helmet_cheek_R",
+      "material": "steel",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Head",
+        "region": "helmet_cheek",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:Head",
+        "driving_joint": "mixamorig:Head",
+        "pivot": [
+          0.4,
+          1404.6,
+          24.19
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -18,
+          18
+        ],
+        "overlap_band_mm": 6.0
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 28,
+        "levels": 14,
+        "thickness": 2.4,
+        "roll": 1.4,
+        "angle_start": 28.0,
+        "angle_span": 40.0,
+        "closed": false,
+        "sections": [
+          [
+            1400,
+            89,
+            106,
+            94,
+            44,
+            2.2
+          ],
+          [
+            1440,
+            89,
+            106,
+            94,
+            44,
+            2.2
+          ],
+          [
+            1482,
+            86,
+            102,
+            91,
+            44,
+            2.2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "rerebrace_L",
+      "material": "steel",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftArm",
+        "region": "rerebrace",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "rerebrace_R"
+      },
+      "frame": {
+        "source": "limb_frame",
+        "proximal": "mixamorig:LeftArm",
+        "distal": "mixamorig:LeftForeArm",
+        "out_vec": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin_shift": 10.0,
+        "ez_shift": 22.0
+      },
+      "transform": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation_euler_deg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.07,
+          0.98,
+          1.07
+        ]
+      },
+      "rig": {
+        "mode": "articulated_rigid",
+        "joint": "mixamorig:LeftArm",
+        "driving_joint": "mixamorig:LeftArm",
+        "pivot": [
+          153.73,
+          1262.55,
+          20.73
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -35,
+          65
+        ],
+        "overlap_band_mm": 8.0,
+        "parent_component": "pauldron_L_lame3"
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 40,
+        "levels": 22,
+        "thickness": 2.4,
+        "roll": 1.5,
+        "angle_start": -165.0,
+        "angle_span": 330.0,
+        "closed": false,
+        "sections": [
+          [
+            -158,
+            57,
+            54,
+            54,
+            0,
+            2.2
+          ],
+          [
+            -120,
+            64,
+            61,
+            61,
+            0,
+            2.2
+          ],
+          [
+            -75,
+            62,
+            59,
+            59,
+            0,
+            2.2
+          ],
+          [
+            -35,
+            58,
+            55,
+            55,
+            0,
+            2.2
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "id": "rerebrace_trim",
+          "material": "steelDark",
+          "geometry": {
+            "type": "sweep",
+            "radius": 1.5,
+            "sides": 6,
+            "path": {
+              "kind": "shell_border",
+              "surface": "rerebrace_L",
+              "t": 0.0,
+              "offset": 1.0,
+              "samples": 48,
+              "closed": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "couter_L",
+      "material": "steel",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftForeArm",
+        "region": "couter",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "couter_R"
+      },
+      "frame": {
+        "source": "limb_frame",
+        "proximal": "mixamorig:LeftForeArm",
+        "distal": "mixamorig:LeftHand",
+        "out_vec": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin_shift": 0.0,
+        "ez_shift": 0.0
+      },
+      "rig": {
+        "mode": "articulated_rigid",
+        "joint": "mixamorig:LeftForeArm",
+        "driving_joint": "mixamorig:LeftForeArm",
+        "pivot": [
+          310.52,
+          1091.17,
+          24.5
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -20,
+          110
+        ],
+        "overlap_band_mm": 8.0,
+        "parent_component": "rerebrace_L"
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 44,
+        "levels": 18,
+        "thickness": 2.6,
+        "roll": 1.6,
+        "angle_start": -105.0,
+        "angle_span": 210.0,
+        "closed": false,
+        "sections": [
+          [
+            -42,
+            62,
+            58,
+            58,
+            0,
+            2.2
+          ],
+          [
+            -18,
+            71,
+            66,
+            66,
+            0,
+            2.2
+          ],
+          [
+            8,
+            72,
+            66,
+            66,
+            0,
+            2.2
+          ],
+          [
+            30,
+            64,
+            60,
+            60,
+            0,
+            2.2
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "id": "couter_fan",
+          "material": "steelDark",
+          "geometry": {
+            "type": "sphere",
+            "radius": 24,
+            "seg": 16,
+            "rings": 10,
+            "position": [
+              0,
+              -18,
+              -56
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gauntlet_cuff_L",
+      "material": "steelDark",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftHand",
+        "region": "gauntlet_cuff",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "gauntlet_cuff_R"
+      },
+      "frame": {
+        "source": "limb_frame",
+        "proximal": "mixamorig:LeftForeArm",
+        "distal": "mixamorig:LeftHand",
+        "out_vec": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin_shift": -3.0,
+        "ez_shift": 0.0
+      },
+      "rig": {
+        "mode": "articulated_rigid",
+        "joint": "mixamorig:LeftHand",
+        "driving_joint": "mixamorig:LeftHand",
+        "pivot": [
+          419.9,
+          971.55,
+          159.15
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -25,
+          60
+        ],
+        "overlap_band_mm": 2.5
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 36,
+        "levels": 16,
+        "thickness": 2.4,
+        "roll": 1.4,
+        "angle_start": 0.0,
+        "angle_span": 360.0,
+        "closed": true,
+        "sections": [
+          [
+            -198,
+            36,
+            35,
+            35,
+            0,
+            2.15
+          ],
+          [
+            -174,
+            38,
+            36,
+            36,
+            0,
+            2.15
+          ],
+          [
+            -145,
+            38,
+            35,
+            35,
+            0,
+            2.15
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gauntlet_palm_L",
+      "material": "steelDark",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftHand",
+        "region": "gauntlet_finger",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:LeftHand",
+        "driving_joint": "mixamorig:LeftHand",
+        "pivot": [
+          419.9,
+          971.55,
+          159.15
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -20,
+          45
+        ],
+        "overlap_band_mm": 2.5
+      },
+      "geometry": {
+        "type": "rail_panel",
+        "columns": 5,
+        "rows": 5,
+        "thickness": 9.0,
+        "center_bulge": 2.5,
+        "left_edge": [
+          [
+            397.58,
+            971.55,
+            172.49
+          ],
+          [
+            437.4,
+            922.0,
+            239.11
+          ]
+        ],
+        "right_edge": [
+          [
+            442.22,
+            971.55,
+            145.81
+          ],
+          [
+            482.04,
+            922.0,
+            212.43
+          ]
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "gauntlet_palm_R"
+      }
+    },
+    {
+      "id": "gauntlet_index_1_L",
+      "material": "steel",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftHandIndex1",
+        "region": "gauntlet_finger",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:LeftHandIndex1",
+        "driving_joint": "mixamorig:LeftHandIndex1",
+        "pivot": [
+          445.21,
+          931.04,
+          242.65
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -10,
+          90
+        ],
+        "overlap_band_mm": 2.5
+      },
+      "geometry": {
+        "type": "rail_panel",
+        "columns": 5,
+        "rows": 5,
+        "thickness": 4.0,
+        "center_bulge": 2.5,
+        "left_edge": [
+          [
+            437.82,
+            931.04,
+            243.9
+          ],
+          [
+            440.89,
+            916.59,
+            261.99
+          ]
+        ],
+        "right_edge": [
+          [
+            452.6,
+            931.04,
+            241.4
+          ],
+          [
+            455.67,
+            916.59,
+            259.49
+          ]
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "gauntlet_index_1_R"
+      }
+    },
+    {
+      "id": "gauntlet_index_2_L",
+      "material": "steelDark",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftHandIndex2",
+        "region": "gauntlet_finger",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:LeftHandIndex2",
+        "driving_joint": "mixamorig:LeftHandIndex2",
+        "pivot": [
+          448.28,
+          916.59,
+          260.74
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -10,
+          90
+        ],
+        "overlap_band_mm": 2.5
+      },
+      "geometry": {
+        "type": "rail_panel",
+        "columns": 5,
+        "rows": 5,
+        "thickness": 4.0,
+        "center_bulge": 2.5,
+        "left_edge": [
+          [
+            441.79,
+            916.59,
+            260.48
+          ],
+          [
+            441.24,
+            901.21,
+            274.48
+          ]
+        ],
+        "right_edge": [
+          [
+            454.77,
+            916.59,
+            261.0
+          ],
+          [
+            454.22,
+            901.21,
+            275.0
+          ]
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "gauntlet_index_2_R"
+      }
+    },
+    {
+      "id": "gauntlet_middle_1_L",
+      "material": "steel",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftHandMiddle1",
+        "region": "gauntlet_finger",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:LeftHandMiddle1",
+        "driving_joint": "mixamorig:LeftHandMiddle1",
+        "pivot": [
+          459.72,
+          922.0,
+          225.77
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -10,
+          90
+        ],
+        "overlap_band_mm": 2.5
+      },
+      "geometry": {
+        "type": "rail_panel",
+        "columns": 5,
+        "rows": 5,
+        "thickness": 4.0,
+        "center_bulge": 2.5,
+        "left_edge": [
+          [
+            452.69,
+            922.0,
+            228.38
+          ],
+          [
+            459.22,
+            897.62,
+            245.94
+          ]
+        ],
+        "right_edge": [
+          [
+            466.75,
+            922.0,
+            223.16
+          ],
+          [
+            473.28,
+            897.62,
+            240.72
+          ]
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "gauntlet_middle_1_R"
+      }
+    },
+    {
+      "id": "gauntlet_middle_2_L",
+      "material": "steelDark",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftHandMiddle2",
+        "region": "gauntlet_finger",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:LeftHandMiddle2",
+        "driving_joint": "mixamorig:LeftHandMiddle2",
+        "pivot": [
+          466.25,
+          897.62,
+          243.33
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -10,
+          90
+        ],
+        "overlap_band_mm": 2.5
+      },
+      "geometry": {
+        "type": "rail_panel",
+        "columns": 5,
+        "rows": 5,
+        "thickness": 4.0,
+        "center_bulge": 2.5,
+        "left_edge": [
+          [
+            459.83,
+            897.62,
+            244.37
+          ],
+          [
+            462.21,
+            877.31,
+            259.08
+          ]
+        ],
+        "right_edge": [
+          [
+            472.67,
+            897.62,
+            242.29
+          ],
+          [
+            475.05,
+            877.31,
+            257.0
+          ]
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "gauntlet_middle_2_R"
+      }
+    },
+    {
+      "id": "gauntlet_ring_1_L",
+      "material": "steel",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftHandRing1",
+        "region": "gauntlet_finger",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:LeftHandRing1",
+        "driving_joint": "mixamorig:LeftHandRing1",
+        "pivot": [
+          466.42,
+          915.61,
+          210.18
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -10,
+          90
+        ],
+        "overlap_band_mm": 2.5
+      },
+      "geometry": {
+        "type": "rail_panel",
+        "columns": 5,
+        "rows": 5,
+        "thickness": 4.0,
+        "center_bulge": 2.5,
+        "left_edge": [
+          [
+            460.32,
+            915.61,
+            214.54
+          ],
+          [
+            468.73,
+            892.92,
+            226.32
+          ]
+        ],
+        "right_edge": [
+          [
+            472.52,
+            915.61,
+            205.82
+          ],
+          [
+            480.93,
+            892.92,
+            217.6
+          ]
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "gauntlet_ring_1_R"
+      }
+    },
+    {
+      "id": "gauntlet_ring_2_L",
+      "material": "steelDark",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftHandRing2",
+        "region": "gauntlet_finger",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:LeftHandRing2",
+        "driving_joint": "mixamorig:LeftHandRing2",
+        "pivot": [
+          474.83,
+          892.92,
+          221.96
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -10,
+          90
+        ],
+        "overlap_band_mm": 2.5
+      },
+      "geometry": {
+        "type": "rail_panel",
+        "columns": 5,
+        "rows": 5,
+        "thickness": 4.0,
+        "center_bulge": 2.5,
+        "left_edge": [
+          [
+            468.72,
+            892.92,
+            224.17
+          ],
+          [
+            472.46,
+            873.33,
+            234.5
+          ]
+        ],
+        "right_edge": [
+          [
+            480.94,
+            892.92,
+            219.75
+          ],
+          [
+            484.68,
+            873.33,
+            230.08
+          ]
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "gauntlet_ring_2_R"
+      }
+    },
+    {
+      "id": "gauntlet_pinky_1_L",
+      "material": "steel",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftHandPinky1",
+        "region": "gauntlet_finger",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:LeftHandPinky1",
+        "driving_joint": "mixamorig:LeftHandPinky1",
+        "pivot": [
+          467.91,
+          908.69,
+          192.52
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -10,
+          90
+        ],
+        "overlap_band_mm": 2.5
+      },
+      "geometry": {
+        "type": "rail_panel",
+        "columns": 5,
+        "rows": 5,
+        "thickness": 4.0,
+        "center_bulge": 2.5,
+        "left_edge": [
+          [
+            462.36,
+            908.69,
+            197.57
+          ],
+          [
+            467.67,
+            891.06,
+            203.41
+          ]
+        ],
+        "right_edge": [
+          [
+            473.46,
+            908.69,
+            187.47
+          ],
+          [
+            478.77,
+            891.06,
+            193.31
+          ]
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "gauntlet_pinky_1_R"
+      }
+    },
+    {
+      "id": "gauntlet_pinky_2_L",
+      "material": "steelDark",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftHandPinky2",
+        "region": "gauntlet_finger",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:LeftHandPinky2",
+        "driving_joint": "mixamorig:LeftHandPinky2",
+        "pivot": [
+          473.22,
+          891.06,
+          198.36
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -10,
+          90
+        ],
+        "overlap_band_mm": 2.5
+      },
+      "geometry": {
+        "type": "rail_panel",
+        "columns": 5,
+        "rows": 5,
+        "thickness": 4.0,
+        "center_bulge": 2.5,
+        "left_edge": [
+          [
+            467.07,
+            891.06,
+            200.45
+          ],
+          [
+            468.63,
+            877.76,
+            205.04
+          ]
+        ],
+        "right_edge": [
+          [
+            479.37,
+            891.06,
+            196.27
+          ],
+          [
+            480.93,
+            877.76,
+            200.86
+          ]
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "gauntlet_pinky_2_R"
+      }
+    },
+    {
+      "id": "gauntlet_thumb_L",
+      "material": "steelDark",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftHandThumb1",
+        "region": "gauntlet_finger",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:LeftHandThumb1",
+        "driving_joint": "mixamorig:LeftHandThumb1",
+        "pivot": [
+          420.82,
+          963.07,
+          198.16
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -15,
+          70
+        ],
+        "overlap_band_mm": 2.5
+      },
+      "geometry": {
+        "type": "rail_panel",
+        "columns": 5,
+        "rows": 5,
+        "thickness": 4.5,
+        "center_bulge": 2.5,
+        "left_edge": [
+          [
+            414.5,
+            963.07,
+            191.76
+          ],
+          [
+            395.58,
+            954.3,
+            210.44
+          ]
+        ],
+        "right_edge": [
+          [
+            427.14,
+            963.07,
+            204.56
+          ],
+          [
+            408.22,
+            954.3,
+            223.24
+          ]
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "gauntlet_thumb_R"
+      }
+    },
+    {
+      "id": "fauld_1",
+      "material": "steel",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Hips",
+        "region": "fauld",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "articulated_rigid",
+        "joint": "mixamorig:Hips",
+        "driving_joint": "mixamorig:Hips",
+        "pivot": [
+          4.16,
+          860.76,
+          25.05
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -15,
+          20
+        ],
+        "overlap_band_mm": 8.0
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 56,
+        "levels": 20,
+        "thickness": 2.8,
+        "roll": 1.8,
+        "angle_start": -170.0,
+        "angle_span": 340,
+        "closed": false,
+        "sections": {
+          "op": "torso_shell",
+          "ys": [
+            875,
+            900,
+            925
+          ],
+          "ease": 16.0,
+          "waist_ease": 16.0,
+          "waist_y_min": 850.0,
+          "waist_y_max": 1000.0,
+          "upper_y_min": 2000.0,
+          "upper_rx_ease_scale": 1.0,
+          "upper_front_ease_scale": 1.0,
+          "upper_back_ease_scale": 1.0,
+          "power_bias": 0.0,
+          "angular": 2.2,
+          "angular_y_min": 0.0,
+          "angular_y_max": 0.0,
+          "power_min": 2.0,
+          "power_max": 2.7,
+          "first_y_add": [
+            0,
+            0,
+            0
+          ],
+          "extra_rows": [],
+          "widen_y_min": 2000.0,
+          "widen_add": [
+            0,
+            0,
+            0
+          ],
+          "back_adjust": null
+        }
+      },
+      "decorations": [
+        {
+          "id": "fauld_trim_1",
+          "material": "steelDark",
+          "geometry": {
+            "type": "sweep",
+            "radius": 1.6,
+            "sides": 6,
+            "path": {
+              "kind": "shell_border",
+              "surface": "fauld_1",
+              "t": 0.0,
+              "offset": 1.0,
+              "samples": 64,
+              "closed": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "fauld_2",
+      "material": "steel",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Hips",
+        "region": "fauld",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "articulated_rigid",
+        "joint": "mixamorig:Hips",
+        "driving_joint": "mixamorig:Hips",
+        "pivot": [
+          4.16,
+          860.76,
+          25.05
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -15,
+          20
+        ],
+        "overlap_band_mm": 8.0
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 56,
+        "levels": 20,
+        "thickness": 2.8,
+        "roll": 1.8,
+        "angle_start": -165.0,
+        "angle_span": 330,
+        "closed": false,
+        "sections": {
+          "op": "torso_shell",
+          "ys": [
+            905,
+            930,
+            955
+          ],
+          "ease": 18.0,
+          "waist_ease": 18.0,
+          "waist_y_min": 850.0,
+          "waist_y_max": 1000.0,
+          "upper_y_min": 2000.0,
+          "upper_rx_ease_scale": 1.0,
+          "upper_front_ease_scale": 1.0,
+          "upper_back_ease_scale": 1.0,
+          "power_bias": 0.0,
+          "angular": 2.2,
+          "angular_y_min": 0.0,
+          "angular_y_max": 0.0,
+          "power_min": 2.0,
+          "power_max": 2.7,
+          "first_y_add": [
+            0,
+            0,
+            0
+          ],
+          "extra_rows": [],
+          "widen_y_min": 2000.0,
+          "widen_add": [
+            0,
+            0,
+            0
+          ],
+          "back_adjust": null
+        }
+      },
+      "decorations": [
+        {
+          "id": "fauld_trim_2",
+          "material": "steelDark",
+          "geometry": {
+            "type": "sweep",
+            "radius": 1.6,
+            "sides": 6,
+            "path": {
+              "kind": "shell_border",
+              "surface": "fauld_2",
+              "t": 0.0,
+              "offset": 1.0,
+              "samples": 64,
+              "closed": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "fauld_3",
+      "material": "steel",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:Hips",
+        "region": "fauld",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "rig": {
+        "mode": "articulated_rigid",
+        "joint": "mixamorig:Hips",
+        "driving_joint": "mixamorig:Hips",
+        "pivot": [
+          4.16,
+          860.76,
+          25.05
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -15,
+          20
+        ],
+        "overlap_band_mm": 8.0
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 56,
+        "levels": 20,
+        "thickness": 2.8,
+        "roll": 1.8,
+        "angle_start": -160.0,
+        "angle_span": 320,
+        "closed": false,
+        "sections": {
+          "op": "torso_shell",
+          "ys": [
+            935,
+            960,
+            985
+          ],
+          "ease": 20.0,
+          "waist_ease": 20.0,
+          "waist_y_min": 850.0,
+          "waist_y_max": 1000.0,
+          "upper_y_min": 2000.0,
+          "upper_rx_ease_scale": 1.0,
+          "upper_front_ease_scale": 1.0,
+          "upper_back_ease_scale": 1.0,
+          "power_bias": 0.0,
+          "angular": 2.2,
+          "angular_y_min": 0.0,
+          "angular_y_max": 0.0,
+          "power_min": 2.0,
+          "power_max": 2.7,
+          "first_y_add": [
+            0,
+            0,
+            0
+          ],
+          "extra_rows": [],
+          "widen_y_min": 2000.0,
+          "widen_add": [
+            0,
+            0,
+            0
+          ],
+          "back_adjust": null
+        }
+      },
+      "decorations": [
+        {
+          "id": "fauld_trim_3",
+          "material": "steelDark",
+          "geometry": {
+            "type": "sweep",
+            "radius": 1.6,
+            "sides": 6,
+            "path": {
+              "kind": "shell_border",
+              "surface": "fauld_3",
+              "t": 0.0,
+              "offset": 1.0,
+              "samples": 64,
+              "closed": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tasset_L",
+      "material": "steel",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftUpLeg",
+        "region": "tasset",
+        "layer": "outer",
+        "deform_mode": "auxiliary_chain",
+        "notes": "M2 anatomical attachment"
+      },
+      "frame": {
+        "source": "limb_frame",
+        "proximal": "mixamorig:LeftUpLeg",
+        "distal": "mixamorig:LeftLeg",
+        "out_vec": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin_shift": 12.0,
+        "ez_shift": 0.0
+      },
+      "rig": {
+        "mode": "auxiliary_chain",
+        "chains": [
+          "tasset_L_chain"
+        ]
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 44,
+        "levels": 22,
+        "thickness": 2.8,
+        "roll": 1.7,
+        "angle_start": -78.0,
+        "angle_span": 156.0,
+        "closed": false,
+        "sections": [
+          [
+            -245,
+            92,
+            88,
+            88,
+            0,
+            2.2
+          ],
+          [
+            -205,
+            97,
+            92,
+            92,
+            0,
+            2.2
+          ],
+          [
+            -110,
+            103,
+            98,
+            98,
+            0,
+            2.2
+          ],
+          [
+            -35,
+            105,
+            100,
+            100,
+            0,
+            2.2
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "id": "tasset_trim_L",
+          "material": "brass",
+          "geometry": {
+            "type": "sweep",
+            "radius": 2.0,
+            "sides": 8,
+            "path": {
+              "kind": "shell_border",
+              "surface": "tasset_L",
+              "t": 1.0,
+              "offset": 1.2,
+              "samples": 48,
+              "closed": false
+            }
+          }
+        }
+      ],
+      "transform": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation_euler_deg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.04,
+          1.0,
+          1.15
+        ]
+      }
+    },
+    {
+      "id": "tasset_R",
+      "material": "steel",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:RightUpLeg",
+        "region": "tasset",
+        "layer": "outer",
+        "deform_mode": "auxiliary_chain",
+        "notes": "M2 anatomical attachment"
+      },
+      "frame": {
+        "source": "limb_frame",
+        "proximal": "mixamorig:RightUpLeg",
+        "distal": "mixamorig:RightLeg",
+        "out_vec": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin_shift": 12.0,
+        "ez_shift": 0.0
+      },
+      "rig": {
+        "mode": "auxiliary_chain",
+        "chains": [
+          "tasset_R_chain"
+        ]
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 44,
+        "levels": 22,
+        "thickness": 2.8,
+        "roll": 1.7,
+        "angle_start": -78.0,
+        "angle_span": 156.0,
+        "closed": false,
+        "sections": [
+          [
+            -245,
+            92,
+            88,
+            88,
+            0,
+            2.2
+          ],
+          [
+            -205,
+            97,
+            92,
+            92,
+            0,
+            2.2
+          ],
+          [
+            -110,
+            103,
+            98,
+            98,
+            0,
+            2.2
+          ],
+          [
+            -35,
+            105,
+            100,
+            100,
+            0,
+            2.2
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "id": "tasset_trim_R",
+          "material": "brass",
+          "geometry": {
+            "type": "sweep",
+            "radius": 2.0,
+            "sides": 8,
+            "path": {
+              "kind": "shell_border",
+              "surface": "tasset_R",
+              "t": 1.0,
+              "offset": 1.2,
+              "samples": 48,
+              "closed": false
+            }
+          }
+        }
+      ],
+      "transform": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation_euler_deg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.04,
+          1.0,
+          1.15
+        ]
+      }
+    },
+    {
+      "id": "cuisse_L",
+      "material": "steel",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftUpLeg",
+        "region": "cuisse",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "cuisse_R"
+      },
+      "frame": {
+        "source": "limb_frame",
+        "proximal": "mixamorig:LeftUpLeg",
+        "distal": "mixamorig:LeftLeg",
+        "out_vec": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin_shift": 10.0,
+        "ez_shift": 0.0
+      },
+      "transform": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation_euler_deg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.06,
+          0.98,
+          1.06
+        ]
+      },
+      "rig": {
+        "mode": "articulated_rigid",
+        "joint": "mixamorig:LeftUpLeg",
+        "driving_joint": "mixamorig:LeftUpLeg",
+        "pivot": [
+          94.42,
+          814.2,
+          17.44
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -25,
+          70
+        ],
+        "overlap_band_mm": 10.0
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 48,
+        "levels": 26,
+        "thickness": 2.6,
+        "roll": 1.6,
+        "angle_start": -168.0,
+        "angle_span": 336.0,
+        "closed": false,
+        "sections": [
+          [
+            -345,
+            64,
+            62,
+            62,
+            -1,
+            2.15
+          ],
+          [
+            -290,
+            70,
+            68,
+            68,
+            -1,
+            2.15
+          ],
+          [
+            -190,
+            82,
+            79,
+            79,
+            0,
+            2.15
+          ],
+          [
+            -100,
+            96,
+            92,
+            92,
+            1,
+            2.2
+          ],
+          [
+            -30,
+            100,
+            96,
+            96,
+            1,
+            2.2
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "id": "cuisse_trim",
+          "material": "steelDark",
+          "geometry": {
+            "type": "sweep",
+            "radius": 1.8,
+            "sides": 8,
+            "path": {
+              "kind": "shell_border",
+              "surface": "cuisse_L",
+              "t": 0.0,
+              "offset": 1.1,
+              "samples": 64,
+              "closed": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "poleyn_L",
+      "material": "steel",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftLeg",
+        "region": "poleyn",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "poleyn_R"
+      },
+      "frame": {
+        "source": "limb_frame",
+        "proximal": "mixamorig:LeftLeg",
+        "distal": "mixamorig:LeftFoot",
+        "out_vec": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin_shift": 10.0,
+        "ez_shift": 0.0
+      },
+      "rig": {
+        "mode": "articulated_rigid",
+        "joint": "mixamorig:LeftLeg",
+        "driving_joint": "mixamorig:LeftLeg",
+        "pivot": [
+          133.9,
+          445.75,
+          47.72
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -15,
+          60
+        ],
+        "overlap_band_mm": 8.0,
+        "parent_component": "cuisse_L"
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 48,
+        "levels": 20,
+        "thickness": 2.8,
+        "roll": 1.8,
+        "angle_start": -105.0,
+        "angle_span": 210.0,
+        "closed": false,
+        "sections": [
+          [
+            -62,
+            64,
+            60,
+            60,
+            0,
+            2.2
+          ],
+          [
+            -28,
+            74,
+            68,
+            68,
+            0,
+            2.2
+          ],
+          [
+            8,
+            76,
+            70,
+            70,
+            0,
+            2.2
+          ],
+          [
+            38,
+            66,
+            62,
+            62,
+            0,
+            2.2
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "id": "poleyn_boss",
+          "material": "steelDark",
+          "geometry": {
+            "type": "sphere",
+            "radius": 28,
+            "seg": 16,
+            "rings": 10,
+            "position": [
+              0,
+              -28,
+              -68
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sabaton_L",
+      "material": "steel",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftFoot",
+        "region": "sabaton",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "M2 anatomical attachment"
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "sabaton_R"
+      },
+      "frame": {
+        "source": "limb_frame",
+        "proximal": "mixamorig:LeftFoot",
+        "distal": "mixamorig:LeftToeBase",
+        "out_vec": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "origin_shift": 0.0,
+        "ez_shift": 0.0
+      },
+      "rig": {
+        "mode": "articulated_rigid",
+        "joint": "mixamorig:LeftFoot",
+        "driving_joint": "mixamorig:LeftFoot",
+        "pivot": [
+          163.95,
+          68.23,
+          29.84
+        ],
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -20,
+          35
+        ],
+        "overlap_band_mm": 6.0
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 36,
+        "levels": 18,
+        "thickness": 2.5,
+        "roll": 1.5,
+        "angle_start": 0.0,
+        "angle_span": 360.0,
+        "closed": true,
+        "sections": [
+          [
+            -74,
+            31,
+            38,
+            25,
+            8,
+            2.1
+          ],
+          [
+            -44,
+            40,
+            50,
+            32,
+            6,
+            2.1
+          ],
+          [
+            -12,
+            46,
+            54,
+            38,
+            4,
+            2.1
+          ],
+          [
+            24,
+            42,
+            44,
+            44,
+            0,
+            2.1
+          ]
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "source_baseline": "M1 armor.steel.json (8 source components, 122,236 output tris incl mirrors)",
+    "notes": "M2 full plate experiment over combined gambeson + mail outer envelope. Rigid plates use articulated pivots; tassets use auxiliary bone chains. Rest-pose clearance and isolated pose checks do not establish animation compatibility; MEC fit/mask/bind gates remain open."
+  },
+  "texture_sets": {
+    "forged_steel": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 41,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "roughness": 0.42,
+      "metallic": 0.92,
+      "relief": 0.8
+    },
+    "blackened_steel": {
+      "pattern": "blackened_steel",
+      "size": 128,
+      "seed": 47,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "roughness": 0.35,
+      "metallic": 0.88,
+      "relief": 0.9
+    },
+    "gold_metal": {
+      "pattern": "botanical_embroidery",
+      "size": 128,
+      "seed": 53,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "base_color": [
+        0.42,
+        0.27,
+        0.08
+      ],
+      "accent_color": [
+        0.82,
+        0.58,
+        0.22
+      ],
+      "roughness": 0.32,
+      "metallic": 0.78,
+      "relief": 1.0
+    },
+    "leather_grain": {
+      "pattern": "leather",
+      "size": 128,
+      "seed": 5,
+      "repeat": [
+        3.0,
+        3.0
+      ],
+      "roughness": 0.67,
+      "metallic": 0.0,
+      "relief": 1.2
+    },
+    "padded_weave": {
+      "pattern": "weave",
+      "size": 128,
+      "seed": 17,
+      "repeat": [
+        6.0,
+        6.0
+      ],
+      "roughness": 0.82,
+      "metallic": 0.0,
+      "relief": 0.8
+    },
+    "mail_rings": {
+      "pattern": "mail",
+      "size": 128,
+      "seed": 29,
+      "repeat": [
+        4.0,
+        4.0
+      ],
+      "roughness": 0.4,
+      "metallic": 0.86,
+      "relief": 1.0
+    }
+  },
+  "equipment_rig": {
+    "schema_version": 1,
+    "contract": "las_equipment_rig_v1",
+    "base_rig": "LAS Humanoid v1",
+    "notes": "Full plate harness: articulated rigid plates with pivots/limits/overlap bands; flexible gambeson/mail underlayers; aux tasset chains. Rigid rivets and tiny details remain geometry only where silhouette-relevant.",
+    "auxiliary_chains": [
+      {
+        "id": "tasset_L_chain",
+        "parent": "mixamorig:LeftUpLeg",
+        "component": "tasset_L",
+        "spokes": 1,
+        "levels": [
+          0.2,
+          0.45,
+          0.7,
+          1.0
+        ],
+        "landmarks": [
+          "hip",
+          "thigh"
+        ]
+      },
+      {
+        "id": "tasset_R_chain",
+        "parent": "mixamorig:RightUpLeg",
+        "component": "tasset_R",
+        "spokes": 1,
+        "levels": [
+          0.2,
+          0.45,
+          0.7,
+          1.0
+        ],
+        "landmarks": [
+          "hip",
+          "thigh"
+        ]
+      }
+    ]
+  }
+}

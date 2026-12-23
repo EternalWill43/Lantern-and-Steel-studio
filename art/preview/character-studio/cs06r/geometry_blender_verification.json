@@ -1,0 +1,286 @@
+{
+  "canonical_animated": {
+    "file": "cs06r_canonical_animated.glb",
+    "bytes": 6377424,
+    "status": "pass",
+    "gltf_mesh_objects": 8,
+    "blender_mesh_objects": 8,
+    "armature_bones": 66,
+    "gltf_triangles": 29964,
+    "blender_triangles": 29964,
+    "materials": 11,
+    "images": 5,
+    "actions": [
+      "mixamo_walking__in_place",
+      "mixamo_walking__root_motion"
+    ],
+    "gltf_animations": [
+      "mixamo_walking__root_motion",
+      "mixamo_walking__in_place"
+    ],
+    "gltf_skins": 1,
+    "extras": {
+      "animated_export": true,
+      "animation_base_pose": "rest",
+      "animation_export": {
+        "channels": "rotation for source-animated weighted joints; translation for root (root_motion) and Hips bob",
+        "format": "glTF 2.0 animation samplers (LINEAR; source timestamps preserved)",
+        "quaternion_order": "xyzw",
+        "rest_base_pose": "joint node TRS is rest pose; animations override weighted joints at runtime",
+        "root_motion_node": "las_motion_root",
+        "variant_policy": "root_motion and in_place exported as separate named animations"
+      },
+      "authoring_weights": "full up-to-7-influence weights retained in Rust; GLB carries normalized strongest 4 influences",
+      "bind_vertex_contract": "POSITION/NORMAL are bind-pose canonical morph geometry; node transforms + inverseBindMatrices produce the current/animated pose at runtime",
+      "canonical_state_not_included": "authoritative morph state remains Character JSON; GLB carries evaluated skinned geometry via skin semantics",
+      "canonical_to_gltf": "(-x, z, y): proper rotation, glTF Y-up +Z forward; canonical right maps -X",
+      "cloth_representation": "static skinned bind/posed geometry; live solver omitted",
+      "corrective_profiles": [
+        "blouse.fit.v1"
+      ],
+      "four_influence_max_error_m": 0.00066002844571392,
+      "material_export": {
+        "body_materials": "untextured solid baseColorFactor",
+        "opacity_mode": "BLEND when opacity < 0.999; alpha stored in baseColorFactor[3]",
+        "part_tint": "sRGB HSV hue_shift/saturation/brightness -> linear baseColorFactor alpha=opacity",
+        "supported_texture_maps": [
+          "diffuse/baseColor",
+          "normal",
+          "ao/occlusion"
+        ],
+        "texture_mode": "embedded PNG/JPEG bufferViews",
+        "unsupported_material_maps": "optional maps other than diffuse/normal/ao are reported by loader, not silently substituted"
+      },
+      "pose_active": false,
+      "rig_id": "las_mixamo_female_v1",
+      "rig_schema_version": 1,
+      "secondary_extension_joint_count": 2,
+      "source_fbx_sha256": "db50d764660bc810dfe34d73ee57e916d55aa4ba694bfee4ca41b72bc2aac607",
+      "unsupported_effects": [
+        "live_cloth_solver_not_exported: knee_cloak exported as static skinned geometry; use Character Studio offline cloth frames/cache",
+        "live_secondary_solver_not_exported: 1 chains (2 optional extension joints) are lab/baked API data, not live glTF physics",
+        "pose_driven_corrective_offsets_are_studio_only: blouse.fit.v1 rest clearance is baked into bind positions; pose-driven offsets are not a portable glTF morph driver"
+      ],
+      "uv_conversion": "v_gltf = 1 - v_obj"
+    }
+  },
+  "canonical_static": {
+    "file": "cs06r_canonical_static.glb",
+    "bytes": 6295768,
+    "status": "pass",
+    "gltf_mesh_objects": 8,
+    "blender_mesh_objects": 8,
+    "armature_bones": 66,
+    "gltf_triangles": 29964,
+    "blender_triangles": 29964,
+    "materials": 11,
+    "images": 5,
+    "actions": [],
+    "gltf_animations": [],
+    "gltf_skins": 1,
+    "extras": {
+      "animated_export": false,
+      "animation_base_pose": "current_or_rest",
+      "authoring_weights": "full up-to-7-influence weights retained in Rust; GLB carries normalized strongest 4 influences",
+      "bind_vertex_contract": "POSITION/NORMAL are bind-pose canonical morph geometry; node transforms + inverseBindMatrices produce the current/animated pose at runtime",
+      "canonical_state_not_included": "authoritative morph state remains Character JSON; GLB carries evaluated skinned geometry via skin semantics",
+      "canonical_to_gltf": "(-x, z, y): proper rotation, glTF Y-up +Z forward; canonical right maps -X",
+      "cloth_representation": "static skinned bind/posed geometry; live solver omitted",
+      "corrective_profiles": [
+        "blouse.fit.v1"
+      ],
+      "four_influence_max_error_m": 0.00066002844571392,
+      "material_export": {
+        "body_materials": "untextured solid baseColorFactor",
+        "opacity_mode": "BLEND when opacity < 0.999; alpha stored in baseColorFactor[3]",
+        "part_tint": "sRGB HSV hue_shift/saturation/brightness -> linear baseColorFactor alpha=opacity",
+        "supported_texture_maps": [
+          "diffuse/baseColor",
+          "normal",
+          "ao/occlusion"
+        ],
+        "texture_mode": "embedded PNG/JPEG bufferViews",
+        "unsupported_material_maps": "optional maps other than diffuse/normal/ao are reported by loader, not silently substituted"
+      },
+      "pose_active": true,
+      "rig_id": "las_mixamo_female_v1",
+      "rig_schema_version": 1,
+      "secondary_extension_joint_count": 2,
+      "source_fbx_sha256": "db50d764660bc810dfe34d73ee57e916d55aa4ba694bfee4ca41b72bc2aac607",
+      "unsupported_effects": [
+        "live_cloth_solver_not_exported: knee_cloak exported as static skinned geometry; use Character Studio offline cloth frames/cache",
+        "live_secondary_solver_not_exported: 1 chains (2 optional extension joints) are lab/baked API data, not live glTF physics",
+        "pose_driven_corrective_offsets_are_studio_only: blouse.fit.v1 rest clearance is baked into bind positions; pose-driven offsets are not a portable glTF morph driver"
+      ],
+      "uv_conversion": "v_gltf = 1 - v_obj"
+    }
+  },
+  "qem_5000_animated": {
+    "file": "cs06r_reduced_5000_qem_animated.glb",
+    "bytes": 2727096,
+    "status": "pass",
+    "gltf_mesh_objects": 11,
+    "blender_mesh_objects": 11,
+    "armature_bones": 66,
+    "gltf_triangles": 6064,
+    "blender_triangles": 6064,
+    "materials": 11,
+    "images": 3,
+    "actions": [
+      "walk_in_place",
+      "walk_root_motion"
+    ],
+    "gltf_animations": [
+      "walk_root_motion",
+      "walk_in_place"
+    ],
+    "gltf_skins": 1,
+    "extras": {
+      "canonical_topology_preserved": true,
+      "notes": [
+        "Constrained attribute-aware QEM edge collapse (constrained attribute-aware QEM edge collapse (candidate)); body source 27596 triangles (23580 visible after stable garment mask; 4016 masked source faces omitted) -> 2784 triangles, locked 342 exposed-boundary / 0 material-boundary vertices, 10398 collapses.",
+        "Protected-region quadric weights: head/face 8x + ear/temple guard, fingers up to 12x, hands 2x, blended joint loops 1\u20135x, feet 3.5x, eyes/teeth/lashes 6x; flattened regions collapse first. Face material assignments and per-corner UVs are preserved; original hm08 vertices, source part geometry and rig remain untouched.",
+        "Reduced vertices carry normalized linear source maps over canonical hm08 vertices so compatible morphs, weights and skinning reuse the same derivative topology. Rigid weapons/shields remain untouched and are reported separately from the humanoid tier budget.",
+        "Offline authored derivative only; no runtime LOD selection or renderer integration (R3D-6/F6 boundary).",
+        "Part targets (original -> target -> actual): [(\"short_swept\", 768, 400, 400), (\"knee_cloak\", 384, 250, 250), (\"belt_pouch\", 192, 192, 192), (\"wrist_bracer\", 512, 275, 274), (\"cc0_elegant_blouse\", 3464, 1100, 1100)]"
+      ],
+      "reduced_triangles_humanoid": 5000,
+      "reduction_algorithm": "qem",
+      "reduction_algorithm_label": "constrained attribute-aware QEM edge collapse (candidate)",
+      "reduction_target": 5000,
+      "source": "/api/phase-f/reduction",
+      "unsupported_effects": [
+        "live cloth/secondary solvers omitted; see Character Studio"
+      ],
+      "untouched_parts": [
+        "sword_proxy",
+        "shield_proxy"
+      ],
+      "untouched_triangles": 1064,
+      "visible_submitted_triangles": 6064
+    }
+  },
+  "qem_5000_static": {
+    "file": "cs06r_reduced_5000_qem_static.glb",
+    "bytes": 2651456,
+    "status": "pass",
+    "gltf_mesh_objects": 11,
+    "blender_mesh_objects": 11,
+    "armature_bones": 66,
+    "gltf_triangles": 6064,
+    "blender_triangles": 6064,
+    "materials": 11,
+    "images": 3,
+    "actions": [],
+    "gltf_animations": [],
+    "gltf_skins": 1,
+    "extras": {
+      "canonical_topology_preserved": true,
+      "notes": [
+        "Constrained attribute-aware QEM edge collapse (constrained attribute-aware QEM edge collapse (candidate)); body source 27596 triangles (23580 visible after stable garment mask; 4016 masked source faces omitted) -> 2784 triangles, locked 342 exposed-boundary / 0 material-boundary vertices, 10398 collapses.",
+        "Protected-region quadric weights: head/face 8x + ear/temple guard, fingers up to 12x, hands 2x, blended joint loops 1\u20135x, feet 3.5x, eyes/teeth/lashes 6x; flattened regions collapse first. Face material assignments and per-corner UVs are preserved; original hm08 vertices, source part geometry and rig remain untouched.",
+        "Reduced vertices carry normalized linear source maps over canonical hm08 vertices so compatible morphs, weights and skinning reuse the same derivative topology. Rigid weapons/shields remain untouched and are reported separately from the humanoid tier budget.",
+        "Offline authored derivative only; no runtime LOD selection or renderer integration (R3D-6/F6 boundary).",
+        "Part targets (original -> target -> actual): [(\"short_swept\", 768, 400, 400), (\"knee_cloak\", 384, 250, 250), (\"belt_pouch\", 192, 192, 192), (\"wrist_bracer\", 512, 275, 274), (\"cc0_elegant_blouse\", 3464, 1100, 1100)]"
+      ],
+      "reduced_triangles_humanoid": 5000,
+      "reduction_algorithm": "qem",
+      "reduction_algorithm_label": "constrained attribute-aware QEM edge collapse (candidate)",
+      "reduction_target": 5000,
+      "source": "/api/phase-f/reduction",
+      "unsupported_effects": [
+        "live cloth/secondary solvers omitted; see Character Studio"
+      ],
+      "untouched_parts": [
+        "sword_proxy",
+        "shield_proxy"
+      ],
+      "untouched_triangles": 1064,
+      "visible_submitted_triangles": 6064
+    }
+  },
+  "qem_7500_animated": {
+    "file": "cs06r_reduced_7500_qem_animated.glb",
+    "bytes": 2854432,
+    "status": "pass",
+    "gltf_mesh_objects": 11,
+    "blender_mesh_objects": 11,
+    "armature_bones": 66,
+    "gltf_triangles": 8564,
+    "blender_triangles": 8564,
+    "materials": 11,
+    "images": 3,
+    "actions": [
+      "walk_in_place",
+      "walk_root_motion"
+    ],
+    "gltf_animations": [
+      "walk_root_motion",
+      "walk_in_place"
+    ],
+    "gltf_skins": 1,
+    "extras": {
+      "canonical_topology_preserved": true,
+      "notes": [
+        "Constrained attribute-aware QEM edge collapse (constrained attribute-aware QEM edge collapse (candidate)); body source 27596 triangles (23580 visible after stable garment mask; 4016 masked source faces omitted) -> 4272 triangles, locked 342 exposed-boundary / 0 material-boundary vertices, 9654 collapses.",
+        "Protected-region quadric weights: head/face 8x + ear/temple guard, fingers up to 12x, hands 2x, blended joint loops 1\u20135x, feet 3.5x, eyes/teeth/lashes 6x; flattened regions collapse first. Face material assignments and per-corner UVs are preserved; original hm08 vertices, source part geometry and rig remain untouched.",
+        "Reduced vertices carry normalized linear source maps over canonical hm08 vertices so compatible morphs, weights and skinning reuse the same derivative topology. Rigid weapons/shields remain untouched and are reported separately from the humanoid tier budget.",
+        "Offline authored derivative only; no runtime LOD selection or renderer integration (R3D-6/F6 boundary).",
+        "Part targets (original -> target -> actual): [(\"short_swept\", 768, 600, 600), (\"knee_cloak\", 384, 375, 374), (\"belt_pouch\", 192, 192, 192), (\"wrist_bracer\", 512, 413, 412), (\"cc0_elegant_blouse\", 3464, 1650, 1650)]"
+      ],
+      "reduced_triangles_humanoid": 7500,
+      "reduction_algorithm": "qem",
+      "reduction_algorithm_label": "constrained attribute-aware QEM edge collapse (candidate)",
+      "reduction_target": 7500,
+      "source": "/api/phase-f/reduction",
+      "unsupported_effects": [
+        "live cloth/secondary solvers omitted; see Character Studio"
+      ],
+      "untouched_parts": [
+        "sword_proxy",
+        "shield_proxy"
+      ],
+      "untouched_triangles": 1064,
+      "visible_submitted_triangles": 8564
+    }
+  },
+  "qem_7500_static": {
+    "file": "cs06r_reduced_7500_qem_static.glb",
+    "bytes": 2778792,
+    "status": "pass",
+    "gltf_mesh_objects": 11,
+    "blender_mesh_objects": 11,
+    "armature_bones": 66,
+    "gltf_triangles": 8564,
+    "blender_triangles": 8564,
+    "materials": 11,
+    "images": 3,
+    "actions": [],
+    "gltf_animations": [],
+    "gltf_skins": 1,
+    "extras": {
+      "canonical_topology_preserved": true,
+      "notes": [
+        "Constrained attribute-aware QEM edge collapse (constrained attribute-aware QEM edge collapse (candidate)); body source 27596 triangles (23580 visible after stable garment mask; 4016 masked source faces omitted) -> 4272 triangles, locked 342 exposed-boundary / 0 material-boundary vertices, 9654 collapses.",
+        "Protected-region quadric weights: head/face 8x + ear/temple guard, fingers up to 12x, hands 2x, blended joint loops 1\u20135x, feet 3.5x, eyes/teeth/lashes 6x; flattened regions collapse first. Face material assignments and per-corner UVs are preserved; original hm08 vertices, source part geometry and rig remain untouched.",
+        "Reduced vertices carry normalized linear source maps over canonical hm08 vertices so compatible morphs, weights and skinning reuse the same derivative topology. Rigid weapons/shields remain untouched and are reported separately from the humanoid tier budget.",
+        "Offline authored derivative only; no runtime LOD selection or renderer integration (R3D-6/F6 boundary).",
+        "Part targets (original -> target -> actual): [(\"short_swept\", 768, 600, 600), (\"knee_cloak\", 384, 375, 374), (\"belt_pouch\", 192, 192, 192), (\"wrist_bracer\", 512, 413, 412), (\"cc0_elegant_blouse\", 3464, 1650, 1650)]"
+      ],
+      "reduced_triangles_humanoid": 7500,
+      "reduction_algorithm": "qem",
+      "reduction_algorithm_label": "constrained attribute-aware QEM edge collapse (candidate)",
+      "reduction_target": 7500,
+      "source": "/api/phase-f/reduction",
+      "unsupported_effects": [
+        "live cloth/secondary solvers omitted; see Character Studio"
+      ],
+      "untouched_parts": [
+        "sword_proxy",
+        "shield_proxy"
+      ],
+      "untouched_triangles": 1064,
+      "visible_submitted_triangles": 8564
+    }
+  }
+}

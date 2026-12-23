@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "part_id": "watch_boot_R",
+  "revision": 1,
+  "display_name": "Watch \u00b7 boot R",
+  "category": "clothing",
+  "slots": [
+    "boot.R"
+  ],
+  "asset_pack": "hm08-mpfb2.0.18-8e761e6624b8",
+  "topology_sha256": "276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087",
+  "commercial_status": "experimental",
+  "license": "Original LAS",
+  "rigid_joint": "mixamorig:RightFoot",
+  "source": "Original LAS pattern; hm08 MPFB 2.0.18 CC0 fitting surface and UV correspondence",
+  "derivation_script": "art/lab/character-studio/tools/cs07_harness.py",
+  "source_hashes": {
+    "watch.jpg": "4869ff08e86c3a41b0b789875021aabc137bab17b0c58c0d75039bbbc9f7e34e",
+    "watch.mhclo": "a7205aafb913c4f7b5678ddf76a3c9a6f9ad55939b0b5c9afdd0ea5661219dab",
+    "watch.mhmat": "82222606702ee05f6c414ce072ba39eefa7da375cdf0118f88eeb3ff4a4cf3ef",
+    "watch.obj": "9966b8bf2b8331103da6226b80a83701f6c05081ee670fdeea0b9b18e12f2346"
+  },
+  "mhclo": "watch.mhclo",
+  "material": "watch.mhmat",
+  "default_tint": "#FFFFFF"
+}

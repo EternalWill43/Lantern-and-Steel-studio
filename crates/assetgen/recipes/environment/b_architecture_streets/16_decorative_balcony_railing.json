@@ -1,0 +1,1466 @@
+{
+  "schema_version": 1,
+  "id": "env.architecture.decorative_balcony_railing",
+  "name": "Decorative balcony railing",
+  "category": "environment.architecture",
+  "revision": 1,
+  "description": "Freestanding dark wrought-iron balcony railing section on two stone-based newels with bronze finials, square balusters, pointed Gothic arcade arches, bronze bosses and three circular bronze ring medallions.",
+  "measurements": "",
+  "parameters": {
+    "width_scale": {
+      "label": "Railing span scale",
+      "type": "number",
+      "description": "Horizontal scale of the complete balcony railing.",
+      "min": 0.85,
+      "max": 1.15,
+      "step": 0.05,
+      "default": 1.0
+    },
+    "height_scale": {
+      "label": "Railing height scale",
+      "type": "number",
+      "description": "Vertical scale of posts, rails and arcade ornament.",
+      "min": 0.85,
+      "max": 1.15,
+      "step": 0.05,
+      "default": 1.0
+    },
+    "bar_radius": {
+      "label": "Baluster radius",
+      "type": "number",
+      "description": "Radius of the vertical iron balusters.",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 14,
+      "unit": "mm"
+    },
+    "arch_radius": {
+      "label": "Arcade bar radius",
+      "type": "number",
+      "description": "Radius of the pointed arcade arches and scroll rings.",
+      "min": 10,
+      "max": 22,
+      "step": 1,
+      "default": 14,
+      "unit": "mm"
+    },
+    "iron_color": {
+      "label": "Ironwork colour",
+      "type": "color",
+      "description": "Linear RGB colour of rails, balusters and arcade.",
+      "default": [
+        0.055,
+        0.06,
+        0.072
+      ]
+    },
+    "bronze_color": {
+      "label": "Bronze ornament colour",
+      "type": "color",
+      "description": "Linear RGB colour of finials, bosses and ring medallions.",
+      "default": [
+        0.4,
+        0.255,
+        0.105
+      ]
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "black_iron": {
+      "color": "$iron_color",
+      "metal": 0.86,
+      "rough": 0.52,
+      "double_sided": true,
+      "texture_set": "black_iron_tex"
+    },
+    "aged_bronze": {
+      "color": "$bronze_color",
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    },
+    "dark_stone": {
+      "color": [
+        0.042,
+        0.044,
+        0.054
+      ],
+      "metal": 0.0,
+      "rough": 0.66,
+      "double_sided": true
+    },
+    "rough_stone": {
+      "color": [
+        0.088,
+        0.086,
+        0.08
+      ],
+      "metal": 0.0,
+      "rough": 0.85,
+      "double_sided": true
+    }
+  },
+  "texture_sets": {
+    "black_iron_tex": {
+      "pattern": "blackened_steel",
+      "size": 128,
+      "seed": 211,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.55
+    },
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 218,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    }
+  },
+  "components": [
+    {
+      "id": "newel_plinth_R",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          210,
+          170,
+          240
+        ],
+        "pos": [
+          1150,
+          85,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "newel_plinth_upper_R",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          160,
+          150,
+          190
+        ],
+        "pos": [
+          1150,
+          245,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "newel_post_R",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 30,
+        "sides": 8,
+        "path": [
+          [
+            1150,
+            320,
+            0
+          ],
+          [
+            1150,
+            1040,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "newel_finial_R",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 50,
+        "seg": 8,
+        "rings": 5,
+        "position": [
+          1150,
+          1100,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "newel_plinth_L",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          210,
+          170,
+          240
+        ],
+        "pos": [
+          -1150,
+          85,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "newel_plinth_upper_L",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          160,
+          150,
+          190
+        ],
+        "pos": [
+          -1150,
+          245,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "newel_post_L",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 30,
+        "sides": 8,
+        "path": [
+          [
+            -1150,
+            320,
+            0
+          ],
+          [
+            -1150,
+            1040,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "newel_finial_L",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 50,
+        "seg": 8,
+        "rings": 5,
+        "position": [
+          -1150,
+          1100,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "top_rail",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 32,
+        "sides": 8,
+        "path": [
+          [
+            -1130,
+            930,
+            0
+          ],
+          [
+            1130,
+            930,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "mid_rail",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 20,
+        "sides": 6,
+        "path": [
+          [
+            -1130,
+            500,
+            0
+          ],
+          [
+            1130,
+            500,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "bottom_rail",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 24,
+        "sides": 6,
+        "path": [
+          [
+            -1130,
+            150,
+            0
+          ],
+          [
+            1130,
+            150,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "baluster_00",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": 6,
+        "path": [
+          [
+            -960,
+            150,
+            0
+          ],
+          [
+            -960,
+            930,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "baluster_01",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": 6,
+        "path": [
+          [
+            -800,
+            150,
+            0
+          ],
+          [
+            -800,
+            930,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "baluster_02",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": 6,
+        "path": [
+          [
+            -640,
+            150,
+            0
+          ],
+          [
+            -640,
+            930,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "baluster_03",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": 6,
+        "path": [
+          [
+            -480,
+            150,
+            0
+          ],
+          [
+            -480,
+            930,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "baluster_04",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": 6,
+        "path": [
+          [
+            -320,
+            150,
+            0
+          ],
+          [
+            -320,
+            930,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "baluster_05",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": 6,
+        "path": [
+          [
+            -160,
+            150,
+            0
+          ],
+          [
+            -160,
+            930,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "baluster_06",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": 6,
+        "path": [
+          [
+            0,
+            150,
+            0
+          ],
+          [
+            0,
+            930,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "baluster_07",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": 6,
+        "path": [
+          [
+            160,
+            150,
+            0
+          ],
+          [
+            160,
+            930,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "baluster_08",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": 6,
+        "path": [
+          [
+            320,
+            150,
+            0
+          ],
+          [
+            320,
+            930,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "baluster_09",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": 6,
+        "path": [
+          [
+            480,
+            150,
+            0
+          ],
+          [
+            480,
+            930,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "baluster_10",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": 6,
+        "path": [
+          [
+            640,
+            150,
+            0
+          ],
+          [
+            640,
+            930,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "baluster_11",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": 6,
+        "path": [
+          [
+            800,
+            150,
+            0
+          ],
+          [
+            800,
+            930,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "baluster_12",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": 6,
+        "path": [
+          [
+            960,
+            150,
+            0
+          ],
+          [
+            960,
+            930,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "arcade_-800",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$arch_radius",
+        "sides": 5,
+        "path": [
+          [
+            -950,
+            520.0,
+            0
+          ],
+          [
+            -939.968,
+            606.157,
+            0
+          ],
+          [
+            -910.41,
+            687.705,
+            0
+          ],
+          [
+            -862.907,
+            760.28,
+            0
+          ],
+          [
+            -800.0,
+            820.0,
+            0
+          ],
+          [
+            -737.093,
+            760.28,
+            0
+          ],
+          [
+            -689.59,
+            687.705,
+            0
+          ],
+          [
+            -660.032,
+            606.157,
+            0
+          ],
+          [
+            -650,
+            520.0,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "arcade_boss_-800",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 28,
+        "seg": 6,
+        "rings": 3,
+        "position": [
+          -800,
+          835,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "arcade_-400",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$arch_radius",
+        "sides": 5,
+        "path": [
+          [
+            -550,
+            520.0,
+            0
+          ],
+          [
+            -539.968,
+            606.157,
+            0
+          ],
+          [
+            -510.40999999999997,
+            687.705,
+            0
+          ],
+          [
+            -462.907,
+            760.28,
+            0
+          ],
+          [
+            -400.0,
+            820.0,
+            0
+          ],
+          [
+            -337.093,
+            760.28,
+            0
+          ],
+          [
+            -289.59000000000003,
+            687.705,
+            0
+          ],
+          [
+            -260.03200000000004,
+            606.157,
+            0
+          ],
+          [
+            -250,
+            520.0,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "arcade_boss_-400",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 28,
+        "seg": 6,
+        "rings": 3,
+        "position": [
+          -400,
+          835,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "arcade_0",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$arch_radius",
+        "sides": 5,
+        "path": [
+          [
+            -150,
+            520.0,
+            0
+          ],
+          [
+            -139.968,
+            606.157,
+            0
+          ],
+          [
+            -110.41,
+            687.705,
+            0
+          ],
+          [
+            -62.907,
+            760.28,
+            0
+          ],
+          [
+            0.0,
+            820.0,
+            0
+          ],
+          [
+            62.907,
+            760.28,
+            0
+          ],
+          [
+            110.41,
+            687.705,
+            0
+          ],
+          [
+            139.968,
+            606.157,
+            0
+          ],
+          [
+            150,
+            520.0,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "arcade_boss_0",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 28,
+        "seg": 6,
+        "rings": 3,
+        "position": [
+          0,
+          835,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "arcade_400",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$arch_radius",
+        "sides": 5,
+        "path": [
+          [
+            250,
+            520.0,
+            0
+          ],
+          [
+            260.03200000000004,
+            606.157,
+            0
+          ],
+          [
+            289.59000000000003,
+            687.705,
+            0
+          ],
+          [
+            337.093,
+            760.28,
+            0
+          ],
+          [
+            400.0,
+            820.0,
+            0
+          ],
+          [
+            462.907,
+            760.28,
+            0
+          ],
+          [
+            510.40999999999997,
+            687.705,
+            0
+          ],
+          [
+            539.968,
+            606.157,
+            0
+          ],
+          [
+            550,
+            520.0,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "arcade_boss_400",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 28,
+        "seg": 6,
+        "rings": 3,
+        "position": [
+          400,
+          835,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "arcade_800",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$arch_radius",
+        "sides": 5,
+        "path": [
+          [
+            650,
+            520.0,
+            0
+          ],
+          [
+            660.032,
+            606.157,
+            0
+          ],
+          [
+            689.59,
+            687.705,
+            0
+          ],
+          [
+            737.093,
+            760.28,
+            0
+          ],
+          [
+            800.0,
+            820.0,
+            0
+          ],
+          [
+            862.907,
+            760.28,
+            0
+          ],
+          [
+            910.41,
+            687.705,
+            0
+          ],
+          [
+            939.968,
+            606.157,
+            0
+          ],
+          [
+            950,
+            520.0,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "arcade_boss_800",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 28,
+        "seg": 6,
+        "rings": 3,
+        "position": [
+          800,
+          835,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "lower_medallion_-400",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": 13,
+        "sides": 5,
+        "path": [
+          [
+            -315.0,
+            330.0,
+            0.0
+          ],
+          [
+            -326.388,
+            372.5,
+            0.0
+          ],
+          [
+            -357.5,
+            403.612,
+            0.0
+          ],
+          [
+            -400.0,
+            415.0,
+            0.0
+          ],
+          [
+            -442.5,
+            403.612,
+            0.0
+          ],
+          [
+            -473.612,
+            372.5,
+            0.0
+          ],
+          [
+            -485.0,
+            330.0,
+            0.0
+          ],
+          [
+            -473.612,
+            287.5,
+            0.0
+          ],
+          [
+            -442.5,
+            256.388,
+            0.0
+          ],
+          [
+            -400.0,
+            245.0,
+            0.0
+          ],
+          [
+            -357.5,
+            256.388,
+            0.0
+          ],
+          [
+            -326.388,
+            287.5,
+            0.0
+          ],
+          [
+            -315.0,
+            330.0,
+            0.0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "lower_medallion_0",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": 13,
+        "sides": 5,
+        "path": [
+          [
+            85.0,
+            330.0,
+            0.0
+          ],
+          [
+            73.612,
+            372.5,
+            0.0
+          ],
+          [
+            42.5,
+            403.612,
+            0.0
+          ],
+          [
+            0.0,
+            415.0,
+            0.0
+          ],
+          [
+            -42.5,
+            403.612,
+            0.0
+          ],
+          [
+            -73.612,
+            372.5,
+            0.0
+          ],
+          [
+            -85.0,
+            330.0,
+            0.0
+          ],
+          [
+            -73.612,
+            287.5,
+            0.0
+          ],
+          [
+            -42.5,
+            256.388,
+            0.0
+          ],
+          [
+            -0.0,
+            245.0,
+            0.0
+          ],
+          [
+            42.5,
+            256.388,
+            0.0
+          ],
+          [
+            73.612,
+            287.5,
+            0.0
+          ],
+          [
+            85.0,
+            330.0,
+            0.0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "lower_medallion_400",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": 13,
+        "sides": 5,
+        "path": [
+          [
+            485.0,
+            330.0,
+            0.0
+          ],
+          [
+            473.612,
+            372.5,
+            0.0
+          ],
+          [
+            442.5,
+            403.612,
+            0.0
+          ],
+          [
+            400.0,
+            415.0,
+            0.0
+          ],
+          [
+            357.5,
+            403.612,
+            0.0
+          ],
+          [
+            326.388,
+            372.5,
+            0.0
+          ],
+          [
+            315.0,
+            330.0,
+            0.0
+          ],
+          [
+            326.388,
+            287.5,
+            0.0
+          ],
+          [
+            357.5,
+            256.388,
+            0.0
+          ],
+          [
+            400.0,
+            245.0,
+            0.0
+          ],
+          [
+            442.5,
+            256.388,
+            0.0
+          ],
+          [
+            473.612,
+            287.5,
+            0.0
+          ],
+          [
+            485.0,
+            330.0,
+            0.0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 16,
+    "category_code": "B",
+    "category_label": "Architecture and street furniture",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "floor_balcony_edge",
+      "origin": "base_center_floor_y0",
+      "front": "+Z",
+      "linear_repeat_mm": 2400
+    },
+    "architectural": true
+  }
+}

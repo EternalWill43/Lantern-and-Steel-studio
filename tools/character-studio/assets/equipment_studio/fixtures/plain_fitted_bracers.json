@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "id": "fixture.plain_bracers",
+  "name": "Plain fitted bracers (engineering fixture)",
+  "category": "armor",
+  "revision": 1,
+  "description": "Plain forearm bracer pair fitted with limb_shell to the selected character. Not production art.",
+  "measurements": "hm08_canonical_v1",
+  "parameters": {
+    "fit_ease": {
+      "type": "number",
+      "label": "Fit ease (mm)",
+      "default": 5.0,
+      "min": 1.0,
+      "max": 20.0,
+      "step": 0.5,
+      "unit": "mm"
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "steel": {
+      "color": [
+        0.36,
+        0.38,
+        0.42
+      ],
+      "metal": 0.85,
+      "rough": 0.42,
+      "double_sided": true,
+      "texture_set": "fixture_steel"
+    }
+  },
+  "texture_sets": {
+    "fixture_steel": {
+      "pattern": "steel",
+      "size": 96,
+      "seed": 43,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "roughness": 0.42,
+      "metallic": 0.85,
+      "relief": 0.7
+    }
+  },
+  "equipment_rig": {
+    "schema_version": 1,
+    "contract": "las_equipment_rig_v1",
+    "base_rig": "LAS Humanoid v1",
+    "auxiliary_chains": [],
+    "attachment_sockets": [],
+    "notes": "Plain engineering fixture; canonical LAS66 weights only."
+  },
+  "components": [
+    {
+      "id": "bracer_L",
+      "material": "steel",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftForeArm",
+        "region": "forearm",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "Plain fitted bracer engineering fixture"
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "bracer_R"
+      },
+      "frame": {
+        "source": "limb_frame",
+        "proximal": "mixamorig:LeftForeArm",
+        "distal": "mixamorig:LeftHand",
+        "out_vec": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin_shift": 0.0,
+        "ez_shift": 0.0
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:LeftForeArm",
+        "driving_joint": "mixamorig:LeftForeArm",
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -20,
+          110
+        ],
+        "overlap_band_mm": 6.0
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 16,
+        "levels": 6,
+        "thickness": 2.5,
+        "roll": 1.6,
+        "angle_start": 0.0,
+        "angle_span": 360.0,
+        "closed": true,
+        "top_cap": false,
+        "sections": {
+          "op": "limb_shell",
+          "limb": "forearm_L",
+          "t_min": 0.3,
+          "t_max": 0.72,
+          "ease": "$fit_ease"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "role": "equipment_studio_engineering_fixture",
+    "editable": true,
+    "notes": "Plain engineering fixture, not artistic acceptance."
+  }
+}

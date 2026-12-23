@@ -1,0 +1,5 @@
+name watch_belt
+diffuseTexture watch.jpg
+roughness 0.76
+metallic 0.03
+backfaceCull False

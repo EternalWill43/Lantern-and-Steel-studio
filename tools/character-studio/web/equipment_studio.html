@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equipment Studio — LAS Character Studio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/studio.css">
+  <link rel="stylesheet" href="/equipment-studio.css">
+</head>
+<body class="studio-body es-body">
+  <div id="es-app" class="es-app">
+    <header class="topbar es-topbar">
+      <div class="brand">
+        <span class="brand-mark es-brand">EQ</span>
+        <div>
+          <h1>Equipment Studio</h1>
+          <p>Progressive character equipment authoring · editable Asset Generator recipes · experimental</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="chip" id="es-status-chip">loading</span>
+        <a class="btn" href="/">Character Studio</a>
+        <a class="btn" href="/animation-studio">Animation Studio</a>
+        <a class="btn" href="/asset-generator">Asset Generator</a>
+      </div>
+    </header>
+    <main class="es-workspace">
+      <aside class="es-left">
+        <div class="panel-scroll">
+          <section class="panel-section">
+            <h3>Character &amp; anatomy</h3>
+            <div id="es-character" class="es-kv"></div>
+            <div id="es-character-drop" class="es-drop-zone es-drop-small">
+              <div class="es-drop-title">Import character config JSON</div>
+              <div class="es-button-row es-gap-6">
+                <button id="es-character-file-btn" class="btn small" type="button">Choose config file</button>
+                <input id="es-character-file" class="es-file-input" type="file" accept=".json,application/json" hidden>
+              </div>
+              <p class="hint">Drop a Character Studio config <code>.json</code> here or choose a file. Imported config is evaluated unposed for fit; optional hair/parts are ignored initially while config/rig are preserved. Failed import preserves the previous session.</p>
+            </div>
+            <p id="es-character-status" class="hint"></p>
+            <div class="es-button-row es-wrap es-gap-6">
+              <a class="btn small" href="/api/equipment-studio/anatomy?download=1" download>Download anatomical JSON</a>
+              <a class="btn small" href="/api/equipment-studio/anatomy/schema" target="_blank" rel="noopener">Anatomy schema JSON</a>
+              <a class="btn small" href="/api/equipment-studio/anatomy" target="_blank" rel="noopener">View anatomy</a>
+            </div>
+          </section>
+
+          <section class="panel-section">
+            <h3>Equipment pieces</h3>
+            <p class="hint">Apply tailored linen to replace the torso. Add padding, mail and plate in their own slots. Boots fit over equipped trousers. Editing an inner pattern refits its outer layers. Hide keeps the fit; unequip removes the layer.</p>
+            <div class="row wrap">
+              <button class="btn small" type="button" data-tailored="0">Tailored linen</button>
+              <button class="btn small" type="button" data-tailored="1">Gambeson</button>
+              <button class="btn small" type="button" data-tailored="2">Mail</button>
+              <button class="btn small" type="button" data-tailored="4">Articulated plate</button>
+              <button class="btn small" type="button" data-tailored="3">Single plate</button>
+              <button class="btn small" type="button" data-tailored="5">Trousers</button>
+              <button class="btn small" type="button" data-tailored="6">Boots</button>
+            </div>
+            <div id="es-piece-list" class="es-piece-list"></div>
+            <div class="es-new-piece">
+              <label class="field-label" for="es-slot-input">Slot key</label>
+              <input id="es-slot-input" class="text-input mono" type="text" maxlength="64" placeholder="e.g. torso, forearms, shoulders" autocomplete="off">
+              <label class="field-label es-top-gap" for="es-layer-input">Layer label (optional)</label>
+              <input id="es-layer-input" class="text-input" type="text" maxlength="64" placeholder="underlayer / outer / unspecified" autocomplete="off">
+              <div class="es-button-row es-wrap es-gap-6 es-top-gap">
+                <button id="es-fixture-linen-btn" class="btn small" type="button">Load linen tunic</button>
+                <button id="es-fixture-tunic-btn" class="btn small" type="button">Load plain tunic fixture</button>
+                <button id="es-fixture-bracers-btn" class="btn small" type="button">Load bracers fixture</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-section">
+            <h3>Selected piece recipe</h3>
+            <div id="es-selected-meta" class="es-kv"></div>
+            <div class="es-button-row es-wrap es-gap-6 es-top-gap">
+              <button id="es-equip-btn" class="btn small" type="button">Unequip</button>
+              <button id="es-hide-btn" class="btn small" type="button">Hide</button>
+              <button id="es-remove-btn" class="btn small danger" type="button">Remove piece</button>
+              <button id="es-closeup-btn" class="btn small" type="button">Close-up selected</button>
+            </div>
+            <div id="es-recipe-drop" class="es-drop-zone es-top-gap">
+              <div class="es-drop-title">Drop / edit recipe JSON (Asset Generator schema v1)</div>
+              <div class="es-button-row es-wrap es-gap-6">
+                <button id="es-recipe-file-btn" class="btn small" type="button">Import recipe file</button>
+                <input id="es-recipe-file" class="es-file-input" type="file" accept=".json,application/json" hidden>
+                <button id="es-format-btn" class="btn small" type="button">Format JSON</button>
+                <button id="es-download-recipe-btn" class="btn small" type="button">Download recipe</button>
+              </div>
+              <textarea id="es-recipe-text" class="text-input mono es-recipe-text" spellcheck="false" placeholder="Select a piece or drop a recipe JSON file here…"></textarea>
+              <div class="es-button-row es-wrap es-gap-6">
+                <button id="es-apply-btn" class="btn primary small" type="button">Apply &amp; regenerate piece</button>
+                <span id="es-recipe-file-name" class="hint"></span>
+              </div>
+              <p class="hint">Exact recipe text is preserved for downloads/bundles. Invalid JSON or failed generation never replaces the previous successful piece/assembly.</p>
+            </div>
+            <div id="es-validation-box" class="es-validation"></div>
+          </section>
+
+          <section class="panel-section">
+            <h3>Independent material / dye controls</h3>
+            <p class="hint">Recolour/retune only the selected piece's existing materials. No geometry rebuild of other pieces; overrides are stored in the outfit assembly.</p>
+            <div id="es-material-controls" class="es-material-list"></div>
+            <button id="es-material-reset-btn" class="btn small es-top-gap" type="button">Reset selected piece material overrides</button>
+          </section>
+
+          <section class="panel-section">
+            <h3>Animation playback</h3>
+            <div id="es-clips" class="es-clip-list"></div>
+            <div class="es-row es-gap-6">
+              <button id="es-play-btn" class="btn primary small" type="button">Pause</button>
+              <button id="es-restart-btn" class="btn small" type="button">Restart</button>
+              <label class="es-inline"><input id="es-loop-chk" type="checkbox" checked> Loop</label>
+            </div>
+            <input id="es-scrub" class="es-scrub" type="range" min="0" max="1" step="0.001" value="0">
+            <div class="es-row es-gap-6">
+              <span id="es-time-label" class="hint">0.00 s</span>
+              <label class="es-inline" for="es-speed">Speed</label>
+              <select id="es-speed" class="text-input es-select-inline">
+                <option value="0.25">0.25×</option>
+                <option value="0.5">0.5×</option>
+                <option value="1" selected>1×</option>
+                <option value="1.5">1.5×</option>
+              </select>
+            </div>
+            <p id="es-clip-note" class="hint"></p>
+          </section>
+
+          <section class="panel-section">
+            <h3>View &amp; diagnostics</h3>
+            <div class="es-button-row es-wrap es-gap-6">
+              <button class="btn small es-view" data-view="front" type="button">Front</button>
+              <button class="btn small es-view" data-view="side" type="button">Side</button>
+              <button class="btn small es-view" data-view="rear" type="button">Rear</button>
+              <button class="btn small es-view" data-view="three" type="button">3/4</button>
+              <button class="btn small es-view" data-view="full" type="button">Full</button>
+            </div>
+            <div class="es-button-row es-wrap es-gap-6 es-top-gap">
+              <button id="es-clay-btn" class="btn small" type="button">Clay</button>
+              <button id="es-textured-btn" class="btn small" type="button">Textured</button>
+              <button id="es-wire-btn" class="btn small" type="button">Wireframe</button>
+              <button id="es-orbit-btn" class="btn small" type="button">Auto-orbit</button>
+              <button id="es-bodymask-btn" class="btn small" type="button">Body mask: off</button>
+            </div>
+            <div class="es-button-row es-wrap es-gap-6 es-top-gap">
+              <label class="es-inline"><input id="es-diag-bones" type="checkbox"> Bones</label>
+              <label class="es-inline"><input id="es-diag-pivots" type="checkbox"> Pivots</label>
+              <label class="es-inline"><input id="es-diag-attachments" type="checkbox"> Attachments</label>
+              <label class="es-inline"><input id="es-diag-clipping" type="checkbox"> Clipping</label>
+            </div>
+            <p class="hint">Drag to orbit · wheel to zoom · right-drag or Shift-drag to pan. Body mask is reversible/conservative and never edits the canonical body.</p>
+          </section>
+
+          <section class="panel-section">
+            <h3>Assembly save / load / export</h3>
+            <p class="hint">Budgeted GLB reduces the body and counts configured parts (including hair) omitted from this preview. Inspect the exported fit before use.</p>
+            <select id="es-tier" class="text-input"><option value="7500">7,500 triangles</option><option value="5000">5,000 triangles</option><option value="4000">4,000 triangles</option></select>
+            <button type="button" class="btn primary small" id="es-budget">Export budgeted GLB</button>
+            <button type="button" class="btn small" id="es-sweep">Check all clip samples</button>
+            <p id="es-analysis" class="hint" role="status"></p>
+            <div class="es-button-row es-wrap es-gap-6">
+              <a class="btn small" href="/api/equipment-studio/assembly?download=1" download>Download assembly JSON</a>
+              <a class="btn small" href="/api/equipment-studio/report?download=1" download>Fit/validation report</a>
+            </div>
+            <div class="es-button-row es-wrap es-gap-6 es-top-gap">
+              <a class="btn primary small" href="/api/equipment-studio/export" download>Export derived GLB</a>
+              <a class="btn primary small" href="/api/equipment-studio/bundle" download>Download authoring bundle (.zip)</a>
+            </div>
+            <label class="field-label es-top-gap" for="es-assembly-id">Saved assembly id / name</label>
+            <input id="es-assembly-id" class="text-input mono" type="text" maxlength="96" placeholder="e.g. dark_elf_female_plain_fixtures" autocomplete="off">
+            <div class="es-button-row es-wrap es-gap-6 es-top-gap">
+              <button id="es-save-assembly-btn" class="btn small" type="button">Save assembly</button>
+              <button id="es-refresh-assemblies-btn" class="btn small" type="button">Refresh saved list</button>
+            </div>
+            <select id="es-assembly-list" class="text-input es-top-gap"></select>
+            <div class="es-button-row es-wrap es-gap-6 es-top-gap">
+              <button id="es-load-assembly-btn" class="btn small" type="button">Load saved assembly</button>
+              <button id="es-load-assembly-file-btn" class="btn small" type="button">Import assembly file</button>
+              <input id="es-load-assembly-file" class="es-file-input" type="file" accept=".json,application/json" hidden>
+            </div>
+            <div id="es-assembly-drop" class="es-drop-zone es-drop-small es-top-gap">
+              <div class="es-drop-title">Drop outfit assembly JSON here</div>
+              <p class="hint">Failed import/load preserves the current successful assembly.</p>
+            </div>
+            <p id="es-assembly-status" class="hint"></p>
+          </section>
+
+          <section class="panel-section">
+            <h3>Diagnostics &amp; report summary</h3>
+            <div id="es-diagnostics" class="es-kv"></div>
+            <div id="es-layers" class="es-layers"></div>
+          </section>
+        </div>
+      </aside>
+      <section class="es-viewport-wrap">
+        <div id="es-viewport" class="es-viewport"></div>
+        <div id="es-webgl-error" class="es-webgl-error" hidden></div>
+        <div id="es-overlay-top" class="es-overlay es-overlay-top"></div>
+        <div id="es-overlay-bottom" class="es-overlay es-overlay-bottom"></div>
+        <div id="es-loading" class="es-loading">Loading Equipment Studio session…</div>
+      </section>
+    </main>
+  </div>
+  <div id="studio-toast" class="toast" hidden></div>
+  <script src="/vendor/three.min.js"></script>
+  <script src="/equipment-studio.js"></script>
+</body>
+</html>

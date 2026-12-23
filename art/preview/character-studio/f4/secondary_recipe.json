@@ -1,0 +1,87 @@
+{
+  "asset_pack": "hm08-mpfb2.0.18-8e761e6624b8",
+  "detail": {
+    "custom/elf-ear-point:left": 1.0,
+    "custom/elf-ear-point:right": 1.0
+  },
+  "macro": {
+    "age": 0.5,
+    "cupsize": 0.5,
+    "firmness": 0.5,
+    "gender": 1.0,
+    "height": 0.5,
+    "muscle": 0.5,
+    "proportions": 0.5,
+    "race": {
+      "african": 0.3333333333333333,
+      "asian": 0.3333333333333333,
+      "caucasian": 0.3333333333333333
+    },
+    "weight": 0.5
+  },
+  "materials": {
+    "eyes_srgb": "#D9D3C7",
+    "look": "skin",
+    "skin_srgb": "#566478"
+  },
+  "name": "F4 dark elf secondary dynamics validation",
+  "parts": {
+    "swept_ponytail": {
+      "version": 1,
+      "visible": true,
+      "tint": "#88442C",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": false,
+      "fit_profile": "swept_ponytail.exposed.v2"
+    },
+    "belt_pouch": {
+      "version": 1,
+      "visible": true,
+      "tint": "#97532F",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": true
+    },
+    "cc0_elegant_blouse": {
+      "version": 1,
+      "visible": true,
+      "tint": "#B68D67",
+      "hue_shift": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "wireframe": false,
+      "apply_body_mask": true,
+      "corrections": true
+    }
+  },
+  "preset": null,
+  "rig": null,
+  "schema_version": 1,
+  "topology_sha256": "276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087",
+  "dynamics": {
+    "enabled": true,
+    "stiffness": 0.72,
+    "damping": 5.0,
+    "gravity": 9.81,
+    "wind": [
+      0.8,
+      0.0,
+      0.0
+    ],
+    "collisions": true,
+    "iterations": 6,
+    "substeps": 1,
+    "mass_kg": 0.25,
+    "collision_radius_m": 0.018,
+    "max_bend_rad": 1.35,
+    "chains": [
+      "swept_ponytail",
+      "belt_pouch"
+    ]
+  }
+}

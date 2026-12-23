@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "part_id": "watch_belt",
+  "revision": 1,
+  "display_name": "Watch \u00b7 belt",
+  "category": "clothing",
+  "slots": [
+    "belt"
+  ],
+  "asset_pack": "hm08-mpfb2.0.18-8e761e6624b8",
+  "topology_sha256": "276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087",
+  "commercial_status": "experimental",
+  "license": "Original LAS",
+  "rigid_joint": "mixamorig:Hips",
+  "source": "Original LAS pattern; hm08 MPFB 2.0.18 CC0 fitting surface and UV correspondence",
+  "derivation_script": "art/lab/character-studio/tools/cs07_harness.py",
+  "source_hashes": {
+    "watch.jpg": "4869ff08e86c3a41b0b789875021aabc137bab17b0c58c0d75039bbbc9f7e34e",
+    "watch.mhclo": "ea25a28674fdffc403cdad21e7c3f7a106c7b2717103bbc9f8c4f177c04e6ba5",
+    "watch.mhmat": "6e6357b1142aa8c7b555cf4e17574f64dce76e24dcc5a0df0153728d6663c3f0",
+    "watch.obj": "a25ce844eea6b7b08aa7ae1048cabe90c34871d91c55333d19794a473e86e839"
+  },
+  "mhclo": "watch.mhclo",
+  "material": "watch.mhmat",
+  "default_tint": "#FFFFFF"
+}

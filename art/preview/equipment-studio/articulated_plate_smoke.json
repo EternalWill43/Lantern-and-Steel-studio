@@ -1,0 +1,120 @@
+{
+  "base": "http://127.0.0.1:8788",
+  "page": "/equipment-studio",
+  "demo": "articulated plate over linen, gambeson, mail",
+  "segmented": {
+    "triangles": [
+      5481,
+      392,
+      392,
+      776,
+      282,
+      176
+    ],
+    "mesh_names": [
+      "hm08_visible_anatomical_mesh",
+      "torso.clothing.tailored_linen.linen",
+      "padding.clothing.padded_torso.gambeson",
+      "mail.armor.mail_torso.mail",
+      "plate.armor.articulated_plate.chest",
+      "plate.armor.articulated_plate.abdomen"
+    ],
+    "joints": 66,
+    "animations": 4,
+    "budget": {
+      "body": 5481,
+      "body_render_vertices": 8481,
+      "capped": false,
+      "covered_equipment_triangles_omitted": 768,
+      "final_flexible_pairs": 0,
+      "initial_flexible_pairs": 220,
+      "limit": 7500,
+      "locked_source_vertices": 94,
+      "reduction": "qem",
+      "reserved": 2018,
+      "rest_body_equipment_pairs": 0,
+      "review": "Inspect reduced fit in motion before promotion.",
+      "sampled_body_vs_generated_equipment": [
+        {
+          "capped": false,
+          "clip": "neutral_idle",
+          "peak_body_equipment_pairs": 0,
+          "samples": 2,
+          "worst_time_s": 0.0
+        },
+        {
+          "capped": false,
+          "clip": "walk",
+          "peak_body_equipment_pairs": 0,
+          "samples": 30,
+          "worst_time_s": 0.0
+        },
+        {
+          "capped": false,
+          "clip": "sword_guard",
+          "peak_body_equipment_pairs": 0,
+          "samples": 2,
+          "worst_time_s": 0.0
+        },
+        {
+          "capped": false,
+          "clip": "sword_attack",
+          "peak_body_equipment_pairs": 0,
+          "samples": 31,
+          "worst_time_s": 0.0
+        }
+      ],
+      "total": 7499
+    }
+  },
+  "segmented_sweep": [
+    {
+      "id": "neutral_idle",
+      "peak_pairs": 0,
+      "samples": 2,
+      "worst_sample": 0,
+      "worst_time_s": 0.0
+    },
+    {
+      "id": "walk",
+      "peak_pairs": 0,
+      "samples": 30,
+      "worst_sample": 0,
+      "worst_time_s": 0.0
+    },
+    {
+      "id": "sword_guard",
+      "peak_pairs": 0,
+      "samples": 2,
+      "worst_sample": 0,
+      "worst_time_s": 0.0
+    },
+    {
+      "id": "sword_attack",
+      "peak_pairs": 0,
+      "samples": 31,
+      "worst_sample": 0,
+      "worst_time_s": 0.0
+    }
+  ],
+  "errors": [],
+  "glb_sha256": "e2cee9c6cc8fda5728ad9f72f568b0163e9dfc86d9758c753a5d9bf5cf201b1f",
+  "rigid_sections": [
+    {
+      "mesh": "plate.armor.articulated_plate.chest",
+      "joint": "mixamorig:Spine1",
+      "vertices": 170,
+      "triangles": 282,
+      "samples": 65,
+      "max_edge_length_error_mm": 1.1555845856603408e-05
+    },
+    {
+      "mesh": "plate.armor.articulated_plate.abdomen",
+      "joint": "mixamorig:Spine",
+      "vertices": 114,
+      "triangles": 176,
+      "samples": 65,
+      "max_edge_length_error_mm": 9.439543716127652e-06
+    }
+  ]
+}

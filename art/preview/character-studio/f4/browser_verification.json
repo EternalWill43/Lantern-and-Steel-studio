@@ -1,0 +1,112 @@
+{
+  "sim_diagnostics": {
+    "base_joint_count": 66,
+    "chains": [
+      "swept_ponytail",
+      "belt_pouch"
+    ],
+    "collision_events": 2987,
+    "cost_ms": 784.2115600000001,
+    "extension_joint_count": 10,
+    "final_length_error_m": 0.0010450465679125581,
+    "fixed_dt_s": 0.008333333333333333,
+    "internal_steps": 181,
+    "iterations": 6,
+    "max_bend_excess_rad": 0.3047162616586392,
+    "max_collision_penetration_m": 0.018903450821745063,
+    "max_length_error_m": 0.003828368487970149,
+    "note": "Fixed 120 Hz Rust secondary simulation; kinematic anchor from evaluated pose; deterministic reset from t=0; not live gameplay physics.",
+    "schema_version": 1,
+    "substeps": 1
+  },
+  "frames": 46,
+  "wind_changed_chain_delta_m": 0.02649245220949381,
+  "reset_frames": 46,
+  "shots": [
+    {
+      "view": "front",
+      "label": "t000",
+      "t": 0,
+      "isStatic": false,
+      "path": "art/lab/character-studio/out/f4/review/front-t000.png"
+    },
+    {
+      "view": "front",
+      "label": "t050",
+      "t": 0.5,
+      "isStatic": false,
+      "path": "art/lab/character-studio/out/f4/review/front-t050.png"
+    },
+    {
+      "view": "front",
+      "label": "t100",
+      "t": 1,
+      "isStatic": false,
+      "path": "art/lab/character-studio/out/f4/review/front-t100.png"
+    },
+    {
+      "view": "front",
+      "label": "static_t050",
+      "t": 0.5,
+      "isStatic": true,
+      "path": "art/lab/character-studio/out/f4/review/front-static_t050.png"
+    },
+    {
+      "view": "side",
+      "label": "t000",
+      "t": 0,
+      "isStatic": false,
+      "path": "art/lab/character-studio/out/f4/review/side-t000.png"
+    },
+    {
+      "view": "side",
+      "label": "t050",
+      "t": 0.5,
+      "isStatic": false,
+      "path": "art/lab/character-studio/out/f4/review/side-t050.png"
+    },
+    {
+      "view": "side",
+      "label": "t100",
+      "t": 1,
+      "isStatic": false,
+      "path": "art/lab/character-studio/out/f4/review/side-t100.png"
+    },
+    {
+      "view": "side",
+      "label": "static_t050",
+      "t": 0.5,
+      "isStatic": true,
+      "path": "art/lab/character-studio/out/f4/review/side-static_t050.png"
+    },
+    {
+      "view": "threeq",
+      "label": "t000",
+      "t": 0,
+      "isStatic": false,
+      "path": "art/lab/character-studio/out/f4/review/threeq-t000.png"
+    },
+    {
+      "view": "threeq",
+      "label": "t050",
+      "t": 0.5,
+      "isStatic": false,
+      "path": "art/lab/character-studio/out/f4/review/threeq-t050.png"
+    },
+    {
+      "view": "threeq",
+      "label": "t100",
+      "t": 1,
+      "isStatic": false,
+      "path": "art/lab/character-studio/out/f4/review/threeq-t100.png"
+    },
+    {
+      "view": "threeq",
+      "label": "static_t050",
+      "t": 0.5,
+      "isStatic": true,
+      "path": "art/lab/character-studio/out/f4/review/threeq-static_t050.png"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,852 @@
+{
+  "workloads": [
+    "rest",
+    "walk_0",
+    "walk_7",
+    "walk_15",
+    "walk_22",
+    "walk_29",
+    "guard",
+    "attack",
+    "crouch"
+  ],
+  "states": {
+    "before": {
+      "rest": {
+        "blouse_penetration_samples": 354,
+        "blouse_sample_count": 5490,
+        "blouse_max_depth_mm": 5.975,
+        "blouse_ambiguous": 0,
+        "blouse_degenerate": 0,
+        "blouse_compression": 0,
+        "blouse_local_flips": 0,
+        "blouse_boundary_edges": 158,
+        "pouch_body_penetration_samples": 12,
+        "pouch_max_depth_mm": 11.522,
+        "pair_intersections": {
+          "cc0_elegant_blouse x wrist_bracer": 622,
+          "cc0_elegant_blouse x belt_pouch": 39,
+          "cc0_elegant_blouse x shield_proxy": 297
+        },
+        "equipment": {
+          "wrist_bracer": {
+            "attachment_mode": "forearm",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.762153393937648
+          },
+          "belt_pouch": {
+            "attachment_mode": "surface",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.5239109295209717
+          },
+          "sword_proxy": {
+            "attachment_mode": "hand_gripped",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.1004869208365142,
+            "arm_anchor_distance_m": 1.0183143858784889
+          },
+          "shield_proxy": {
+            "attachment_mode": "forearm_strapped",
+            "within_handle_zone": true,
+            "fingertip_handle_distance_max_m": 0.29459824646991756,
+            "arm_anchor_distance_m": 0.07618235404631969
+          }
+        }
+      },
+      "walk_0": {
+        "blouse_penetration_samples": 368,
+        "blouse_sample_count": 5490,
+        "blouse_max_depth_mm": 6.426,
+        "blouse_ambiguous": 0,
+        "blouse_degenerate": 0,
+        "blouse_compression": 1,
+        "blouse_local_flips": 6,
+        "blouse_boundary_edges": 158,
+        "pouch_body_penetration_samples": 10,
+        "pouch_max_depth_mm": 6.979,
+        "pair_intersections": {
+          "cc0_elegant_blouse x wrist_bracer": 559,
+          "cc0_elegant_blouse x belt_pouch": 40,
+          "cc0_elegant_blouse x shield_proxy": 290
+        },
+        "equipment": {
+          "wrist_bracer": {
+            "attachment_mode": "forearm",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.6228628708867644
+          },
+          "belt_pouch": {
+            "attachment_mode": "surface",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.5287760514932921
+          },
+          "sword_proxy": {
+            "attachment_mode": "hand_gripped",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0846712393710202,
+            "arm_anchor_distance_m": 0.808716829968211
+          },
+          "shield_proxy": {
+            "attachment_mode": "forearm_strapped",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.28251111142445884,
+            "arm_anchor_distance_m": 0.21472281898373224
+          }
+        }
+      },
+      "walk_7": {
+        "blouse_penetration_samples": 397,
+        "blouse_sample_count": 5490,
+        "blouse_max_depth_mm": 15.387,
+        "blouse_ambiguous": 0,
+        "blouse_degenerate": 0,
+        "blouse_compression": 0,
+        "blouse_local_flips": 9,
+        "blouse_boundary_edges": 158,
+        "pouch_body_penetration_samples": 13,
+        "pouch_max_depth_mm": 12.048,
+        "pair_intersections": {
+          "cc0_elegant_blouse x wrist_bracer": 540,
+          "cc0_elegant_blouse x belt_pouch": 41,
+          "cc0_elegant_blouse x shield_proxy": 286
+        },
+        "equipment": {
+          "wrist_bracer": {
+            "attachment_mode": "forearm",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.6452948357709385
+          },
+          "belt_pouch": {
+            "attachment_mode": "surface",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.5525670247589998
+          },
+          "sword_proxy": {
+            "attachment_mode": "hand_gripped",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0952281038745499,
+            "arm_anchor_distance_m": 0.7536484106497318
+          },
+          "shield_proxy": {
+            "attachment_mode": "forearm_strapped",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.2586347929124023,
+            "arm_anchor_distance_m": 0.26946090877250456
+          }
+        }
+      },
+      "walk_15": {
+        "blouse_penetration_samples": 426,
+        "blouse_sample_count": 5490,
+        "blouse_max_depth_mm": 11.228,
+        "blouse_ambiguous": 0,
+        "blouse_degenerate": 0,
+        "blouse_compression": 1,
+        "blouse_local_flips": 3,
+        "blouse_boundary_edges": 158,
+        "pouch_body_penetration_samples": 14,
+        "pouch_max_depth_mm": 8.568,
+        "pair_intersections": {
+          "cc0_elegant_blouse x wrist_bracer": 473,
+          "cc0_elegant_blouse x belt_pouch": 42,
+          "cc0_elegant_blouse x shield_proxy": 454
+        },
+        "equipment": {
+          "wrist_bracer": {
+            "attachment_mode": "forearm",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.6439381026964355
+          },
+          "belt_pouch": {
+            "attachment_mode": "surface",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.5292839223584934
+          },
+          "sword_proxy": {
+            "attachment_mode": "hand_gripped",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.08740286772040999,
+            "arm_anchor_distance_m": 0.7753398109848207
+          },
+          "shield_proxy": {
+            "attachment_mode": "forearm_strapped",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.28036740589088427,
+            "arm_anchor_distance_m": 0.25507048354825534
+          }
+        }
+      },
+      "walk_22": {
+        "blouse_penetration_samples": 405,
+        "blouse_sample_count": 5490,
+        "blouse_max_depth_mm": 6.435,
+        "blouse_ambiguous": 0,
+        "blouse_degenerate": 0,
+        "blouse_compression": 1,
+        "blouse_local_flips": 6,
+        "blouse_boundary_edges": 158,
+        "pouch_body_penetration_samples": 9,
+        "pouch_max_depth_mm": 4.82,
+        "pair_intersections": {
+          "cc0_elegant_blouse x wrist_bracer": 576,
+          "cc0_elegant_blouse x belt_pouch": 37,
+          "cc0_elegant_blouse x shield_proxy": 288
+        },
+        "equipment": {
+          "wrist_bracer": {
+            "attachment_mode": "forearm",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.6292819255554032
+          },
+          "belt_pouch": {
+            "attachment_mode": "surface",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.5526419233391537
+          },
+          "sword_proxy": {
+            "attachment_mode": "hand_gripped",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.08435650912782494,
+            "arm_anchor_distance_m": 0.8725377133423196
+          },
+          "shield_proxy": {
+            "attachment_mode": "forearm_strapped",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.2900357550911185,
+            "arm_anchor_distance_m": 0.22575800938181786
+          }
+        }
+      },
+      "walk_29": {
+        "blouse_penetration_samples": 368,
+        "blouse_sample_count": 5490,
+        "blouse_max_depth_mm": 6.426,
+        "blouse_ambiguous": 0,
+        "blouse_degenerate": 0,
+        "blouse_compression": 1,
+        "blouse_local_flips": 6,
+        "blouse_boundary_edges": 158,
+        "pouch_body_penetration_samples": 10,
+        "pouch_max_depth_mm": 6.979,
+        "pair_intersections": {
+          "cc0_elegant_blouse x wrist_bracer": 559,
+          "cc0_elegant_blouse x belt_pouch": 40,
+          "cc0_elegant_blouse x shield_proxy": 290
+        },
+        "equipment": {
+          "wrist_bracer": {
+            "attachment_mode": "forearm",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.6228630473463524
+          },
+          "belt_pouch": {
+            "attachment_mode": "surface",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.5287759811914277
+          },
+          "sword_proxy": {
+            "attachment_mode": "hand_gripped",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.08467123244951093,
+            "arm_anchor_distance_m": 0.8087170868930862
+          },
+          "shield_proxy": {
+            "attachment_mode": "forearm_strapped",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.28251111866901396,
+            "arm_anchor_distance_m": 0.21472284747632012
+          }
+        }
+      },
+      "guard": {
+        "blouse_penetration_samples": 391,
+        "blouse_sample_count": 5490,
+        "blouse_max_depth_mm": 5.975,
+        "blouse_ambiguous": 0,
+        "blouse_degenerate": 0,
+        "blouse_compression": 0,
+        "blouse_local_flips": 0,
+        "blouse_boundary_edges": 158,
+        "pouch_body_penetration_samples": 12,
+        "pouch_max_depth_mm": 11.522,
+        "pair_intersections": {
+          "cc0_elegant_blouse x wrist_bracer": 622,
+          "cc0_elegant_blouse x belt_pouch": 39,
+          "cc0_elegant_blouse x shield_proxy": 273
+        },
+        "equipment": {
+          "wrist_bracer": {
+            "attachment_mode": "forearm",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.762153393937648
+          },
+          "belt_pouch": {
+            "attachment_mode": "surface",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.5239109295209717
+          },
+          "sword_proxy": {
+            "attachment_mode": "hand_gripped",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.1004869208365142,
+            "arm_anchor_distance_m": 1.0183143858784889
+          },
+          "shield_proxy": {
+            "attachment_mode": "forearm_strapped",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.2945982464699177,
+            "arm_anchor_distance_m": 0.22879306619569173
+          }
+        }
+      },
+      "attack": {
+        "blouse_penetration_samples": 398,
+        "blouse_sample_count": 5490,
+        "blouse_max_depth_mm": 8.231,
+        "blouse_ambiguous": 0,
+        "blouse_degenerate": 0,
+        "blouse_compression": 0,
+        "blouse_local_flips": 2,
+        "blouse_boundary_edges": 158,
+        "pouch_body_penetration_samples": 12,
+        "pouch_max_depth_mm": 11.522,
+        "pair_intersections": {
+          "cc0_elegant_blouse x wrist_bracer": 578,
+          "cc0_elegant_blouse x belt_pouch": 39,
+          "cc0_elegant_blouse x shield_proxy": 289
+        },
+        "equipment": {
+          "wrist_bracer": {
+            "attachment_mode": "forearm",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.7063533234955177
+          },
+          "belt_pouch": {
+            "attachment_mode": "surface",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.5239109295209717
+          },
+          "sword_proxy": {
+            "attachment_mode": "hand_gripped",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.10048692083651403,
+            "arm_anchor_distance_m": 1.1859069967504707
+          },
+          "shield_proxy": {
+            "attachment_mode": "forearm_strapped",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.2945982464699178,
+            "arm_anchor_distance_m": 0.19725976492704714
+          }
+        }
+      },
+      "crouch": {
+        "blouse_penetration_samples": 361,
+        "blouse_sample_count": 5490,
+        "blouse_max_depth_mm": 5.975,
+        "blouse_ambiguous": 0,
+        "blouse_degenerate": 0,
+        "blouse_compression": 0,
+        "blouse_local_flips": 0,
+        "blouse_boundary_edges": 158,
+        "pouch_body_penetration_samples": 5,
+        "pouch_max_depth_mm": 3.583,
+        "pair_intersections": {
+          "cc0_elegant_blouse x wrist_bracer": 622,
+          "cc0_elegant_blouse x belt_pouch": 39,
+          "cc0_elegant_blouse x shield_proxy": 297
+        },
+        "equipment": {
+          "wrist_bracer": {
+            "attachment_mode": "forearm",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.8376273544200926
+          },
+          "belt_pouch": {
+            "attachment_mode": "surface",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.7250955044781336
+          },
+          "sword_proxy": {
+            "attachment_mode": "hand_gripped",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.10048692083651421,
+            "arm_anchor_distance_m": 1.0803557708436653
+          },
+          "shield_proxy": {
+            "attachment_mode": "forearm_strapped",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.29459824646991756,
+            "arm_anchor_distance_m": 0.3204670756877618
+          }
+        }
+      }
+    },
+    "after": {
+      "rest": {
+        "blouse_penetration_samples": 11,
+        "blouse_sample_count": 5490,
+        "blouse_max_depth_mm": 2.417,
+        "blouse_ambiguous": 0,
+        "blouse_degenerate": 0,
+        "blouse_compression": 0,
+        "blouse_local_flips": 0,
+        "blouse_boundary_edges": 158,
+        "pouch_body_penetration_samples": 0,
+        "pouch_max_depth_mm": 0.0,
+        "pair_intersections": {
+          "cc0_elegant_blouse x wrist_bracer": 621,
+          "cc0_elegant_blouse x shield_proxy": 19
+        },
+        "equipment": {
+          "wrist_bracer": {
+            "attachment_mode": "forearm",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.762153393937648
+          },
+          "belt_pouch": {
+            "attachment_mode": "surface",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.578110964936489
+          },
+          "sword_proxy": {
+            "attachment_mode": "hand_gripped",
+            "within_handle_zone": true,
+            "fingertip_handle_distance_max_m": 0.05087939929132707,
+            "arm_anchor_distance_m": 0.9912335681113043
+          },
+          "shield_proxy": {
+            "attachment_mode": "forearm_strapped",
+            "within_handle_zone": true,
+            "fingertip_handle_distance_max_m": 0.3384648106707969,
+            "arm_anchor_distance_m": 0.1284014569144073
+          }
+        }
+      },
+      "walk_0": {
+        "blouse_penetration_samples": 31,
+        "blouse_sample_count": 5490,
+        "blouse_max_depth_mm": 7.631,
+        "blouse_ambiguous": 0,
+        "blouse_degenerate": 0,
+        "blouse_compression": 0,
+        "blouse_local_flips": 6,
+        "blouse_boundary_edges": 158,
+        "pouch_body_penetration_samples": 0,
+        "pouch_max_depth_mm": 0.0,
+        "pair_intersections": {
+          "cc0_elegant_blouse x wrist_bracer": 558,
+          "cc0_elegant_blouse x shield_proxy": 22
+        },
+        "equipment": {
+          "wrist_bracer": {
+            "attachment_mode": "forearm",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.6228628708867644
+          },
+          "belt_pouch": {
+            "attachment_mode": "surface",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.5819276085670081
+          },
+          "sword_proxy": {
+            "attachment_mode": "hand_gripped",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.06280737128096485,
+            "arm_anchor_distance_m": 0.7935946966485892
+          },
+          "shield_proxy": {
+            "attachment_mode": "forearm_strapped",
+            "within_handle_zone": true,
+            "fingertip_handle_distance_max_m": 0.31899628693308146,
+            "arm_anchor_distance_m": 0.11538779573199827
+          }
+        }
+      },
+      "walk_7": {
+        "blouse_penetration_samples": 55,
+        "blouse_sample_count": 5490,
+        "blouse_max_depth_mm": 15.167,
+        "blouse_ambiguous": 0,
+        "blouse_degenerate": 0,
+        "blouse_compression": 0,
+        "blouse_local_flips": 8,
+        "blouse_boundary_edges": 158,
+        "pouch_body_penetration_samples": 0,
+        "pouch_max_depth_mm": 0.0,
+        "pair_intersections": {
+          "cc0_elegant_blouse x wrist_bracer": 593,
+          "cc0_elegant_blouse x sword_proxy": 2
+        },
+        "equipment": {
+          "wrist_bracer": {
+            "attachment_mode": "forearm",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.6452948357709385
+          },
+          "belt_pouch": {
+            "attachment_mode": "surface",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.6080046176405448
+          },
+          "sword_proxy": {
+            "attachment_mode": "hand_gripped",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.06312194170768179,
+            "arm_anchor_distance_m": 0.7441297460404455
+          },
+          "shield_proxy": {
+            "attachment_mode": "forearm_strapped",
+            "within_handle_zone": true,
+            "fingertip_handle_distance_max_m": 0.3447887133014794,
+            "arm_anchor_distance_m": 0.14754369747781992
+          }
+        }
+      },
+      "walk_15": {
+        "blouse_penetration_samples": 88,
+        "blouse_sample_count": 5490,
+        "blouse_max_depth_mm": 9.417,
+        "blouse_ambiguous": 0,
+        "blouse_degenerate": 0,
+        "blouse_compression": 0,
+        "blouse_local_flips": 3,
+        "blouse_boundary_edges": 158,
+        "pouch_body_penetration_samples": 0,
+        "pouch_max_depth_mm": 0.0,
+        "pair_intersections": {
+          "cc0_elegant_blouse x wrist_bracer": 508,
+          "cc0_elegant_blouse x sword_proxy": 3,
+          "cc0_elegant_blouse x shield_proxy": 1
+        },
+        "equipment": {
+          "wrist_bracer": {
+            "attachment_mode": "forearm",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.6439381026964355
+          },
+          "belt_pouch": {
+            "attachment_mode": "surface",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.5832333188294795
+          },
+          "sword_proxy": {
+            "attachment_mode": "hand_gripped",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.06295668486271917,
+            "arm_anchor_distance_m": 0.7666157909621207
+          },
+          "shield_proxy": {
+            "attachment_mode": "forearm_strapped",
+            "within_handle_zone": true,
+            "fingertip_handle_distance_max_m": 0.33290810938596543,
+            "arm_anchor_distance_m": 0.14171175255632543
+          }
+        }
+      },
+      "walk_22": {
+        "blouse_penetration_samples": 36,
+        "blouse_sample_count": 5490,
+        "blouse_max_depth_mm": 5.298,
+        "blouse_ambiguous": 0,
+        "blouse_degenerate": 0,
+        "blouse_compression": 2,
+        "blouse_local_flips": 6,
+        "blouse_boundary_edges": 158,
+        "pouch_body_penetration_samples": 0,
+        "pouch_max_depth_mm": 0.0,
+        "pair_intersections": {
+          "cc0_elegant_blouse x wrist_bracer": 608,
+          "cc0_elegant_blouse x shield_proxy": 112
+        },
+        "equipment": {
+          "wrist_bracer": {
+            "attachment_mode": "forearm",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.6292819255554032
+          },
+          "belt_pouch": {
+            "attachment_mode": "surface",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.6061339411822734
+          },
+          "sword_proxy": {
+            "attachment_mode": "hand_gripped",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.06411382806497325,
+            "arm_anchor_distance_m": 0.8508927031414268
+          },
+          "shield_proxy": {
+            "attachment_mode": "forearm_strapped",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.31769430040485014,
+            "arm_anchor_distance_m": 0.21640388829341928
+          }
+        }
+      },
+      "walk_29": {
+        "blouse_penetration_samples": 31,
+        "blouse_sample_count": 5490,
+        "blouse_max_depth_mm": 7.631,
+        "blouse_ambiguous": 0,
+        "blouse_degenerate": 0,
+        "blouse_compression": 0,
+        "blouse_local_flips": 6,
+        "blouse_boundary_edges": 158,
+        "pouch_body_penetration_samples": 0,
+        "pouch_max_depth_mm": 0.0,
+        "pair_intersections": {
+          "cc0_elegant_blouse x wrist_bracer": 558,
+          "cc0_elegant_blouse x shield_proxy": 22
+        },
+        "equipment": {
+          "wrist_bracer": {
+            "attachment_mode": "forearm",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.6228630473463524
+          },
+          "belt_pouch": {
+            "attachment_mode": "surface",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.5819275371275681
+          },
+          "sword_proxy": {
+            "attachment_mode": "hand_gripped",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.06280737395904182,
+            "arm_anchor_distance_m": 0.7935949366948779
+          },
+          "shield_proxy": {
+            "attachment_mode": "forearm_strapped",
+            "within_handle_zone": true,
+            "fingertip_handle_distance_max_m": 0.3189962827012535,
+            "arm_anchor_distance_m": 0.11538773232852144
+          }
+        }
+      },
+      "guard": {
+        "blouse_penetration_samples": 18,
+        "blouse_sample_count": 5490,
+        "blouse_max_depth_mm": 1.656,
+        "blouse_ambiguous": 0,
+        "blouse_degenerate": 0,
+        "blouse_compression": 0,
+        "blouse_local_flips": 0,
+        "blouse_boundary_edges": 158,
+        "pouch_body_penetration_samples": 0,
+        "pouch_max_depth_mm": 0.0,
+        "pair_intersections": {
+          "cc0_elegant_blouse x wrist_bracer": 689
+        },
+        "equipment": {
+          "wrist_bracer": {
+            "attachment_mode": "forearm",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.762153393937648
+          },
+          "belt_pouch": {
+            "attachment_mode": "surface",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.578110964936489
+          },
+          "sword_proxy": {
+            "attachment_mode": "hand_gripped",
+            "within_handle_zone": true,
+            "fingertip_handle_distance_max_m": 0.05087939929132707,
+            "arm_anchor_distance_m": 0.9912335681113043
+          },
+          "shield_proxy": {
+            "attachment_mode": "forearm_strapped",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.3384648106707969,
+            "arm_anchor_distance_m": 0.36103821607490616
+          }
+        }
+      },
+      "attack": {
+        "blouse_penetration_samples": 55,
+        "blouse_sample_count": 5490,
+        "blouse_max_depth_mm": 4.102,
+        "blouse_ambiguous": 0,
+        "blouse_degenerate": 0,
+        "blouse_compression": 0,
+        "blouse_local_flips": 3,
+        "blouse_boundary_edges": 158,
+        "pouch_body_penetration_samples": 0,
+        "pouch_max_depth_mm": 0.0,
+        "pair_intersections": {
+          "cc0_elegant_blouse x wrist_bracer": 587,
+          "cc0_elegant_blouse x shield_proxy": 28
+        },
+        "equipment": {
+          "wrist_bracer": {
+            "attachment_mode": "forearm",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.7063533234955177
+          },
+          "belt_pouch": {
+            "attachment_mode": "surface",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.578110964936489
+          },
+          "sword_proxy": {
+            "attachment_mode": "hand_gripped",
+            "within_handle_zone": true,
+            "fingertip_handle_distance_max_m": 0.05087939929132693,
+            "arm_anchor_distance_m": 1.1331116806596049
+          },
+          "shield_proxy": {
+            "attachment_mode": "forearm_strapped",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.3384648106707971,
+            "arm_anchor_distance_m": 0.28504742531756233
+          }
+        }
+      },
+      "crouch": {
+        "blouse_penetration_samples": 18,
+        "blouse_sample_count": 5490,
+        "blouse_max_depth_mm": 3.249,
+        "blouse_ambiguous": 0,
+        "blouse_degenerate": 0,
+        "blouse_compression": 0,
+        "blouse_local_flips": 0,
+        "blouse_boundary_edges": 158,
+        "pouch_body_penetration_samples": 0,
+        "pouch_max_depth_mm": 0.0,
+        "pair_intersections": {
+          "cc0_elegant_blouse x wrist_bracer": 621,
+          "cc0_elegant_blouse x shield_proxy": 19
+        },
+        "equipment": {
+          "wrist_bracer": {
+            "attachment_mode": "forearm",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.8376273544200926
+          },
+          "belt_pouch": {
+            "attachment_mode": "surface",
+            "within_handle_zone": false,
+            "fingertip_handle_distance_max_m": 0.0,
+            "arm_anchor_distance_m": 0.7794932352349778
+          },
+          "sword_proxy": {
+            "attachment_mode": "hand_gripped",
+            "within_handle_zone": true,
+            "fingertip_handle_distance_max_m": 0.05087939929132692,
+            "arm_anchor_distance_m": 1.0468842910746528
+          },
+          "shield_proxy": {
+            "attachment_mode": "forearm_strapped",
+            "within_handle_zone": true,
+            "fingertip_handle_distance_max_m": 0.3384648106707971,
+            "arm_anchor_distance_m": 0.15362980566877546
+          }
+        }
+      }
+    }
+  },
+  "hand_gripped_shield_rest": {
+    "shield_proxy": {
+      "allowed_modes": [
+        "forearm_strapped",
+        "hand_gripped"
+      ],
+      "arm_anchor_distance_m": 0.07575810187696089,
+      "attachment_mode": "hand_gripped",
+      "finger_closure": 1.0,
+      "fingertip_handle_distance_max_m": 0.2465684578471504,
+      "fingertip_handle_distance_min_m": 0.23824482957006618,
+      "fit_restrictions": [
+        "choose one of forearm_strapped or hand_gripped"
+      ],
+      "handle_length_m": 0.13,
+      "handle_radius_m": 0.019,
+      "part_id": "shield_proxy",
+      "pivot_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "semantic": "shield",
+      "within_handle_zone": true
+    }
+  },
+  "after_rest_evaluation": {
+    "evaluation_ms": 56.979831000000004,
+    "blouse_correction": {
+      "corrected_vertices": 504,
+      "driver_joints": [
+        "rest_clearance",
+        "shoulder",
+        "elbow",
+        "neck"
+      ],
+      "export_semantics": "baked into exported bind geometry; never re-applied on load",
+      "max_displacement_m": 0.008390774708056662,
+      "pose_corrective_vertices": 0,
+      "profile": "blouse.fit.v1",
+      "rest_clearance_vertices": 504,
+      "stage": "pre_skin_bind_space"
+    },
+    "grip_pose": {
+      "applied": true,
+      "closure": 1.0,
+      "hand": "mixamorig:RightHand",
+      "joints": [
+        "mixamorig:RightHandIndex1",
+        "mixamorig:RightHandIndex2",
+        "mixamorig:RightHandIndex3",
+        "mixamorig:RightHandMiddle1",
+        "mixamorig:RightHandMiddle2",
+        "mixamorig:RightHandMiddle3",
+        "mixamorig:RightHandPinky1",
+        "mixamorig:RightHandPinky2",
+        "mixamorig:RightHandPinky3",
+        "mixamorig:RightHandRing1",
+        "mixamorig:RightHandRing2",
+        "mixamorig:RightHandRing3",
+        "mixamorig:RightHandThumb1",
+        "mixamorig:RightHandThumb2",
+        "mixamorig:RightHandThumb3"
+      ],
+      "note": "sword_proxy finger closure 1.00, bound to mixamorig:RightHand",
+      "part_id": "sword_proxy"
+    }
+  }
+}

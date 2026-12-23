@@ -1,0 +1,112 @@
+{
+  "sim_diagnostics": {
+    "collision_events": 14274,
+    "cost_ms": 1789.75412,
+    "fixed_dt_s": 0.008333333333333333,
+    "internal_steps": 181,
+    "iterations": 8,
+    "max_collision_penetration_m": 0.050574286963843085,
+    "max_compression_ratio": 1.0274214934740606,
+    "max_constraint_error_m": 0.0032292849476996404,
+    "max_stretch_ratio": 1.0629581687763106,
+    "note": "Bounded coarse PBD cloth lab fixture; pinned neck/shoulder row, thickness-offset body collider proxies, fixed 120 Hz substeps. Standard GLB may carry static/posed cloth or explicit offline cache, not this live solver.",
+    "particle_count": 99,
+    "pinned_count": 11,
+    "profile": "wool",
+    "schema_version": 1,
+    "substeps": 2,
+    "total_mass_kg": 0.2964,
+    "triangle_count": 160
+  },
+  "frames": 46,
+  "wind_changed_position_delta_m": 0.20874622464179993,
+  "profile_after_silk": "silk",
+  "reset_frames": 46,
+  "shots": [
+    {
+      "view": "side",
+      "label": "t000",
+      "t": 0,
+      "isStatic": false,
+      "path": "art/lab/character-studio/out/f5/review/side-t000.png"
+    },
+    {
+      "view": "side",
+      "label": "t050",
+      "t": 0.5,
+      "isStatic": false,
+      "path": "art/lab/character-studio/out/f5/review/side-t050.png"
+    },
+    {
+      "view": "side",
+      "label": "t100",
+      "t": 1,
+      "isStatic": false,
+      "path": "art/lab/character-studio/out/f5/review/side-t100.png"
+    },
+    {
+      "view": "side",
+      "label": "static_t050",
+      "t": 0.5,
+      "isStatic": true,
+      "path": "art/lab/character-studio/out/f5/review/side-static_t050.png"
+    },
+    {
+      "view": "back",
+      "label": "t000",
+      "t": 0,
+      "isStatic": false,
+      "path": "art/lab/character-studio/out/f5/review/back-t000.png"
+    },
+    {
+      "view": "back",
+      "label": "t050",
+      "t": 0.5,
+      "isStatic": false,
+      "path": "art/lab/character-studio/out/f5/review/back-t050.png"
+    },
+    {
+      "view": "back",
+      "label": "t100",
+      "t": 1,
+      "isStatic": false,
+      "path": "art/lab/character-studio/out/f5/review/back-t100.png"
+    },
+    {
+      "view": "back",
+      "label": "static_t050",
+      "t": 0.5,
+      "isStatic": true,
+      "path": "art/lab/character-studio/out/f5/review/back-static_t050.png"
+    },
+    {
+      "view": "threeq",
+      "label": "t000",
+      "t": 0,
+      "isStatic": false,
+      "path": "art/lab/character-studio/out/f5/review/threeq-t000.png"
+    },
+    {
+      "view": "threeq",
+      "label": "t050",
+      "t": 0.5,
+      "isStatic": false,
+      "path": "art/lab/character-studio/out/f5/review/threeq-t050.png"
+    },
+    {
+      "view": "threeq",
+      "label": "t100",
+      "t": 1,
+      "isStatic": false,
+      "path": "art/lab/character-studio/out/f5/review/threeq-t100.png"
+    },
+    {
+      "view": "threeq",
+      "label": "static_t050",
+      "t": 0.5,
+      "isStatic": true,
+      "path": "art/lab/character-studio/out/f5/review/threeq-static_t050.png"
+    }
+  ],
+  "errors": []
+}

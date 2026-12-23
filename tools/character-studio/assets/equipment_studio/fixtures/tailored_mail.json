@@ -1,0 +1,11 @@
+{
+  "schema_version":1, "id":"armor.mail_torso", "name":"Flexible mail torso", "revision":1,
+  "materials":{"mail":{"color":[0.28,0.31,0.34],"rough":0.45,"metal":0.85,"double_sided":true}},
+  "equipment_rig":{"schema_version":1,"contract":"las_equipment_rig_v1","base_rig":"LAS Humanoid v1"},
+  "components":[{
+    "id":"mail","material":"mail",
+    "anchor":{"type":"anatomical_joint","joint":"mixamorig:Spine2","region":"torso","layer":"mail"},
+    "geometry":{"type":"tailored_torso","layer":"mail","clearance_mm":2,"ease_mm":[5,4,4],"thickness_mm":3,"strap_width_mm":28},
+    "rig":{"mode":"inherited_body_weights"}
+  }]
+}

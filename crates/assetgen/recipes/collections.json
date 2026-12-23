@@ -1,0 +1,420 @@
+{
+  "schema_version": 1,
+  "collections": [
+    {
+      "collection": "ENV-PROP-01",
+      "slug": "environment_props",
+      "label": "Environment props",
+      "title": "Lantern & Steel procedural environment props",
+      "status": "experimental_pending_owner_review",
+      "recipe_root": "crates/assetgen/recipes/environment",
+      "manifest": "crates/assetgen/recipes/environment/manifest.json",
+      "evidence_dir": "art/preview/asset-generator/environment",
+      "asset_count": 50,
+      "assets": [
+        {
+          "asset_number": 1,
+          "id": "env.lighting.gothic_street_lamp",
+          "category_code": "A",
+          "category": "Lighting and civic infrastructure",
+          "slug": "gothic_street_lamp",
+          "recipe": "crates/assetgen/recipes/environment/a_lighting_civic/01_gothic_street_lamp.json"
+        },
+        {
+          "asset_number": 2,
+          "id": "env.lighting.ornamental_wall_lantern",
+          "category_code": "A",
+          "category": "Lighting and civic infrastructure",
+          "slug": "ornamental_wall_lantern",
+          "recipe": "crates/assetgen/recipes/environment/a_lighting_civic/02_ornamental_wall_lantern.json"
+        },
+        {
+          "asset_number": 3,
+          "id": "env.lighting.hanging_chain_lantern",
+          "category_code": "A",
+          "category": "Lighting and civic infrastructure",
+          "slug": "hanging_chain_lantern",
+          "recipe": "crates/assetgen/recipes/environment/a_lighting_civic/03_hanging_chain_lantern.json"
+        },
+        {
+          "asset_number": 4,
+          "id": "env.lighting.large_civic_brazier",
+          "category_code": "A",
+          "category": "Lighting and civic infrastructure",
+          "slug": "large_civic_brazier",
+          "recipe": "crates/assetgen/recipes/environment/a_lighting_civic/04_large_civic_brazier.json"
+        },
+        {
+          "asset_number": 5,
+          "id": "env.lighting.portable_metal_lantern",
+          "category_code": "A",
+          "category": "Lighting and civic infrastructure",
+          "slug": "portable_metal_lantern",
+          "recipe": "crates/assetgen/recipes/environment/a_lighting_civic/05_portable_metal_lantern.json"
+        },
+        {
+          "asset_number": 6,
+          "id": "env.lighting.gothic_candle_chandelier",
+          "category_code": "A",
+          "category": "Lighting and civic infrastructure",
+          "slug": "gothic_candle_chandelier",
+          "recipe": "crates/assetgen/recipes/environment/a_lighting_civic/06_gothic_candle_chandelier.json"
+        },
+        {
+          "asset_number": 7,
+          "id": "env.lighting.public_stone_drinking_fountain",
+          "category_code": "A",
+          "category": "Lighting and civic infrastructure",
+          "slug": "public_stone_drinking_fountain",
+          "recipe": "crates/assetgen/recipes/environment/a_lighting_civic/07_public_stone_drinking_fountain.json"
+        },
+        {
+          "asset_number": 8,
+          "id": "env.lighting.covered_communal_well",
+          "category_code": "A",
+          "category": "Lighting and civic infrastructure",
+          "slug": "covered_communal_well",
+          "recipe": "crates/assetgen/recipes/environment/a_lighting_civic/08_covered_communal_well.json"
+        },
+        {
+          "asset_number": 9,
+          "id": "env.lighting.stone_drainage_grate",
+          "category_code": "A",
+          "category": "Lighting and civic infrastructure",
+          "slug": "stone_drainage_grate",
+          "recipe": "crates/assetgen/recipes/environment/a_lighting_civic/09_stone_drainage_grate.json"
+        },
+        {
+          "asset_number": 10,
+          "id": "env.lighting.decorative_metal_bollard",
+          "category_code": "A",
+          "category": "Lighting and civic infrastructure",
+          "slug": "decorative_metal_bollard",
+          "recipe": "crates/assetgen/recipes/environment/a_lighting_civic/10_decorative_metal_bollard.json"
+        },
+        {
+          "asset_number": 11,
+          "id": "env.architecture.carved_gothic_stone_column",
+          "category_code": "B",
+          "category": "Architecture and street furniture",
+          "slug": "carved_gothic_stone_column",
+          "recipe": "crates/assetgen/recipes/environment/b_architecture_streets/11_carved_gothic_stone_column.json"
+        },
+        {
+          "asset_number": 12,
+          "id": "env.architecture.pointed_ornamental_archway",
+          "category_code": "B",
+          "category": "Architecture and street furniture",
+          "slug": "pointed_ornamental_archway",
+          "recipe": "crates/assetgen/recipes/environment/b_architecture_streets/12_pointed_ornamental_archway.json"
+        },
+        {
+          "asset_number": 13,
+          "id": "env.architecture.reinforced_residential_door",
+          "category_code": "B",
+          "category": "Architecture and street furniture",
+          "slug": "reinforced_residential_door",
+          "recipe": "crates/assetgen/recipes/environment/b_architecture_streets/13_reinforced_residential_door.json"
+        },
+        {
+          "asset_number": 14,
+          "id": "env.architecture.ornamental_wrought_iron_gate",
+          "category_code": "B",
+          "category": "Architecture and street furniture",
+          "slug": "ornamental_wrought_iron_gate",
+          "recipe": "crates/assetgen/recipes/environment/b_architecture_streets/14_ornamental_wrought_iron_gate.json"
+        },
+        {
+          "asset_number": 15,
+          "id": "env.architecture.gothic_stone_window_frame",
+          "category_code": "B",
+          "category": "Architecture and street furniture",
+          "slug": "gothic_stone_window_frame",
+          "recipe": "crates/assetgen/recipes/environment/b_architecture_streets/15_gothic_stone_window_frame.json"
+        },
+        {
+          "asset_number": 16,
+          "id": "env.architecture.decorative_balcony_railing",
+          "category_code": "B",
+          "category": "Architecture and street furniture",
+          "slug": "decorative_balcony_railing",
+          "recipe": "crates/assetgen/recipes/environment/b_architecture_streets/16_decorative_balcony_railing.json"
+        },
+        {
+          "asset_number": 17,
+          "id": "env.architecture.carved_stone_public_bench",
+          "category_code": "B",
+          "category": "Architecture and street furniture",
+          "slug": "carved_stone_public_bench",
+          "recipe": "crates/assetgen/recipes/environment/b_architecture_streets/17_carved_stone_public_bench.json"
+        },
+        {
+          "asset_number": 18,
+          "id": "env.architecture.hanging_merchant_sign",
+          "category_code": "B",
+          "category": "Architecture and street furniture",
+          "slug": "hanging_merchant_sign",
+          "recipe": "crates/assetgen/recipes/environment/b_architecture_streets/18_hanging_merchant_sign.json"
+        },
+        {
+          "asset_number": 19,
+          "id": "env.architecture.heraldic_banner",
+          "category_code": "B",
+          "category": "Architecture and street furniture",
+          "slug": "heraldic_banner",
+          "recipe": "crates/assetgen/recipes/environment/b_architecture_streets/19_heraldic_banner.json"
+        },
+        {
+          "asset_number": 20,
+          "id": "env.architecture.ornamental_stone_planter",
+          "category_code": "B",
+          "category": "Architecture and street furniture",
+          "slug": "ornamental_stone_planter",
+          "recipe": "crates/assetgen/recipes/environment/b_architecture_streets/20_ornamental_stone_planter.json"
+        },
+        {
+          "asset_number": 21,
+          "id": "env.furniture.simple_dining_chair",
+          "category_code": "C",
+          "category": "Furniture and interiors",
+          "slug": "simple_dining_chair",
+          "recipe": "crates/assetgen/recipes/environment/c_furniture/21_simple_dining_chair.json"
+        },
+        {
+          "asset_number": 22,
+          "id": "env.furniture.aristocratic_high_backed_chair",
+          "category_code": "C",
+          "category": "Furniture and interiors",
+          "slug": "aristocratic_high_backed_chair",
+          "recipe": "crates/assetgen/recipes/environment/c_furniture/22_aristocratic_high_backed_chair.json"
+        },
+        {
+          "asset_number": 23,
+          "id": "env.furniture.rectangular_dining_table",
+          "category_code": "C",
+          "category": "Furniture and interiors",
+          "slug": "rectangular_dining_table",
+          "recipe": "crates/assetgen/recipes/environment/c_furniture/23_rectangular_dining_table.json"
+        },
+        {
+          "asset_number": 24,
+          "id": "env.furniture.round_tavern_table",
+          "category_code": "C",
+          "category": "Furniture and interiors",
+          "slug": "round_tavern_table",
+          "recipe": "crates/assetgen/recipes/environment/c_furniture/24_round_tavern_table.json"
+        },
+        {
+          "asset_number": 25,
+          "id": "env.furniture.tavern_stool",
+          "category_code": "C",
+          "category": "Furniture and interiors",
+          "slug": "tavern_stool",
+          "recipe": "crates/assetgen/recipes/environment/c_furniture/25_tavern_stool.json"
+        },
+        {
+          "asset_number": 26,
+          "id": "env.furniture.medieval_four_poster_bed",
+          "category_code": "C",
+          "category": "Furniture and interiors",
+          "slug": "medieval_four_poster_bed",
+          "recipe": "crates/assetgen/recipes/environment/c_furniture/26_medieval_four_poster_bed.json"
+        },
+        {
+          "asset_number": 27,
+          "id": "env.furniture.stone_and_metal_bookshelf",
+          "category_code": "C",
+          "category": "Furniture and interiors",
+          "slug": "stone_and_metal_bookshelf",
+          "recipe": "crates/assetgen/recipes/environment/c_furniture/27_stone_and_metal_bookshelf.json"
+        },
+        {
+          "asset_number": 28,
+          "id": "env.furniture.storage_chest",
+          "category_code": "C",
+          "category": "Furniture and interiors",
+          "slug": "storage_chest",
+          "recipe": "crates/assetgen/recipes/environment/c_furniture/28_storage_chest.json"
+        },
+        {
+          "asset_number": 29,
+          "id": "env.furniture.merchant_display_counter",
+          "category_code": "C",
+          "category": "Furniture and interiors",
+          "slug": "merchant_display_counter",
+          "recipe": "crates/assetgen/recipes/environment/c_furniture/29_merchant_display_counter.json"
+        },
+        {
+          "asset_number": 30,
+          "id": "env.furniture.covered_market_stall",
+          "category_code": "C",
+          "category": "Furniture and interiors",
+          "slug": "covered_market_stall",
+          "recipe": "crates/assetgen/recipes/environment/c_furniture/30_covered_market_stall.json"
+        },
+        {
+          "asset_number": 31,
+          "id": "env.commerce_storage.reinforced_storage_barrel",
+          "category_code": "D",
+          "category": "Commerce, storage, industry and agriculture",
+          "slug": "reinforced_storage_barrel",
+          "recipe": "crates/assetgen/recipes/environment/d_commerce_industry_agriculture/31_reinforced_storage_barrel.json"
+        },
+        {
+          "asset_number": 32,
+          "id": "env.commerce_storage.stackable_shipping_crate",
+          "category_code": "D",
+          "category": "Commerce, storage, industry and agriculture",
+          "slug": "stackable_shipping_crate",
+          "recipe": "crates/assetgen/recipes/environment/d_commerce_industry_agriculture/32_stackable_shipping_crate.json"
+        },
+        {
+          "asset_number": 33,
+          "id": "env.commerce_storage.large_ceramic_amphora",
+          "category_code": "D",
+          "category": "Commerce, storage, industry and agriculture",
+          "slug": "large_ceramic_amphora",
+          "recipe": "crates/assetgen/recipes/environment/d_commerce_industry_agriculture/33_large_ceramic_amphora.json"
+        },
+        {
+          "asset_number": 34,
+          "id": "env.commerce_storage.merchant_weighing_scale",
+          "category_code": "D",
+          "category": "Commerce, storage, industry and agriculture",
+          "slug": "merchant_weighing_scale",
+          "recipe": "crates/assetgen/recipes/environment/d_commerce_industry_agriculture/34_merchant_weighing_scale.json"
+        },
+        {
+          "asset_number": 35,
+          "id": "env.commerce_storage.two_wheeled_handcart",
+          "category_code": "D",
+          "category": "Commerce, storage, industry and agriculture",
+          "slug": "two_wheeled_handcart",
+          "recipe": "crates/assetgen/recipes/environment/d_commerce_industry_agriculture/35_two_wheeled_handcart.json"
+        },
+        {
+          "asset_number": 36,
+          "id": "env.commerce_storage.blacksmith_anvil_and_stand",
+          "category_code": "D",
+          "category": "Commerce, storage, industry and agriculture",
+          "slug": "blacksmith_anvil_and_stand",
+          "recipe": "crates/assetgen/recipes/environment/d_commerce_industry_agriculture/36_blacksmith_anvil_and_stand.json"
+        },
+        {
+          "asset_number": 37,
+          "id": "env.commerce_storage.gothic_forge_furnace",
+          "category_code": "D",
+          "category": "Commerce, storage, industry and agriculture",
+          "slug": "gothic_forge_furnace",
+          "recipe": "crates/assetgen/recipes/environment/d_commerce_industry_agriculture/37_gothic_forge_furnace.json"
+        },
+        {
+          "asset_number": 38,
+          "id": "env.commerce_storage.mushroom_cultivation_trough",
+          "category_code": "D",
+          "category": "Commerce, storage, industry and agriculture",
+          "slug": "mushroom_cultivation_trough",
+          "recipe": "crates/assetgen/recipes/environment/d_commerce_industry_agriculture/38_mushroom_cultivation_trough.json"
+        },
+        {
+          "asset_number": 39,
+          "id": "env.commerce_storage.multi_tier_mushroom_rack",
+          "category_code": "D",
+          "category": "Commerce, storage, industry and agriculture",
+          "slug": "multi_tier_mushroom_rack",
+          "recipe": "crates/assetgen/recipes/environment/d_commerce_industry_agriculture/39_multi_tier_mushroom_rack.json"
+        },
+        {
+          "asset_number": 40,
+          "id": "env.commerce_storage.water_collection_cistern",
+          "category_code": "D",
+          "category": "Commerce, storage, industry and agriculture",
+          "slug": "water_collection_cistern",
+          "recipe": "crates/assetgen/recipes/environment/d_commerce_industry_agriculture/40_water_collection_cistern.json"
+        },
+        {
+          "asset_number": 41,
+          "id": "env.religious_scholarly.gothic_ceremonial_altar",
+          "category_code": "E",
+          "category": "Religious, scholarly and civic",
+          "slug": "gothic_ceremonial_altar",
+          "recipe": "crates/assetgen/recipes/environment/e_religious_scholarly_civic/41_gothic_ceremonial_altar.json"
+        },
+        {
+          "asset_number": 42,
+          "id": "env.religious_scholarly.standing_incense_burner",
+          "category_code": "E",
+          "category": "Religious, scholarly and civic",
+          "slug": "standing_incense_burner",
+          "recipe": "crates/assetgen/recipes/environment/e_religious_scholarly_civic/42_standing_incense_burner.json"
+        },
+        {
+          "asset_number": 43,
+          "id": "env.religious_scholarly.ornamental_lectern",
+          "category_code": "E",
+          "category": "Religious, scholarly and civic",
+          "slug": "ornamental_lectern",
+          "recipe": "crates/assetgen/recipes/environment/e_religious_scholarly_civic/43_ornamental_lectern.json"
+        },
+        {
+          "asset_number": 44,
+          "id": "env.religious_scholarly.open_book_on_reading_stand",
+          "category_code": "E",
+          "category": "Religious, scholarly and civic",
+          "slug": "open_book_on_reading_stand",
+          "recipe": "crates/assetgen/recipes/environment/e_religious_scholarly_civic/44_open_book_on_reading_stand.json"
+        },
+        {
+          "asset_number": 45,
+          "id": "env.religious_scholarly.closed_leather_bound_tome",
+          "category_code": "E",
+          "category": "Religious, scholarly and civic",
+          "slug": "closed_leather_bound_tome",
+          "recipe": "crates/assetgen/recipes/environment/e_religious_scholarly_civic/45_closed_leather_bound_tome.json"
+        },
+        {
+          "asset_number": 46,
+          "id": "env.religious_scholarly.scroll_storage_rack",
+          "category_code": "E",
+          "category": "Religious, scholarly and civic",
+          "slug": "scroll_storage_rack",
+          "recipe": "crates/assetgen/recipes/environment/e_religious_scholarly_civic/46_scroll_storage_rack.json"
+        },
+        {
+          "asset_number": 47,
+          "id": "env.religious_scholarly.decorative_hourglass",
+          "category_code": "E",
+          "category": "Religious, scholarly and civic",
+          "slug": "decorative_hourglass",
+          "recipe": "crates/assetgen/recipes/environment/e_religious_scholarly_civic/47_decorative_hourglass.json"
+        },
+        {
+          "asset_number": 48,
+          "id": "env.religious_scholarly.carved_ceremonial_obelisk",
+          "category_code": "E",
+          "category": "Religious, scholarly and civic",
+          "slug": "carved_ceremonial_obelisk",
+          "recipe": "crates/assetgen/recipes/environment/e_religious_scholarly_civic/48_carved_ceremonial_obelisk.json"
+        },
+        {
+          "asset_number": 49,
+          "id": "env.religious_scholarly.ornamental_metal_goblet",
+          "category_code": "E",
+          "category": "Religious, scholarly and civic",
+          "slug": "ornamental_metal_goblet",
+          "recipe": "crates/assetgen/recipes/environment/e_religious_scholarly_civic/49_ornamental_metal_goblet.json"
+        },
+        {
+          "asset_number": 50,
+          "id": "env.religious_scholarly.gothic_decorative_wall_relief",
+          "category_code": "E",
+          "category": "Religious, scholarly and civic",
+          "slug": "gothic_decorative_wall_relief",
+          "recipe": "crates/assetgen/recipes/environment/e_religious_scholarly_civic/50_gothic_decorative_wall_relief.json"
+        }
+      ],
+      "legacy_catalog_key": "environment_props",
+      "legacy_recipe_route": "environment-props"
+    }
+  ]
+}

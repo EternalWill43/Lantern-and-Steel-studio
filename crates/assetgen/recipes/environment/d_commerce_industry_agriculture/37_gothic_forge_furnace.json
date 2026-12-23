@@ -1,0 +1,997 @@
+{
+  "schema_version": 1,
+  "id": "env.commerce_storage.gothic_forge_furnace",
+  "name": "Gothic forge furnace",
+  "category": "environment.commerce_storage",
+  "revision": 1,
+  "description": "Heavy dark-stone and rough-stone forge furnace with battered plinth, quoined hearth block, recessed charcoal firebox behind a pointed stone arch with bronze keystone, glowing ember bed and charred logs, studded mantle shelf, banded tapered masonry hood and tall capped chimney with bronze collar. Ember emission is visual only.",
+  "measurements": "",
+  "parameters": {
+    "glow": {
+      "label": "Ember emissive strength",
+      "type": "number",
+      "description": "Visual-only emission factor of the forge embers.",
+      "min": 0.0,
+      "max": 4.0,
+      "step": 0.1,
+      "default": 0.75
+    },
+    "width_scale": {
+      "label": "Width scale",
+      "type": "number",
+      "description": "Width scale of the masonry furnace, hood and chimney.",
+      "min": 0.88,
+      "max": 1.12,
+      "step": 0.04,
+      "default": 1.0
+    },
+    "height_scale": {
+      "label": "Height scale",
+      "type": "number",
+      "description": "Height scale of the masonry furnace, hood and chimney.",
+      "min": 0.88,
+      "max": 1.12,
+      "step": 0.04,
+      "default": 1.0
+    },
+    "depth_scale": {
+      "label": "Depth scale",
+      "type": "number",
+      "description": "Depth scale of the masonry furnace, hood and chimney.",
+      "min": 0.88,
+      "max": 1.12,
+      "step": 0.04,
+      "default": 1.0
+    },
+    "stone_color": {
+      "label": "Stone colour",
+      "type": "color",
+      "description": "Linear RGB colour of the dark carved masonry.",
+      "default": [
+        0.05,
+        0.052,
+        0.062
+      ]
+    },
+    "trim_color": {
+      "label": "Trim colour",
+      "type": "color",
+      "description": "Linear RGB colour of the mantle bosses, arch keystone and chimney band.",
+      "default": [
+        0.4,
+        0.255,
+        0.105
+      ]
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "dark_stone": {
+      "color": "$stone_color",
+      "metal": 0.0,
+      "rough": 0.66,
+      "double_sided": true
+    },
+    "rough_stone": {
+      "color": [
+        0.088,
+        0.086,
+        0.08
+      ],
+      "metal": 0.0,
+      "rough": 0.85,
+      "double_sided": true
+    },
+    "black_iron": {
+      "color": [
+        0.06,
+        0.065,
+        0.075
+      ],
+      "metal": 0.86,
+      "rough": 0.52,
+      "double_sided": true,
+      "texture_set": "black_iron_tex"
+    },
+    "aged_bronze": {
+      "color": "$trim_color",
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    },
+    "charcoal": {
+      "color": [
+        0.03,
+        0.028,
+        0.028
+      ],
+      "metal": 0.0,
+      "rough": 0.9,
+      "double_sided": true
+    },
+    "embers": {
+      "color": [
+        0.35,
+        0.11,
+        0.025
+      ],
+      "metal": 0.0,
+      "rough": 0.75,
+      "double_sided": true,
+      "emissive": [
+        1.0,
+        0.28,
+        0.05
+      ],
+      "emissive_strength": "$glow"
+    },
+    "fungal_timber_dark": {
+      "color": [
+        0.065,
+        0.045,
+        0.03
+      ],
+      "metal": 0.0,
+      "rough": 0.74,
+      "double_sided": true
+    }
+  },
+  "texture_sets": {
+    "black_iron_tex": {
+      "pattern": "blackened_steel",
+      "size": 128,
+      "seed": 498,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.55
+    },
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 505,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    }
+  },
+  "components": [
+    {
+      "id": "plinth",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1760,
+          150,
+          1260
+        ],
+        "pos": [
+          0,
+          75,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "hearth_body",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1520,
+          640,
+          1040
+        ],
+        "pos": [
+          0,
+          470,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "corner_quoin_-1",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          210,
+          640,
+          190
+        ],
+        "pos": [
+          -690,
+          470,
+          470
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "front_pier_-1",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          450,
+          640,
+          280
+        ],
+        "pos": [
+          -525,
+          470,
+          560
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "rear_quoin_-1",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          210,
+          640,
+          190
+        ],
+        "pos": [
+          -690,
+          470,
+          -470
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "corner_quoin_1",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          210,
+          640,
+          190
+        ],
+        "pos": [
+          690,
+          470,
+          470
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "front_pier_1",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          450,
+          640,
+          280
+        ],
+        "pos": [
+          525,
+          470,
+          560
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "rear_quoin_1",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          210,
+          640,
+          190
+        ],
+        "pos": [
+          690,
+          470,
+          -470
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "front_lintel",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1500,
+          190,
+          290
+        ],
+        "pos": [
+          0,
+          695,
+          560
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "firebox_recess",
+      "material": "charcoal",
+      "geometry": {
+        "type": "box",
+        "size": [
+          610,
+          460,
+          26
+        ],
+        "pos": [
+          0,
+          385,
+          532
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "ember_bed",
+      "material": "embers",
+      "geometry": {
+        "type": "box",
+        "size": [
+          540,
+          150,
+          86
+        ],
+        "pos": [
+          0,
+          222,
+          562
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 58,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              -170,
+              302,
+              594
+            ]
+          },
+          "material": "embers"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 62,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              -40,
+              310,
+              598
+            ]
+          },
+          "material": "embers"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 56,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              110,
+              304,
+              594
+            ]
+          },
+          "material": "embers"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 46,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              190,
+              296,
+              590
+            ]
+          },
+          "material": "embers"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "charred_log_front",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 30,
+        "sides": 6,
+        "path": [
+          [
+            -230,
+            288,
+            592
+          ],
+          [
+            230,
+            300,
+            592
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "charred_log_back",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 26,
+        "sides": 6,
+        "path": [
+          [
+            -190,
+            332,
+            556
+          ],
+          [
+            200,
+            322,
+            556
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "pointed_arch_frame",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "sweep",
+        "radius": 48,
+        "sides": 8,
+        "path": [
+          [
+            -300,
+            150,
+            636
+          ],
+          [
+            -300,
+            270.0,
+            636
+          ],
+          [
+            -292.662,
+            339.365,
+            636
+          ],
+          [
+            -270.971,
+            405.659,
+            636
+          ],
+          [
+            -235.889,
+            465.947,
+            636
+          ],
+          [
+            -188.969,
+            517.56,
+            636
+          ],
+          [
+            -132.287,
+            558.212,
+            636
+          ],
+          [
+            -68.354,
+            586.104,
+            636
+          ],
+          [
+            -0.0,
+            600.0,
+            636
+          ],
+          [
+            68.354,
+            586.104,
+            636
+          ],
+          [
+            132.287,
+            558.212,
+            636
+          ],
+          [
+            188.969,
+            517.56,
+            636
+          ],
+          [
+            235.889,
+            465.947,
+            636
+          ],
+          [
+            270.971,
+            405.659,
+            636
+          ],
+          [
+            292.662,
+            339.365,
+            636
+          ],
+          [
+            300,
+            270.0,
+            636
+          ],
+          [
+            300,
+            150,
+            636
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 44,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              0,
+              618,
+              650
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "mantle_shelf",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1800,
+          120,
+          320
+        ],
+        "pos": [
+          0,
+          850,
+          590
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 28,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -700,
+              850,
+              746
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 28,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -350,
+              850,
+              746
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 34,
+            "seg": 6,
+            "rings": 4,
+            "position": [
+              0,
+              850,
+              746
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 28,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              350,
+              850,
+              746
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 28,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              700,
+              850,
+              746
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "hood_lower_band",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "loft",
+        "sides": 16,
+        "levels": 2,
+        "caps": true,
+        "sections": [
+          [
+            860,
+            640,
+            500,
+            500,
+            0,
+            4
+          ],
+          [
+            920,
+            628,
+            490,
+            490,
+            0,
+            4
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "masonry_hood",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "loft",
+        "sides": 16,
+        "levels": 10,
+        "caps": true,
+        "sections": [
+          [
+            900,
+            620,
+            480,
+            480,
+            0,
+            4
+          ],
+          [
+            1180,
+            510,
+            400,
+            400,
+            0,
+            4
+          ],
+          [
+            1540,
+            270,
+            230,
+            230,
+            0,
+            4
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "chimney_shaft",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "loft",
+        "sides": 16,
+        "levels": 6,
+        "caps": true,
+        "sections": [
+          [
+            1500,
+            250,
+            210,
+            210,
+            0,
+            4
+          ],
+          [
+            2400,
+            232,
+            196,
+            196,
+            0,
+            4
+          ],
+          [
+            2960,
+            224,
+            188,
+            188,
+            0,
+            4
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "chimney_band",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": 16,
+        "levels": 2,
+        "caps": true,
+        "sections": [
+          [
+            1900,
+            244,
+            206,
+            206,
+            0,
+            4
+          ],
+          [
+            1962,
+            244,
+            206,
+            206,
+            0,
+            4
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "chimney_cornice",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          600,
+          120,
+          520
+        ],
+        "pos": [
+          0,
+          2990,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "chimney_cap",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "loft",
+        "sides": 16,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            3040,
+            270,
+            230,
+            230,
+            0,
+            4
+          ],
+          [
+            3110,
+            230,
+            194,
+            194,
+            0,
+            4
+          ],
+          [
+            3190,
+            90,
+            80,
+            80,
+            0,
+            4
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$depth_scale"
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 37,
+    "category_code": "D",
+    "category_label": "Commerce, storage, industry and agriculture",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "floor",
+      "origin": "base_center_floor_y0",
+      "front": "+Z"
+    },
+    "emissive_visual_only": true
+  }
+}

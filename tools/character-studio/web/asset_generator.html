@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asset Generator — LAS Character Studio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/asset-generator.css">
+</head>
+<body class="studio-body assetgen-body">
+  <div id="ag-app" class="ag-app">
+    <header class="topbar ag-topbar">
+      <div class="brand">
+        <span class="brand-mark ag-brand">AG</span>
+        <div>
+          <h1>Asset Generator</h1>
+          <p>Deterministic procedural equipment laboratory · experimental · no AI inference</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="chip" id="ag-status-chip">experimental</span>
+        <a class="btn" href="/">Character Studio</a>
+        <a class="btn" href="/animation-studio">Animation Studio</a>
+        <a class="btn" href="/equipment-studio">Equipment Studio</a>
+        <a class="btn" href="/custom-models">Custom Models</a>
+      </div>
+    </header>
+    <main class="ag-workspace">
+      <aside class="ag-left">
+        <div class="panel-head">
+          <div><h2>Procedural recipes</h2><p class="panel-sub">Loft / shell construction · versioned data recipes</p></div>
+        </div>
+        <div class="panel-scroll">
+          <section class="panel-section">
+            <h3>Template</h3>
+            <label class="field-label" for="ag-template-select">Built-in recipe template</label>
+            <select id="ag-template-select" class="text-input"></select>
+            <div class="ag-button-row rig-gap-6">
+              <button id="ag-load-template-btn" class="btn small" type="button">Load template</button>
+              <button id="ag-generate-btn" class="btn primary small" type="button">Generate</button>
+            </div>
+            <p id="ag-measurement-note" class="hint"></p>
+          </section>
+          <section class="panel-section">
+            <h3>Environment props (ENV-PROP-01)</h3>
+            <label class="field-label" for="ag-env-prop-select">Procedural environment prop collection</label>
+            <select id="ag-env-prop-select" class="text-input"></select>
+            <div class="ag-button-row rig-gap-6">
+              <button id="ag-load-env-btn" class="btn small" type="button">Load environment prop</button>
+            </div>
+            <p id="ag-env-prop-note" class="hint"></p>
+          </section>
+          <section class="panel-section">
+            <h3>Parameters</h3>
+            <div id="ag-params" class="ag-params"></div>
+            <p class="hint">Controls are generated from recipe parameter definitions. For profiles, boundary curves, components, transforms, anchors and mirrors edit the Recipe JSON below.</p>
+          </section>
+          <section class="panel-section">
+            <h3>Recipe JSON</h3>
+            <div id="ag-recipe-drop" class="ag-drop-zone" data-drop-label="Recipe JSON">
+              <label class="field-label" for="ag-recipe-id">Recipe id</label>
+              <input id="ag-recipe-id" class="text-input mono" type="text" maxlength="96" autocomplete="off">
+              <label class="field-label rig-gap-6" for="ag-recipe-json">Editable recipe document (schema v1)</label>
+              <textarea id="ag-recipe-json" class="text-input mono ag-recipe-json" spellcheck="false"></textarea>
+              <div class="ag-button-row rig-gap-6">
+                <button id="ag-import-file-btn" class="btn small" type="button">Import JSON File</button>
+                <input id="ag-import-file" class="ag-file-input" type="file" accept=".json,application/json,text/json" hidden>
+                <button id="ag-apply-json-btn" class="btn small" type="button">Apply JSON &amp; generate</button>
+                <button id="ag-refresh-json-btn" class="btn small" type="button">Format JSON</button>
+                <button id="ag-download-recipe-btn" class="btn small" type="button">Download recipe</button>
+              </div>
+              <p class="hint">Drop a complete <code>.json</code> recipe file here to import it without clipboard interaction. Raw imported text is preserved for lossless download/export. <a href="/api/asset-generator/schema" target="_blank" rel="noopener">Recipe schema (JSON)</a></p>
+            </div>
+            <p id="ag-json-status" class="hint"></p>
+          </section>
+          <section class="panel-section">
+            <h3>Local generated store</h3>
+            <div class="ag-button-row rig-gap-6">
+              <button id="ag-save-btn" class="btn small" type="button">Save recipe locally</button>
+              <button id="ag-reload-store-btn" class="btn small" type="button">Refresh list</button>
+            </div>
+            <p id="ag-store-status" class="hint"></p>
+            <div id="ag-recipe-list" class="ag-recipe-list"></div>
+            <p class="hint">Saved recipes stay experimental in the local store. They are not fitted, bound, masked or promoted into canonical Character Studio assets.</p>
+          </section>
+          <section class="panel-section">
+            <h3>Export</h3>
+            <div class="ag-button-row rig-gap-6">
+              <button id="ag-export-glb-btn" class="btn small" type="button">Export GLB</button>
+              <button id="ag-export-obj-btn" class="btn small" type="button">Export OBJ</button>
+              <button id="ag-export-json-btn" class="btn small" type="button">Export JSON</button>
+            </div>
+            <p class="hint">GLB/OBJ are metres, Y-up, +Z front. GLB embeds the versioned recipe, generator metadata and experimental gates. No textures or AI inference are required.</p>
+          </section>
+          <section class="panel-section">
+            <h3>Validation &amp; status</h3>
+            <div id="ag-diagnostics" class="ag-diagnostics"></div>
+            <div id="ag-error" class="ag-error"></div>
+            <div id="ag-status" class="hint mono"></div>
+            <div id="ag-validation" class="ag-validation"></div>
+            <div id="ag-components" class="ag-components"></div>
+            <p id="ag-gates" class="hint"></p>
+          </section>
+        </div>
+      </aside>
+      <main class="ag-main">
+        <div id="ag-viewport" class="ag-viewport">
+          <div class="ag-overlay-top">
+            <button class="btn small" type="button" data-ag-camera="front">Front</button>
+            <button class="btn small" type="button" data-ag-camera="three">3/4</button>
+            <button class="btn small" type="button" data-ag-camera="side">Side</button>
+            <button class="btn small" type="button" data-ag-camera="back">Back</button>
+            <button class="btn small" type="button" data-ag-camera="fit">Fit</button>
+            <span class="divider"></span>
+            <label class="inline-check tight"><input id="ag-show-wire" type="checkbox"> Wireframe</label>
+            <label class="inline-check tight"><input id="ag-show-clay" type="checkbox"> Clay</label>
+            <label class="inline-check tight"><input id="ag-show-uv" type="checkbox"> UV checker</label>
+            <span class="divider"></span>
+            <label class="inline-check tight"><input id="ag-show-bones" type="checkbox"> Bones</label>
+            <label class="inline-check tight"><input id="ag-show-pivots" type="checkbox"> Pivots</label>
+            <label class="inline-check tight"><input id="ag-show-weights" type="checkbox"> Weights</label>
+            <label class="inline-check tight"><input id="ag-show-attachments" type="checkbox"> Attachments</label>
+          </div>
+          <div id="ag-viewport-empty" class="ag-badge">Loading Asset Generator…</div>
+          <div id="ag-webgl-error" class="webgl-error" hidden></div>
+        </div>
+        <div class="ag-bottombar">
+          <div id="ag-viewport-status" class="hint mono">No mesh generated.</div>
+          <div id="ag-summary" class="hint mono"></div>
+        </div>
+      </main>
+    </main>
+  </div>
+  <div id="studio-toast" class="toast" hidden></div>
+  <script src="/vendor/three.min.js"></script>
+  <script src="/asset-generator.js"></script>
+</body>
+</html>

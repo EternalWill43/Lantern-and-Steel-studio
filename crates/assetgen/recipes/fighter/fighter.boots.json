@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "id": "fighter.boots",
+  "name": "Dark Elf Fighter \u2014 fitted boots",
+  "category": "equipment",
+  "revision": 1,
+  "description": "Mirrored shin shafts and foot shells fitted from selected-character lower-leg measurements via limb_shell, with leather dye-channel surfaces and dark soles/cuffs.",
+  "measurements": "hm08_canonical_v1",
+  "parameters": {
+    "fit_ease": {
+      "type": "number",
+      "label": "Boot shaft ease (mm)",
+      "default": 9.0,
+      "min": 1.0,
+      "max": 20.0,
+      "step": 0.25,
+      "unit": "mm"
+    },
+    "foot_ease": {
+      "type": "number",
+      "label": "Boot foot ease (mm)",
+      "default": 10.0,
+      "min": 1.0,
+      "max": 20.0,
+      "step": 0.25,
+      "unit": "mm"
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "leather_dye": {
+      "color": [
+        0.13,
+        0.065,
+        0.032
+      ],
+      "metal": 0.0,
+      "rough": 0.62,
+      "double_sided": true,
+      "texture_set": "leather_neutral",
+      "dye_channel": 1
+    },
+    "sole_dark": {
+      "color": [
+        0.025,
+        0.02,
+        0.018
+      ],
+      "metal": 0.0,
+      "rough": 0.78,
+      "double_sided": true,
+      "texture_set": "leather_dark"
+    }
+  },
+  "texture_sets": {
+    "leather_neutral": {
+      "pattern": "leather",
+      "size": 128,
+      "seed": 5,
+      "repeat": [
+        3.0,
+        3.0
+      ],
+      "base_color": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "secondary_color": [
+        0.62,
+        0.62,
+        0.62
+      ],
+      "roughness": 0.62,
+      "metallic": 0.0,
+      "relief": 1.2
+    },
+    "leather_dark": {
+      "pattern": "leather",
+      "size": 128,
+      "seed": 13,
+      "repeat": [
+        3.0,
+        3.0
+      ],
+      "base_color": [
+        0.18,
+        0.16,
+        0.14
+      ],
+      "secondary_color": [
+        0.11,
+        0.1,
+        0.09
+      ],
+      "roughness": 0.76,
+      "metallic": 0.0,
+      "relief": 1.2
+    }
+  },
+  "equipment_rig": {
+    "schema_version": 1,
+    "contract": "las_equipment_rig_v1",
+    "base_rig": "LAS Humanoid v1",
+    "auxiliary_chains": [],
+    "attachment_sockets": [],
+    "notes": "Canonical LAS66 equipment weights and recipe-declared attachment sockets."
+  },
+  "components": [
+    {
+      "id": "boot_shaft_L",
+      "material": "leather_dye",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftLeg",
+        "region": "boot_shaft",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "experimental dark elf fighter MEC-compatible attachment"
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "boot_shaft_R"
+      },
+      "frame": {
+        "source": "limb_frame",
+        "proximal": "mixamorig:LeftLeg",
+        "distal": "mixamorig:LeftFoot",
+        "out_vec": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin_shift": 0.0,
+        "ez_shift": 0.0
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:LeftLeg",
+        "driving_joint": "mixamorig:LeftLeg",
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -15,
+          50
+        ],
+        "overlap_band_mm": 6.0
+      },
+      "geometry": {
+        "type": "shell",
+        "sides": 16,
+        "levels": 8,
+        "thickness": 3.0,
+        "roll": 1.8,
+        "angle_start": 0.0,
+        "angle_span": 360.0,
+        "closed": true,
+        "top_cap": false,
+        "sections": {
+          "op": "limb_shell",
+          "limb": "shin_L",
+          "t_min": 0.4,
+          "t_max": 1.02,
+          "ease": "$fit_ease"
+        }
+      },
+      "decorations": [
+        {
+          "id": "boot_cuff_L",
+          "material": "sole_dark",
+          "geometry": {
+            "type": "sweep",
+            "radius": 2.8,
+            "sides": 4,
+            "path": {
+              "kind": "shell_border",
+              "surface": "boot_shaft_L",
+              "t": 0.0,
+              "offset": 1.0,
+              "samples": 20,
+              "closed": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "boot_foot_L",
+      "material": "leather_dye",
+      "anchor": {
+        "type": "anatomical_joint",
+        "joint": "mixamorig:LeftFoot",
+        "region": "boot_foot",
+        "layer": "outer",
+        "deform_mode": "rigid_single_bone",
+        "notes": "experimental dark elf fighter MEC-compatible attachment"
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "boot_foot_R"
+      },
+      "frame": {
+        "source": "limb_frame",
+        "proximal": "mixamorig:LeftFoot",
+        "distal": "mixamorig:LeftToeBase",
+        "out_vec": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin_shift": 0.0,
+        "ez_shift": 0.0
+      },
+      "rig": {
+        "mode": "rigid_single_joint",
+        "joint": "mixamorig:LeftFoot",
+        "driving_joint": "mixamorig:LeftFoot",
+        "local_axes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "rotation_limits_deg": [
+          -15,
+          35
+        ],
+        "overlap_band_mm": 4.0
+      },
+      "geometry": {
+        "type": "loft",
+        "sides": 14,
+        "levels": 6,
+        "caps": true,
+        "sections": {
+          "op": "limb_shell",
+          "limb": "foot_L",
+          "t_min": -0.45,
+          "t_max": 1.42,
+          "ease": "$foot_ease"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "role": "dark_elf_fighter_demo",
+    "editable": true,
+    "notes": "Generated by the native Rust Asset Generator from this editable JSON recipe; GLB is a derived artifact. Boot leather uses dye channel 1; sole/cuff texture is dark fixed leather."
+  }
+}

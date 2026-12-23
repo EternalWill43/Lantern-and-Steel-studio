@@ -1,0 +1,642 @@
+{
+  "schema_version": 1,
+  "id": "env.furniture.round_tavern_table",
+  "name": "Round tavern table",
+  "category": "environment.furniture",
+  "revision": 1,
+  "description": "Round planked tavern table with bronze diamond inlay and studs, turned twisted pedestal with iron collars, four splayed iron claw feet and four curved under-top braces.",
+  "measurements": "",
+  "parameters": {
+    "table_radius": {
+      "label": "Tabletop radius",
+      "type": "number",
+      "description": "Radius of the round timber tabletop.",
+      "min": 400,
+      "max": 620,
+      "step": 10,
+      "default": 480,
+      "unit": "mm"
+    },
+    "leg_height": {
+      "label": "Height to tabletop underside",
+      "type": "number",
+      "description": "Height from the floor to the underside of the tabletop.",
+      "min": 640,
+      "max": 760,
+      "step": 6,
+      "default": 708,
+      "unit": "mm"
+    },
+    "top_thickness": {
+      "label": "Tabletop thickness",
+      "type": "number",
+      "description": "Thickness of the round tabletop.",
+      "min": 40,
+      "max": 82,
+      "step": 2,
+      "default": 58,
+      "unit": "mm"
+    },
+    "detail": {
+      "label": "Radial detail",
+      "type": "integer",
+      "description": "Radial segment count of the top and turned pedestal.",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    "timber_color": {
+      "label": "Timber colour",
+      "type": "color",
+      "description": "Linear RGB colour of the tabletop.",
+      "default": [
+        0.16,
+        0.105,
+        0.062
+      ]
+    },
+    "iron_color": {
+      "label": "Ironwork colour",
+      "type": "color",
+      "description": "Linear RGB colour of the pedestal feet and collars.",
+      "default": [
+        0.055,
+        0.06,
+        0.072
+      ]
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "fungal_timber": {
+      "color": "$timber_color",
+      "metal": 0.0,
+      "rough": 0.72,
+      "double_sided": true
+    },
+    "fungal_timber_dark": {
+      "color": [
+        0.065,
+        0.045,
+        0.03
+      ],
+      "metal": 0.0,
+      "rough": 0.74,
+      "double_sided": true
+    },
+    "black_iron": {
+      "color": "$iron_color",
+      "metal": 0.86,
+      "rough": 0.52,
+      "double_sided": true,
+      "texture_set": "black_iron_tex"
+    },
+    "aged_bronze": {
+      "color": [
+        0.4,
+        0.255,
+        0.105
+      ],
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    }
+  },
+  "texture_sets": {
+    "black_iron_tex": {
+      "pattern": "blackened_steel",
+      "size": 128,
+      "seed": 329,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.55
+    },
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 336,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    }
+  },
+  "components": [
+    {
+      "id": "table_top",
+      "material": "fungal_timber",
+      "geometry": {
+        "type": "loft",
+        "sides": "$detail",
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            0,
+            "$table_radius",
+            "$table_radius",
+            "$table_radius",
+            0,
+            2
+          ],
+          [
+            "$top_thickness",
+            "$table_radius",
+            "$table_radius",
+            "$table_radius",
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$leg_height",
+          0
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              210,
+              8,
+              210
+            ],
+            "pos": [
+              0,
+              "$top_thickness",
+              0
+            ],
+            "rot": [
+              0,
+              45,
+              0
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 20,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              300,
+              "$top_thickness",
+              0
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 20,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -300,
+              "$top_thickness",
+              0
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 20,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              0,
+              "$top_thickness",
+              300
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 20,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              0,
+              "$top_thickness",
+              -300
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ]
+    },
+    {
+      "id": "pedestal",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "loft",
+        "sides": "$detail",
+        "levels": 12,
+        "caps": true,
+        "sections": [
+          [
+            0,
+            165,
+            165,
+            165,
+            0,
+            2
+          ],
+          [
+            70,
+            205,
+            205,
+            205,
+            0,
+            2
+          ],
+          [
+            160,
+            180,
+            180,
+            180,
+            0,
+            2
+          ],
+          [
+            360,
+            140,
+            140,
+            140,
+            0,
+            2
+          ],
+          [
+            540,
+            160,
+            160,
+            160,
+            0,
+            2
+          ],
+          [
+            "$leg_height",
+            235,
+            235,
+            235,
+            0,
+            2
+          ]
+        ],
+        "folds": [
+          [
+            3,
+            0.035,
+            0,
+            120,
+            0.1,
+            0.9
+          ]
+        ]
+      }
+    },
+    {
+      "id": "collar_low",
+      "material": "black_iron",
+      "geometry": {
+        "type": "loft",
+        "sides": "$detail",
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            296,
+            190,
+            190,
+            190,
+            0,
+            2
+          ],
+          [
+            338,
+            190,
+            190,
+            190,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "collar_high",
+      "material": "black_iron",
+      "geometry": {
+        "type": "loft",
+        "sides": "$detail",
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            498,
+            196,
+            196,
+            196,
+            0,
+            2
+          ],
+          [
+            544,
+            196,
+            196,
+            196,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "iron_foot_1_1",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 30,
+        "sides": 8,
+        "path": [
+          [
+            84.9,
+            170,
+            84.9
+          ],
+          [
+            152.0,
+            92,
+            152.0
+          ],
+          [
+            222.7,
+            46,
+            222.7
+          ],
+          [
+            282.8,
+            34,
+            282.8
+          ]
+        ]
+      }
+    },
+    {
+      "id": "iron_foot_1_-1",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 30,
+        "sides": 8,
+        "path": [
+          [
+            84.9,
+            170,
+            -84.9
+          ],
+          [
+            152.0,
+            92,
+            -152.0
+          ],
+          [
+            222.7,
+            46,
+            -222.7
+          ],
+          [
+            282.8,
+            34,
+            -282.8
+          ]
+        ]
+      }
+    },
+    {
+      "id": "iron_foot_-1_1",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 30,
+        "sides": 8,
+        "path": [
+          [
+            -84.9,
+            170,
+            84.9
+          ],
+          [
+            -152.0,
+            92,
+            152.0
+          ],
+          [
+            -222.7,
+            46,
+            222.7
+          ],
+          [
+            -282.8,
+            34,
+            282.8
+          ]
+        ]
+      }
+    },
+    {
+      "id": "iron_foot_-1_-1",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 30,
+        "sides": 8,
+        "path": [
+          [
+            -84.9,
+            170,
+            -84.9
+          ],
+          [
+            -152.0,
+            92,
+            -152.0
+          ],
+          [
+            -222.7,
+            46,
+            -222.7
+          ],
+          [
+            -282.8,
+            34,
+            -282.8
+          ]
+        ]
+      }
+    },
+    {
+      "id": "under_top_brace_front",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 26,
+        "sides": 6,
+        "path": [
+          [
+            0,
+            -40,
+            120
+          ],
+          [
+            0,
+            -80,
+            250
+          ],
+          [
+            0,
+            -120,
+            350
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$leg_height",
+          0
+        ]
+      }
+    },
+    {
+      "id": "under_top_brace_back",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 26,
+        "sides": 6,
+        "path": [
+          [
+            0,
+            -40,
+            -120
+          ],
+          [
+            0,
+            -80,
+            -250
+          ],
+          [
+            0,
+            -120,
+            -350
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$leg_height",
+          0
+        ]
+      }
+    },
+    {
+      "id": "under_top_brace_right",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 26,
+        "sides": 6,
+        "path": [
+          [
+            120,
+            -40,
+            0
+          ],
+          [
+            250,
+            -80,
+            0
+          ],
+          [
+            350,
+            -120,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$leg_height",
+          0
+        ]
+      }
+    },
+    {
+      "id": "under_top_brace_left",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "sweep",
+        "radius": 26,
+        "sides": 6,
+        "path": [
+          [
+            -120,
+            -40,
+            0
+          ],
+          [
+            -250,
+            -80,
+            0
+          ],
+          [
+            -350,
+            -120,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$leg_height",
+          0
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 24,
+    "category_code": "C",
+    "category_label": "Furniture and interiors",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "floor",
+      "origin": "base_center_floor_y0"
+    }
+  }
+}

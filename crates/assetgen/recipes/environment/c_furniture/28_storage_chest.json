@@ -1,0 +1,1231 @@
+{
+  "schema_version": 1,
+  "id": "env.furniture.storage_chest",
+  "name": "Storage chest with metal fittings",
+  "category": "environment.furniture",
+  "revision": 1,
+  "description": "Plank-built medieval storage chest on a dark timber plinth with a rounded overhanging lid, blackened-iron straps front and back, bronze reinforcing studs, diagonal bronze lock plate with keyhole, rear barrel hinges and ring drop handles on the ends.",
+  "measurements": "",
+  "parameters": {
+    "width_scale": {
+      "label": "Width scale",
+      "type": "number",
+      "description": "Width scale of the chest body, lid and fittings.",
+      "min": 0.85,
+      "max": 1.15,
+      "step": 0.05,
+      "default": 1.0
+    },
+    "depth_scale": {
+      "label": "Depth scale",
+      "type": "number",
+      "description": "Depth scale of the chest body, lid and fittings.",
+      "min": 0.85,
+      "max": 1.15,
+      "step": 0.05,
+      "default": 1.0
+    },
+    "lid_thickness": {
+      "label": "Lid thickness",
+      "type": "number",
+      "description": "Thickness of the rounded chest lid.",
+      "min": 60,
+      "max": 150,
+      "step": 4,
+      "default": 84,
+      "unit": "mm"
+    },
+    "stud_radius": {
+      "label": "Stud radius",
+      "type": "number",
+      "description": "Radius of the bronze reinforcing studs on the iron straps.",
+      "min": 12,
+      "max": 26,
+      "step": 1,
+      "default": 18,
+      "unit": "mm"
+    },
+    "timber_color": {
+      "label": "Timber colour",
+      "type": "color",
+      "description": "Linear RGB colour of the chest planks and lid.",
+      "default": [
+        0.13,
+        0.09,
+        0.058
+      ]
+    },
+    "iron_color": {
+      "label": "Ironwork colour",
+      "type": "color",
+      "description": "Linear RGB colour of the straps, hinges and lock.",
+      "default": [
+        0.055,
+        0.06,
+        0.072
+      ]
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "fungal_timber": {
+      "color": "$timber_color",
+      "metal": 0.0,
+      "rough": 0.72,
+      "double_sided": true
+    },
+    "fungal_timber_dark": {
+      "color": [
+        0.065,
+        0.045,
+        0.03
+      ],
+      "metal": 0.0,
+      "rough": 0.74,
+      "double_sided": true
+    },
+    "black_iron": {
+      "color": "$iron_color",
+      "metal": 0.86,
+      "rough": 0.52,
+      "double_sided": true,
+      "texture_set": "black_iron_tex"
+    },
+    "aged_bronze": {
+      "color": [
+        0.4,
+        0.255,
+        0.105
+      ],
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    }
+  },
+  "texture_sets": {
+    "black_iron_tex": {
+      "pattern": "blackened_steel",
+      "size": 128,
+      "seed": 381,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.55
+    },
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 388,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    }
+  },
+  "components": [
+    {
+      "id": "plinth",
+      "material": "fungal_timber_dark",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1260,
+          80,
+          680
+        ],
+        "pos": [
+          0,
+          40,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "chest_body",
+      "material": "fungal_timber",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1200,
+          500,
+          620
+        ],
+        "pos": [
+          0,
+          320,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "chest_lid",
+      "material": "fungal_timber",
+      "geometry": {
+        "type": "loft",
+        "sides": 16,
+        "levels": 5,
+        "caps": true,
+        "sections": [
+          [
+            0,
+            612,
+            326,
+            326,
+            0,
+            6
+          ],
+          [
+            "$lid_thickness",
+            628,
+            340,
+            340,
+            0,
+            6
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          570,
+          0
+        ],
+        "scale": [
+          "$width_scale",
+          1,
+          "$depth_scale"
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              92,
+              14,
+              688
+            ],
+            "pos": [
+              -410,
+              "$lid_thickness",
+              0
+            ]
+          },
+          "material": "black_iron"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -410,
+              "$lid_thickness",
+              250
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -410,
+              "$lid_thickness",
+              -250
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              92,
+              14,
+              688
+            ],
+            "pos": [
+              0,
+              "$lid_thickness",
+              0
+            ]
+          },
+          "material": "black_iron"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              0,
+              "$lid_thickness",
+              250
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              0,
+              "$lid_thickness",
+              -250
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              92,
+              14,
+              688
+            ],
+            "pos": [
+              410,
+              "$lid_thickness",
+              0
+            ]
+          },
+          "material": "black_iron"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              410,
+              "$lid_thickness",
+              250
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              410,
+              "$lid_thickness",
+              -250
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ]
+    },
+    {
+      "id": "strap_-1_-520",
+      "material": "black_iron",
+      "geometry": {
+        "type": "box",
+        "size": [
+          84,
+          500,
+          18
+        ],
+        "pos": [
+          -520,
+          320,
+          -318
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": "$stud_radius",
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -520,
+              200,
+              -328
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": "$stud_radius",
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -520,
+              440,
+              -328
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "strap_-1_-180",
+      "material": "black_iron",
+      "geometry": {
+        "type": "box",
+        "size": [
+          84,
+          500,
+          18
+        ],
+        "pos": [
+          -180,
+          320,
+          -318
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": "$stud_radius",
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -180,
+              200,
+              -328
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": "$stud_radius",
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -180,
+              440,
+              -328
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "strap_-1_180",
+      "material": "black_iron",
+      "geometry": {
+        "type": "box",
+        "size": [
+          84,
+          500,
+          18
+        ],
+        "pos": [
+          180,
+          320,
+          -318
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": "$stud_radius",
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              180,
+              200,
+              -328
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": "$stud_radius",
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              180,
+              440,
+              -328
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "strap_-1_520",
+      "material": "black_iron",
+      "geometry": {
+        "type": "box",
+        "size": [
+          84,
+          500,
+          18
+        ],
+        "pos": [
+          520,
+          320,
+          -318
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": "$stud_radius",
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              520,
+              200,
+              -328
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": "$stud_radius",
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              520,
+              440,
+              -328
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "strap_1_-520",
+      "material": "black_iron",
+      "geometry": {
+        "type": "box",
+        "size": [
+          84,
+          500,
+          18
+        ],
+        "pos": [
+          -520,
+          320,
+          318
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": "$stud_radius",
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -520,
+              175,
+              328
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": "$stud_radius",
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -520,
+              320,
+              328
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": "$stud_radius",
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -520,
+              465,
+              328
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "strap_1_-180",
+      "material": "black_iron",
+      "geometry": {
+        "type": "box",
+        "size": [
+          84,
+          500,
+          18
+        ],
+        "pos": [
+          -180,
+          320,
+          318
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": "$stud_radius",
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -180,
+              175,
+              328
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": "$stud_radius",
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -180,
+              320,
+              328
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": "$stud_radius",
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -180,
+              465,
+              328
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "strap_1_180",
+      "material": "black_iron",
+      "geometry": {
+        "type": "box",
+        "size": [
+          84,
+          500,
+          18
+        ],
+        "pos": [
+          180,
+          320,
+          318
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": "$stud_radius",
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              180,
+              175,
+              328
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": "$stud_radius",
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              180,
+              320,
+              328
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": "$stud_radius",
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              180,
+              465,
+              328
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "strap_1_520",
+      "material": "black_iron",
+      "geometry": {
+        "type": "box",
+        "size": [
+          84,
+          500,
+          18
+        ],
+        "pos": [
+          520,
+          320,
+          318
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": "$stud_radius",
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              520,
+              175,
+              328
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": "$stud_radius",
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              520,
+              320,
+              328
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": "$stud_radius",
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              520,
+              465,
+              328
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "lock_plate",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "box",
+        "size": [
+          154,
+          176,
+          26
+        ],
+        "pos": [
+          0,
+          520,
+          326
+        ],
+        "rot": [
+          0,
+          0,
+          45
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "box",
+            "size": [
+              26,
+              64,
+              12
+            ],
+            "pos": [
+              0,
+              512,
+              344
+            ]
+          },
+          "material": "black_iron"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 15,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              0,
+              552,
+              342
+            ]
+          },
+          "material": "black_iron"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "hinge_-420",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 18,
+        "sides": 6,
+        "path": [
+          [
+            -496,
+            574,
+            -318
+          ],
+          [
+            -344,
+            574,
+            -318
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "hinge_0",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 18,
+        "sides": 6,
+        "path": [
+          [
+            -76,
+            574,
+            -318
+          ],
+          [
+            76,
+            574,
+            -318
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "hinge_420",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 18,
+        "sides": 6,
+        "path": [
+          [
+            344,
+            574,
+            -318
+          ],
+          [
+            496,
+            574,
+            -318
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "handle_-1",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 12,
+        "sides": 6,
+        "path": [
+          [
+            -612,
+            458.0,
+            0.0
+          ],
+          [
+            -612,
+            450.276,
+            33.843
+          ],
+          [
+            -612,
+            428.632,
+            60.983
+          ],
+          [
+            -612,
+            397.357,
+            76.044
+          ],
+          [
+            -612,
+            362.643,
+            76.044
+          ],
+          [
+            -612,
+            331.368,
+            60.983
+          ],
+          [
+            -612,
+            309.724,
+            33.843
+          ],
+          [
+            -612,
+            302.0,
+            0.0
+          ],
+          [
+            -612,
+            309.724,
+            -33.843
+          ],
+          [
+            -612,
+            331.368,
+            -60.983
+          ],
+          [
+            -612,
+            362.643,
+            -76.044
+          ],
+          [
+            -612,
+            397.357,
+            -76.044
+          ],
+          [
+            -612,
+            428.632,
+            -60.983
+          ],
+          [
+            -612,
+            450.276,
+            -33.843
+          ],
+          [
+            -612,
+            458.0,
+            0.0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "handle_boss_-1",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 28,
+        "seg": 6,
+        "rings": 4,
+        "position": [
+          -612,
+          470,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "handle_1",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 12,
+        "sides": 6,
+        "path": [
+          [
+            612,
+            458.0,
+            0.0
+          ],
+          [
+            612,
+            450.276,
+            33.843
+          ],
+          [
+            612,
+            428.632,
+            60.983
+          ],
+          [
+            612,
+            397.357,
+            76.044
+          ],
+          [
+            612,
+            362.643,
+            76.044
+          ],
+          [
+            612,
+            331.368,
+            60.983
+          ],
+          [
+            612,
+            309.724,
+            33.843
+          ],
+          [
+            612,
+            302.0,
+            0.0
+          ],
+          [
+            612,
+            309.724,
+            -33.843
+          ],
+          [
+            612,
+            331.368,
+            -60.983
+          ],
+          [
+            612,
+            362.643,
+            -76.044
+          ],
+          [
+            612,
+            397.357,
+            -76.044
+          ],
+          [
+            612,
+            428.632,
+            -60.983
+          ],
+          [
+            612,
+            450.276,
+            -33.843
+          ],
+          [
+            612,
+            458.0,
+            0.0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$depth_scale"
+        ]
+      }
+    },
+    {
+      "id": "handle_boss_1",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 28,
+        "seg": 6,
+        "rings": 4,
+        "position": [
+          612,
+          470,
+          0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          1,
+          "$depth_scale"
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 28,
+    "category_code": "C",
+    "category_label": "Furniture and interiors",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "floor",
+      "origin": "base_center_floor_y0",
+      "front": "+Z"
+    }
+  }
+}

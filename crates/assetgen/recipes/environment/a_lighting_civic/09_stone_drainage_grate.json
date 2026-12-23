@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "id": "env.lighting.stone_drainage_grate",
+  "name": "Stone drainage grate",
+  "category": "environment.lighting",
+  "revision": 1,
+  "description": "Carved dark-stone surface frame with bronze corner studs, recessed dark drain void and five forged-iron grate bars over a cross tie.",
+  "measurements": "",
+  "parameters": {
+    "frame_thickness": {
+      "label": "Stone frame thickness",
+      "type": "number",
+      "description": "Depth of the four carved stone frame rails.",
+      "min": 65,
+      "max": 110,
+      "step": 5,
+      "default": 85,
+      "unit": "mm"
+    },
+    "bar_radius": {
+      "label": "Iron bar radius",
+      "type": "number",
+      "description": "Radius of the five blackened-iron grate bars and cross tie.",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "default": 18,
+      "unit": "mm"
+    },
+    "stone_color": {
+      "label": "Stone colour",
+      "type": "color",
+      "description": "Linear RGB colour of the frame.",
+      "default": [
+        0.115,
+        0.115,
+        0.13
+      ]
+    },
+    "iron_color": {
+      "label": "Iron colour",
+      "type": "color",
+      "description": "Linear RGB colour of the grate bars.",
+      "default": [
+        0.055,
+        0.06,
+        0.072
+      ]
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "dark_stone": {
+      "color": "$stone_color",
+      "metal": 0.0,
+      "rough": 0.66,
+      "double_sided": true
+    },
+    "black_iron": {
+      "color": "$iron_color",
+      "metal": 0.86,
+      "rough": 0.52,
+      "double_sided": true,
+      "texture_set": "black_iron_tex"
+    },
+    "drain_dark": {
+      "color": [
+        0.012,
+        0.014,
+        0.016
+      ],
+      "metal": 0.0,
+      "rough": 0.92,
+      "double_sided": true
+    },
+    "aged_bronze": {
+      "color": [
+        0.4,
+        0.255,
+        0.105
+      ],
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    }
+  },
+  "texture_sets": {
+    "black_iron_tex": {
+      "pattern": "blackened_steel",
+      "size": 128,
+      "seed": 127,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.55
+    },
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 141,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    }
+  },
+  "components": [
+    {
+      "id": "drain_recess",
+      "material": "drain_dark",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1220,
+          22,
+          760
+        ],
+        "pos": [
+          0,
+          11,
+          0
+        ]
+      }
+    },
+    {
+      "id": "rail_side",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          "$frame_thickness",
+          72,
+          900
+        ],
+        "pos": [
+          0,
+          36,
+          0
+        ]
+      },
+      "transform": {
+        "translation": [
+          658,
+          0,
+          0
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 24,
+            "seg": 6,
+            "rings": 4,
+            "position": [
+              0,
+              44,
+              355
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 24,
+            "seg": 6,
+            "rings": 4,
+            "position": [
+              0,
+              44,
+              -355
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "mirror": {
+        "axis": "x",
+        "as_id": "rail_side_L"
+      }
+    },
+    {
+      "id": "rail_end",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1316,
+          72,
+          "$frame_thickness"
+        ],
+        "pos": [
+          0,
+          36,
+          0
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          0,
+          408
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "rail_end_back"
+      }
+    },
+    {
+      "id": "bar_0",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": 6,
+        "path": [
+          [
+            -660,
+            50,
+            -290
+          ],
+          [
+            660,
+            50,
+            -290
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bar_1",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": 6,
+        "path": [
+          [
+            -660,
+            50,
+            -145
+          ],
+          [
+            660,
+            50,
+            -145
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bar_2",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": 6,
+        "path": [
+          [
+            -660,
+            50,
+            0
+          ],
+          [
+            660,
+            50,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bar_3",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": 6,
+        "path": [
+          [
+            -660,
+            50,
+            145
+          ],
+          [
+            660,
+            50,
+            145
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bar_4",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$bar_radius",
+        "sides": 6,
+        "path": [
+          [
+            -660,
+            50,
+            290
+          ],
+          [
+            660,
+            50,
+            290
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cross_tie",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 16,
+        "sides": 6,
+        "path": [
+          [
+            0,
+            46,
+            -396
+          ],
+          [
+            0,
+            46,
+            396
+          ]
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 9,
+    "category_code": "A",
+    "category_label": "Lighting and civic infrastructure",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "floor_inset_or_flush",
+      "origin": "center_floor_y0",
+      "opening": "top_face_y72"
+    }
+  }
+}

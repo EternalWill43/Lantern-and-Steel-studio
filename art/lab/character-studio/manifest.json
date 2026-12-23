@@ -1,0 +1,834 @@
+{
+  "animations": {
+    "endpoints": {
+      "clip": "GET /api/animations/<animation_id>",
+      "import": "POST /api/animations/import?filename=<name> (raw application/octet-stream binary Mixamo FBX -> automatic retarget onto canonical rig, persisted as local gzip JSON; source FBX untouched)",
+      "list": "GET /api/animations",
+      "local_playback_bind": "POST /api/rig/playback-bind -> metadata JSON (fitted bind skeleton matrices/sockets) + Float32 base positions for display-rate local browser LBS",
+      "local_skin_weights": "GET /api/rig/skin-weights -> binary skin-weights-v1 canonical weights for display-rate local browser LBS",
+      "playback": "POST /api/playback/evaluate -> metadata JSON + binary playback-float32-v1 positions/normals (Rust-sampled single-frame endpoint)"
+    },
+    "library": {
+      "animations": [
+        {
+          "animation_id": "mixamo_walking",
+          "duration_s": 0.966666667,
+          "fps": 30.0,
+          "frame_count": 30,
+          "loop": {
+            "duration_s": 0.966666667,
+            "loopable": true,
+            "note": "Frames 1 and 30 have matching local body pose within the recorded tiny float tolerance; root_motion frame 30 differs by the full forward stride so root-motion loops restart at cycle origin while in-place wraps at origin; interpolation uses shortest-path quaternion slerp and latest sample at t=duration."
+          },
+          "metrics": {
+            "in_place_vertical_bob_amplitude_m": 0.04720641,
+            "loop_body_pose_max_quaternion_component_diff": 0.00013331,
+            "max_non_hips_translation_m": 0.0,
+            "max_scale_deviation": 5.96e-07,
+            "root_average_speed_m_s": 1.51417814,
+            "root_stride_horizontal_m": 1.46370554
+          },
+          "name": "Mixamo Walking",
+          "reconstruction_against_source_hips_max_position_error_m": 1.33e-07,
+          "reconstruction_against_source_hips_max_rotation_matrix_error": 2.11e-07,
+          "reconstruction_against_source_world_rotation_max_deg": null,
+          "rest_space_mapping": {
+            "axes": "canonical LAS right-handed +X anatomical right, +Y forward, +Z up (same as rig schema)",
+            "mode": "local_pose_delta_relative_to_source_rest",
+            "rotation_order": "xyzw",
+            "units": "metres"
+          },
+          "rig_id": "las_mixamo_female_v1",
+          "source_action": "Armature|mixamo.com|Layer0",
+          "source_fbx_filename": null,
+          "source_fbx_sha256": "db50d764660bc810dfe34d73ee57e916d55aa4ba694bfee4ca41b72bc2aac607",
+          "source_frame_range": [
+            1,
+            30
+          ],
+          "source_rest_pose": "FBX-imported A-pose rest skeleton (not animation frame zero)",
+          "source_sampling": "Exact integer source keyframes 1..30 sampled at 30 fps; local pose deltas relative to source A-pose rest; translation armature cm -> metres; all source scale channels validated 1 within 1e-4; 52 weighted bones animated, 13 leaf markers and added motion root identity where not driven.",
+          "translation_scale_factor": null,
+          "variants": [
+            {
+              "description": "Preserves original Mixamo horizontal travel on las_motion_root (frame.root_translation); all rotations and vertical pelvis bob preserved. Looping resets root translation to the cycle origin.",
+              "id": "root_motion",
+              "label": "Walking \u2014 root motion",
+              "root_translation_policy": "frame_root_translation"
+            },
+            {
+              "description": "las_motion_root stays at origin; horizontal root motion removed; all bone rotations and vertical pelvis bob preserved. Loop wraps seamlessly in body pose.",
+              "id": "in_place",
+              "label": "Walking \u2014 in place",
+              "root_translation_policy": "zero"
+            }
+          ],
+          "version": 1
+        }
+      ],
+      "embedded_gz_bytes": 36424,
+      "embedded_gz_sha256": "926a8c79d84abcbcaa632db51e790591bc660398254234c8dbfb60f9fd82f366",
+      "note": "Animation clips are stored separately from Character JSON appearance/morph parameters and map onto fitted rig joints by preserved rest-local pose deltas.",
+      "schema_version": 1
+    },
+    "persistent_store": {
+      "dir": "art/lab/character-studio/out/imported_animations",
+      "enabled": true,
+      "loaded_imported_count": 0,
+      "warnings": []
+    }
+  },
+  "api_version": 1,
+  "asset_label": "hm08-mpfb2.0.18",
+  "asset_pack": "hm08-mpfb2.0.18-8e761e6624b8",
+  "canonical_basis": {
+    "axes": "+X anatomical right, +Y forward, +Z up",
+    "ground_offset_m": 0.8182468414306641,
+    "ground_offset_note": "computed by applying the fixed adult-female macro and setting the lowest body vertex (canonical source index < 13380) to Z=0, matching MPFB feet_on_ground",
+    "handedness": "right-handed",
+    "source_conversion": "raw OBJ (x,y,z) -> (-0.1*x, 0.1*z, 0.1*y) + ground Z translation",
+    "target_conversion": "target file (index f1 f2 f3) -> (-0.1*f1, 0.1*f3, 0.1*f2) metres",
+    "units": "metres"
+  },
+  "catalog": {
+    "categories": 234,
+    "controls": 302,
+    "metadata_targets": 592,
+    "missing_targets": 0,
+    "resolved_targets": 592,
+    "sections": 24,
+    "unsupported_categories": 0
+  },
+  "custom_targets": {
+    "controls": 2,
+    "loaded": {
+      "aggregate_sha256": "fa0af65a52fa5dd807495cca09c977ccd4de5fb3d22d61340fe000616ae0564f",
+      "bytes": 11191,
+      "directory": "art/lab/character-studio/custom_targets",
+      "files": 4,
+      "manifest_sha256": "c4b9a010368bbc12b46f9c80ce272239a0e349b7734c126b1a7e58e786c18636"
+    },
+    "pointed_ears": "custom/elf-ear-point left/right authored on exact hm08 topology from existing CC0 MPFB ear-shape-pointed patch with stronger upward/back tip and slight outward flare",
+    "usage": "Dark elf preset sets both custom/elf-ear-point sided controls to +1.0"
+  },
+  "geometry": {
+    "canonical_vertices": 19158,
+    "groups": 139,
+    "hidden_helper_group_count": 130,
+    "render_vertices": 15063,
+    "source_faces": 18486,
+    "source_uvs": 21334,
+    "topology_sha256": "276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087",
+    "visible_groups": [
+      "body",
+      "helper-l-eye",
+      "helper-l-eyelashes-1",
+      "helper-l-eyelashes-2",
+      "helper-lower-teeth",
+      "helper-r-eye",
+      "helper-r-eyelashes-1",
+      "helper-r-eyelashes-2",
+      "helper-upper-teeth"
+    ],
+    "visible_triangles": 27596
+  },
+  "helper_metadata": {
+    "joint_cube_groups": 125,
+    "joint_cube_vertices": 1000,
+    "note": "mpfb 2.0.18 helper metadata is read only to map joint-* cube groups and upstream cube_name head/tail references (all strategy=CUBE). These are informational landmarks; Phase D fits the owner's actual Mixamo-rigged FBX skeleton instead of adopting any fixed inventory.",
+    "upstream_standard_rigs_inspected": [
+      {
+        "bytes": 23803,
+        "path": "rigs/standard/rig.cmu_mb.json",
+        "sha256": "a751d730091304de2a7f7407a57976e86f71f75125e21fa2626ca5c661a6ad68"
+      },
+      {
+        "bytes": 126355,
+        "path": "rigs/standard/rig.default.json",
+        "sha256": "8b949de35c2dd70dbb5094e57a8586c3b9a9f650775a293212581a8f67be6797"
+      },
+      {
+        "bytes": 106048,
+        "path": "rigs/standard/rig.default_no_toes.json",
+        "sha256": "6b178e6924b9af2a76db29eb507b2f77ecff53f93c5477b043d0d7f33e93ef69"
+      },
+      {
+        "bytes": 40936,
+        "path": "rigs/standard/rig.game_engine.json",
+        "sha256": "b324ddb4b707721c19630bfadb87c3e3b38eed3b6e4590bb3cead43ea918f799"
+      },
+      {
+        "bytes": 42438,
+        "path": "rigs/standard/rig.game_engine_with_breast.json",
+        "sha256": "02f51719f8420af6568c6ab6123f0998040ca9f589a9173af3087cbd2a11839f"
+      },
+      {
+        "bytes": 84107,
+        "path": "rigs/standard/rig.mixamo.json",
+        "sha256": "b4e491bacdcae797e53b7692169cf6a160c50fcc1eda5f0982e92fac1561ae56"
+      },
+      {
+        "bytes": 50905,
+        "path": "rigs/standard/rig.mixamo_unity.json",
+        "sha256": "c991d9e61090c6d94a8fd4605ca5285b1b087aa73177a6374169b9b034643ea8"
+      },
+      {
+        "bytes": 21961,
+        "path": "rigs/standard/rig.openpose.json",
+        "sha256": "b841bbeb452532f59e119531c55a750ce05b7e1c3db247af7c137c7a9d4b7cc4"
+      }
+    ],
+    "vertex_group_metadata": {
+      "bytes": 81984,
+      "joint_cubes_ranges": [
+        [
+          13606,
+          14597
+        ],
+        [
+          19150,
+          19157
+        ]
+      ],
+      "path": "mesh_metadata/basemesh_vertex_groups.json",
+      "sha256": "8cb1417bc55ae5ec8aa99f90734e81ed5fbb556511ff6a2c00e0534b70911444"
+    }
+  },
+  "landmarks": {
+    "endpoint": "POST /api/landmarks",
+    "export_format": "landmarks",
+    "note": "Evaluated centroids of canonical hm08 joint-* helper cube groups, with inspected MPFB helper-to-joint metadata (basemesh_vertex_groups.json and upstream standard rig cube_name references). Diagnostic landmarks only; not an automatic skeleton or a claim that every helper is a bone pivot, and not the Phase D Mixamo skeleton.",
+    "schema_version": 1
+  },
+  "macro": {
+    "adjustable": true,
+    "adult_age_bounds": [
+      0.5,
+      1.0
+    ],
+    "controls": [
+      {
+        "default": 0.0,
+        "group": "macro",
+        "id": "gender",
+        "label": "Gender (female -> male)",
+        "max": 1.0,
+        "min": 0.0,
+        "note": "0 = female, 1 = male; MPFB blends both targets near the ends."
+      },
+      {
+        "default": 0.5,
+        "group": "macro",
+        "id": "age",
+        "label": "Age (young adult -> old)",
+        "max": 1.0,
+        "min": 0.5,
+        "note": "Adult preset bounds: 0.5 young adult to 1.0 old; child/baby ages are outside this first tool."
+      },
+      {
+        "default": 0.5,
+        "group": "macro",
+        "id": "muscle",
+        "label": "Muscularity",
+        "max": 1.0,
+        "min": 0.0,
+        "note": "Minimum to maximum muscle."
+      },
+      {
+        "default": 0.5,
+        "group": "macro",
+        "id": "weight",
+        "label": "Weight",
+        "max": 1.0,
+        "min": 0.0,
+        "note": "Minimum to maximum weight."
+      },
+      {
+        "default": 0.5,
+        "group": "macro",
+        "id": "proportions",
+        "label": "Proportions",
+        "max": 1.0,
+        "min": 0.0,
+        "note": "Midpoint is the neutral gap in macro.json; extreme values select proportion targets."
+      },
+      {
+        "default": 0.5,
+        "group": "macro",
+        "id": "height",
+        "label": "Height",
+        "max": 1.0,
+        "min": 0.0,
+        "note": "Midpoint is average-height gap in macro.json; ends select min/max height targets."
+      },
+      {
+        "default": 0.5,
+        "group": "macro",
+        "id": "cupsize",
+        "label": "Cup size",
+        "max": 1.0,
+        "min": 0.0,
+        "note": "Female breast targets; neutral near average."
+      },
+      {
+        "default": 0.5,
+        "group": "macro",
+        "id": "firmness",
+        "label": "Breast firmness",
+        "max": 1.0,
+        "min": 0.0,
+        "note": "Female breast targets; neutral near average."
+      },
+      {
+        "default": 0.3333333333333333,
+        "group": "ancestry",
+        "id": "race.asian",
+        "label": "Ancestry: Asian",
+        "max": 1.0,
+        "min": 0.0,
+        "note": "Raw MPFB race component weight; default presets use equal thirds."
+      },
+      {
+        "default": 0.3333333333333333,
+        "group": "ancestry",
+        "id": "race.caucasian",
+        "label": "Ancestry: Caucasian",
+        "max": 1.0,
+        "min": 0.0,
+        "note": "Raw MPFB race component weight; default presets use equal thirds."
+      },
+      {
+        "default": 0.3333333333333333,
+        "group": "ancestry",
+        "id": "race.african",
+        "label": "Ancestry: African",
+        "max": 1.0,
+        "min": 0.0,
+        "note": "Raw MPFB race component weight; default presets use equal thirds."
+      }
+    ],
+    "notes": [
+      "All eight macro traits plus raw MPFB ancestry weights resolve against the pinned mpfb2.0.18 target pack.",
+      "Ancestry weights are the raw MPFB race component weights (default equal thirds), not normalized automatically.",
+      "Child/baby ages below 0.5 are outside the first-tool adult bounds and rejected rather than mislabeled."
+    ],
+    "reference_default_profile": {
+      "age": 0.5,
+      "cupsize": 0.5,
+      "firmness": 0.5,
+      "gender": 0.0,
+      "height": 0.5,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "race": {
+        "african": 0.3333333333333333,
+        "asian": 0.3333333333333333,
+        "caucasian": 0.3333333333333333
+      },
+      "weight": 0.5
+    },
+    "reference_default_stack": [
+      {
+        "target": "macrodetails/asian-female-young",
+        "weight": 0.3300666666666666
+      },
+      {
+        "target": "macrodetails/caucasian-female-young",
+        "weight": 0.3300666666666666
+      },
+      {
+        "target": "macrodetails/african-female-young",
+        "weight": 0.3300666666666666
+      },
+      {
+        "target": "macrodetails/universal-female-young-averagemuscle-averageweight",
+        "weight": 0.9902
+      }
+    ],
+    "unsupported_macros": [
+      "baby/child age combinations (age < 0.5) are outside the Phase C adult bounds and are rejected by the resolver"
+    ]
+  },
+  "material_controls": {
+    "clay_srgb": "#B8B3A8",
+    "eye_palette": [
+      {
+        "name": "Neutral sclera",
+        "skin_srgb": "#D9D3C7"
+      },
+      {
+        "name": "Steel blue",
+        "skin_srgb": "#5D7D99"
+      },
+      {
+        "name": "Amber",
+        "skin_srgb": "#A8783E"
+      },
+      {
+        "name": "Deep green",
+        "skin_srgb": "#4F7A63"
+      }
+    ],
+    "eyes_srgb_default": "#D9D3C7",
+    "hair_available": false,
+    "hair_note": "No licensed hair mesh/texture is loaded in the pinned core pack; hair material controls are intentionally absent until a real hair asset is available (Phase D).",
+    "modes": [
+      {
+        "description": "Tinted skin plus separate eye/teeth/lash materials.",
+        "id": "skin",
+        "label": "Skin / material tint"
+      },
+      {
+        "description": "Uniform matte neutral clay for morph and silhouette inspection.",
+        "id": "clay",
+        "label": "Neutral clay"
+      }
+    ],
+    "skin_palette": [
+      {
+        "name": "Blue-grey shadow",
+        "skin_srgb": "#394655"
+      },
+      {
+        "name": "Blue-grey mid",
+        "skin_srgb": "#566478"
+      },
+      {
+        "name": "Blue-grey light",
+        "skin_srgb": "#78818A"
+      },
+      {
+        "name": "Human warm neutral",
+        "skin_srgb": "#C8A590"
+      }
+    ],
+    "skin_srgb_default": "#C8A590"
+  },
+  "parts": {
+    "endpoints": {
+      "detail": "GET /api/parts/<part_id>",
+      "list": "GET /api/parts",
+      "texture": "GET /api/parts/<part_id>/texture/<diffuse|normal|ao>"
+    },
+    "library": [
+      {
+        "asset_pack": "hm08-mpfb2.0.18-8e761e6624b8",
+        "basemesh": "hm08",
+        "category": "clothing",
+        "commercial_notes": "CC0 MakeHuman/MPFB baseline engineering prototype accepted for Phase F1; not approved as a production shirt.",
+        "commercial_status": "experimental",
+        "derivation_script": "art/lab/character-studio/tools/derive_mpfb_part.py",
+        "display_name": "CC0 long-sleeved elegant blouse/tunic",
+        "files": {
+          "asset_dir": "/run/media/zach/Games/lantern-and-steel/tools/character-studio/assets/parts/cc0_elegant_blouse",
+          "mhclo": "cc0_elegant_blouse.mhclo"
+        },
+        "hashes": {
+          "mhclo_sha256": "78312b9e5ab6beace796aa676047d3c34f3ce7d76b727d4e919f1d95b6a01e94",
+          "mhmat_sha256": "2960bcfb15ac801c0eea11915a3d0f0aca449b4d00bfeda3b8527767f9e9998c",
+          "obj_sha256": "bbf06f81cd6fe613ca752d7541547b858204b72fa87cd3a00b6d81b117cd34c9"
+        },
+        "license": "CC0",
+        "license_declared": "CC0",
+        "mapping": {
+          "direct_bindings": 0,
+          "mapping_count": 1810,
+          "scaffold_scale_refs": [
+            {
+              "max": 11998,
+              "min": 5399,
+              "stored": 1.398
+            },
+            {
+              "max": 881,
+              "min": 791,
+              "stored": 2.2048
+            },
+            {
+              "max": 5320,
+              "min": 962,
+              "stored": 1.8461
+            }
+          ],
+          "weighted_bindings": 1810
+        },
+        "mask": {
+          "delete_vert_count": 3229,
+          "masked_body_triangles": 4016,
+          "masked_source_faces": 2006,
+          "policy": "visible body triangle hidden only when all 3 canonical vertices are in MHCLO delete_verts"
+        },
+        "material": {
+          "ao_strength": 1.0,
+          "default_tint": "#FFFFFF",
+          "double_sided": false,
+          "metallic": 0.0,
+          "missing_textures": [],
+          "name": "cc0_elegant_blouse",
+          "normal_strength": 1.0,
+          "opacity": 1.0,
+          "roughness": 0.699999988079071,
+          "textures_present": [
+            "ao",
+            "diffuse",
+            "normal"
+          ]
+        },
+        "mesh": {
+          "render_vertex_count": 2026,
+          "triangle_count": 3464,
+          "vertex_count": 1810
+        },
+        "part_id": "cc0_elegant_blouse",
+        "revision": 1,
+        "rigid_joint": null,
+        "slots": [
+          "torso",
+          "arms"
+        ],
+        "source": "MPFB 2.0.18 MakeHuman system assets clothes/female_elegantsuit01 (explicitly CC0, September 2020); upper long-sleeved blouse component isolated, source untouched",
+        "source_asset": "female_elegantsuit01",
+        "source_hashes": {
+          "female_elegantsuit01.mhclo": "8ed657dbc49466e6a485993cfdcfd7b6ac30a0f44408dfd38de7a649477d8928",
+          "female_elegantsuit01.mhmat": "a0b1708efbff3c4ad96f8e7d8cc27fb1652719549455ce94b89bcf6294cfbed0",
+          "female_elegantsuit01.obj": "3b46cef6d63968954dc00c39ede649d76c05e5d36fe9f9c677349c88fd424de9"
+        },
+        "topology_sha256": "276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087",
+        "weights": {
+          "garment_vertices": 1810,
+          "helper_reference_vertices": 1810,
+          "max_influences": 5,
+          "min_influences": 1,
+          "references_helper_tights": true,
+          "unweighted_vertices": 0,
+          "weight_sum_max": 1.0000000419095159,
+          "weight_sum_min": 0.9999999578576535,
+          "weighted_vertices": 1810
+        },
+        "z_depth": 50
+      },
+      {
+        "asset_pack": "hm08-mpfb2.0.18-8e761e6624b8",
+        "basemesh": "hm08",
+        "category": "hair",
+        "commercial_notes": "Locally generated donor from owner-downloaded Gemini four-view plates passed through local Pixal3D multi-view + extracted hair shell; local evaluation only until commercial-use rights are verified.",
+        "commercial_status": "experimental",
+        "derivation_script": "art/lab/generated-asset-harvesting/hair_pilot/extract_hair.py",
+        "display_name": "Harvested Gemini bob hairstyle (local pilot)",
+        "files": {
+          "asset_dir": "/run/media/zach/Games/lantern-and-steel/tools/character-studio/assets/parts/harvested_gemini_bob",
+          "mhclo": "harvested_gemini_bob.mhclo"
+        },
+        "hashes": {
+          "mhclo_sha256": "ac49ba76047dd2a3cfd2b0d7743afe55a1c7a8abbde4eccb519e8819df91b017",
+          "mhmat_sha256": "547e0bf2f458cfb799bcefba7ccaba6b5681dd8e0bb185c56f5a9467c0f1ab50",
+          "obj_sha256": "fdcdfe3f3998971c53fbf6ad1bfe8fffb3534bf2da43b1b1d3e951e27004cc79"
+        },
+        "license": "LOCAL-EVALUATION-ONLY",
+        "license_declared": "LOCAL-EVALUATION-ONLY",
+        "mapping": {
+          "direct_bindings": 5046,
+          "mapping_count": 5046,
+          "scaffold_scale_refs": [
+            {
+              "max": 5439,
+              "min": 12038,
+              "stored": 0.16278936
+            },
+            {
+              "max": 881,
+              "min": 818,
+              "stored": 0.19040465
+            },
+            {
+              "max": 297,
+              "min": 962,
+              "stored": 0.19799416
+            }
+          ],
+          "weighted_bindings": 0
+        },
+        "mask": {
+          "delete_vert_count": 0,
+          "masked_body_triangles": 0,
+          "masked_source_faces": 0,
+          "policy": "visible body triangle hidden only when all 3 canonical vertices are in MHCLO delete_verts"
+        },
+        "material": {
+          "ao_strength": 1.0,
+          "default_tint": "#C9B79C",
+          "double_sided": true,
+          "metallic": 0.0,
+          "missing_textures": [],
+          "name": "harvested_gemini_bob",
+          "normal_strength": 1.0,
+          "opacity": 1.0,
+          "roughness": 0.7200000286102295,
+          "textures_present": [
+            "diffuse"
+          ]
+        },
+        "mesh": {
+          "render_vertex_count": 10508,
+          "triangle_count": 9000,
+          "vertex_count": 5046
+        },
+        "part_id": "harvested_gemini_bob",
+        "revision": 1,
+        "rigid_joint": "mixamorig:Head",
+        "slots": [
+          "hair"
+        ],
+        "source": "Owner-downloaded Gemini four-view webp plates -> local Pixal3D multi-view donor -> extracted hair shell; sources/derived donor local and ignored (art/lab/generated-asset-harvesting/gemini_bob_pilot)",
+        "source_asset": "gemini_hair_pilot_bob",
+        "source_hashes": {
+          "donor_glb_sha256": "aef75dea57ebe18017a38894f78cff70e20870c94bcde53e0394afe3f459b693",
+          "donor_texture_sha256": "7862211975183d1580e5c66cbdc2070e951b783dca8aff9e05dcdd454d2c1ec9",
+          "canonical_reference": "Character Studio /api/evaluate human_female neutral rest",
+          "source_front_sha256": "9a559dbac8f1761e8c6cc0538e2e8336f9ea062dec4470122ff9f48a77119e1f",
+          "source_back_sha256": "224d8667af1708f8f63a70f0b461f777ce79af468a2c56c052fa23804f419bb4",
+          "source_right_sha256": "a6de83699407bd363cca1b888cac2684ba33873aaee09b8b4535c8a68a42eee6",
+          "source_left_sha256": "200e7e38d996aba8bbdba6400948dd36f3130f6c1edea1e1177e8666f3b7b021"
+        },
+        "topology_sha256": "276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087",
+        "weights": {
+          "garment_vertices": 5046,
+          "helper_reference_vertices": 0,
+          "max_influences": 1,
+          "min_influences": 1,
+          "references_helper_tights": false,
+          "unweighted_vertices": 0,
+          "weight_sum_max": 1.0,
+          "weight_sum_min": 1.0,
+          "weighted_vertices": 5046
+        },
+        "z_depth": 50
+      },
+      {
+        "asset_pack": "hm08-mpfb2.0.18-8e761e6624b8",
+        "basemesh": "hm08",
+        "category": "hair",
+        "commercial_notes": "Locally generated donor hair from Qwen-Image 2.1 + Pixal3D multi-view pilot; local evaluation only until commercial-use rights are verified.",
+        "commercial_status": "experimental",
+        "derivation_script": "art/lab/generated-asset-harvesting/hair_pilot/extract_hair.py",
+        "display_name": "Harvested platinum bob hairstyle (local pilot)",
+        "files": {
+          "asset_dir": "/run/media/zach/Games/lantern-and-steel/tools/character-studio/assets/parts/harvested_platinum_bob",
+          "mhclo": "harvested_platinum_bob.mhclo"
+        },
+        "hashes": {
+          "mhclo_sha256": "904e9847c16852f6306446e7500bee45069417a130caab32691294395071bb0c",
+          "mhmat_sha256": "14915323e5ee94ecec0644bf37d6f9eea11581ba533fc43be86f74662edf687c",
+          "obj_sha256": "725a9148f140859d1ff83ea7c2a5a34e56d97f0836bb67e3c37d257475937ea5"
+        },
+        "license": "LOCAL-EVALUATION-ONLY",
+        "license_declared": "LOCAL-EVALUATION-ONLY",
+        "mapping": {
+          "direct_bindings": 11007,
+          "mapping_count": 11007,
+          "scaffold_scale_refs": [
+            {
+              "max": 5439,
+              "min": 12038,
+              "stored": 0.16278936
+            },
+            {
+              "max": 881,
+              "min": 818,
+              "stored": 0.19040465
+            },
+            {
+              "max": 297,
+              "min": 962,
+              "stored": 0.19799416
+            }
+          ],
+          "weighted_bindings": 0
+        },
+        "mask": {
+          "delete_vert_count": 0,
+          "masked_body_triangles": 0,
+          "masked_source_faces": 0,
+          "policy": "visible body triangle hidden only when all 3 canonical vertices are in MHCLO delete_verts"
+        },
+        "material": {
+          "ao_strength": 1.0,
+          "default_tint": "#C9B79C",
+          "double_sided": true,
+          "metallic": 0.0,
+          "missing_textures": [],
+          "name": "harvested_platinum_bob",
+          "normal_strength": 1.0,
+          "opacity": 1.0,
+          "roughness": 0.7200000286102295,
+          "textures_present": [
+            "diffuse"
+          ]
+        },
+        "mesh": {
+          "render_vertex_count": 27000,
+          "triangle_count": 9000,
+          "vertex_count": 11007
+        },
+        "part_id": "harvested_platinum_bob",
+        "revision": 1,
+        "rigid_joint": "mixamorig:Head",
+        "slots": [
+          "hair"
+        ],
+        "source": "Generated donor head/hairstyle via local Qwen-Image 2.1 + Pixal3D multi-view experiment (art/lab/generated-asset-harvesting/hair_pilot); source donor preserved locally, derived hair shell only.",
+        "source_asset": "generated_hair_pilot_platinum_bob",
+        "source_hashes": {
+          "canonical_reference": "Character Studio /api/evaluate human_female neutral rest",
+          "donor_glb_sha256": "f469e14783d6a06916ca23e4347a4b2061633a30432b896ff8c1af220683e394",
+          "donor_texture_sha256": "a16dc373c78352ad9ff91d6551de7a947e7f34898fbd163172d6728d5c1ecc5a"
+        },
+        "topology_sha256": "276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087",
+        "weights": {
+          "garment_vertices": 11007,
+          "helper_reference_vertices": 0,
+          "max_influences": 1,
+          "min_influences": 1,
+          "references_helper_tights": false,
+          "unweighted_vertices": 0,
+          "weight_sum_max": 1.0,
+          "weight_sum_min": 1.0,
+          "weighted_vertices": 11007
+        },
+        "z_depth": 50
+      }
+    ],
+    "note": "Phase F1 modular garment library loaded from tools/character-studio/assets/parts (override with CHARACTER_STUDIO_PARTS_DIR); MHCLO+OBJ+MHMAT parsed and fitted independently in Rust; textures local CC0 copies ignored by Git and reported if missing.",
+    "schema_version": 1,
+    "warnings": []
+  },
+  "preview_material": {
+    "body": "unclothed hm08 base body surface shown nude by default, matching MPFB's base starting point; helper-tights shell stays hidden unless the optional removable basic undergarment preview part is enabled; skin tint and eye tint are separate; neutral clay mode overrides all visible materials for morph inspection",
+    "eyes_teeth_lashes": "built-in hm08 helper meshes shown with separate materials; eye tint is preview-only uniform eyeball tint (no separate iris meshes)",
+    "hair": "no licensed hair mesh/texture is loaded; hair material controls are present in documentation only and intentionally absent from the UI until a real hair asset exists",
+    "helpers_hidden": "all 130 helper/joint groups stay in canonical geometry and are available to landmarks/morphs; joint-* cubes are preserved for evaluated anatomical landmark diagnostics",
+    "optional_preview_part": "removable opaque basic shorts + top preview shell derived from masked helper-tights faces; anatomical body mesh and canonical topology stay untouched; fitted/skinned garments belong to Phase D"
+  },
+  "preview_parts": [
+    {
+      "default_visible": false,
+      "description": "Removable opaque shorts + top preview shell over the untouched anatomical body mesh; off by default.",
+      "id": "basic_undergarment_preview",
+      "label": "Basic undergarment preview",
+      "material_key": "undergarment",
+      "scope": "Preview-only mask shell on helper-tights; fitted/skinned modular garments belong to Phase D."
+    }
+  ],
+  "rig": {
+    "control_alias_count": 68,
+    "joint_count": 66,
+    "leaf_marker_joint_count": 13,
+    "mirror_pair_count": 58,
+    "motion_root": "las_motion_root",
+    "name": "LAS Humanoid v1 \u2014 owner Mixamo-rigged MPFB2 female reference",
+    "notes": [
+      "Reference bind pose is the FBX imported rest skeleton (A-pose); source walking keyframes are not used as rest.",
+      "D3/editor FK validates local rotations before any IK/control layer is added."
+    ],
+    "rig_id": "las_mixamo_female_v1",
+    "schema_version": 1,
+    "semantic_alias_count": 66,
+    "sockets": [
+      "socket_grip.L",
+      "socket_grip.R",
+      "socket_shield.L",
+      "socket_shield.R",
+      "socket_hip.L",
+      "socket_hip.R",
+      "socket_back",
+      "socket_quiver",
+      "socket_neck",
+      "socket_headgear",
+      "socket_eye"
+    ],
+    "source_armature_bones": 65,
+    "source_fbx_bytes": 1330384,
+    "source_fbx_path": "/home/zach/Downloads/Walking (1).fbx",
+    "source_fbx_sha256": "db50d764660bc810dfe34d73ee57e916d55aa4ba694bfee4ca41b72bc2aac607",
+    "source_mesh_faces": 13378,
+    "source_mesh_vertices": 13380,
+    "spec_embedded_sha256": "223cddd1ef4b5a67d89f41a439903b53448ca967fdec50af3d3bd6f207c1b226",
+    "topology_proof": {
+      "body_face_count": 13378,
+      "body_faces_matched": 13378,
+      "canonical_face_list_sha256": "181236e87811ffc32736683c9a0cbbd0b1872662b87a4df6d465170a9639866e",
+      "description": "Reference FBX body mesh and canonical hm08 body group have identical 13,380 vertices / 13,378 quad face vertex-index lists in identical order (0..13379), proving one-to-one vertex identity for weight transfer.",
+      "reference_face_list_sha256": "181236e87811ffc32736683c9a0cbbd0b1872662b87a4df6d465170a9639866e"
+    },
+    "twist_helpers": [],
+    "units": "metres",
+    "v2bm_alias_count": 66,
+    "weighted_joint_count": 52,
+    "weights_diagnostics": {
+      "body_exact_vertices": 13380,
+      "canonical_vertices": 19158,
+      "hidden_helper_nearest_body_vertices": 5248,
+      "influence_histogram": {
+        "1": 2788,
+        "2": 9957,
+        "3": 4832,
+        "4": 1420,
+        "5": 124,
+        "6": 34,
+        "7": 3
+      },
+      "joint_count": 66,
+      "leaf_marker_joints": 13,
+      "max_influences": 7,
+      "note": "Body vertices 0..13379 preserve exact FBX skin weights mapped one-to-one (same 13,378 body face vertex lists proven). Visible non-body eye/teeth/lash vertices are rigid to Head. Hidden helper vertices transfer weights from nearest reference body surface vertex for complete normalized rig diagnostics.",
+      "unweighted_vertices": 0,
+      "visible_nonbody_to_head_vertices": 530,
+      "weight_sum_max": 1.0000000100000002,
+      "weight_sum_min": 0.9999999899999998,
+      "weighted_joints": 52,
+      "weights_on_root_controls_or_leaf_markers": 0
+    },
+    "weights_embedded_gz_sha256": "23931e8987703d624b8d7857abc7db4766b893d43509f829285b092dbac53962",
+    "weights_file": "tools/character-studio/assets/rig/las_mixamo_female_v1_weights.json.gz"
+  },
+  "rig_export_formats": {
+    "character_json": "rig field stores rig_id + local pose quaternions/optional root-pelvis translations (schema v1, legacy null saves remain valid)",
+    "glb": "POST /api/export?format=glb: skinned glTF 2.0 with joints, inverse binds, normalized strongest-4 influences, materials, UVs; full authoring weights remain in Rust"
+  },
+  "schema_version": 1,
+  "source": {
+    "bytes": {
+      "base_obj": 1749303,
+      "macro_json": 4356,
+      "target_json": 160626
+    },
+    "core_graphical_assets_license": "CC0 (base.obj embedded header declares September 2020 CC0 release; target/skin data documented CC0 by MakeHuman Community)",
+    "files": {
+      "base_obj": "3dobjs/base.obj",
+      "macro_metadata": "targets/macrodetails/macro.json",
+      "target_metadata": "targets/target.json",
+      "targets_root": "targets/"
+    },
+    "hashes": {
+      "base_obj_sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+      "macro_json_sha256": "5b6dfabced7b7912df45d3c39f6ef34bca55a72cb6de8ee6c8d66c371de4447c",
+      "target_json_sha256": "ef93e754554f8ac0cc783802522e1dcc2a2efd9203aa449ada216d23927f939b"
+    },
+    "optional_local_archive_not_loaded": "/home/zach/Downloads/makehuman_system_assets_cc0.zip (268 MiB MakeHuman system clothes/skins/hair pack; not required and not read by Character Studio)",
+    "original_path": "/home/zach/.config/blender/5.3/extensions/user_default/mpfb/data",
+    "software": "MPFB 2.0.18 (GPL-3.0-or-later; not linked or embedded)",
+    "targets_tree": {
+      "aggregate_sha256": "3d9f2c9e28223ea132cae313579a37c0d16ef3c11fcb79c04b53f446e55ed510",
+      "bytes": 38662831,
+      "files": 1477,
+      "note": "all files under targets/ (including .target/.target.gz, metadata and thumbnails); aggregate hash is over sorted relative path + size + per-file sha256"
+    },
+    "type": "locally installed MPFB extension data (read-only)"
+  },
+  "warnings": [
+    "Preview starts from the unclothed hm08 base body plus built-in eye, teeth and eyelash helper meshes, matching MPFB's nude starting point so clothing can be layered later; no hair or skin textures are loaded.",
+    "A removable opaque basic undergarment preview part can be toggled on; it is a preview layer over the untouched anatomical mesh, not fitted/skinned clothing (Phase D).",
+    "Macro controls implement MPFB macro interpolation within adult bounds; ancestry controls are raw MPFB race weights.",
+    "130 helper/joint OBJ groups are kept in canonical geometry and hidden by explicit preview masks."
+  ]
+}

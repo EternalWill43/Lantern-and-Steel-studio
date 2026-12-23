@@ -1,0 +1,1135 @@
+{
+  "schema_version": 1,
+  "id": "env.lighting.gothic_candle_chandelier",
+  "name": "Gothic candle chandelier",
+  "category": "environment.lighting",
+  "revision": 1,
+  "description": "Ceiling-suspended bronze chandelier with a chain, eight-spoke? cast ring, six candle cups with wax candles and emissive flames, and a turned central pendant. Suspension origin at the ceiling canopy y=0.",
+  "measurements": "",
+  "parameters": {
+    "drop_y": {
+      "label": "Suspension drop",
+      "type": "number",
+      "description": "Chain drop to the chandelier ring; candles and pendant follow.",
+      "min": -1150,
+      "max": -480,
+      "step": 20,
+      "default": -760,
+      "unit": "mm"
+    },
+    "glow": {
+      "label": "Flame emissive strength",
+      "type": "number",
+      "description": "Visual-only candle flame emission.",
+      "min": 0.0,
+      "max": 4.0,
+      "step": 0.1,
+      "default": 0.75
+    },
+    "bronze_color": {
+      "label": "Aged bronze colour",
+      "type": "color",
+      "description": "Linear RGB colour of the ring, cups and pendant.",
+      "default": [
+        0.4,
+        0.255,
+        0.105
+      ]
+    },
+    "candle_radius": {
+      "label": "Candle radius",
+      "type": "number",
+      "description": "Radius of the six wax candles.",
+      "min": 17,
+      "max": 34,
+      "step": 1,
+      "default": 24,
+      "unit": "mm"
+    },
+    "detail": {
+      "label": "Radial detail",
+      "type": "integer",
+      "description": "Radial segment count of the canopy, hub and ring.",
+      "min": 8,
+      "max": 14,
+      "step": 1,
+      "default": 10
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "black_iron": {
+      "color": [
+        0.06,
+        0.065,
+        0.075
+      ],
+      "metal": 0.86,
+      "rough": 0.52,
+      "double_sided": true,
+      "texture_set": "black_iron_tex"
+    },
+    "aged_bronze": {
+      "color": "$bronze_color",
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    },
+    "parchment": {
+      "color": [
+        0.6,
+        0.5,
+        0.34
+      ],
+      "metal": 0.0,
+      "rough": 0.84,
+      "double_sided": true
+    },
+    "flame": {
+      "color": [
+        0.95,
+        0.52,
+        0.14
+      ],
+      "metal": 0.0,
+      "rough": 0.4,
+      "double_sided": true,
+      "emissive": [
+        1.0,
+        0.48,
+        0.12
+      ],
+      "emissive_strength": "$glow"
+    }
+  },
+  "texture_sets": {
+    "black_iron_tex": {
+      "pattern": "blackened_steel",
+      "size": 128,
+      "seed": 81,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.55
+    },
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 88,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    }
+  },
+  "components": [
+    {
+      "id": "ceiling_canopy",
+      "material": "black_iron",
+      "geometry": {
+        "type": "loft",
+        "sides": "$detail",
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            -75,
+            42,
+            42,
+            42,
+            0,
+            2
+          ],
+          [
+            -25,
+            128,
+            128,
+            128,
+            0,
+            2
+          ],
+          [
+            0,
+            138,
+            138,
+            138,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chain",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 9,
+        "sides": 6,
+        "path": [
+          [
+            0,
+            -75,
+            0
+          ],
+          [
+            0,
+            "$drop_y",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "hub",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": "$detail",
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            -95,
+            46,
+            46,
+            46,
+            0,
+            2
+          ],
+          [
+            0,
+            136,
+            136,
+            136,
+            0,
+            2
+          ],
+          [
+            85,
+            58,
+            58,
+            58,
+            0,
+            2
+          ]
+        ],
+        "folds": [
+          [
+            3,
+            0.06,
+            0,
+            0,
+            0.1,
+            0.9
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$drop_y",
+          0
+        ]
+      }
+    },
+    {
+      "id": "outer_ring",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 14,
+        "sides": 6,
+        "path": [
+          [
+            430.0,
+            0,
+            0.0
+          ],
+          [
+            397.268,
+            0,
+            164.554
+          ],
+          [
+            304.056,
+            0,
+            304.056
+          ],
+          [
+            164.554,
+            0,
+            397.268
+          ],
+          [
+            0.0,
+            0,
+            430.0
+          ],
+          [
+            -164.554,
+            0,
+            397.268
+          ],
+          [
+            -304.056,
+            0,
+            304.056
+          ],
+          [
+            -397.268,
+            0,
+            164.554
+          ],
+          [
+            -430.0,
+            0,
+            0.0
+          ],
+          [
+            -397.268,
+            0,
+            -164.554
+          ],
+          [
+            -304.056,
+            0,
+            -304.056
+          ],
+          [
+            -164.554,
+            0,
+            -397.268
+          ],
+          [
+            -0.0,
+            0,
+            -430.0
+          ],
+          [
+            164.554,
+            0,
+            -397.268
+          ],
+          [
+            304.056,
+            0,
+            -304.056
+          ],
+          [
+            397.268,
+            0,
+            -164.554
+          ],
+          [
+            430.0,
+            0,
+            0.0
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$drop_y",
+          0
+        ]
+      }
+    },
+    {
+      "id": "arm_zero",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 11,
+        "sides": 5,
+        "path": [
+          [
+            -430,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            430,
+            0,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$drop_y",
+          0
+        ]
+      }
+    },
+    {
+      "id": "arm_sixty",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 11,
+        "sides": 5,
+        "path": [
+          [
+            -215,
+            0,
+            -372
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            215,
+            0,
+            372
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$drop_y",
+          0
+        ]
+      }
+    },
+    {
+      "id": "arm_one_twenty",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 11,
+        "sides": 5,
+        "path": [
+          [
+            -215,
+            0,
+            372
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            215,
+            0,
+            -372
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$drop_y",
+          0
+        ]
+      }
+    },
+    {
+      "id": "pendant",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": "$detail",
+        "levels": 5,
+        "caps": true,
+        "sections": [
+          [
+            -260,
+            9,
+            9,
+            9,
+            0,
+            2
+          ],
+          [
+            -215,
+            34,
+            34,
+            34,
+            0,
+            2
+          ],
+          [
+            -170,
+            62,
+            62,
+            62,
+            0,
+            2
+          ],
+          [
+            -120,
+            36,
+            36,
+            36,
+            0,
+            2
+          ],
+          [
+            -85,
+            72,
+            72,
+            72,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$drop_y",
+          0
+        ]
+      }
+    },
+    {
+      "id": "candle_cup_1",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            -14,
+            54,
+            54,
+            54,
+            0,
+            2
+          ],
+          [
+            14,
+            64,
+            64,
+            64,
+            0,
+            2
+          ],
+          [
+            38,
+            48,
+            48,
+            48,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          430.0,
+          "$drop_y",
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "candle_1",
+      "material": "parchment",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            38,
+            "$candle_radius",
+            "$candle_radius",
+            "$candle_radius",
+            0,
+            2
+          ],
+          [
+            178,
+            "$candle_radius",
+            "$candle_radius",
+            "$candle_radius",
+            0,
+            2
+          ],
+          [
+            200,
+            "$candle_radius",
+            "$candle_radius",
+            "$candle_radius",
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          430.0,
+          "$drop_y",
+          0.0
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 25,
+            "seg": 6,
+            "rings": 4,
+            "position": [
+              0,
+              228,
+              0
+            ]
+          },
+          "material": "flame"
+        }
+      ]
+    },
+    {
+      "id": "candle_cup_2",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            -14,
+            54,
+            54,
+            54,
+            0,
+            2
+          ],
+          [
+            14,
+            64,
+            64,
+            64,
+            0,
+            2
+          ],
+          [
+            38,
+            48,
+            48,
+            48,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          215.0,
+          "$drop_y",
+          372.39
+        ]
+      }
+    },
+    {
+      "id": "candle_2",
+      "material": "parchment",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            38,
+            "$candle_radius",
+            "$candle_radius",
+            "$candle_radius",
+            0,
+            2
+          ],
+          [
+            178,
+            "$candle_radius",
+            "$candle_radius",
+            "$candle_radius",
+            0,
+            2
+          ],
+          [
+            200,
+            "$candle_radius",
+            "$candle_radius",
+            "$candle_radius",
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          215.0,
+          "$drop_y",
+          372.39
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 25,
+            "seg": 6,
+            "rings": 4,
+            "position": [
+              0,
+              228,
+              0
+            ]
+          },
+          "material": "flame"
+        }
+      ]
+    },
+    {
+      "id": "candle_cup_3",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            -14,
+            54,
+            54,
+            54,
+            0,
+            2
+          ],
+          [
+            14,
+            64,
+            64,
+            64,
+            0,
+            2
+          ],
+          [
+            38,
+            48,
+            48,
+            48,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          -215.0,
+          "$drop_y",
+          372.39
+        ]
+      }
+    },
+    {
+      "id": "candle_3",
+      "material": "parchment",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            38,
+            "$candle_radius",
+            "$candle_radius",
+            "$candle_radius",
+            0,
+            2
+          ],
+          [
+            178,
+            "$candle_radius",
+            "$candle_radius",
+            "$candle_radius",
+            0,
+            2
+          ],
+          [
+            200,
+            "$candle_radius",
+            "$candle_radius",
+            "$candle_radius",
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          -215.0,
+          "$drop_y",
+          372.39
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 25,
+            "seg": 6,
+            "rings": 4,
+            "position": [
+              0,
+              228,
+              0
+            ]
+          },
+          "material": "flame"
+        }
+      ]
+    },
+    {
+      "id": "candle_cup_4",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            -14,
+            54,
+            54,
+            54,
+            0,
+            2
+          ],
+          [
+            14,
+            64,
+            64,
+            64,
+            0,
+            2
+          ],
+          [
+            38,
+            48,
+            48,
+            48,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          -430.0,
+          "$drop_y",
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "candle_4",
+      "material": "parchment",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            38,
+            "$candle_radius",
+            "$candle_radius",
+            "$candle_radius",
+            0,
+            2
+          ],
+          [
+            178,
+            "$candle_radius",
+            "$candle_radius",
+            "$candle_radius",
+            0,
+            2
+          ],
+          [
+            200,
+            "$candle_radius",
+            "$candle_radius",
+            "$candle_radius",
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          -430.0,
+          "$drop_y",
+          0.0
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 25,
+            "seg": 6,
+            "rings": 4,
+            "position": [
+              0,
+              228,
+              0
+            ]
+          },
+          "material": "flame"
+        }
+      ]
+    },
+    {
+      "id": "candle_cup_5",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            -14,
+            54,
+            54,
+            54,
+            0,
+            2
+          ],
+          [
+            14,
+            64,
+            64,
+            64,
+            0,
+            2
+          ],
+          [
+            38,
+            48,
+            48,
+            48,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          -215.0,
+          "$drop_y",
+          -372.39
+        ]
+      }
+    },
+    {
+      "id": "candle_5",
+      "material": "parchment",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            38,
+            "$candle_radius",
+            "$candle_radius",
+            "$candle_radius",
+            0,
+            2
+          ],
+          [
+            178,
+            "$candle_radius",
+            "$candle_radius",
+            "$candle_radius",
+            0,
+            2
+          ],
+          [
+            200,
+            "$candle_radius",
+            "$candle_radius",
+            "$candle_radius",
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          -215.0,
+          "$drop_y",
+          -372.39
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 25,
+            "seg": 6,
+            "rings": 4,
+            "position": [
+              0,
+              228,
+              0
+            ]
+          },
+          "material": "flame"
+        }
+      ]
+    },
+    {
+      "id": "candle_cup_6",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            -14,
+            54,
+            54,
+            54,
+            0,
+            2
+          ],
+          [
+            14,
+            64,
+            64,
+            64,
+            0,
+            2
+          ],
+          [
+            38,
+            48,
+            48,
+            48,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          215.0,
+          "$drop_y",
+          -372.39
+        ]
+      }
+    },
+    {
+      "id": "candle_6",
+      "material": "parchment",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            38,
+            "$candle_radius",
+            "$candle_radius",
+            "$candle_radius",
+            0,
+            2
+          ],
+          [
+            178,
+            "$candle_radius",
+            "$candle_radius",
+            "$candle_radius",
+            0,
+            2
+          ],
+          [
+            200,
+            "$candle_radius",
+            "$candle_radius",
+            "$candle_radius",
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          215.0,
+          "$drop_y",
+          -372.39
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 25,
+            "seg": 6,
+            "rings": 4,
+            "position": [
+              0,
+              228,
+              0
+            ]
+          },
+          "material": "flame"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 6,
+    "category_code": "A",
+    "category_label": "Lighting and civic infrastructure",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "hanging",
+      "origin": "ceiling_canopy_y0",
+      "suspension_axis": "-Y"
+    },
+    "light_position_mm": [
+      0,
+      "$drop_y",
+      0
+    ],
+    "emissive_visual_only": true
+  }
+}

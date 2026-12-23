@@ -1,0 +1,1504 @@
+{
+  "schema_version": 1,
+  "id": "env.religious_scholarly.decorative_hourglass",
+  "name": "Decorative hourglass",
+  "category": "environment.religious_scholarly",
+  "revision": 1,
+  "description": "Gothic table/floor hourglass: circular dark-stone foot with bronze base plate, gilt inner ring and studs, three bronze frame posts with gilded collars, open glass vessel indicated by four curved dark-glass meridian ribs, bronze waist collar, top plate, stone cap and gilded pointed finial. Mounded sand fills the lower bulb, a conical sand mass remains in the upper bulb, and a thin sand stream falls through the neck. Scales, stream thickness, post thickness and colours are adjustable.",
+  "measurements": "",
+  "parameters": {
+    "width_scale": {
+      "label": "Width scale",
+      "type": "number",
+      "description": "Horizontal scale of the complete hourglass, frame and glass.",
+      "min": 0.88,
+      "max": 1.12,
+      "step": 0.04,
+      "default": 1.0
+    },
+    "height_scale": {
+      "label": "Height scale",
+      "type": "number",
+      "description": "Vertical scale of the complete hourglass from base to finial.",
+      "min": 0.88,
+      "max": 1.12,
+      "step": 0.04,
+      "default": 1.0
+    },
+    "sand_stream_radius": {
+      "label": "Sand stream radius",
+      "type": "number",
+      "description": "Radius of the falling sand thread through the neck.",
+      "min": 4,
+      "max": 16,
+      "step": 1,
+      "default": 8,
+      "unit": "mm"
+    },
+    "post_radius": {
+      "label": "Frame post radius",
+      "type": "number",
+      "description": "Section radius of the three bronze frame posts.",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "default": 20,
+      "unit": "mm"
+    },
+    "metal_color": {
+      "label": "Metal frame colour",
+      "type": "color",
+      "description": "Linear RGB colour of the base plate, posts, collars and finial.",
+      "default": [
+        0.4,
+        0.255,
+        0.105
+      ]
+    },
+    "sand_color": {
+      "label": "Sand colour",
+      "type": "color",
+      "description": "Linear RGB colour of the sand in the bulbs and falling stream.",
+      "default": [
+        0.66,
+        0.55,
+        0.36
+      ]
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "dark_stone": {
+      "color": [
+        0.042,
+        0.044,
+        0.054
+      ],
+      "metal": 0.0,
+      "rough": 0.66,
+      "double_sided": true
+    },
+    "aged_bronze": {
+      "color": "$metal_color",
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    },
+    "black_iron": {
+      "color": [
+        0.06,
+        0.065,
+        0.075
+      ],
+      "metal": 0.86,
+      "rough": 0.52,
+      "double_sided": true,
+      "texture_set": "black_iron_tex"
+    },
+    "window_glass": {
+      "color": [
+        0.035,
+        0.05,
+        0.065
+      ],
+      "metal": 0.0,
+      "rough": 0.12,
+      "double_sided": true,
+      "coat": 0.35
+    },
+    "gold_accent": {
+      "color": [
+        0.6,
+        0.45,
+        0.18
+      ],
+      "metal": 0.9,
+      "rough": 0.38,
+      "double_sided": true
+    },
+    "hourglass_sand": {
+      "color": "$sand_color",
+      "metal": 0.0,
+      "rough": 0.22,
+      "double_sided": true,
+      "coat": 0.35
+    }
+  },
+  "texture_sets": {
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 621,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    },
+    "black_iron_tex": {
+      "pattern": "blackened_steel",
+      "size": 128,
+      "seed": 628,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.55
+    }
+  },
+  "components": [
+    {
+      "id": "stone_foot",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "loft",
+        "sides": 20,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            0,
+            302,
+            302,
+            302,
+            0,
+            2
+          ],
+          [
+            38,
+            302,
+            302,
+            302,
+            0,
+            2
+          ],
+          [
+            78,
+            272,
+            272,
+            272,
+            0,
+            2
+          ],
+          [
+            102,
+            248,
+            248,
+            248,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "base_plate",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": 20,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            96,
+            254,
+            254,
+            254,
+            0,
+            2
+          ],
+          [
+            120,
+            256,
+            256,
+            256,
+            0,
+            2
+          ],
+          [
+            142,
+            238,
+            238,
+            238,
+            0,
+            2
+          ],
+          [
+            152,
+            216,
+            216,
+            216,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "base_inner_ring",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "loft",
+        "sides": 20,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            124,
+            244,
+            244,
+            244,
+            0,
+            2
+          ],
+          [
+            136,
+            244,
+            244,
+            244,
+            0,
+            2
+          ],
+          [
+            144,
+            232,
+            232,
+            232,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "top_plate",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": 20,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            712,
+            216,
+            216,
+            216,
+            0,
+            2
+          ],
+          [
+            724,
+            240,
+            240,
+            240,
+            0,
+            2
+          ],
+          [
+            750,
+            256,
+            256,
+            256,
+            0,
+            2
+          ],
+          [
+            774,
+            238,
+            238,
+            238,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "top_plate_ring",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "loft",
+        "sides": 20,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            736,
+            242,
+            242,
+            242,
+            0,
+            2
+          ],
+          [
+            744,
+            246,
+            246,
+            246,
+            0,
+            2
+          ],
+          [
+            752,
+            242,
+            242,
+            242,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "top_cap",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "loft",
+        "sides": 20,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            772,
+            214,
+            214,
+            214,
+            0,
+            2
+          ],
+          [
+            790,
+            178,
+            178,
+            178,
+            0,
+            2
+          ],
+          [
+            806,
+            124,
+            124,
+            124,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "top_finial",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "loft",
+        "sides": 12,
+        "levels": 5,
+        "caps": true,
+        "sections": [
+          [
+            802,
+            64,
+            64,
+            64,
+            0,
+            2
+          ],
+          [
+            830,
+            88,
+            88,
+            88,
+            0,
+            2
+          ],
+          [
+            852,
+            54,
+            54,
+            54,
+            0,
+            2
+          ],
+          [
+            870,
+            12,
+            12,
+            12,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "waist_collar",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": 14,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            414,
+            46,
+            46,
+            46,
+            0,
+            2
+          ],
+          [
+            424,
+            62,
+            62,
+            62,
+            0,
+            2
+          ],
+          [
+            440,
+            62,
+            62,
+            62,
+            0,
+            2
+          ],
+          [
+            450,
+            44,
+            44,
+            44,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "base_stud_0",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "sphere",
+        "radius": 16,
+        "seg": 6,
+        "rings": 3,
+        "position": [
+          232.8,
+          118,
+          96.4
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "base_stud_1",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "sphere",
+        "radius": 16,
+        "seg": 6,
+        "rings": 3,
+        "position": [
+          96.4,
+          118,
+          232.8
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "base_stud_2",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "sphere",
+        "radius": 16,
+        "seg": 6,
+        "rings": 3,
+        "position": [
+          -96.4,
+          118,
+          232.8
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "base_stud_3",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "sphere",
+        "radius": 16,
+        "seg": 6,
+        "rings": 3,
+        "position": [
+          -232.8,
+          118,
+          96.4
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "base_stud_4",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "sphere",
+        "radius": 16,
+        "seg": 6,
+        "rings": 3,
+        "position": [
+          -232.8,
+          118,
+          -96.4
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "base_stud_5",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "sphere",
+        "radius": 16,
+        "seg": 6,
+        "rings": 3,
+        "position": [
+          -96.4,
+          118,
+          -232.8
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "base_stud_6",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "sphere",
+        "radius": 16,
+        "seg": 6,
+        "rings": 3,
+        "position": [
+          96.4,
+          118,
+          -232.8
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "base_stud_7",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "sphere",
+        "radius": 16,
+        "seg": 6,
+        "rings": 3,
+        "position": [
+          232.8,
+          118,
+          -96.4
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "glass_rib_0",
+      "material": "window_glass",
+      "geometry": {
+        "type": "sweep",
+        "radius": 12,
+        "sides": 6,
+        "path": [
+          [
+            166.877,
+            146,
+            166.877
+          ],
+          [
+            173.948,
+            184,
+            173.948
+          ],
+          [
+            162.635,
+            246,
+            162.635
+          ],
+          [
+            121.622,
+            310,
+            121.622
+          ],
+          [
+            73.539,
+            360,
+            73.539
+          ],
+          [
+            36.77,
+            394,
+            36.77
+          ],
+          [
+            21.213,
+            412,
+            21.213
+          ],
+          [
+            17.678,
+            430,
+            17.678
+          ],
+          [
+            21.213,
+            448,
+            21.213
+          ],
+          [
+            36.77,
+            466,
+            36.77
+          ],
+          [
+            73.539,
+            500,
+            73.539
+          ],
+          [
+            121.622,
+            550,
+            121.622
+          ],
+          [
+            162.635,
+            614,
+            162.635
+          ],
+          [
+            173.948,
+            676,
+            173.948
+          ],
+          [
+            166.877,
+            714,
+            166.877
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "glass_rib_1",
+      "material": "window_glass",
+      "geometry": {
+        "type": "sweep",
+        "radius": 12,
+        "sides": 6,
+        "path": [
+          [
+            -166.877,
+            146,
+            166.877
+          ],
+          [
+            -173.948,
+            184,
+            173.948
+          ],
+          [
+            -162.635,
+            246,
+            162.635
+          ],
+          [
+            -121.622,
+            310,
+            121.622
+          ],
+          [
+            -73.539,
+            360,
+            73.539
+          ],
+          [
+            -36.77,
+            394,
+            36.77
+          ],
+          [
+            -21.213,
+            412,
+            21.213
+          ],
+          [
+            -17.678,
+            430,
+            17.678
+          ],
+          [
+            -21.213,
+            448,
+            21.213
+          ],
+          [
+            -36.77,
+            466,
+            36.77
+          ],
+          [
+            -73.539,
+            500,
+            73.539
+          ],
+          [
+            -121.622,
+            550,
+            121.622
+          ],
+          [
+            -162.635,
+            614,
+            162.635
+          ],
+          [
+            -173.948,
+            676,
+            173.948
+          ],
+          [
+            -166.877,
+            714,
+            166.877
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "glass_rib_2",
+      "material": "window_glass",
+      "geometry": {
+        "type": "sweep",
+        "radius": 12,
+        "sides": 6,
+        "path": [
+          [
+            -166.877,
+            146,
+            -166.877
+          ],
+          [
+            -173.948,
+            184,
+            -173.948
+          ],
+          [
+            -162.635,
+            246,
+            -162.635
+          ],
+          [
+            -121.622,
+            310,
+            -121.622
+          ],
+          [
+            -73.539,
+            360,
+            -73.539
+          ],
+          [
+            -36.77,
+            394,
+            -36.77
+          ],
+          [
+            -21.213,
+            412,
+            -21.213
+          ],
+          [
+            -17.678,
+            430,
+            -17.678
+          ],
+          [
+            -21.213,
+            448,
+            -21.213
+          ],
+          [
+            -36.77,
+            466,
+            -36.77
+          ],
+          [
+            -73.539,
+            500,
+            -73.539
+          ],
+          [
+            -121.622,
+            550,
+            -121.622
+          ],
+          [
+            -162.635,
+            614,
+            -162.635
+          ],
+          [
+            -173.948,
+            676,
+            -173.948
+          ],
+          [
+            -166.877,
+            714,
+            -166.877
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "glass_rib_3",
+      "material": "window_glass",
+      "geometry": {
+        "type": "sweep",
+        "radius": 12,
+        "sides": 6,
+        "path": [
+          [
+            166.877,
+            146,
+            -166.877
+          ],
+          [
+            173.948,
+            184,
+            -173.948
+          ],
+          [
+            162.635,
+            246,
+            -162.635
+          ],
+          [
+            121.622,
+            310,
+            -121.622
+          ],
+          [
+            73.539,
+            360,
+            -73.539
+          ],
+          [
+            36.77,
+            394,
+            -36.77
+          ],
+          [
+            21.213,
+            412,
+            -21.213
+          ],
+          [
+            17.678,
+            430,
+            -17.678
+          ],
+          [
+            21.213,
+            448,
+            -21.213
+          ],
+          [
+            36.77,
+            466,
+            -36.77
+          ],
+          [
+            73.539,
+            500,
+            -73.539
+          ],
+          [
+            121.622,
+            550,
+            -121.622
+          ],
+          [
+            162.635,
+            614,
+            -162.635
+          ],
+          [
+            173.948,
+            676,
+            -173.948
+          ],
+          [
+            166.877,
+            714,
+            -166.877
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "sand_lower",
+      "material": "hourglass_sand",
+      "geometry": {
+        "type": "loft",
+        "sides": 18,
+        "levels": 10,
+        "caps": true,
+        "sections": [
+          [
+            150,
+            206,
+            206,
+            206,
+            0,
+            2
+          ],
+          [
+            190,
+            222,
+            222,
+            222,
+            0,
+            2
+          ],
+          [
+            240,
+            208,
+            208,
+            208,
+            0,
+            2
+          ],
+          [
+            284,
+            172,
+            172,
+            172,
+            0,
+            2
+          ],
+          [
+            314,
+            130,
+            130,
+            130,
+            0,
+            2
+          ],
+          [
+            332,
+            92,
+            92,
+            92,
+            0,
+            2
+          ],
+          [
+            342,
+            40,
+            40,
+            40,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "sand_upper",
+      "material": "hourglass_sand",
+      "geometry": {
+        "type": "loft",
+        "sides": 18,
+        "levels": 10,
+        "caps": true,
+        "sections": [
+          [
+            424,
+            24,
+            24,
+            24,
+            0,
+            2
+          ],
+          [
+            444,
+            44,
+            44,
+            44,
+            0,
+            2
+          ],
+          [
+            464,
+            66,
+            66,
+            66,
+            0,
+            2
+          ],
+          [
+            486,
+            90,
+            90,
+            90,
+            0,
+            2
+          ],
+          [
+            506,
+            114,
+            114,
+            114,
+            0,
+            2
+          ],
+          [
+            525,
+            136,
+            136,
+            136,
+            0,
+            2
+          ],
+          [
+            540,
+            148,
+            148,
+            148,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "sand_stream",
+      "material": "hourglass_sand",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$sand_stream_radius",
+        "sides": 7,
+        "path": [
+          [
+            0,
+            432,
+            0
+          ],
+          [
+            0,
+            404,
+            0
+          ],
+          [
+            0,
+            372,
+            0
+          ],
+          [
+            0,
+            340,
+            0
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "frame_post_0",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$post_radius",
+        "sides": 10,
+        "path": [
+          [
+            221.7,
+            120,
+            128.0
+          ],
+          [
+            221.7,
+            738,
+            128.0
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 32,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              221.7,
+              146,
+              128.0
+            ]
+          },
+          "material": "gold_accent"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 30,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              221.7,
+              430,
+              128.0
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 32,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              221.7,
+              714,
+              128.0
+            ]
+          },
+          "material": "gold_accent"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "frame_post_1",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$post_radius",
+        "sides": 10,
+        "path": [
+          [
+            -221.7,
+            120,
+            128.0
+          ],
+          [
+            -221.7,
+            738,
+            128.0
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 32,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              -221.7,
+              146,
+              128.0
+            ]
+          },
+          "material": "gold_accent"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 30,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              -221.7,
+              430,
+              128.0
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 32,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              -221.7,
+              714,
+              128.0
+            ]
+          },
+          "material": "gold_accent"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$width_scale"
+        ]
+      }
+    },
+    {
+      "id": "frame_post_2",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$post_radius",
+        "sides": 10,
+        "path": [
+          [
+            -0.0,
+            120,
+            -256.0
+          ],
+          [
+            -0.0,
+            738,
+            -256.0
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 32,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              -0.0,
+              146,
+              -256.0
+            ]
+          },
+          "material": "gold_accent"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 30,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              -0.0,
+              430,
+              -256.0
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 32,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              -0.0,
+              714,
+              -256.0
+            ]
+          },
+          "material": "gold_accent"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          "$width_scale"
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 47,
+    "category_code": "E",
+    "category_label": "Religious, scholarly and civic",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "floor_or_tabletop",
+      "origin": "base_center_y0"
+    },
+    "ornate": true
+  }
+}

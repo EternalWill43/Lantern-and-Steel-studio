@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "custom/elf-ear-point",
+  "label": "Elf ear point (custom)",
+  "section": "custom",
+  "section_label": "Custom targets",
+  "category": "elf-ear-point",
+  "description": "Symmetric custom pointed-ear target authored on exact hm08 topology; stronger upward/back tip extension and slight outward flare.",
+  "authoring": {
+    "script": "art/lab/character-studio/tools/author_custom_targets.py",
+    "base_asset": "hm08 base.obj",
+    "source_base_obj_sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+    "existing_cc0_target_used_as_patch": {
+      "left": {
+        "path": "targets/ears/l-ear-shape-pointed.target.gz",
+        "sha256": "f918705c970f43b04829e197cad430b2e92084fcddc760f38b503aed61afa256"
+      },
+      "right": {
+        "path": "targets/ears/r-ear-shape-pointed.target.gz",
+        "sha256": "4b0c14b4ec863e6e5856f29f56ef72585bce0f49092d22d487eb06e88fdc15f3"
+      }
+    },
+    "scale": 1.65,
+    "outward_fraction": 0.22
+  },
+  "controls": [
+    {
+      "id": "custom/elf-ear-point:left",
+      "section": "custom",
+      "section_label": "Custom targets",
+      "category": "elf-ear-point",
+      "label": "Elf ear point (custom) (L)",
+      "side": "left",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "positive_file": "elf_ear_point.L.target",
+      "negative_file": null
+    },
+    {
+      "id": "custom/elf-ear-point:right",
+      "section": "custom",
+      "section_label": "Custom targets",
+      "category": "elf-ear-point",
+      "label": "Elf ear point (custom) (R)",
+      "side": "right",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "positive_file": "elf_ear_point.R.target",
+      "negative_file": null
+    }
+  ],
+  "topology_sha256": "276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087",
+  "targets": [
+    {
+      "side": "left",
+      "file": "elf_ear_point.L.target",
+      "sha256": "8d6dbfa67501e66014dcf9cf8a8cf065ce20b3df20eafd11b92207b95fb9e728",
+      "vertices": 127,
+      "max_displacement_m": 0.039562
+    },
+    {
+      "side": "right",
+      "file": "elf_ear_point.R.target",
+      "sha256": "8a421e8ae1daee72b42f6cf80814b99274be8b89de0e4dbabda82d6a3d20ec4f",
+      "vertices": 127,
+      "max_displacement_m": 0.039562
+    }
+  ]
+}

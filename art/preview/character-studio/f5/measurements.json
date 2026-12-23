@@ -1,0 +1,236 @@
+{
+  "config": {
+    "enabled": true,
+    "profile": "wool",
+    "density_g_m2": 260,
+    "stretch_stiffness": 0.92,
+    "bend_stiffness": 0.55,
+    "damping": 3.5,
+    "gravity": 9.81,
+    "wind": [
+      1.2,
+      0,
+      0
+    ],
+    "wind_response": 1.0,
+    "friction": 0.55,
+    "thickness_m": 0.006,
+    "iterations": 8,
+    "substeps": 2,
+    "collisions": true
+  },
+  "diagnostics": {
+    "collision_events": 14251,
+    "cost_ms": 1665.31931,
+    "fixed_dt_s": 0.008333333333333333,
+    "internal_steps": 181,
+    "iterations": 8,
+    "max_collision_penetration_m": 0.05057426992966521,
+    "max_compression_ratio": 1.0274196116032859,
+    "max_constraint_error_m": 0.003229283148071976,
+    "max_stretch_ratio": 1.0629581336907532,
+    "note": "Bounded coarse PBD cloth lab fixture; pinned neck/shoulder row, thickness-offset body collider proxies, fixed 120 Hz substeps. Standard GLB may carry static/posed cloth or explicit offline cache, not this live solver.",
+    "particle_count": 99,
+    "pinned_count": 11,
+    "profile": "wool",
+    "schema_version": 1,
+    "substeps": 2,
+    "total_mass_kg": 0.2964,
+    "triangle_count": 160
+  },
+  "frame_count": 46,
+  "deterministic_exact": true,
+  "profiles": {
+    "profiles": [
+      {
+        "bend_stiffness": 0.55,
+        "damping": 3.5,
+        "density_g_m2": 260.0,
+        "friction": 0.55,
+        "id": "wool",
+        "stretch_stiffness": 0.92,
+        "thickness_m": 0.006,
+        "wind_response": 1.0
+      },
+      {
+        "bend_stiffness": 0.38,
+        "damping": 4.0,
+        "density_g_m2": 180.0,
+        "friction": 0.45,
+        "id": "linen",
+        "stretch_stiffness": 0.88,
+        "thickness_m": 0.004,
+        "wind_response": 0.9
+      },
+      {
+        "bend_stiffness": 0.22,
+        "damping": 5.0,
+        "density_g_m2": 95.0,
+        "friction": 0.3,
+        "id": "silk",
+        "stretch_stiffness": 0.8,
+        "thickness_m": 0.002,
+        "wind_response": 1.2
+      },
+      {
+        "bend_stiffness": 0.82,
+        "damping": 6.0,
+        "density_g_m2": 620.0,
+        "friction": 0.75,
+        "id": "leather",
+        "stretch_stiffness": 0.97,
+        "thickness_m": 0.008,
+        "wind_response": 0.55
+      }
+    ],
+    "schema_version": 1,
+    "triangles": 160,
+    "vertices": 99
+  },
+  "max_motion_first_last_m": 0.20841488242149353,
+  "max_dynamic_vs_static_final_m": 0.20841482281684875,
+  "hem_centroid_static_final_m": [
+    -0.03935965026418368,
+    0.029823947516787384,
+    0.5012127988868289
+  ],
+  "hem_centroid_dynamic_final_m": [
+    0.1177494063352545,
+    -0.1006821586440007,
+    0.480281929175059
+  ],
+  "variants": {
+    "linen": {
+      "diagnostics": {
+        "collision_events": 13738,
+        "cost_ms": 1687.9611410000002,
+        "fixed_dt_s": 0.008333333333333333,
+        "internal_steps": 181,
+        "iterations": 8,
+        "max_collision_penetration_m": 0.04857535677231412,
+        "max_compression_ratio": 1.0211203627310028,
+        "max_constraint_error_m": 0.002888085453870942,
+        "max_stretch_ratio": 1.0563061403344844,
+        "note": "Bounded coarse PBD cloth lab fixture; pinned neck/shoulder row, thickness-offset body collider proxies, fixed 120 Hz substeps. Standard GLB may carry static/posed cloth or explicit offline cache, not this live solver.",
+        "particle_count": 99,
+        "pinned_count": 11,
+        "profile": "linen",
+        "schema_version": 1,
+        "substeps": 2,
+        "total_mass_kg": 0.20519999999999997,
+        "triangle_count": 160
+      },
+      "end_delta_vs_default_m": 0.0598701536655426
+    },
+    "silk": {
+      "diagnostics": {
+        "collision_events": 16179,
+        "cost_ms": 1669.590106,
+        "fixed_dt_s": 0.008333333333333333,
+        "internal_steps": 181,
+        "iterations": 8,
+        "max_collision_penetration_m": 0.04657256708600501,
+        "max_compression_ratio": 1.0294402436511125,
+        "max_constraint_error_m": 0.0025351859380129183,
+        "max_stretch_ratio": 1.0494260081565252,
+        "note": "Bounded coarse PBD cloth lab fixture; pinned neck/shoulder row, thickness-offset body collider proxies, fixed 120 Hz substeps. Standard GLB may carry static/posed cloth or explicit offline cache, not this live solver.",
+        "particle_count": 99,
+        "pinned_count": 11,
+        "profile": "silk",
+        "schema_version": 1,
+        "substeps": 2,
+        "total_mass_kg": 0.10830000000000001,
+        "triangle_count": 160
+      },
+      "end_delta_vs_default_m": 0.07587610417976975
+    },
+    "leather": {
+      "diagnostics": {
+        "collision_events": 12946,
+        "cost_ms": 1719.500902,
+        "fixed_dt_s": 0.008333333333333333,
+        "internal_steps": 181,
+        "iterations": 8,
+        "max_collision_penetration_m": 0.0525782563840798,
+        "max_compression_ratio": 1.0372574570462516,
+        "max_constraint_error_m": 0.0036116484267939997,
+        "max_stretch_ratio": 1.0704127306500988,
+        "note": "Bounded coarse PBD cloth lab fixture; pinned neck/shoulder row, thickness-offset body collider proxies, fixed 120 Hz substeps. Standard GLB may carry static/posed cloth or explicit offline cache, not this live solver.",
+        "particle_count": 99,
+        "pinned_count": 11,
+        "profile": "leather",
+        "schema_version": 1,
+        "substeps": 2,
+        "total_mass_kg": 0.7068,
+        "triangle_count": 160
+      },
+      "end_delta_vs_default_m": 0.0681157112121582
+    },
+    "no_wind": {
+      "diagnostics": {
+        "collision_events": 13093,
+        "cost_ms": 1775.53625,
+        "fixed_dt_s": 0.008333333333333333,
+        "internal_steps": 181,
+        "iterations": 8,
+        "max_collision_penetration_m": 0.05058386112850304,
+        "max_compression_ratio": 1.0276970547325137,
+        "max_constraint_error_m": 0.003239247991293718,
+        "max_stretch_ratio": 1.063152408365037,
+        "note": "Bounded coarse PBD cloth lab fixture; pinned neck/shoulder row, thickness-offset body collider proxies, fixed 120 Hz substeps. Standard GLB may carry static/posed cloth or explicit offline cache, not this live solver.",
+        "particle_count": 99,
+        "pinned_count": 11,
+        "profile": "wool",
+        "schema_version": 1,
+        "substeps": 2,
+        "total_mass_kg": 0.2964,
+        "triangle_count": 160
+      },
+      "end_delta_vs_default_m": 0.13143061101436615
+    },
+    "no_collision": {
+      "diagnostics": {
+        "collision_events": 0,
+        "cost_ms": 1605.115011,
+        "fixed_dt_s": 0.008333333333333333,
+        "internal_steps": 181,
+        "iterations": 8,
+        "max_collision_penetration_m": 0.0,
+        "max_compression_ratio": 1.020824844761332,
+        "max_constraint_error_m": 0.0020265782117597324,
+        "max_stretch_ratio": 1.0199257901710475,
+        "note": "Bounded coarse PBD cloth lab fixture; pinned neck/shoulder row, thickness-offset body collider proxies, fixed 120 Hz substeps. Standard GLB may carry static/posed cloth or explicit offline cache, not this live solver.",
+        "particle_count": 99,
+        "pinned_count": 11,
+        "profile": "wool",
+        "schema_version": 1,
+        "substeps": 2,
+        "total_mass_kg": 0.2964,
+        "triangle_count": 160
+      },
+      "end_delta_vs_default_m": 0.11932748556137085
+    },
+    "soft": {
+      "diagnostics": {
+        "collision_events": 16014,
+        "cost_ms": 1658.683924,
+        "fixed_dt_s": 0.008333333333333333,
+        "internal_steps": 181,
+        "iterations": 8,
+        "max_collision_penetration_m": 0.05057452013700254,
+        "max_compression_ratio": 1.020824844761332,
+        "max_constraint_error_m": 0.0031796053563026036,
+        "max_stretch_ratio": 1.0619896150095887,
+        "note": "Bounded coarse PBD cloth lab fixture; pinned neck/shoulder row, thickness-offset body collider proxies, fixed 120 Hz substeps. Standard GLB may carry static/posed cloth or explicit offline cache, not this live solver.",
+        "particle_count": 99,
+        "pinned_count": 11,
+        "profile": "wool",
+        "schema_version": 1,
+        "substeps": 2,
+        "total_mass_kg": 0.2964,
+        "triangle_count": 160
+      },
+      "end_delta_vs_default_m": 0.10716605186462402
+    }
+  }
+}

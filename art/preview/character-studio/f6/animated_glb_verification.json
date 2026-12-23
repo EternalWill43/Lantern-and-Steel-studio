@@ -1,0 +1,568 @@
+{
+  "status": "pass",
+  "fixtures": [
+    {
+      "fixture": "f6",
+      "glb_bytes": 6368012,
+      "bones": 66,
+      "body_vertices": 13047,
+      "body_polygons": 23580,
+      "masked_body_triangles": 4016,
+      "body_weights": {
+        "unweighted": 0,
+        "bad_sum": 0,
+        "max_infl": 4,
+        "min_sum": 0.9999998814892024,
+        "max_sum": 1.000000096884321,
+        "nonweighted_bone_weights": 0
+      },
+      "images": 5,
+      "materials": 11,
+      "parts": {
+        "belt_pouch": {
+          "verts": 102,
+          "polys": 192,
+          "textures": 0,
+          "weights": {
+            "unweighted": 0,
+            "bad_sum": 0,
+            "max_infl": 1,
+            "min_sum": 1.0,
+            "max_sum": 1.0,
+            "nonweighted_bone_weights": 0
+          }
+        },
+        "cc0_elegant_blouse": {
+          "verts": 2026,
+          "polys": 3464,
+          "textures": 3,
+          "weights": {
+            "unweighted": 0,
+            "bad_sum": 0,
+            "max_infl": 4,
+            "min_sum": 0.9999998715939,
+            "max_sum": 1.0000001043081284,
+            "nonweighted_bone_weights": 0
+          }
+        },
+        "knee_cloak": {
+          "verts": 99,
+          "polys": 160,
+          "textures": 1,
+          "weights": {
+            "unweighted": 0,
+            "bad_sum": 0,
+            "max_infl": 3,
+            "min_sum": 0.9999999701976776,
+            "max_sum": 1.0000000596046448,
+            "nonweighted_bone_weights": 0
+          }
+        },
+        "shield_proxy": {
+          "verts": 420,
+          "polys": 832,
+          "textures": 0,
+          "weights": {
+            "unweighted": 0,
+            "bad_sum": 0,
+            "max_infl": 1,
+            "min_sum": 1.0,
+            "max_sum": 1.0,
+            "nonweighted_bone_weights": 0
+          }
+        },
+        "short_swept": {
+          "verts": 500,
+          "polys": 768,
+          "textures": 1,
+          "weights": {
+            "unweighted": 0,
+            "bad_sum": 0,
+            "max_infl": 1,
+            "min_sum": 1.0,
+            "max_sum": 1.0,
+            "nonweighted_bone_weights": 0
+          }
+        },
+        "sword_proxy": {
+          "verts": 124,
+          "polys": 232,
+          "textures": 0,
+          "weights": {
+            "unweighted": 0,
+            "bad_sum": 0,
+            "max_infl": 1,
+            "min_sum": 1.0,
+            "max_sum": 1.0,
+            "nonweighted_bone_weights": 0
+          }
+        },
+        "wrist_bracer": {
+          "verts": 256,
+          "polys": 512,
+          "textures": 0,
+          "weights": {
+            "unweighted": 0,
+            "bad_sum": 0,
+            "max_infl": 1,
+            "min_sum": 1.0,
+            "max_sum": 1.0,
+            "nonweighted_bone_weights": 0
+          }
+        }
+      },
+      "animations": {
+        "root_motion": {
+          "frames": {
+            "0": {
+              "time_s": 0.0,
+              "body_max_error_m": 0.0010335055412724614,
+              "body_rms_m": 1.7792427483125814e-05,
+              "parts": {
+                "belt_pouch": {
+                  "max_error_m": 7.028863535651908e-08,
+                  "rms_m": 3.572601642106966e-08
+                },
+                "cc0_elegant_blouse": {
+                  "max_error_m": 0.001438479288481176,
+                  "rms_m": 0.0008216683795785552
+                },
+                "knee_cloak": {
+                  "max_error_m": 2.5609890030864335e-07,
+                  "rms_m": 1.0999201502374802e-07
+                },
+                "shield_proxy": {
+                  "max_error_m": 3.3848931479951716e-07,
+                  "rms_m": 1.7352511787941657e-07
+                },
+                "short_swept": {
+                  "max_error_m": 2.9512199262171634e-07,
+                  "rms_m": 1.8923556785602093e-07
+                },
+                "sword_proxy": {
+                  "max_error_m": 6.976544568715326e-07,
+                  "rms_m": 4.166453470167056e-07
+                },
+                "wrist_bracer": {
+                  "max_error_m": 4.3323845488885127e-07,
+                  "rms_m": 3.395226601365717e-07
+                }
+              },
+              "root_pos": [
+                0.0022209633607417345,
+                0.04314510151743889,
+                -2.953588040810473e-09
+              ],
+              "z_bounds": [
+                0.0013467208482325077,
+                1.7248131036758423
+              ]
+            },
+            "7": {
+              "time_s": 0.233333333,
+              "body_max_error_m": 0.0010031657293438911,
+              "body_rms_m": 1.807906513282264e-05,
+              "parts": {
+                "belt_pouch": {
+                  "max_error_m": 1.4136482207049994e-07,
+                  "rms_m": 9.396851901251874e-08
+                },
+                "cc0_elegant_blouse": {
+                  "max_error_m": 0.0016766298795118928,
+                  "rms_m": 0.0009453722880873365
+                },
+                "knee_cloak": {
+                  "max_error_m": 2.9690352221223293e-07,
+                  "rms_m": 1.38663386569959e-07
+                },
+                "shield_proxy": {
+                  "max_error_m": 4.588009119288472e-07,
+                  "rms_m": 3.170999383436987e-07
+                },
+                "short_swept": {
+                  "max_error_m": 3.1453893711841374e-07,
+                  "rms_m": 2.384164468998481e-07
+                },
+                "sword_proxy": {
+                  "max_error_m": 2.788747508475353e-07,
+                  "rms_m": 1.4706109457957006e-07
+                },
+                "wrist_bracer": {
+                  "max_error_m": 2.6656007889869215e-07,
+                  "rms_m": 1.338741778518665e-07
+                }
+              },
+              "root_pos": [
+                0.026235057041049004,
+                -0.32304835319519043,
+                2.2114949871365752e-08
+              ],
+              "z_bounds": [
+                -0.0022443346679210663,
+                1.6787538528442383
+              ]
+            },
+            "15": {
+              "time_s": 0.5,
+              "body_max_error_m": 0.0010344466427341104,
+              "body_rms_m": 1.7813439589260128e-05,
+              "parts": {
+                "belt_pouch": {
+                  "max_error_m": 2.154235829721074e-07,
+                  "rms_m": 1.6153147672412283e-07
+                },
+                "cc0_elegant_blouse": {
+                  "max_error_m": 0.0013220353284850717,
+                  "rms_m": 0.0007460749111826258
+                },
+                "knee_cloak": {
+                  "max_error_m": 2.883251966068201e-07,
+                  "rms_m": 1.7823881854383932e-07
+                },
+                "shield_proxy": {
+                  "max_error_m": 3.5762786865234375e-07,
+                  "rms_m": 2.43839556726999e-07
+                },
+                "short_swept": {
+                  "max_error_m": 5.075699505141529e-07,
+                  "rms_m": 3.7321733345907234e-07
+                },
+                "sword_proxy": {
+                  "max_error_m": 3.734220399564947e-07,
+                  "rms_m": 1.947028291485539e-07
+                },
+                "wrist_bracer": {
+                  "max_error_m": 2.731428025981586e-07,
+                  "rms_m": 1.4515193385962412e-07
+                }
+              },
+              "root_pos": [
+                0.047277770936489105,
+                -0.7302970886230469,
+                4.999401426175609e-08
+              ],
+              "z_bounds": [
+                0.0018030866049230099,
+                1.7241625785827637
+              ]
+            },
+            "22": {
+              "time_s": 0.733333333,
+              "body_max_error_m": 0.0010568301659077406,
+              "body_rms_m": 1.7698307317297975e-05,
+              "parts": {
+                "belt_pouch": {
+                  "max_error_m": 2.5680196813482326e-07,
+                  "rms_m": 2.033960631198675e-07
+                },
+                "cc0_elegant_blouse": {
+                  "max_error_m": 0.0016719974810257554,
+                  "rms_m": 0.0009705357999655748
+                },
+                "knee_cloak": {
+                  "max_error_m": 5.5275074828387e-07,
+                  "rms_m": 2.546092336326437e-07
+                },
+                "shield_proxy": {
+                  "max_error_m": 4.844596332986839e-07,
+                  "rms_m": 3.103943063604838e-07
+                },
+                "short_swept": {
+                  "max_error_m": 4.5370609313977184e-07,
+                  "rms_m": 3.32969809581333e-07
+                },
+                "sword_proxy": {
+                  "max_error_m": 5.778884997198475e-07,
+                  "rms_m": 3.994816725269294e-07
+                },
+                "wrist_bracer": {
+                  "max_error_m": 3.686343745812337e-07,
+                  "rms_m": 2.6850693739133935e-07
+                }
+              },
+              "root_pos": [
+                0.02127484232187271,
+                -1.0895757675170898,
+                7.458918815927973e-08
+              ],
+              "z_bounds": [
+                -0.002098316326737404,
+                1.681715488433838
+              ]
+            },
+            "29": {
+              "time_s": 0.966666667,
+              "body_max_error_m": 0.0010338346473872662,
+              "body_rms_m": 1.7796127196254692e-05,
+              "parts": {
+                "belt_pouch": {
+                  "max_error_m": 3.321989936466707e-07,
+                  "rms_m": 2.64507438630326e-07
+                },
+                "cc0_elegant_blouse": {
+                  "max_error_m": 0.0014387199189513922,
+                  "rms_m": 0.0008216932653603716
+                },
+                "knee_cloak": {
+                  "max_error_m": 4.7145164216999547e-07,
+                  "rms_m": 3.044075411609407e-07
+                },
+                "shield_proxy": {
+                  "max_error_m": 6.2815064438837e-07,
+                  "rms_m": 4.2645583111907635e-07
+                },
+                "short_swept": {
+                  "max_error_m": 6.320518082247872e-07,
+                  "rms_m": 4.870903621879723e-07
+                },
+                "sword_proxy": {
+                  "max_error_m": 6.251387958400301e-07,
+                  "rms_m": 3.9302168641901066e-07
+                },
+                "wrist_bracer": {
+                  "max_error_m": 4.655271652609372e-07,
+                  "rms_m": 3.229447484408567e-07
+                }
+              },
+              "root_pos": [
+                0.002221184317022562,
+                -1.420560359954834,
+                9.724742966454869e-08
+              ],
+              "z_bounds": [
+                0.0013468479737639427,
+                1.7248133420944214
+              ]
+            }
+          },
+          "root_travel_m": 1.463705461472293
+        },
+        "in_place": {
+          "frames": {
+            "0": {
+              "time_s": 0.0,
+              "body_max_error_m": 0.0010335138067603111,
+              "body_rms_m": 1.7792691326968133e-05,
+              "parts": {
+                "belt_pouch": {
+                  "max_error_m": 7.893748943388346e-08,
+                  "rms_m": 4.201886429915992e-08
+                },
+                "cc0_elegant_blouse": {
+                  "max_error_m": 0.001438488601706922,
+                  "rms_m": 0.0008216704841348296
+                },
+                "knee_cloak": {
+                  "max_error_m": 2.6530761942922254e-07,
+                  "rms_m": 1.0704060367462413e-07
+                },
+                "shield_proxy": {
+                  "max_error_m": 3.3848931479951716e-07,
+                  "rms_m": 1.7018711343687093e-07
+                },
+                "short_swept": {
+                  "max_error_m": 2.8759626502505853e-07,
+                  "rms_m": 1.773306262772974e-07
+                },
+                "sword_proxy": {
+                  "max_error_m": 6.976544568715326e-07,
+                  "rms_m": 4.298671513551369e-07
+                },
+                "wrist_bracer": {
+                  "max_error_m": 4.110668498924497e-07,
+                  "rms_m": 3.254947507547882e-07
+                }
+              },
+              "root_pos": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "z_bounds": [
+                0.0013467208482325077,
+                1.7248131036758423
+              ]
+            },
+            "7": {
+              "time_s": 0.233333333,
+              "body_max_error_m": 0.0010031532729044557,
+              "body_rms_m": 1.8078979508861697e-05,
+              "parts": {
+                "belt_pouch": {
+                  "max_error_m": 1.2644053981603065e-07,
+                  "rms_m": 7.492100448639684e-08
+                },
+                "cc0_elegant_blouse": {
+                  "max_error_m": 0.0016765561886131763,
+                  "rms_m": 0.0009453713250126254
+                },
+                "knee_cloak": {
+                  "max_error_m": 2.9389684641500935e-07,
+                  "rms_m": 1.2656534753883428e-07
+                },
+                "shield_proxy": {
+                  "max_error_m": 3.697013255532511e-07,
+                  "rms_m": 2.5182566581153464e-07
+                },
+                "short_swept": {
+                  "max_error_m": 2.661338669440738e-07,
+                  "rms_m": 1.9183649492222355e-07
+                },
+                "sword_proxy": {
+                  "max_error_m": 2.5506679435238766e-07,
+                  "rms_m": 1.2642638246382077e-07
+                },
+                "wrist_bracer": {
+                  "max_error_m": 2.5506679435238766e-07,
+                  "rms_m": 1.296379600610997e-07
+                }
+              },
+              "root_pos": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "z_bounds": [
+                -0.0022443346679210663,
+                1.6787538528442383
+              ]
+            },
+            "15": {
+              "time_s": 0.5,
+              "body_max_error_m": 0.0010345559567213058,
+              "body_rms_m": 1.7812710786667207e-05,
+              "parts": {
+                "belt_pouch": {
+                  "max_error_m": 1.8907454091277032e-07,
+                  "rms_m": 1.2866508496194547e-07
+                },
+                "cc0_elegant_blouse": {
+                  "max_error_m": 0.0013219828251749277,
+                  "rms_m": 0.0007460753545716328
+                },
+                "knee_cloak": {
+                  "max_error_m": 3.595628754737845e-07,
+                  "rms_m": 1.4343409185893614e-07
+                },
+                "shield_proxy": {
+                  "max_error_m": 3.0282737384368374e-07,
+                  "rms_m": 2.0792946401702885e-07
+                },
+                "short_swept": {
+                  "max_error_m": 4.852038841818285e-07,
+                  "rms_m": 3.488695103614714e-07
+                },
+                "sword_proxy": {
+                  "max_error_m": 4.470348358154297e-07,
+                  "rms_m": 1.814038832212053e-07
+                },
+                "wrist_bracer": {
+                  "max_error_m": 3.013573461885244e-07,
+                  "rms_m": 1.5559638309655948e-07
+                }
+              },
+              "root_pos": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "z_bounds": [
+                0.001802967395633459,
+                1.7241625785827637
+              ]
+            },
+            "22": {
+              "time_s": 0.733333333,
+              "body_max_error_m": 0.0010568213183432817,
+              "body_rms_m": 1.7696220405146138e-05,
+              "parts": {
+                "belt_pouch": {
+                  "max_error_m": 1.9428736663940072e-07,
+                  "rms_m": 1.473013335573512e-07
+                },
+                "cc0_elegant_blouse": {
+                  "max_error_m": 0.001671931822784245,
+                  "rms_m": 0.0009705260312766189
+                },
+                "knee_cloak": {
+                  "max_error_m": 4.4183673253428424e-07,
+                  "rms_m": 1.58725212515388e-07
+                },
+                "shield_proxy": {
+                  "max_error_m": 3.9000070728434366e-07,
+                  "rms_m": 2.3459781347994219e-07
+                },
+                "short_swept": {
+                  "max_error_m": 2.60024194176367e-07,
+                  "rms_m": 1.397932335964136e-07
+                },
+                "sword_proxy": {
+                  "max_error_m": 3.998401041371835e-07,
+                  "rms_m": 2.2306544551370345e-07
+                },
+                "wrist_bracer": {
+                  "max_error_m": 2.7069302177551435e-07,
+                  "rms_m": 1.2306041150733634e-07
+                }
+              },
+              "root_pos": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "z_bounds": [
+                -0.0020983759313821793,
+                1.681715488433838
+              ]
+            },
+            "29": {
+              "time_s": 0.966666667,
+              "body_max_error_m": 0.0010335949482396245,
+              "body_rms_m": 1.7791731279348656e-05,
+              "parts": {
+                "belt_pouch": {
+                  "max_error_m": 1.242818541413726e-07,
+                  "rms_m": 7.649606162907425e-08
+                },
+                "cc0_elegant_blouse": {
+                  "max_error_m": 0.0014384404057636857,
+                  "rms_m": 0.0008216747667805713
+                },
+                "knee_cloak": {
+                  "max_error_m": 3.111453850124235e-07,
+                  "rms_m": 1.2904310005094344e-07
+                },
+                "shield_proxy": {
+                  "max_error_m": 4.034336313907261e-07,
+                  "rms_m": 1.8878583614454434e-07
+                },
+                "short_swept": {
+                  "max_error_m": 2.8759626502505853e-07,
+                  "rms_m": 1.8237052344910854e-07
+                },
+                "sword_proxy": {
+                  "max_error_m": 5.877936928300187e-07,
+                  "rms_m": 3.3888665332236477e-07
+                },
+                "wrist_bracer": {
+                  "max_error_m": 4.1184679844263883e-07,
+                  "rms_m": 3.198107741310009e-07
+                }
+              },
+              "root_pos": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "z_bounds": [
+                0.001346728764474392,
+                1.7248132228851318
+              ]
+            }
+          },
+          "root_travel_m": 0.0
+        }
+      }
+    }
+  ]
+}

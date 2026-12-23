@@ -1,0 +1,456 @@
+{
+  "schema_version": 1,
+  "id": "env.lighting.portable_metal_lantern",
+  "name": "Portable metal lantern",
+  "category": "environment.lighting",
+  "revision": 1,
+  "description": "Compact blackened-iron hand lantern with a glowing amber chimney, protective cage ribs, bronze vent finial and arched carry handle.",
+  "measurements": "",
+  "parameters": {
+    "body_radius": {
+      "label": "Glass body radius",
+      "type": "number",
+      "description": "Radius of the amber glass chimney inside the protective cage.",
+      "min": 85,
+      "max": 125,
+      "step": 5,
+      "default": 105,
+      "unit": "mm"
+    },
+    "glow": {
+      "label": "Amber panel emissive strength",
+      "type": "number",
+      "description": "Visual-only emission of the glass chimney.",
+      "min": 0.0,
+      "max": 4.0,
+      "step": 0.1,
+      "default": 0.75
+    },
+    "iron_color": {
+      "label": "Blackened iron colour",
+      "type": "color",
+      "description": "Linear RGB colour of the lantern body and handle.",
+      "default": [
+        0.055,
+        0.06,
+        0.072
+      ]
+    },
+    "detail": {
+      "label": "Body radial detail",
+      "type": "integer",
+      "description": "Radial segment count of the base, glass and cap.",
+      "min": 6,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "black_iron": {
+      "color": "$iron_color",
+      "metal": 0.86,
+      "rough": 0.52,
+      "double_sided": true,
+      "texture_set": "black_iron_tex"
+    },
+    "aged_bronze": {
+      "color": [
+        0.4,
+        0.255,
+        0.105
+      ],
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    },
+    "amber_glass": {
+      "color": [
+        0.62,
+        0.29,
+        0.07
+      ],
+      "metal": 0.0,
+      "rough": 0.26,
+      "double_sided": true,
+      "emissive": [
+        1.0,
+        0.42,
+        0.1
+      ],
+      "emissive_strength": "$glow"
+    }
+  },
+  "texture_sets": {
+    "black_iron_tex": {
+      "pattern": "blackened_steel",
+      "size": 128,
+      "seed": 68,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.55
+    },
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 75,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    }
+  },
+  "components": [
+    {
+      "id": "base",
+      "material": "black_iron",
+      "geometry": {
+        "type": "loft",
+        "sides": "$detail",
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            0,
+            132,
+            132,
+            132,
+            0,
+            2
+          ],
+          [
+            45,
+            126,
+            126,
+            126,
+            0,
+            2
+          ],
+          [
+            68,
+            102,
+            102,
+            102,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "fuel_tank",
+      "material": "black_iron",
+      "geometry": {
+        "type": "loft",
+        "sides": "$detail",
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            68,
+            96,
+            96,
+            96,
+            0,
+            2
+          ],
+          [
+            108,
+            108,
+            108,
+            108,
+            0,
+            2
+          ],
+          [
+            122,
+            108,
+            108,
+            108,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "glass_chimney",
+      "material": "amber_glass",
+      "geometry": {
+        "type": "loft",
+        "sides": "$detail",
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            112,
+            "$body_radius",
+            "$body_radius",
+            "$body_radius",
+            0,
+            2
+          ],
+          [
+            255,
+            "$body_radius",
+            "$body_radius",
+            "$body_radius",
+            0,
+            2
+          ],
+          [
+            290,
+            74,
+            74,
+            74,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cage_rib_side",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 10,
+        "sides": 5,
+        "path": [
+          [
+            138,
+            105,
+            0
+          ],
+          [
+            138,
+            278,
+            0
+          ]
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "cage_rib_side_L"
+      }
+    },
+    {
+      "id": "cage_rib_front",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 10,
+        "sides": 5,
+        "path": [
+          [
+            0,
+            105,
+            138
+          ],
+          [
+            0,
+            278,
+            138
+          ]
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "cage_rib_front_R"
+      }
+    },
+    {
+      "id": "top_cap",
+      "material": "black_iron",
+      "geometry": {
+        "type": "loft",
+        "sides": "$detail",
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            282,
+            86,
+            86,
+            86,
+            0,
+            2
+          ],
+          [
+            335,
+            128,
+            128,
+            128,
+            0,
+            2
+          ],
+          [
+            372,
+            34,
+            34,
+            34,
+            0,
+            2
+          ],
+          [
+            392,
+            26,
+            26,
+            26,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "vent_finial",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            392,
+            36,
+            36,
+            36,
+            0,
+            2
+          ],
+          [
+            420,
+            12,
+            12,
+            12,
+            0,
+            2
+          ],
+          [
+            454,
+            34,
+            34,
+            34,
+            0,
+            2
+          ],
+          [
+            482,
+            6,
+            6,
+            6,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "carry_handle",
+      "material": "black_iron",
+      "geometry": {
+        "type": "sweep",
+        "radius": 11,
+        "sides": 6,
+        "path": [
+          [
+            -118,
+            330,
+            0
+          ],
+          [
+            -110,
+            440,
+            0
+          ],
+          [
+            0,
+            512,
+            0
+          ],
+          [
+            110,
+            440,
+            0
+          ],
+          [
+            118,
+            330,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "handle_hangers",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 20,
+        "seg": 6,
+        "rings": 4,
+        "position": [
+          0,
+          340,
+          0
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 20,
+            "seg": 6,
+            "rings": 4,
+            "position": [
+              122,
+              340,
+              0
+            ]
+          }
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 20,
+            "seg": 6,
+            "rings": 4,
+            "position": [
+              -122,
+              340,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 5,
+    "category_code": "A",
+    "category_label": "Lighting and civic infrastructure",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "floor_or_tabletop",
+      "origin": "base_center_y0"
+    },
+    "light_position_mm": [
+      0,
+      210,
+      0
+    ],
+    "emissive_visual_only": true
+  }
+}

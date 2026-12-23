@@ -1,0 +1,1056 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-22T22:06:23Z",
+  "source_lab": {
+    "root": "/home/zach/prisma-experiment",
+    "policy": "Preserved read-only parallel R&D environment; never modified, moved or vendored.",
+    "phase_1": "clothing/ — loft primitive and garment recipes/renders",
+    "phase_2": "expansion/ — loft + shell, steel/Gothic modular armor, hm08-fitted dresses, LOD/UV/material experiments",
+    "phase_3": "stages/ — extended armor kit, body-derived underlayers, interface contracts, variants, animation diagnostics"
+  },
+  "prisma_upstream": {
+    "repository": "https://github.com/Mdx2025/prisma-render",
+    "commit": "c374342efb09bf59c88adceba9667b06a87ed877",
+    "license": "Apache-2.0",
+    "license_file_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "notice_sha256": "847febc85fece138e9b762c7b457fc3a3bf2648bd0f14b873eb6a05281e7793b",
+    "third_party_sha256": "f83bf04f77f8df5e6de47a181c1001ab6956a0274fcf5d65fe93fa009106b044",
+    "local_engine_patch": "expansion/engine.patch",
+    "local_engine_patch_sha256": "683f26a6c6793808f2addf545a7ae21f27455769187466edd584f3cc58bf831a",
+    "local_modified_files": [
+      "include/prisma/geometry.hpp",
+      "studio/model.py",
+      "studio/scene.hpp"
+    ],
+    "redistribution_status": "Local evaluation only; Prisma source, binary and local modifications are not copied into Lantern and Steel. Params/geometry algorithms are independently reimplemented in Rust from our own research scripts; any copied expression requires Apache-2.0 NOTICE/third-party review before redistribution."
+  },
+  "prototype_sources": {
+    "clothing/generate.py": {
+      "sha256": "f85ca1943258940ff8cf1ae6dcbf2e56e4555880d692fe78ad69e6ed083daecb",
+      "bytes": 27988,
+      "role": "Phase 1 parametric dress generator",
+      "license": "Original Lantern and Steel research script; no Prisma code redistributed"
+    },
+    "clothing/render_all.py": {
+      "sha256": "7c1cd1b529ca15fd616bf072723b083d685ffb27aa7899b0e1eabd5182473cf0",
+      "bytes": 12214,
+      "role": "Phase 1 regeneration/render driver",
+      "license": "Original Lantern and Steel research script; no Prisma code redistributed"
+    },
+    "expansion/scripts/parametric.py": {
+      "sha256": "e9a07ffab28315c9ccdbd678f00b34ff13a5f6125860cc5e64806b2b416bf798",
+      "bytes": 26546,
+      "role": "Phase 2 loft/shell/mesh/UV reference math",
+      "license": "Original Lantern and Steel research script; no Prisma code redistributed"
+    },
+    "expansion/scripts/armor.py": {
+      "sha256": "6c26670377c4ede5d3f6fdd678235d4114f6453c3eea4546c110ffb935e513bb",
+      "bytes": 38378,
+      "role": "Phase 2 modular armor style/component builder",
+      "license": "Original Lantern and Steel research script; no Prisma code redistributed"
+    },
+    "expansion/scripts/dresses.py": {
+      "sha256": "01e02e87beba3b2f10b06501b64154fc618e0d1a2c40e1d794bf5b40faf675a1",
+      "bytes": 12670,
+      "role": "Phase 2 hm08-fitted dress specs and LOD sampling",
+      "license": "Original Lantern and Steel research script; no Prisma code redistributed"
+    },
+    "expansion/scripts/extract_hm08.py": {
+      "sha256": "3acc91468124296981eae20dcb0510a6bb6242bd3ee0639875119f48bdcfd9fc",
+      "bytes": 18979,
+      "role": "Reference hm08 measurement extraction",
+      "license": "Original Lantern and Steel research script; no Prisma code redistributed"
+    },
+    "expansion/scripts/uv_prims.py": {
+      "sha256": "27e8e6aafbbda32c472672078265d5cdbb22573716199a6648ab32dd664fd0b8",
+      "bytes": 9401,
+      "role": "Phase 2 custom UV/trims assembly",
+      "license": "Original Lantern and Steel research script; no Prisma code redistributed"
+    },
+    "expansion/scripts/mesh_io.py": {
+      "sha256": "abc7e11c84c4dce7c5fa614f19a346b68ca173460de2bb5b0f00e6d2d5a53bb2",
+      "bytes": 20581,
+      "role": "Phase 2 GLB/OBJ writer reference",
+      "license": "Original Lantern and Steel research script; no Prisma code redistributed"
+    },
+    "expansion/scripts/build_expansion.py": {
+      "sha256": "b54aa9f4140e70125e01bea71d23f707eed04ad6eb7ba6cff6b7b87d09a09052",
+      "bytes": 19925,
+      "role": "Phase 2 regeneration driver",
+      "license": "Original Lantern and Steel research script; no Prisma code redistributed"
+    },
+    "expansion/scripts/fit_check.py": {
+      "sha256": "6d033577173dc01e8f7c6eab70a273ab80fab7daa0b2f31fcd6a790eb4ce7515",
+      "bytes": 6913,
+      "role": "Phase 2 analytic/BVH fit reference",
+      "license": "Original Lantern and Steel research script; no Prisma code redistributed"
+    },
+    "expansion/scripts/dress_fit_check.py": {
+      "sha256": "f56e79abf62b1ebac50ad8324d4b83781c2abc4cbe170cc8017c371cc980f306",
+      "bytes": 2455,
+      "role": "Phase 2 dress fit reference",
+      "license": "Original Lantern and Steel research script; no Prisma code redistributed"
+    },
+    "expansion/scripts/scene_util.py": {
+      "sha256": "bf752c33778c4a64812605b419c6d89733243dc8e38b71d1e12e302768d207bd",
+      "bytes": 3214,
+      "role": "Prisma scene helper reference",
+      "license": "Original Lantern and Steel research script; no Prisma code redistributed"
+    },
+    "expansion/scripts/render_util.py": {
+      "sha256": "06d3c5378834a6c0e9d40b299b8cc411294d356ce35de072b36c99922676c9a4",
+      "bytes": 4403,
+      "role": "Prisma render helper reference",
+      "license": "Original Lantern and Steel research script; no Prisma code redistributed"
+    },
+    "expansion/scripts/make_textures.py": {
+      "sha256": "5016811d0d1ee81005d934e81c6ed3e4aaaa6a86ecc73334c4fb95e0c59baeab",
+      "bytes": 7433,
+      "role": "Deterministic tileable PBR texture reference",
+      "license": "Original Lantern and Steel research script; no Prisma code redistributed"
+    },
+    "expansion/scripts/build_materials.py": {
+      "sha256": "978095c92f4e251de677de488975ae7fb538a6fc6625bf2eb9a39615b3751445",
+      "bytes": 7583,
+      "role": "Material/bake pipeline reference",
+      "license": "Original Lantern and Steel research script; no Prisma code redistributed"
+    },
+    "stages/scripts/armor_s2.py": {
+      "sha256": "9de4198b975c807c95d7e686515c051d22758ee4b804b47911305280ee2876a1",
+      "bytes": 42661,
+      "role": "Phase 3 revised modular armor reference",
+      "license": "Original Lantern and Steel research script; no Prisma code redistributed"
+    },
+    "stages/scripts/build_stage2.py": {
+      "sha256": "a2ddd928cf985d7e8f686836432899d4418c1accd3a31362b0213028417bfcdf",
+      "bytes": 6928,
+      "role": "Phase 3 component export/reference driver",
+      "license": "Original Lantern and Steel research script; no Prisma code redistributed"
+    },
+    "stages/scripts/build_stage3.py": {
+      "sha256": "50458b33832f9bfe0a55df2043aab751ada199f39c6ed4c8082df2205b6c94a4",
+      "bytes": 18333,
+      "role": "Phase 3 interface/variant reference",
+      "license": "Original Lantern and Steel research script; no Prisma code redistributed"
+    },
+    "stages/scripts/build_underlayers.py": {
+      "sha256": "cef3c6bb8c5703cf0ee504f2fbe85593298c1b043835b41e7c2dab791225ae6c",
+      "bytes": 13739,
+      "role": "Phase 3 body-derived underlayer reference",
+      "license": "Original Lantern and Steel research script; no Prisma code redistributed"
+    },
+    "stages/scripts/build_character_glb.py": {
+      "sha256": "7bae9c02816400c9be54f824b2dc712ed7506e13cba05e010023cfe9d2f7fbe7",
+      "bytes": 26984,
+      "role": "Phase 3 read-only body/animation reference input builder",
+      "license": "Original Lantern and Steel research script; no Prisma code redistributed"
+    }
+  },
+  "reference_outputs": {
+    "expansion/renders/lod/kirtle/high_clay.png": {
+      "sha256": "7ae50f0c94cbd77e8a0389a9f06e5a15276751c56c24ae266277afc47f8ff29e",
+      "bytes": 224722,
+      "role": "kirtle garment high-resolution neutral clay render"
+    },
+    "expansion/renders/lod/dark_elf/high_clay.png": {
+      "sha256": "9f7da2eb5c41046d59fb612cb7c7a05214b11b0d83445f46db0634b67cec8409",
+      "bytes": 228241,
+      "role": "dark-elf gown high-resolution neutral clay render"
+    },
+    "expansion/renders/armor_steel/components/cuirass_front.png": {
+      "sha256": "1b93bf4bef5d67d0d5f89b750c31d5b3c8a46153678ee704f2f2eb23d3364c4e",
+      "bytes": 280019,
+      "role": "steel cuirass front component render"
+    },
+    "expansion/renders/armor_steel/components/pauldron_L_lame1.png": {
+      "sha256": "0bd688f759ff9effeb25de470fcadc576e49311c0c97a52f2228db033fbbc9e3",
+      "bytes": 244988,
+      "role": "steel pauldron lame 1 component render"
+    },
+    "expansion/renders/armor_steel/components/vambrace_L.png": {
+      "sha256": "2050bc699da688a9d667bf727001b302d1dd9d381dabce47130ad0490101b154",
+      "bytes": 265949,
+      "role": "steel vambrace component render"
+    },
+    "expansion/renders/armor_steel/components/greave_L.png": {
+      "sha256": "8faabd81f8997f38fdcac1ad2ce2bf8bb51c2f172477da2642e17b23f9cb7594",
+      "bytes": 258826,
+      "role": "steel greave component render"
+    },
+    "expansion/renders/armor_steel/components/helmet.png": {
+      "sha256": "439fe997c76b3963c5c272ff1783bd0b02e5c17c3bcd59723f2e414dec8aceb1",
+      "bytes": 240494,
+      "role": "steel helmet component render"
+    },
+    "expansion/renders/armor_gothic/components/cuirass_front.png": {
+      "sha256": "ff627228a51217d574c018aaad20873490126c8bc83ceb1fe787b6e07cbd8c62",
+      "bytes": 263523,
+      "role": "Gothic cuirass front component render"
+    },
+    "expansion/renders/armor_gothic/components/pauldron_L_lame1.png": {
+      "sha256": "feef727322453c970fd26ef3a8daca21e63352a1d7d879a819b63c81d888b3eb",
+      "bytes": 239030,
+      "role": "Gothic pauldron lame 1 component render"
+    },
+    "expansion/renders/armor_gothic/components/vambrace_L.png": {
+      "sha256": "6ce8851fd5e322506269f821aec920cf23453a0436e4da37faf187c123d0c6c9",
+      "bytes": 263055,
+      "role": "Gothic vambrace component render"
+    },
+    "expansion/renders/armor_gothic/components/greave_L.png": {
+      "sha256": "675dd86c0f84b11d9d34ab884d1989adfad06b484b4f99b495ea8cdcb2b39126",
+      "bytes": 245947,
+      "role": "Gothic greave component render"
+    },
+    "expansion/renders/armor_gothic/components/helmet.png": {
+      "sha256": "d44dcbd0bf4f50ebdd960a253d5b1cec6cc9add9159776fbc28dddc08ff8eb9f",
+      "bytes": 238337,
+      "role": "Gothic helmet component render"
+    },
+    "expansion/renders/armor_steel/clay_front.png": {
+      "sha256": "6f07760192d6adbc4b0c19c7a0a5a146ef61cd1301385ebfdba0a8c7cb718420",
+      "bytes": 301692,
+      "role": "steel assembled kit neutral clay front"
+    },
+    "expansion/renders/armor_gothic/clay_front.png": {
+      "sha256": "c992171c121e396bc422b256b84cc2352b418eb6267c4d6779b1ba65bb1f40e8",
+      "bytes": 303474,
+      "role": "Gothic assembled kit neutral clay front"
+    },
+    "expansion/renders/dresses/kirtle/fit_clay_front.png": {
+      "sha256": "b6a557e9ca5f9ca4a1d10b85ecbc905e44e357c6b7670a93d1fc13cb4b664231",
+      "bytes": 303019,
+      "role": "kirtle fitted on hm08 neutral clay front"
+    },
+    "expansion/renders/dresses/dark_elf/fit_clay_front.png": {
+      "sha256": "310957ca5aa823737f26e807d81a86aa7df1ad19862c84e7d57d7c9ab89c703d",
+      "bytes": 306910,
+      "role": "dark-elf gown fitted on hm08 neutral clay front"
+    }
+  },
+  "reference_outputs_copied_for_review": {
+    "expansion/renders/lod/kirtle/high_clay.png": "art/preview/asset-generator/reference/kirtle_high_clay.png",
+    "expansion/renders/lod/dark_elf/high_clay.png": "art/preview/asset-generator/reference/dark_elf_high_clay.png",
+    "expansion/renders/armor_steel/components/cuirass_front.png": "art/preview/asset-generator/reference/steel_cuirass_front.png",
+    "expansion/renders/armor_steel/components/pauldron_L_lame1.png": "art/preview/asset-generator/reference/steel_pauldron_L_lame1.png",
+    "expansion/renders/armor_steel/components/vambrace_L.png": "art/preview/asset-generator/reference/steel_vambrace_L.png",
+    "expansion/renders/armor_steel/components/greave_L.png": "art/preview/asset-generator/reference/steel_greave_L.png",
+    "expansion/renders/armor_steel/components/helmet.png": "art/preview/asset-generator/reference/steel_helmet.png",
+    "expansion/renders/armor_gothic/components/cuirass_front.png": "art/preview/asset-generator/reference/gothic_cuirass_front.png",
+    "expansion/renders/armor_gothic/components/pauldron_L_lame1.png": "art/preview/asset-generator/reference/gothic_pauldron_L_lame1.png",
+    "expansion/renders/armor_gothic/components/vambrace_L.png": "art/preview/asset-generator/reference/gothic_vambrace_L.png",
+    "expansion/renders/armor_gothic/components/greave_L.png": "art/preview/asset-generator/reference/gothic_greave_L.png",
+    "expansion/renders/armor_gothic/components/helmet.png": "art/preview/asset-generator/reference/gothic_helmet.png",
+    "expansion/renders/armor_steel/clay_front.png": "art/preview/asset-generator/reference/steel_assembled_clay_front.png",
+    "expansion/renders/armor_gothic/clay_front.png": "art/preview/asset-generator/reference/gothic_assembled_clay_front.png",
+    "expansion/renders/dresses/kirtle/fit_clay_front.png": "art/preview/asset-generator/reference/kirtle_fit_clay_front.png",
+    "expansion/renders/dresses/dark_elf/fit_clay_front.png": "art/preview/asset-generator/reference/dark_elf_fit_clay_front.png"
+  },
+  "canonical_body_inputs": {
+    "asset_pack": "hm08-mpfb2.0.18-8e761e6624b8",
+    "neutral_glb_local_path": "/run/media/zach/Games/lantern-and-steel/art/lab/character-studio/out/glb/neutral.glb",
+    "neutral_glb_sha256": "7c526e92450bead0eefd7441a379489a3711ab51684e3d2977320603ca02685e",
+    "reference_measurement_file_sha256": "442e2c8fb8f532b7b20200bbc653ce88518c642558a4e4b09d1fb522372bb1ea",
+    "reference_build_report_sha256": "af085497d37845cf1b4ce1c6c6b875d3ae89f950982fb11c82a7846ab62af618",
+    "note": "Runtime Asset Generator derives measurements from the current canonical Character Studio body/rig; local Prisma data files are reference outputs only and are not runtime dependencies."
+  },
+  "licensing_notes": [
+    "Prisma Render upstream is Apache-2.0 with its own NOTICE and THIRD_PARTY terms; local clone and patch remain untouched in /home/zach/prisma-experiment.",
+    "The Phase 1-3 prototype scripts listed above are original Lantern and Steel research scripts created for the local Prisma experiments; no Prisma source code is copied into the new Rust crate.",
+    "hm08/MPFB base body is CC0; Character Studio owns canonical body/rig/asset-pack identity; generated outputs stay experimental until fitting, animation, optimization and owner visual acceptance gates pass.",
+    "Blender is an external GPL tool used only by optional offline validation/parity rendering, never linked or required at runtime.",
+    "Procedural geometry and procedural PBR textures require no AI inference or external model weights."
+  ],
+  "milestone_1": {
+    "updated_at": "2026-12-22",
+    "status": "experimental; owner visual review pending",
+    "branch": "wip/asset-generator-m1",
+    "base_main": "a0f6d29",
+    "crate": "crates/assetgen (las-assetgen 0.1.0)",
+    "generator_version": "las-assetgen-0.1.0",
+    "recipe_schema_version": 1,
+    "measurement_contract": "hm08_canonical_v1",
+    "implementation_hashes": {
+      "crates/assetgen/templates/dress_kirtle.json": {
+        "sha256": "c4e59cd9cf932f004de5df08cb00449c9e91fba3df4e3df08c54d693a90cfaa4",
+        "role": "built-in dress recipe"
+      },
+      "crates/assetgen/templates/dress_dark_elf.json": {
+        "sha256": "e2b45dcc54984545aef1d67dc67ac6eb03563ede98ac6c3a15ddea2b3a0a5233",
+        "role": "built-in dress recipe"
+      },
+      "crates/assetgen/templates/armor_steel.json": {
+        "sha256": "8073de8f3d887a42132161349645d6304ac027c4d9286b40c45840c994d7959a",
+        "role": "built-in modular armor recipe"
+      },
+      "crates/assetgen/templates/armor_gothic.json": {
+        "sha256": "0ebddd46932af8a5d63c0c2db62d2793e2bc4b9343389b8e6d2c47e0fd5a8380",
+        "role": "built-in modular armor recipe"
+      },
+      "crates/assetgen/tests/fixtures/reference_metrics.json": {
+        "sha256": "ce1bba9772cb7dfb5fed81406b69dfed434cd66d8f4accdfef24fd71ea1dfef7",
+        "role": "derived reference metrics fixture (from retained report_build.json)"
+      },
+      "crates/assetgen/tests/fixtures/hm08_measurements.json": {
+        "sha256": "f407f136334221c302e42b3f3ba321a0c769f1fe44ee1620d42a8dab2c0bb8ef",
+        "role": "retained reference measurement fixture"
+      },
+      "art/preview/asset-generator/parity/parity_metrics.json": {
+        "sha256": "9607e0dd18acafe5ee7d661bdb88d700efdb1cd001f82a5fa0cffafa41d15727",
+        "role": "16 matched parity render metrics"
+      },
+      "art/preview/asset-generator/parity/contact_sheet.png": {
+        "sha256": "f55241840997dca47fe8042e537ef5d13c751b235c4e5ed3473ac3959d0918ca",
+        "role": "matched parity contact sheet"
+      },
+      "art/preview/asset-generator/ui/asset_generator.png": {
+        "sha256": "340391140f417978622c56a1384876e1a30bb7b1b96306903a7b444203f3f5ef",
+        "role": "Studio Asset Generator UI screenshot"
+      }
+    },
+    "canonical_body_extraction": "tools/character-studio/src/asset_generator.rs; evaluated neutral female current asset pack + embedded LAS Humanoid v1 rig weights, no canonical edits",
+    "reference_isolation": "/home/zach/prisma-experiment preserved read-only and never vendored or used as a build/runtime dependency",
+    "licensing_decision": "Original Rust implementation from our research; Prisma source/binary/local patch not copied; redistribution/provenance review remains before reference-derived material leaves local review",
+    "gates": "Generated assets remain experimental with fit/binding/masking, animation, optimization and owner visual acceptance pending; no canonical part promotion."
+  },
+  "ingestion_hardening": {
+    "updated_at": "2026-12-22",
+    "status": "implemented follow-up; owner review pending",
+    "branch": "wip/asset-generator-m1",
+    "limits": {
+      "max_recipe_body_bytes": 4194304,
+      "lossless_sizes_tested": [
+        1024,
+        10240,
+        102400,
+        256000,
+        1048576
+      ]
+    },
+    "investigation": "Prior editor/transport did not truncate or mutate complete recipe text; reported V8 syntax errors came from malformed/truncated pasted text. Follow-up adds file/drop import, raw body transport, structured Rust validation and exact-byte export.",
+    "changed_files_and_evidence": {
+      "crates/assetgen/src/diagnostics.rs": {
+        "sha256": "39b41f11207baaf139d32696061071b19bd737b0a0aa5b602d8a359a5b614e00",
+        "role": "structured six-phase validation pipeline and diagnostics"
+      },
+      "crates/assetgen/src/schema.rs": {
+        "sha256": "0e0176247c712c00a42deb5eaf846e3fa0444725264d81d4440798fa4978e64a",
+        "role": "machine-readable recipe schema v1 and shared limits/vocabulary"
+      },
+      "crates/assetgen/src/lib.rs": {
+        "sha256": "0c780b83e454cafaf6b74492d23321b5034de80e169b44a7123f73c35634130d",
+        "role": "crate module wiring"
+      },
+      "crates/assetgen/tests/validation.rs": {
+        "sha256": "d456d8d6f47528949d682af1b5ec93f4654747a9248ea9e8350007d55bc4e0f3",
+        "role": "validation phase, schema and lossless-size tests"
+      },
+      "tools/character-studio/src/api.rs": {
+        "sha256": "b6507a2d4e5b11495031b1f1fe13574f51d90677c8628e2dd7c4e8b52a2672c5",
+        "role": "raw 4 MiB ingestion, validation/schema/export-recipe endpoints"
+      },
+      "tools/character-studio/src/asset_generator.rs": {
+        "sha256": "f9d00bdcad9ba5c9da29acde3615615137529b8972860b8fde4cc5efcbfc7c3b",
+        "role": "catalog/schema/local-store integration and 4 MiB limit"
+      },
+      "tools/character-studio/src/bin/assetgen.rs": {
+        "sha256": "3d4078292d67f5d72c7c6b8e28a536ec8abb8784b357a61b6f8bd4ff3463b96d",
+        "role": "headless assetgen schema/validate CLI for external agents"
+      },
+      "tools/character-studio/tests/asset_generator.rs": {
+        "sha256": "280647a5cbde31835d3cb26913aeea979b161af3f7d6ee98fcc16cf3d32d554f",
+        "role": "measurement/store/HTTP raw ingestion and round-trip tests"
+      },
+      "tools/character-studio/web/asset_generator.html": {
+        "sha256": "9d05b287c7bc2adfe5b16675f1b15c7aa7c24b02483187bb92d9488d76bab5e0",
+        "role": "Import JSON File button, drop zone and diagnostics panel"
+      },
+      "tools/character-studio/web/asset_generator.js": {
+        "sha256": "1b9b77013c4d0b244dc8cfa81167f38c32e4fdb1cbc22dbe59efff6905ee1f92",
+        "role": "lossless raw text import/drop/export, categorized diagnostics, preview retention"
+      },
+      "tools/character-studio/web/asset_generator.css": {
+        "sha256": "63e253dce83cbbe43d04bf3cc06bbc719c0668029d9c385e921244e74774cfdb",
+        "role": "import/drop/diagnostic styles"
+      },
+      "art/preview/asset-generator/ui/asset_generator_imported.png": {
+        "sha256": "cc90b418960e267e0b8ce5b3319b2805476b19fe3f2d62caf890102254619eb1",
+        "role": "browser evidence: imported compact armor recipe"
+      },
+      "art/preview/asset-generator/ui/asset_generator_diagnostics.png": {
+        "sha256": "1bfce5db34b11a8ab5aea58892710685e159c2bd45a4f70588bca201f50e1418",
+        "role": "browser evidence: schema diagnostic card with previous preview retained"
+      }
+    }
+  },
+  "milestone_2": {
+    "updated_at": "2026-12-22",
+    "status": "implemented experimental checkpoint; owner visual review pending",
+    "branch": "wip/asset-generator-m2",
+    "base_commit": "e266ef0",
+    "base_main_at_start": "a53de75",
+    "crate": "crates/assetgen (las-assetgen 0.1.0; M1-compatible recipe schema additions)",
+    "measurement_contract": "hm08_canonical_v1",
+    "measurement_fixture_sha256": "f407f136334221c302e42b3f3ba321a0c769f1fe44ee1620d42a8dab2c0bb8ef",
+    "implementation_hashes": {
+      "crates/assetgen/src/mesh.rs": {
+        "sha256": "9943eb9e214fc40a2ac1d1ef2275a495d53f40ad1754fd02eb436d11e99fef54",
+        "bytes": 39833,
+        "role": "generic Coons/rail geometry, thickness/offset grids and normal recomputation"
+      },
+      "crates/assetgen/src/deform.rs": {
+        "sha256": "135f0b6983dfa78c59be87159f1d01bee7d95e52a885b48124aa8ec91f2a0118",
+        "bytes": 4099,
+        "role": "generic bulge/crease/fold/sag localized deformation fields"
+      },
+      "crates/assetgen/src/textures.rs": {
+        "sha256": "d2eae307aae4c9c3d31e1a5af1985e3e39b82ec384d4583b0cc406afd68f2cd9",
+        "bytes": 12964,
+        "role": "deterministic procedural PBR base/normal/metallic-roughness PNG generation"
+      },
+      "crates/assetgen/src/rigging.rs": {
+        "sha256": "3ddf6a9bf42b347b006088432c9c66de85558e33d213d488303d289edd82ae04",
+        "bytes": 50813,
+        "role": "las_equipment_rig_v1 contract, LAS66+auxiliary chains, weights, pivots, isolated motion validation"
+      },
+      "crates/assetgen/src/las66_hierarchy.rs": {
+        "sha256": "8c68dad75752398ece814eef08119d5c9f1459c7eb6a82c8075e0d77bded4455",
+        "bytes": 9559,
+        "role": "canonical LAS66 joint names/roles/hierarchy for equipment skin export"
+      },
+      "crates/assetgen/src/report.rs": {
+        "sha256": "30ad9dbe42ae5c1cd80a1fb632ab538188f9996419521440cb68afa0a61c5143",
+        "bytes": 37529,
+        "role": "interference/clearance/rig/GLB/binary weight report generation"
+      },
+      "crates/assetgen/src/recipe.rs": {
+        "sha256": "126eace2bcae7e9c783be71b8c3bade435718644d529e907bf0c35992f297a65",
+        "bytes": 34967,
+        "role": "M2 schema/fields and direct procedural LOD derivation"
+      },
+      "crates/assetgen/src/generator.rs": {
+        "sha256": "d8c7bdf8c675cb89847c7e973055d8c12758d7ffb02508c6d23dcaef51364a5e",
+        "bytes": 38266,
+        "role": "M2 geometry/deformation/texture/rig execution and preview payload"
+      },
+      "crates/assetgen/src/export.rs": {
+        "sha256": "bd92fcf400686c22b8b61a5fcb85b39ff864928ac306b17198f40cc27c4a4747",
+        "bytes": 19915,
+        "role": "GLB embedded textures, UV repeat, materials/extensions and equipment skin export"
+      },
+      "crates/assetgen/src/schema.rs": {
+        "sha256": "4d0b51c21d24bf9cb0b05ed08b796f41ffd67c617874e36e9f3c1e49a2b421f4",
+        "bytes": 33581,
+        "role": "machine-readable recipe schema additions"
+      },
+      "crates/assetgen/src/diagnostics.rs": {
+        "sha256": "606262f63c051ba271036418a8011c23e4f31b104fd29b692237df1c0d77bbb8",
+        "bytes": 116959,
+        "role": "six-phase validation support for M2 fields"
+      },
+      "crates/assetgen/tests/m2.rs": {
+        "sha256": "151603b68f0bac318b5423c4a67b20b650ac2e5248a52e7b445a7fe95b562f5f",
+        "bytes": 19675,
+        "role": "M2 geometry/texture/rig/GLB/LOD/report tests"
+      },
+      "crates/assetgen/templates/dress_invoker_court.json": {
+        "sha256": "be4e4f5256e09c6a2ee7f02caaa62248fa7102718f58e1e6f86d4dc956596f5d",
+        "bytes": 91389,
+        "role": "M2 improved Invoker Court Regalia recipe"
+      },
+      "crates/assetgen/templates/armor_plate_full.json": {
+        "sha256": "877c5e37928b72f81c5375d76c8779e63a18f6e24d802841b39017e88298a3dc",
+        "bytes": 135033,
+        "role": "M2 full plate harness experiment recipe"
+      },
+      "crates/assetgen/recipes/m2/dress_invoker_court_lod45.json": {
+        "sha256": "e2e2caf3f9948945d4864d3021b1fb159d315382f3a15e48599e9d9f5b198449",
+        "bytes": 38489,
+        "role": "direct procedural LOD variant (factor 0.45)"
+      },
+      "crates/assetgen/recipes/m2/armor_plate_full_lod40.json": {
+        "sha256": "4761fa2e182533345cc9031c755214aa7ac8db81a37fa76e3303260902e8ab5e",
+        "bytes": 51893,
+        "role": "direct procedural LOD variant (factor 0.40)"
+      },
+      "tools/character-studio/src/bin/assetgen.rs": {
+        "sha256": "eb93bcb375d03b2fd0d4de9d9eb9b4f8c56568cbdfd8521f2b8371ce053e1ecd",
+        "bytes": 19342,
+        "role": "headless assetgen schema/validate/lod/export/report CLI"
+      },
+      "tools/character-studio/tests/asset_generator.rs": {
+        "sha256": "b829fb2d42f53bb573e2b5b99d43c30a146143eddad3344189ee1e4e3d4c6d85",
+        "bytes": 22605,
+        "role": "Catalog/template/preview/HTTP and M2 overlay-data tests"
+      },
+      "tools/character-studio/web/asset_generator.js": {
+        "sha256": "8b062ef3fa6c1b7c8d73de7e7dc00326be6614f40cd9c8d6b1a1431b9274288b",
+        "bytes": 49900,
+        "role": "Studio texture/emission material preview and rig overlay rendering"
+      },
+      "tools/character-studio/web/asset_generator.html": {
+        "sha256": "bd33e2dd2fdbc5979aab8fa987710b60eec131035563b1725e8203d984665766",
+        "bytes": 7573,
+        "role": "Studio bones/pivots/weights/attachments overlay toggles"
+      },
+      "art/tools/render_asset_generator_m2.py": {
+        "sha256": "22662833a2c2d0fd86c5f0750e4fc2f8d2fba05d522372d52b208422ed36b475",
+        "bytes": 12093,
+        "role": "Blender matcher for clay/textured/lantern/rig renders"
+      },
+      "art/tools/compose_asset_generator_m2_evidence.py": {
+        "sha256": "64397b406716fa2f32f35d2bf6215c22636fe99a9942c0df8956fa4302286a07",
+        "bytes": 13978,
+        "role": "contact sheet/texture atlas/summary composition tool"
+      },
+      "crates/assetgen/tests/validation.rs": {
+        "sha256": "46de2c47f36df0d65526ac1cae9e0d6eef87f17c346768c869e14631423f0c1f",
+        "bytes": 14147,
+        "role": "M1 validation pipeline/ingestion tests preserved and schema geometry count updated for M2"
+      }
+    },
+    "evidence_hashes": {
+      "art/preview/asset-generator/m2/reports/summary.json": {
+        "sha256": "7a472f6b871e0bac242cbcb043277fe17e936e4e6686a3b83ff78c868f6e9e91",
+        "bytes": 19221,
+        "role": "combined M2 metrics/evidence manifest"
+      },
+      "art/preview/asset-generator/m2/reports/concept_alignment.json": {
+        "sha256": "b4444f4190e9269e102bf88dc025cd28b397333ad6db8ba12016ef441aa75877",
+        "bytes": 4945,
+        "role": "qualitative concept-to-recipe alignment and limits"
+      },
+      "art/preview/asset-generator/m2/reports/prior_asset_comparison.json": {
+        "sha256": "f437eb344ca5c45cf735adc271a791fe64237e3a484768467fe56feaaff454d8",
+        "bytes": 1753,
+        "role": "M1 baseline vs M2 high metrics comparison"
+      },
+      "art/preview/asset-generator/m2/reports/invoker_high_report.json": {
+        "sha256": "4b5e1e5b1b5a5fb9d29001b17abcebb1310d2520df8996750fdbe28e784d5d9a",
+        "bytes": 68532,
+        "role": "Invoker high validation/interference/clearance/rig/GLB report"
+      },
+      "art/preview/asset-generator/m2/reports/invoker_lod45_report.json": {
+        "sha256": "092d2548cbbb6fbc5e8aa0eea235e2f478610401771403597ba14a4bbd3c0c94",
+        "bytes": 66846,
+        "role": "Invoker direct-LOD report"
+      },
+      "art/preview/asset-generator/m2/reports/armor_high_report.json": {
+        "sha256": "6e9455cc1b9ab5516a64096aa5c180f68fc5e3abf6e851ccd48ab0806eb835f4",
+        "bytes": 86408,
+        "role": "Full plate high report"
+      },
+      "art/preview/asset-generator/m2/reports/armor_lod40_report.json": {
+        "sha256": "04851fb6f88b73d049ac865b31ea82391ced8699269b2b13021424e13fca3907",
+        "bytes": 80151,
+        "role": "Full plate direct-LOD report"
+      },
+      "art/preview/asset-generator/m2/exports/invoker_high.glb": {
+        "sha256": "33a018385344c121bd8ffd44afa1e376259910a3807388a83f0ced3f1b4d5cd0",
+        "bytes": 4297944,
+        "role": "Invoker high exported GLB (textures + skin)"
+      },
+      "art/preview/asset-generator/m2/exports/invoker_lod45.glb": {
+        "sha256": "81e65bbf0a90008ff587c95dc05f5c76f375cfe54de0efe17ae95e65d0635b64",
+        "bytes": 1920632,
+        "role": "Invoker direct-LOD exported GLB"
+      },
+      "art/preview/asset-generator/m2/exports/armor_high.glb": {
+        "sha256": "01b5e848725b4a56dd7b6bc6dd6c14cc43318c946ee729593e4e7a57288dbf51",
+        "bytes": 12110260,
+        "role": "Full plate high exported GLB"
+      },
+      "art/preview/asset-generator/m2/exports/armor_lod40.glb": {
+        "sha256": "7222819f65ba162078b4d041c3432f73ca1575903fa1c1a0ce8558d821ec7f99",
+        "bytes": 3296048,
+        "role": "Full plate direct-LOD exported GLB"
+      },
+      "art/preview/asset-generator/m2/exports/baseline_invoker_m1.glb": {
+        "sha256": "da442deacfaa23758980b35900180639a2d10f2f829031c9d8656f9bda1e04f8",
+        "bytes": 1563052,
+        "role": "M1 Invoker baseline GLB for matched comparison"
+      },
+      "art/preview/asset-generator/m2/exports/baseline_armor_steel_m1.glb": {
+        "sha256": "c8363436bec0caf6b0d11205dfdd496c63597adad27307dd7de0c9a4b6a53bec",
+        "bytes": 3797944,
+        "role": "M1 armor.steel baseline GLB for matched comparison"
+      },
+      "art/preview/asset-generator/m2/comparisons/m2_overview.png": {
+        "sha256": "7077f7cd801a943b87d2d47766e8ca80d801e64b1a0d5dd0bc524277245c555b",
+        "bytes": 1033088,
+        "role": "M2 clay/textured/lantern overview"
+      },
+      "art/preview/asset-generator/m2/comparisons/m2_studio_invoker.png": {
+        "sha256": "6f5953b0795294489ccb3f824f69cb8979818dc650e830bcf4890229ffad5a9f",
+        "bytes": 453262,
+        "role": "Studio M2 Invoker textures/bones/pivots/attachments screenshot"
+      },
+      "art/preview/asset-generator/m2/comparisons/m2_studio_armor_rig.png": {
+        "sha256": "4349b881db20d6ea50d894025d2fdf8a0bf81ab6f955b05027bb549fca202fa9",
+        "bytes": 314797,
+        "role": "Studio M2 armor textures/bones/pivots/weights screenshot"
+      },
+      "art/preview/asset-generator/m2/textures/invoker_high_texture_atlas.png": {
+        "sha256": "0bfa17554d6489edfb586c0d8580f10d04251927e3a6caf10bf12a3b93045ff5",
+        "bytes": 603284,
+        "role": "generated Invoker PBR map atlas"
+      },
+      "art/preview/asset-generator/m2/textures/armor_high_texture_atlas.png": {
+        "sha256": "4cf135c1a9f11580ceb8f85f12830f6c0cacaf7f13f1a234ee8d508a8d0ddb4e",
+        "bytes": 355199,
+        "role": "generated full-plate PBR map atlas"
+      }
+    },
+    "concept_reference": {
+      "path": "/run/media/zach/Games/lantern-and-steel/art/concept/Dark Elf/Invoker/1ef4fb4c-de56-41f0-8d79-4f3b9c0b1b89.png",
+      "sha256": "4a9366f8005e789619cfbff748c518b07e22f82eda55aa08246b069684051844",
+      "bytes": 2675159,
+      "policy": "Local owner concept reference reviewed qualitatively; not copied into tracked evidence. Feature mapping/limitations in art/preview/asset-generator/m2/reports/concept_alignment.json."
+    },
+    "prior_invoker_recipe_reference": {
+      "path": "/home/zach/dress.invoker_court.json",
+      "sha256": "22041d5a8b02c2df31926e048761e69d9d3261e15226308015d0d489fc845f26",
+      "bytes": 31144,
+      "policy": "Copied into M2 template as baseline and extended; M1 worktree/recipe baseline preserved."
+    },
+    "procedural_assets": {
+      "ai_inference": false,
+      "network_or_model_weights": false,
+      "texture_patterns": [
+        "weave",
+        "leather",
+        "steel",
+        "blackened_steel",
+        "mail",
+        "botanical_embroidery"
+      ],
+      "rig_contract": "las_equipment_rig_v1",
+      "base_rig": "LAS Humanoid v1 (canonical LAS66 hierarchy/names preserved; namespaced las_equip.* auxiliary chains)",
+      "direct_lod": "derive_lod_recipe factor/omit_details; no destructive triangle decimation"
+    },
+    "evidence_summary": {
+      "reports": "art/preview/asset-generator/m2/reports/summary.json",
+      "variants": [
+        "invoker_high",
+        "invoker_lod45",
+        "armor_high",
+        "armor_lod40"
+      ],
+      "renders": 42,
+      "comparison_and_studio_sheets": 11,
+      "texture_atlases": 2,
+      "workspace_tests": "362 passed / 0 failed / 2 ignored",
+      "zones": "8/8 validated OK including grey_hall.ron"
+    },
+    "gates": "Generated assets remain experimental. MEC fit/mask/bind, runtime animation compatibility, optimization approval, production promotion, full character equipping/runtime integration, merge to main and owner visual acceptance remain open/pending. Overlap/interference report pairs include intentional layered geometry and await owner review."
+  },
+  "fighter_demo": {
+    "date": "2026-12-22",
+    "branch": "wip/dark-elf-fighter (retired; tag checkpoint-dark-elf-fighter-2026-12-22)",
+    "worktree": "retired 2026-12-22; integrated into main in /run/media/zach/Games/lantern-and-steel",
+    "preset": "dark_elf_male",
+    "hair_part": "harvested_gemini_bob",
+    "recipes": {
+      "dark_elf_fighter.assembly.json": {
+        "sha256": "8cc0e428fde11b7ce92333c87ab049ad6bfd7de31cb325ec43b912dd58f3a0e3",
+        "bytes": 3082
+      },
+      "fighter.arming_sword.json": {
+        "sha256": "82294c64a7fb381cf0585e5f91417c121dd200eac884a5413b8e75a41352b330",
+        "bytes": 10579
+      },
+      "fighter.boots.json": {
+        "sha256": "47c5db3953203eb300d74897b8b83e5e1256cd0726aa86eeb62a2a9ee209cdd9",
+        "bytes": 6134
+      },
+      "fighter.bracers.json": {
+        "sha256": "4b117f6ddc45f4b76adb234bfde128e1b1df7c01b2b2b69974c6383b5209f750",
+        "bytes": 4733
+      },
+      "fighter.cuirass.json": {
+        "sha256": "198328f02707160861f58082447b08d592f904a9d466b309c9cb4ff0342ddea6",
+        "bytes": 12816
+      },
+      "fighter.trousers.json": {
+        "sha256": "2b71800e894a9be4386835d53c436782d0fae17f4a5bdce921e7e037fac6e676",
+        "bytes": 6438
+      },
+      "fighter.underlayer.json": {
+        "sha256": "52bb6f9637ad595d4566f3a50e3c907dcaa49fc56824cfd2e3c1e1360216bd25",
+        "bytes": 13170
+      }
+    },
+    "source_body_and_rig": "canonical mpfb2.0.18 hm08 body + LOS/LAS66 rig and tracked Mixamo Walking / authored sword attack via Character Studio; no new anatomy or canonical rig changes",
+    "measurements": "selected dark_elf_male state via extract_measurements_for_state; differs from neutral fixture (body hash differs; joint max delta 137.88 mm, limb 56.6 mm, torso 103.7 mm); measured socket_grip.R used by sword frame/rig",
+    "extensions": [
+      "limb_shell measured centerline/enclosing fit",
+      "torso_enclosing all-skin samples",
+      "FrameSpec.origin_socket",
+      "EquipmentRigSpec.attachment_sockets",
+      "MaterialDef.dye_channel + apply_dye_palette",
+      "x-bounded flexible_weighted deform regions",
+      "count_triangle_intersections",
+      "loft cap UV fix"
+    ],
+    "studio": "/fighter page + /api/fighter/assembly|preview|export; 4 clips; orbit/playback/clay/wireframe/live 3-channel dye; tracked close-ups; GLB export with baked palette",
+    "evidence": "art/preview/dark-elf-fighter/ (README.md, dark_elf_fighter_animated.glb, fighter_report.json, measurements_dark_elf.json, fighter_state.json, renders/, studio/, studio_interaction_smoke.json, native3d/)",
+    "triangles": {
+      "body": 27596,
+      "hair": 9000,
+      "armor": 7824,
+      "clothing": 4800,
+      "sword": 692,
+      "equipment": 13316,
+      "worn": 49220,
+      "total_submitted": 49912,
+      "provisional_worn_target": 7500,
+      "target_met": false
+    },
+    "clearance": {
+      "rest_raw_body_equipment_pairs": 459,
+      "rest_by_slot": {
+        "underlayer": 0,
+        "cuirass": 0,
+        "bracers": 0,
+        "trousers": 0,
+        "boots": 116,
+        "sword": 343
+      },
+      "notes": "boot pairs hidden internal foot/shaft ankle overlap; sword pairs expected closed-hand grip contact; animated raw samples reported in fighter_report.json"
+    },
+    "validation": {
+      "workspace_tests": "366 passed / 0 failed / 2 ignored",
+      "clippy": "workspace all-targets -D warnings pass",
+      "fmt": "pass",
+      "zones": "9/9 ok",
+      "glb_ok": true,
+      "glb_skin_joints": 66,
+      "glb_animations": 4,
+      "glb_equipment_meshes": 30,
+      "max_socket_error_mm": 5.667848928154234e-13,
+      "recipe_warnings": []
+    },
+    "native_3d_gate": {
+      "client": "/run/media/zach/Games/lantern-and-steel-build-cache/lantern-and-steel/1.100.1/bucket=linux-x86_64-release/release/client",
+      "zone": "data/zones/grey_hall.ron",
+      "clips": [
+        "walk",
+        "sword_guard",
+        "sword_attack"
+      ],
+      "result": "loaded 109 nodes, 32 meshes, 1 skin, 21 materials, 4 animations, 35 skinned entities, 49,912 triangles, 60 fps at 960x720; screenshots/logs in art/preview/dark-elf-fighter/native3d/"
+    },
+    "limits": [
+      "provisional 7,500 worn triangle target not met because canonical body+hair alone exceed it; no destructive body reduction",
+      "hidden boot ankle overlap and expected grip contact remain raw-reported",
+      "animated raw pair counts non-zero at extreme twist/arm poses; owner visual inspection required",
+      "demonstration only, not finalized class/Blackguard/progression/production asset"
+    ],
+    "consolidated_into_main": "cfca6cb (fast-forwarded 2026-12-22 under D51)"
+  },
+  "equipment_studio": {
+    "status": "implemented on main 2026-12-22; experimental authoring tooling; owner review pending",
+    "branch_policy": "developed directly on main under D51; no branch/worktree/checkout created",
+    "owner_character_config": {
+      "source": "/home/zach/dark_elf_female.json",
+      "bundled_copy": "tools/character-studio/assets/equipment_studio/owner_dark_elf_female.json",
+      "sha256": "e8a20eb9d3cfd525ed81a70e769b27a19780d9e9533642b9258c9af45fd294b5",
+      "note": "Exact raw config text preserved; macro/detail/materials/rig config preserved; optional parts ignored initially; evaluated unposed via existing Character Studio loader/canonical hm08/LAS66."
+    },
+    "fixtures": {
+      "plain_fitted_tunic": "tools/character-studio/assets/equipment_studio/fixtures/plain_fitted_tunic.json",
+      "plain_fitted_bracers": "tools/character-studio/assets/equipment_studio/fixtures/plain_fitted_bracers.json",
+      "role": "Minimal plain engineering demonstration only; no complete outfit or artistic acceptance attempt.",
+      "dark_elf_linen_tunic": "tools/character-studio/assets/equipment_studio/fixtures/dark_elf_linen_tunic.json (revision 3: owner bodice shell + two surface_conforming_strip shoulder straps; default Equipment Studio demo)"
+    },
+    "routes": [
+      "/equipment-studio",
+      "/api/equipment-studio",
+      "/api/equipment-studio/preview",
+      "/api/equipment-studio/character/import",
+      "/api/equipment-studio/anatomy",
+      "/api/equipment-studio/anatomy/schema",
+      "/api/equipment-studio/pieces/apply",
+      "/api/equipment-studio/pieces/state",
+      "/api/equipment-studio/pieces/remove",
+      "/api/equipment-studio/assembly",
+      "/api/equipment-studio/assembly/save",
+      "/api/equipment-studio/assembly/load",
+      "/api/equipment-studio/assemblies",
+      "/api/equipment-studio/assemblies/<id>",
+      "/api/equipment-studio/report",
+      "/api/equipment-studio/export",
+      "/api/equipment-studio/bundle"
+    ],
+    "source_modules": [
+      "tools/character-studio/src/equipment_studio.rs",
+      "tools/character-studio/src/api.rs",
+      "tools/character-studio/src/fighter.rs (generic character clip/skeleton/preview helper reuse only)",
+      "tools/character-studio/web/equipment_studio.{html,js,css}",
+      "tools/character-studio/tests/equipment_studio.rs"
+    ],
+    "anatomy_export": {
+      "schema": "las.equipment_studio.anatomy",
+      "schema_version": 1,
+      "docs": "docs/equipment-studio-anatomy-v1.md",
+      "schema_file": "tools/character-studio/assets/equipment_studio/anatomical_schema_v1.json",
+      "example_file": "tools/character-studio/assets/equipment_studio/anatomical_export.example.json",
+      "units": "mm assetgen construction frame (+X anatomical left, +Y up, +Z front); canonical/gltf conversions documented",
+      "sections": [
+        "identity/hashes",
+        "character_config",
+        "body_dimensions",
+        "torso sections + named shoulders/bust/underbust/waist/abdomen/hips landmarks",
+        "neck/head/ears",
+        "arms/wrists/hands/fingers",
+        "legs/knees/ankles/feet/sole contours",
+        "66 joint frames",
+        "sockets",
+        "surface landmarks",
+        "sampled contours"
+      ],
+      "example_sha256": "ac9cd36ad11e85e9382d552fc78d0d58473701ab95e352ee6609ca25dd0b8135",
+      "schema_sha256": "d4e4bd277dce51287a91a1a73ae6e31227644be9e1c9fd857d01e161956d68b3"
+    },
+    "assembly": {
+      "schema": "las.equipment_studio.outfit_assembly",
+      "schema_version": 1,
+      "contents": [
+        "exact character config text + config/body/anatomical hashes",
+        "exact recipe_text + sha256 per piece",
+        "material/dye overrides",
+        "equipped/hidden/layer/attachment/rigging settings",
+        "layer/outer-surface metadata",
+        "derived GLB reference"
+      ],
+      "store_dir_default": "art/lab/character-studio/out/equipment_studio/assemblies",
+      "atomicity": "single-piece apply/state changes compile/validate before replacing; failed piece/character/assembly import or generation preserves previous successful session"
+    },
+    "authoring_bundle": {
+      "endpoint": "GET /api/equipment-studio/bundle",
+      "format": "stored ZIP (no external tooling)",
+      "contents": [
+        "README.md",
+        "manifest.json",
+        "character_config.json",
+        "character_evaluated.json",
+        "anatomical_measurements.json",
+        "anatomical_schema.json",
+        "asset_generator_schema.json",
+        "outfit_assembly.json",
+        "recipes/<slot>.json",
+        "reports/fit_validation_report.json",
+        "docs/equipment-studio-anatomy-v1.md",
+        "docs/equipment-studio.md",
+        "docs/asset-generator.md"
+      ]
+    },
+    "limitations": [
+      "Plain fixture demonstration only; no complete outfit or artistic acceptance",
+      "Optional imported parts ignored initially; config preserved",
+      "Auxiliary equipment-chain deformation not simulated; conservatively remapped to nearest canonical LAS66 parent and reported unsupported",
+      "Conservative body mask is reversible preview-only derived from recognized opaque torso_enclosing/limb_shell ops; full body preserved",
+      "Slots/layers/measured outer surfaces are organizational/reporting metadata and do not establish compatibility",
+      "No new animation or cloth system; existing idle/walk/guard/attack clips reused",
+      "No VPS/deploy, canonical asset/body/rig edit or production/runtime promotion"
+    ],
+    "validation": {
+      "fmt": "pass",
+      "clippy_workspace_all_targets_d_warnings": "pass",
+      "workspace_tests": "374 passed / 0 failed / 2 ignored",
+      "zones": "8/8 data/zones/*.ron validated ok",
+      "studio_pages": "Character Studio, Animation Studio, Asset Generator, Dark Elf Fighter, Equipment Studio smoke pass with zero browser errors",
+      "equipment_studio_interaction_smoke": "pass (surface-tunic rest/walk, single-piece clearance edit leaving bracers untouched, failed piece/character preserved, material override, hide/equip/remove/restore, mask reversible, overlays, anatomy/report/GLB/bundle APIs; art/preview/equipment-studio/studio_smoke.json)",
+      "release_studio": "rebuilt into managed cache; restarted on 127.0.0.1:8787 health 0.0.7 ok",
+      "evidence": "art/preview/equipment-studio/ (README.md, studio_smoke.json, all_studio_smoke.json, validation_summary.json, studio/surface_tunic_*.png)"
+    },
+    "default_demo": "owner dark_elf_female + dark_elf_linen_tunic.json (surface-conforming straps); plain tunic/bracers fixtures retained for engineering tests",
+    "artifacts_peek": "see art/preview/equipment-studio/validation_summary.json"
+  },
+  "procedural_tailoring": {
+    "checkpoint": "checkpoint-procedural-tailoring-2026-12-22",
+    "articulation_checkpoint": "checkpoint-articulated-plate-2026-12-23",
+    "baseline": "dcc77a0",
+    "status": "experimental engineering fixtures; no visual acceptance or runtime promotion",
+    "source": "First-party Rust pattern and JSON fixtures; existing owner dark elf, hm08 and LAS66 inputs as recorded under surface_conforming_fitting. No new external asset or license.",
+    "body_hash": "03ac7afdcec59033fca6949ae01d8e2cbbdebce115d12ff04ab8bee04770deaf",
+    "fixtures": "tools/character-studio/assets/equipment_studio/fixtures/",
+    "sha256": {
+      "tailored_linen.json": "1e933b2e28b1da29e011d2de2655d2bb41f76165fe91dbe28e5af73105d17b1b",
+      "tailored_gambeson.json": "0945b1b05cc088c80cb1313ce70bfa123de22177715a166ec1f1e56e4743ec96",
+      "tailored_mail.json": "16351821e70f05f6fc232262f46e5a925d4d9553f4f716c720680ae4ce991fcd",
+      "tailored_plate.json": "4646fd303b12cf6beec1edb3e98e316336bf4744e311bd29fd0ec5cd9bef632f",
+      "articulated_plate.json": "cfc9a712132dbad945f11f54137df71fba48bd25f6d88eb60f72b0f167260d65"
+    },
+    "dressed_budget": 7500,
+    "reproduction": "docs/procedural-tailoring.md",
+    "evidence": ["art/preview/equipment-studio/tailoring.jpg", "art/preview/equipment-studio/tailoring_smoke.json", "art/preview/equipment-studio/articulated_plate.jpg", "art/preview/equipment-studio/articulated_plate_smoke.json", "tools/character-studio/tests/surface_tunic.rs"],
+    "remaining": "Open plate sides, fasteners, back clearance, stock preset cloth contacts, older single plate and fighter lower-body contacts, reduced visual review, native crowd profiling."
+  },
+  "surface_conforming_fitting": {
+    "owner_problem": "Owner dark elf linen tunic shoulder straps (hand-authored rail_panel absolute coordinates) visibly sank into the evaluated body; fixed with surface-aware construction/fitting rather than more measurement fields.",
+    "status": "implemented on main 2026-12-22 follow-up; experimental engineering improvement; owner visual review pending",
+    "policy": "directly on main under D51; no branch/worktree/duplicate checkout/new Studio; no VPS/deploy/canonical asset edit",
+    "body_context": {
+      "type": "las_assetgen::body_surface::BodySurfaceContext schema_version 1",
+      "optional": true,
+      "contents": [
+        "evaluated unposed canonical positions/normals in assetgen mm frame",
+        "visible evaluated skin triangles",
+        "canonical LAS66 joint names + per-vertex top4 normalized weights",
+        "evaluated helper landmarks mm",
+        "asset_pack/topology_sha256/body_hash/source"
+      ],
+      "provided_by": "Equipment Studio selected evaluated character; Asset Generator API/CLI neutral hm08 evaluated body or CLI --preset",
+      "missing_context_behavior": "explicit geometry_generation diagnostic requiring evaluated_body surface context"
+    },
+    "geometry_op": "surface_conforming_strip",
+    "geometry_fields": [
+      "type",
+      "target=evaluated_body",
+      "landmarks (ordered semantic/helper anchors)",
+      "width_mm",
+      "clearance_mm",
+      "thickness_mm",
+      "columns",
+      "rows",
+      "inherit_skin_weights"
+    ],
+    "semantic_anchors": [
+      "left_upper_bust",
+      "right_upper_bust",
+      "left_shoulder_top",
+      "right_shoulder_top",
+      "left_upper_back",
+      "right_upper_back",
+      "*_L/*_R aliases",
+      "any body-context helper landmark id"
+    ],
+    "construction": "Dijkstra skin-mesh route, smoothed/resampled surface-projected path, surface-projected width columns, outer at clearance+thickness / inner at clearance, closed rims, smooth normals/UVs, inherited barycentric body weights normalized top4 LAS66 via rig.mode inherited_body_weights",
+    "constraints": [
+      "identity transform/no frame",
+      "no same-component decorations yet",
+      "no general surface_conforming_patch yet",
+      "rig contract remains las_equipment_rig_v1 with 66 canonical joints"
+    ],
+    "fitting": {
+      "per_component_field": "fitting {mode: off|detect|conform_clearance, clearance_mm, max_iterations, smoothing_iterations}",
+      "behavior": "nearest body surface radial clearance projection, constrained smoothing with clearance re-projection, normals recompute, before/after BVH body intersection and min-clearance reports; surface_conforming_strip implicitly conform_clearance; unresolved intersections or below-clearance vertices reject generation for conforming components",
+      "report_fields": [
+        "body_intersection_pairs_before/after",
+        "vertices_below_clearance_before/after",
+        "min_signed_clearance_before/after_mm",
+        "vertices_moved",
+        "max_correction_mm",
+        "iterations_used",
+        "smoothing_iterations",
+        "rejected"
+      ]
+    },
+    "demo_tunic": {
+      "recipe": "tools/character-studio/assets/equipment_studio/fixtures/dark_elf_linen_tunic.json",
+      "base": "owner active clothing.dark_elf.linen_bodice rev2 captured before restart; rev3 replaces rail-panel straps with surface_conforming_strip while keeping bodice shell",
+      "character": "owner_dark_elf_female.json sha256 e8a20eb9d3cfd525ed81a70e769b27a19780d9e9533642b9258c9af45fd294b5",
+      "body_hash": "03ac7afdcec59033fca6949ae01d8e2cbbdebce115d12ff04ab8bee04770deaf",
+      "straps": "2x surface_conforming_strip left/right_upper_bust -> shoulder_top -> upper_back, width 28 mm, clearance 3 mm, thickness 1.5 mm, columns 9, rows 48, inherit skin weights true, rig inherited_body_weights",
+      "triangles": {
+        "bodice_body": 8960,
+        "shoulder_strap_L": 1724,
+        "shoulder_strap_R": 1724,
+        "total": 12408
+      },
+      "route_length_mm_per_side": 446.31,
+      "fitting_per_strap": {
+        "vertices_moved": 651,
+        "max_correction_mm": 0.1,
+        "min_clearance_before_mm": 2.9,
+        "min_clearance_after_mm": 3.0,
+        "body_intersection_pairs_before": 0,
+        "body_intersection_pairs_after": 0,
+        "vertices_below_clearance_after": 0
+      },
+      "rest_body_equipment_intersections": {
+        "bodice_body": 0,
+        "shoulder_strap_L": 0,
+        "shoulder_strap_R": 0,
+        "studio_full_body_render_rest_pairs": 0
+      },
+      "rig": "las_equipment_rig_v1 canonical 66 + 0 auxiliary; inherited LAS66 shoulder/spine/clavicle weights normalized max4; isolated deformation validation passed",
+      "animation_samples_raw_pairs": {
+        "neutral_idle": {
+          "total": 0,
+          "straps": 0
+        },
+        "walk_0.233s": {
+          "total": 74,
+          "bodice": 74,
+          "straps": 0
+        },
+        "sword_guard": {
+          "total": 74,
+          "bodice": 74,
+          "straps": 0
+        },
+        "sword_attack_0.40s": {
+          "total": 163,
+          "bodice": 132,
+          "shoulder_strap_R": 31,
+          "shoulder_strap_L": 0
+        }
+      },
+      "visual": "rest and walk screenshots under art/preview/equipment-studio/studio/surface_tunic_{rest,shoulders_closeup,walk}.png show straps sitting on shoulders without sinking; walking keeps straps on shoulder",
+      "sha256": "9e63b3bda8d92a1248262b69a15faf1a7575883fac52ebef783d8831f0a1d3a1"
+    },
+    "tests": [
+      "crates/assetgen/tests/surface_conforming.rs (synthetic evaluated sphere body: strip clearance/weights/zero intersections/missing context/fitting detect+reject/schema validation)",
+      "crates/assetgen/src/body_surface.rs unit test (closest point triangle)",
+      "tools/character-studio/tests/surface_tunic.rs (owner selected body tunic rest zero intersections, fitting reports, inherited weights, fitting modes/reject)",
+      "tools/character-studio/tests/equipment_studio.rs updated default surface tunic + multi-piece independence/assembly/HTTP"
+    ],
+    "files": [
+      "crates/assetgen/src/body_surface.rs",
+      "crates/assetgen/src/recipe.rs",
+      "crates/assetgen/src/schema.rs",
+      "crates/assetgen/src/diagnostics.rs",
+      "crates/assetgen/src/generator.rs",
+      "crates/assetgen/src/rigging.rs",
+      "crates/assetgen/src/lib.rs",
+      "tools/character-studio/src/asset_generator.rs",
+      "tools/character-studio/src/equipment_studio.rs",
+      "tools/character-studio/src/api.rs",
+      "tools/character-studio/src/bin/assetgen.rs",
+      "tools/character-studio/web/equipment_studio.{html,js}"
+    ],
+    "documents": [
+      "docs/asset-generator.md",
+      "docs/equipment-studio.md",
+      "docs/equipment-studio-anatomy-v1.md",
+      "docs/implementation-status.md",
+      "docs/design-decisions.md",
+      "docs/todo.md",
+      "docs/roadmap.md",
+      "docs/development-hygiene.md"
+    ],
+    "limits": [
+      "no general surface_conforming_patch/larger fitted panels yet",
+      "surface strips require identity transform/no frame/no same-component decorations",
+      "fitting projects only selected vertices/clearance; animation/cloth compatibility remains separate gate",
+      "raw bodice-shell animation intersections reported honestly",
+      "no complete outfit/artistic acceptance/canonical promotion/runtime or VPS change"
+    ],
+    "validation": {
+      "fmt": "pass",
+      "clippy": "pass",
+      "workspace_tests": "374 passed / 0 failed / 2 ignored",
+      "zones": "8/8 ok",
+      "studio_pages": "5/5 pages smoke pass zero errors",
+      "equipment_studio_smoke": "pass (art/preview/equipment-studio/studio_smoke.json)",
+      "release_studio": {
+        "pid": 3671355,
+        "sha256": "ac7daa8ae8f78d1aff7deee9f96f54c74eb5b91feb98c0eac31f4681a292fb87",
+        "health": "0.0.7 ok"
+      },
+      "anatomical_example_sha256": "ac9cd36ad11e85e9382d552fc78d0d58473701ab95e352ee6609ca25dd0b8135"
+    }
+  }
+}

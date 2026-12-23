@@ -1,0 +1,8534 @@
+{
+  "basis": {
+    "canonical_from_blender_world": "(-x, -y, z); proper 180-degree rotation about Z; armature import scale removed",
+    "coordinate_system": "canonical LAS right-handed, +X anatomical right, +Y forward, +Z up",
+    "rest_pose": "A-pose rest/bind skeleton preserved from FBX import; not animation frame zero"
+  },
+  "control_aliases": {
+    "control_pelvis": "mixamorig:Hips",
+    "control_root_placement": "las_motion_root",
+    "fk.chest": "mixamorig:Spine2",
+    "fk.clavicle.L": "mixamorig:LeftShoulder",
+    "fk.clavicle.R": "mixamorig:RightShoulder",
+    "fk.foot.L": "mixamorig:LeftFoot",
+    "fk.foot.R": "mixamorig:RightFoot",
+    "fk.forearm.L": "mixamorig:LeftForeArm",
+    "fk.forearm.R": "mixamorig:RightForeArm",
+    "fk.hand.L": "mixamorig:LeftHand",
+    "fk.hand.R": "mixamorig:RightHand",
+    "fk.head": "mixamorig:Head",
+    "fk.head_top_marker": "mixamorig:HeadTop_End",
+    "fk.index_01.L": "mixamorig:LeftHandIndex1",
+    "fk.index_01.R": "mixamorig:RightHandIndex1",
+    "fk.index_02.L": "mixamorig:LeftHandIndex2",
+    "fk.index_02.R": "mixamorig:RightHandIndex2",
+    "fk.index_03.L": "mixamorig:LeftHandIndex3",
+    "fk.index_03.R": "mixamorig:RightHandIndex3",
+    "fk.index_tip_marker.L": "mixamorig:LeftHandIndex4",
+    "fk.index_tip_marker.R": "mixamorig:RightHandIndex4",
+    "fk.middle_01.L": "mixamorig:LeftHandMiddle1",
+    "fk.middle_01.R": "mixamorig:RightHandMiddle1",
+    "fk.middle_02.L": "mixamorig:LeftHandMiddle2",
+    "fk.middle_02.R": "mixamorig:RightHandMiddle2",
+    "fk.middle_03.L": "mixamorig:LeftHandMiddle3",
+    "fk.middle_03.R": "mixamorig:RightHandMiddle3",
+    "fk.middle_tip_marker.L": "mixamorig:LeftHandMiddle4",
+    "fk.middle_tip_marker.R": "mixamorig:RightHandMiddle4",
+    "fk.neck_01": "mixamorig:Neck",
+    "fk.pelvis": "mixamorig:Hips",
+    "fk.pinky_01.L": "mixamorig:LeftHandPinky1",
+    "fk.pinky_01.R": "mixamorig:RightHandPinky1",
+    "fk.pinky_02.L": "mixamorig:LeftHandPinky2",
+    "fk.pinky_02.R": "mixamorig:RightHandPinky2",
+    "fk.pinky_03.L": "mixamorig:LeftHandPinky3",
+    "fk.pinky_03.R": "mixamorig:RightHandPinky3",
+    "fk.pinky_tip_marker.L": "mixamorig:LeftHandPinky4",
+    "fk.pinky_tip_marker.R": "mixamorig:RightHandPinky4",
+    "fk.ring_01.L": "mixamorig:LeftHandRing1",
+    "fk.ring_01.R": "mixamorig:RightHandRing1",
+    "fk.ring_02.L": "mixamorig:LeftHandRing2",
+    "fk.ring_02.R": "mixamorig:RightHandRing2",
+    "fk.ring_03.L": "mixamorig:LeftHandRing3",
+    "fk.ring_03.R": "mixamorig:RightHandRing3",
+    "fk.ring_tip_marker.L": "mixamorig:LeftHandRing4",
+    "fk.ring_tip_marker.R": "mixamorig:RightHandRing4",
+    "fk.root": "las_motion_root",
+    "fk.shin.L": "mixamorig:LeftLeg",
+    "fk.shin.R": "mixamorig:RightLeg",
+    "fk.spine_01": "mixamorig:Spine",
+    "fk.spine_02": "mixamorig:Spine1",
+    "fk.thigh.L": "mixamorig:LeftUpLeg",
+    "fk.thigh.R": "mixamorig:RightUpLeg",
+    "fk.thumb_01.L": "mixamorig:LeftHandThumb1",
+    "fk.thumb_01.R": "mixamorig:RightHandThumb1",
+    "fk.thumb_02.L": "mixamorig:LeftHandThumb2",
+    "fk.thumb_02.R": "mixamorig:RightHandThumb2",
+    "fk.thumb_03.L": "mixamorig:LeftHandThumb3",
+    "fk.thumb_03.R": "mixamorig:RightHandThumb3",
+    "fk.thumb_tip_marker.L": "mixamorig:LeftHandThumb4",
+    "fk.thumb_tip_marker.R": "mixamorig:RightHandThumb4",
+    "fk.toe.L": "mixamorig:LeftToeBase",
+    "fk.toe.R": "mixamorig:RightToeBase",
+    "fk.toe_tip_marker.L": "mixamorig:LeftToe_End",
+    "fk.toe_tip_marker.R": "mixamorig:RightToe_End",
+    "fk.upper_arm.L": "mixamorig:LeftArm",
+    "fk.upper_arm.R": "mixamorig:RightArm"
+  },
+  "coordinate_conversion": {
+    "from_fbx_imported_blender_world_to_canonical": "p_canonical = (-p.x, -p.y, p.z) metres",
+    "pose_composition": "world_i = world_parent * rest_local_i * pose_delta_i (local rotations in each bone's rest-local axes; pose quaternions stored xyzw)",
+    "rest_matrices": "4x4 row-major matrices with canonical world translation and orthonormal source-derived rotation; rest_local is parent-relative",
+    "root_axes": "local +X = canonical +X, local +Y = canonical +Z (yaw/up along root tail), local +Z = canonical -Y"
+  },
+  "joints": [
+    {
+      "canonical_vertex_ids": null,
+      "deform": false,
+      "fit": {
+        "kind": "fixed_root",
+        "note": "Ground origin (0,0,0), local +Y along canonical +Z (yaw), nondeforming placement root."
+      },
+      "index": 0,
+      "leaf_marker": false,
+      "length": 0.25,
+      "limits": null,
+      "mirror": null,
+      "name": "las_motion_root",
+      "parent": null,
+      "reference_fitted_head": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_fitted_length": 0.25,
+      "reference_fitted_tail": [
+        0.0,
+        0.0,
+        0.25
+      ],
+      "rest_head": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rest_local": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        0.707106769,
+        0.0,
+        0.0,
+        0.707106769
+      ],
+      "rest_tail": [
+        0.0,
+        0.0,
+        0.25
+      ],
+      "rest_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "motion_root",
+      "semantic_alias": "root",
+      "source_name": null,
+      "weighted": false
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "indices": [
+            4059,
+            10997
+          ],
+          "kind": "vertex_mean",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "indices": [
+            16022,
+            17349
+          ],
+          "kind": "vertex_mean",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 1,
+      "leaf_marker": false,
+      "length": 0.101485131,
+      "limits": null,
+      "mirror": null,
+      "name": "mixamorig:Hips",
+      "parent": "las_motion_root",
+      "reference_fitted_head": [
+        -0.00416462,
+        0.02504878,
+        0.86075628
+      ],
+      "reference_fitted_length": 0.121836314,
+      "reference_fitted_tail": [
+        0.0,
+        0.02088512,
+        0.98245019
+      ],
+      "rest_head": [
+        0.0,
+        0.03206326,
+        0.88632947
+      ],
+      "rest_local": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.99999994,
+          3.4e-08,
+          0.886329472
+        ],
+        [
+          0.0,
+          3.4e-08,
+          -0.99999994,
+          -0.032063257
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        0.0,
+        0.707106769,
+        0.707106769,
+        0.0
+      ],
+      "rest_tail": [
+        0.0,
+        0.03206325,
+        0.98781461
+      ],
+      "rest_world": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -3.4e-08,
+          0.99999994,
+          0.032063257
+        ],
+        [
+          0.0,
+          0.99999994,
+          3.4e-08,
+          0.886329472
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "pelvis",
+      "semantic_alias": "pelvis",
+      "source_name": "mixamorig:Hips",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "indices": [
+            16022,
+            17349
+          ],
+          "kind": "vertex_mean",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "indices": [
+            3991,
+            10651
+          ],
+          "kind": "vertex_mean",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 2,
+      "leaf_marker": false,
+      "length": 0.104865176,
+      "limits": null,
+      "mirror": null,
+      "name": "mixamorig:Spine",
+      "parent": "mixamorig:Hips",
+      "reference_fitted_head": [
+        0.0,
+        0.02088512,
+        0.98245019
+      ],
+      "reference_fitted_length": 0.101931543,
+      "reference_fitted_tail": [
+        0.0,
+        0.01484558,
+        1.08420265
+      ],
+      "rest_head": [
+        0.0,
+        0.02971846,
+        0.97618347
+      ],
+      "rest_local": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.999659717,
+          0.026086956,
+          0.089854062
+        ],
+        [
+          0.0,
+          -0.026086956,
+          0.999659717,
+          -0.002344785
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        0.0,
+        0.69782269,
+        0.716270566,
+        0.0
+      ],
+      "rest_tail": [
+        0.0,
+        0.02698288,
+        1.08101296
+      ],
+      "rest_world": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.026086986,
+          0.999659598,
+          0.029718464
+        ],
+        [
+          0.0,
+          0.999659598,
+          0.026086986,
+          0.976183474
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "spine_01",
+      "semantic_alias": "spine_01",
+      "source_name": "mixamorig:Spine",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "indices": [
+            3991,
+            10651
+          ],
+          "kind": "vertex_mean",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            13654,
+            13655,
+            13656,
+            13657,
+            13658,
+            13659,
+            13660,
+            13661
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-spine-1",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 3,
+      "leaf_marker": false,
+      "length": 0.119846003,
+      "limits": null,
+      "mirror": null,
+      "name": "mixamorig:Spine1",
+      "parent": "mixamorig:Spine",
+      "reference_fitted_head": [
+        0.0,
+        0.01484558,
+        1.08420265
+      ],
+      "reference_fitted_length": 0.118484346,
+      "reference_fitted_tail": [
+        0.0,
+        0.01255519,
+        1.20266485
+      ],
+      "rest_head": [
+        0.0,
+        0.02698288,
+        1.08101296
+      ],
+      "rest_local": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          -2e-09,
+          0.104865223
+        ],
+        [
+          0.0,
+          2e-09,
+          1.0,
+          3e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        0.0,
+        0.69782269,
+        0.716270566,
+        0.0
+      ],
+      "rest_tail": [
+        0.0,
+        0.02385648,
+        1.20081818
+      ],
+      "rest_world": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.026086986,
+          0.999659598,
+          0.026982876
+        ],
+        [
+          0.0,
+          0.999659598,
+          0.026086986,
+          1.081012964
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "spine_02",
+      "semantic_alias": "spine_02",
+      "source_name": "mixamorig:Spine1",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            13654,
+            13655,
+            13656,
+            13657,
+            13658,
+            13659,
+            13660,
+            13661
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-spine-1",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            14534,
+            14535,
+            14536,
+            14537,
+            14538,
+            14539,
+            14540,
+            14541
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-neck",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 4,
+      "leaf_marker": false,
+      "length": 0.129197221,
+      "limits": null,
+      "mirror": null,
+      "name": "mixamorig:Spine2",
+      "parent": "mixamorig:Spine1",
+      "reference_fitted_head": [
+        0.0,
+        0.01255519,
+        1.20266485
+      ],
+      "reference_fitted_length": 0.143401445,
+      "reference_fitted_tail": [
+        0.0,
+        -0.00124042,
+        1.34540117
+      ],
+      "rest_head": [
+        0.0,
+        0.02385648,
+        1.20081818
+      ],
+      "rest_local": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          -2e-09,
+          0.119846031
+        ],
+        [
+          0.0,
+          2e-09,
+          1.0,
+          2.8e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        0.0,
+        0.69782269,
+        0.716270566,
+        0.0
+      ],
+      "rest_tail": [
+        0.0,
+        0.02048615,
+        1.32997143
+      ],
+      "rest_world": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.026086986,
+          0.999659598,
+          0.023856482
+        ],
+        [
+          0.0,
+          0.999659598,
+          0.026086986,
+          1.200818181
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "chest",
+      "semantic_alias": "chest",
+      "source_name": "mixamorig:Spine2",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            14534,
+            14535,
+            14536,
+            14537,
+            14538,
+            14539,
+            14540,
+            14541
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-neck",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "indices": [
+            836,
+            7547
+          ],
+          "kind": "vertex_mean",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 5,
+      "leaf_marker": false,
+      "length": 0.07811427,
+      "limits": null,
+      "mirror": null,
+      "name": "mixamorig:Neck",
+      "parent": "mixamorig:Spine2",
+      "reference_fitted_head": [
+        0.0,
+        -0.00124042,
+        1.34540117
+      ],
+      "reference_fitted_length": 0.06257503,
+      "reference_fitted_tail": [
+        0.0,
+        0.00456814,
+        1.40770602
+      ],
+      "rest_head": [
+        0.0,
+        0.02033929,
+        1.33559918
+      ],
+      "rest_local": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.999659717,
+          -0.026086956,
+          0.134826913
+        ],
+        [
+          0.0,
+          0.026086956,
+          0.999659717,
+          3.7e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        0.0,
+        0.707106769,
+        0.707106769,
+        0.0
+      ],
+      "rest_tail": [
+        0.0,
+        0.02033929,
+        1.41371346
+      ],
+      "rest_world": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -3.4e-08,
+          0.99999994,
+          0.020339293
+        ],
+        [
+          0.0,
+          0.99999994,
+          3.4e-08,
+          1.335599184
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "neck_01",
+      "semantic_alias": "neck_01",
+      "source_name": "mixamorig:Neck",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "indices": [
+            823,
+            7530
+          ],
+          "kind": "vertex_mean",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "indices": [
+            18875,
+            19089
+          ],
+          "kind": "vertex_mean",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 6,
+      "leaf_marker": false,
+      "length": 0.194432613,
+      "limits": null,
+      "mirror": null,
+      "name": "mixamorig:Head",
+      "parent": "mixamorig:Neck",
+      "reference_fitted_head": [
+        -0.00040396,
+        0.02418648,
+        1.40460372
+      ],
+      "reference_fitted_length": 0.186896729,
+      "reference_fitted_tail": [
+        0.0,
+        0.01622879,
+        1.59133053
+      ],
+      "rest_head": [
+        0.0,
+        0.03631657,
+        1.41206205
+      ],
+      "rest_local": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.076462984
+        ],
+        [
+          0.0,
+          -0.0,
+          1.0,
+          0.015977286
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        0.0,
+        0.707106769,
+        0.707106769,
+        0.0
+      ],
+      "rest_tail": [
+        0.0,
+        0.03631656,
+        1.60649467
+      ],
+      "rest_world": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -3.4e-08,
+          0.99999994,
+          0.036316574
+        ],
+        [
+          0.0,
+          0.99999994,
+          3.4e-08,
+          1.412062049
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "head",
+      "semantic_alias": "head",
+      "source_name": "mixamorig:Head",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": false,
+      "fit": {
+        "kind": "leaf_from_parent_segment",
+        "note": "Unweighted observation/leaf marker; fitted by the parent's local head/tail similarity transform, preserving source rest local orientation ratio.",
+        "parent": "mixamorig:Head"
+      },
+      "index": 7,
+      "leaf_marker": true,
+      "length": 0.194432738,
+      "limits": null,
+      "mirror": null,
+      "name": "mixamorig:HeadTop_End",
+      "parent": "mixamorig:Head",
+      "reference_fitted_head": [
+        -6.78e-06,
+        0.05458964,
+        1.58901048
+      ],
+      "reference_fitted_length": 0.186896849,
+      "reference_fitted_tail": [
+        0.00039718,
+        0.04663195,
+        1.7757374
+      ],
+      "rest_head": [
+        0.0,
+        0.0760852,
+        1.60238409
+      ],
+      "rest_local": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.19032228
+        ],
+        [
+          0.0,
+          -0.0,
+          1.0,
+          0.039768651
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        0.0,
+        0.707106769,
+        0.707106769,
+        0.0
+      ],
+      "rest_tail": [
+        0.0,
+        0.07608519,
+        1.79681683
+      ],
+      "rest_world": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -3.4e-08,
+          0.99999994,
+          0.07608521
+        ],
+        [
+          0.0,
+          0.99999994,
+          3.4e-08,
+          1.60238409
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "head_top_observation_marker",
+      "semantic_alias": "head_top_marker",
+      "source_name": "mixamorig:HeadTop_End",
+      "weighted": false
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "indices": [
+            14055,
+            18825
+          ],
+          "kind": "vertex_mean",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            14046,
+            14047,
+            14048,
+            14049,
+            14050,
+            14051,
+            14052,
+            14053
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-shoulder",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 8,
+      "leaf_marker": false,
+      "length": 0.104687804,
+      "limits": null,
+      "mirror": "mixamorig:RightShoulder",
+      "name": "mixamorig:LeftShoulder",
+      "parent": "mixamorig:Spine2",
+      "reference_fitted_head": [
+        -0.06069584,
+        0.01709816,
+        1.32276416
+      ],
+      "reference_fitted_length": 0.110873505,
+      "reference_fitted_tail": [
+        -0.15372597,
+        0.0207277,
+        1.26255488
+      ],
+      "rest_head": [
+        -0.04915154,
+        0.02038008,
+        1.31719804
+      ],
+      "rest_local": [
+        [
+          -0.008895916,
+          0.937054336,
+          -0.349070251,
+          0.04915154
+        ],
+        [
+          -1.7121e-05,
+          -0.349084258,
+          -0.93709141,
+          0.116431013
+        ],
+        [
+          -0.999960482,
+          -0.008330333,
+          0.003121473,
+          -0.000439219
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.697281837,
+        0.694365621,
+        -0.115795061,
+        0.135077745
+      ],
+      "rest_tail": [
+        -0.1472497,
+        0.02046165,
+        1.28064287
+      ],
+      "rest_world": [
+        [
+          0.008895916,
+          -0.937054336,
+          0.349070251,
+          -0.04915154
+        ],
+        [
+          -0.999619663,
+          0.000779059,
+          0.027566301,
+          0.020380082
+        ],
+        [
+          -0.026103072,
+          -0.349182725,
+          -0.936690986,
+          1.317198038
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "clavicle",
+      "semantic_alias": "clavicle.L",
+      "source_name": "mixamorig:LeftShoulder",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            14046,
+            14047,
+            14048,
+            14049,
+            14050,
+            14051,
+            14052,
+            14053
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-shoulder",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            14038,
+            14039,
+            14040,
+            14041,
+            14042,
+            14043,
+            14044,
+            14045
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-elbow",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 9,
+      "leaf_marker": false,
+      "length": 0.228222835,
+      "limits": null,
+      "mirror": "mixamorig:RightArm",
+      "name": "mixamorig:LeftArm",
+      "parent": "mixamorig:LeftShoulder",
+      "reference_fitted_head": [
+        -0.15372597,
+        0.0207277,
+        1.26255488
+      ],
+      "reference_fitted_length": 0.232315117,
+      "reference_fitted_tail": [
+        -0.31051859,
+        0.02450189,
+        1.09117186
+      ],
+      "rest_head": [
+        -0.1472497,
+        0.02046165,
+        1.28064287
+      ],
+      "rest_local": [
+        [
+          0.999633133,
+          -0.012340795,
+          -0.024113299,
+          -1e-08
+        ],
+        [
+          -1.7e-08,
+          0.890192211,
+          -0.455585122,
+          0.104687825
+        ],
+        [
+          0.027087759,
+          0.45541802,
+          0.889865696,
+          -2e-09
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.645480752,
+        0.648277104,
+        -0.265636414,
+        0.304185301
+      ],
+      "rest_tail": [
+        -0.30136752,
+        0.0263005,
+        1.11241901
+      ],
+      "rest_world": [
+        [
+          0.018348197,
+          -0.675295413,
+          0.737319112,
+          -0.147249714
+        ],
+        [
+          -0.998506188,
+          0.025583802,
+          0.048279501,
+          0.020461652
+        ],
+        [
+          -0.051466346,
+          -0.737103522,
+          -0.673817217,
+          1.280642867
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "upper_arm",
+      "semantic_alias": "upper_arm.L",
+      "source_name": "mixamorig:LeftArm",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            14038,
+            14039,
+            14040,
+            14041,
+            14042,
+            14043,
+            14044,
+            14045
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-elbow",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            14030,
+            14031,
+            14032,
+            14033,
+            14034,
+            14035,
+            14036,
+            14037
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-hand",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 10,
+      "leaf_marker": false,
+      "length": 0.212883302,
+      "limits": null,
+      "mirror": "mixamorig:RightForeArm",
+      "name": "mixamorig:LeftForeArm",
+      "parent": "mixamorig:LeftArm",
+      "reference_fitted_head": [
+        -0.31051859,
+        0.02450189,
+        1.09117186
+      ],
+      "reference_fitted_length": 0.210723747,
+      "reference_fitted_tail": [
+        -0.41989681,
+        0.15915169,
+        0.97154605
+      ],
+      "rest_head": [
+        -0.30136752,
+        0.0263005,
+        1.11241901
+      ],
+      "rest_local": [
+        [
+          0.818228424,
+          -0.574030519,
+          0.031483479,
+          -4.1e-08
+        ],
+        [
+          0.57431531,
+          0.818634331,
+          -7.35e-07,
+          0.228222907
+        ],
+        [
+          -0.025773078,
+          0.018082004,
+          0.999504328,
+          -2.7e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.414816529,
+        0.815768838,
+        -0.174448863,
+        0.363340199
+      ],
+      "rest_tail": [
+        -0.4184576,
+        0.15296389,
+        0.98765683
+      ],
+      "rest_world": [
+        [
+          -0.391822398,
+          -0.550020158,
+          0.737531722,
+          -0.301367551
+        ],
+        [
+          -0.803557277,
+          0.594989777,
+          0.016819105,
+          0.026300505
+        ],
+        [
+          -0.448074698,
+          -0.586058915,
+          -0.675103009,
+          1.112419009
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "forearm",
+      "semantic_alias": "forearm.L",
+      "source_name": "mixamorig:LeftForeArm",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            14030,
+            14031,
+            14032,
+            14033,
+            14034,
+            14035,
+            14036,
+            14037
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-hand",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "indices": [
+            9088,
+            9891
+          ],
+          "kind": "vertex_mean",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 11,
+      "leaf_marker": false,
+      "length": 0.085792744,
+      "limits": null,
+      "mirror": "mixamorig:RightHand",
+      "name": "mixamorig:LeftHand",
+      "parent": "mixamorig:LeftForeArm",
+      "reference_fitted_head": [
+        -0.41989681,
+        0.15915169,
+        0.97154605
+      ],
+      "reference_fitted_length": 0.081265259,
+      "reference_fitted_tail": [
+        -0.45665622,
+        0.20898847,
+        0.91892397
+      ],
+      "rest_head": [
+        -0.4184576,
+        0.15296389,
+        0.98765683
+      ],
+      "rest_local": [
+        [
+          0.994388461,
+          -0.08973588,
+          0.056029446,
+          -2.2e-08
+        ],
+        [
+          0.096946687,
+          0.984949708,
+          -0.143093407,
+          0.212883323
+        ],
+        [
+          -0.042345516,
+          0.147722274,
+          0.988122165,
+          6e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.344065249,
+        0.828120351,
+        -0.226507068,
+        0.380171478
+      ],
+      "rest_tail": [
+        -0.45257151,
+        0.20964092,
+        0.93302763
+      ],
+      "rest_world": [
+        [
+          -0.47417742,
+          -0.397631764,
+          0.785521984,
+          -0.418457627
+        ],
+        [
+          -0.742077947,
+          0.660627425,
+          -0.113542616,
+          0.152963892
+        ],
+        [
+          -0.473789155,
+          -0.636757851,
+          -0.608328402,
+          0.987656832
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "hand",
+      "semantic_alias": "hand.L",
+      "source_name": "mixamorig:LeftHand",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            14006,
+            14007,
+            14008,
+            14009,
+            14010,
+            14011,
+            14012,
+            14013
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-finger-1-1",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            13998,
+            13999,
+            14000,
+            14001,
+            14002,
+            14003,
+            14004,
+            14005
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-finger-1-2",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 12,
+      "leaf_marker": false,
+      "length": 0.031928796,
+      "limits": null,
+      "mirror": "mixamorig:RightHandThumb1",
+      "name": "mixamorig:LeftHandThumb1",
+      "parent": "mixamorig:LeftHand",
+      "reference_fitted_head": [
+        -0.42081961,
+        0.1981567,
+        0.96307254
+      ],
+      "reference_fitted_length": 0.028003219,
+      "reference_fitted_tail": [
+        -0.4018952,
+        0.21683951,
+        0.9542976
+      ],
+      "rest_head": [
+        -0.41249457,
+        0.18952608,
+        0.97280616
+      ],
+      "rest_local": [
+        [
+          0.794252813,
+          -0.589868486,
+          0.145663261,
+          -0.022923484
+        ],
+        [
+          0.607587457,
+          0.771088958,
+          -0.190419048,
+          0.031239152
+        ],
+        [
+          2.824e-06,
+          0.239744037,
+          0.970836163,
+          0.009566898
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.007580381,
+        0.876993477,
+        -0.199969411,
+        0.436849236
+      ],
+      "rest_tail": [
+        -0.40734074,
+        0.21889769,
+        0.96139586
+      ],
+      "rest_world": [
+        [
+          -0.618210554,
+          0.161417082,
+          0.769259572,
+          -0.4124946
+        ],
+        [
+          -0.188008845,
+          0.919909656,
+          -0.344120771,
+          0.189526081
+        ],
+        [
+          -0.76319617,
+          -0.357366711,
+          -0.538350046,
+          0.972806156
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "thumb_01",
+      "semantic_alias": "thumb_01.L",
+      "source_name": "mixamorig:LeftHandThumb1",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            13998,
+            13999,
+            14000,
+            14001,
+            14002,
+            14003,
+            14004,
+            14005
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-finger-1-2",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            13990,
+            13991,
+            13992,
+            13993,
+            13994,
+            13995,
+            13996,
+            13997
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-finger-1-3",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 13,
+      "leaf_marker": false,
+      "length": 0.030415412,
+      "limits": null,
+      "mirror": "mixamorig:RightHandThumb2",
+      "name": "mixamorig:LeftHandThumb2",
+      "parent": "mixamorig:LeftHandThumb1",
+      "reference_fitted_head": [
+        -0.4018952,
+        0.21683951,
+        0.9542976
+      ],
+      "reference_fitted_length": 0.032600135,
+      "reference_fitted_tail": [
+        -0.39075518,
+        0.24411404,
+        0.94034165
+      ],
+      "rest_head": [
+        -0.40772426,
+        0.21877581,
+        0.96092576
+      ],
+      "rest_local": [
+        [
+          1.0,
+          -7.45e-07,
+          -9.54e-07,
+          0.000618916
+        ],
+        [
+          5.14e-07,
+          0.978985667,
+          -0.203928351,
+          0.031922773
+        ],
+        [
+          9.83e-07,
+          0.203928396,
+          0.978985727,
+          -1.12e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        0.037238576,
+        0.85187608,
+        -0.288811386,
+        0.435325652
+      ],
+      "rest_tail": [
+        -0.39814648,
+        0.24403283,
+        0.94694555
+      ],
+      "rest_world": [
+        [
+          -0.61820972,
+          0.314899325,
+          0.720177174,
+          -0.407724291
+        ],
+        [
+          -0.188008711,
+          0.830402553,
+          -0.524484813,
+          0.218775809
+        ],
+        [
+          -0.763196886,
+          -0.459641218,
+          -0.454159141,
+          0.960925758
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "thumb_02",
+      "semantic_alias": "thumb_02.L",
+      "source_name": "mixamorig:LeftHandThumb2",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            13990,
+            13991,
+            13992,
+            13993,
+            13994,
+            13995,
+            13996,
+            13997
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-finger-1-3",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            13982,
+            13983,
+            13984,
+            13985,
+            13986,
+            13987,
+            13988,
+            13989
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-finger-1-4",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 14,
+      "leaf_marker": false,
+      "length": 0.027614274,
+      "limits": null,
+      "mirror": "mixamorig:RightHandThumb3",
+      "name": "mixamorig:LeftHandThumb3",
+      "parent": "mixamorig:LeftHandThumb2",
+      "reference_fitted_head": [
+        -0.39075518,
+        0.24411404,
+        0.94034165
+      ],
+      "reference_fitted_length": 0.02574564,
+      "reference_fitted_tail": [
+        -0.38574052,
+        0.26303697,
+        0.92361999
+      ],
+      "rest_head": [
+        -0.39790106,
+        0.24410561,
+        0.9472509
+      ],
+      "rest_local": [
+        [
+          1.0,
+          1.326e-06,
+          7.82e-07,
+          -0.000398342
+        ],
+        [
+          -1.326e-06,
+          0.996393919,
+          -0.084848478,
+          0.030412704
+        ],
+        [
+          -8.72e-07,
+          0.084848449,
+          0.996393919,
+          -8.9e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        0.055689577,
+        0.838844299,
+        -0.324723989,
+        0.433351219
+      ],
+      "rest_tail": [
+        -0.38754934,
+        0.26572499,
+        0.93353987
+      ],
+      "rest_world": [
+        [
+          -0.618210793,
+          0.37486884,
+          0.690860927,
+          -0.397901118
+        ],
+        [
+          -0.188009307,
+          0.782906055,
+          -0.59305203,
+          0.244105607
+        ],
+        [
+          -0.763195872,
+          -0.496519446,
+          -0.413522184,
+          0.947250903
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "thumb_03",
+      "semantic_alias": "thumb_03.L",
+      "source_name": "mixamorig:LeftHandThumb3",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": false,
+      "fit": {
+        "kind": "leaf_from_parent_segment",
+        "note": "Unweighted observation/leaf marker; fitted by the parent's local head/tail similarity transform, preserving source rest local orientation ratio.",
+        "parent": "mixamorig:LeftHandThumb3"
+      },
+      "index": 15,
+      "leaf_marker": true,
+      "length": 0.02761425,
+      "limits": null,
+      "mirror": "mixamorig:RightHandThumb4",
+      "name": "mixamorig:LeftHandThumb4",
+      "parent": "mixamorig:LeftHandThumb3",
+      "reference_fitted_head": [
+        -0.38559958,
+        0.26311257,
+        0.92374903
+      ],
+      "reference_fitted_length": 0.025745618,
+      "reference_fitted_tail": [
+        -0.38058493,
+        0.28203547,
+        0.90702736
+      ],
+      "rest_head": [
+        -0.38741344,
+        0.26576579,
+        0.93370855
+      ],
+      "rest_local": [
+        [
+          1.0,
+          0.0,
+          -3e-08,
+          -0.000220381
+        ],
+        [
+          -4.5e-08,
+          1.0,
+          7.5e-08,
+          0.027613372
+        ],
+        [
+          -7e-09,
+          0.0,
+          1.0,
+          -1.19e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        0.055689566,
+        0.838844299,
+        -0.324723989,
+        0.433351219
+      ],
+      "rest_tail": [
+        -0.37706172,
+        0.28738514,
+        0.91999751
+      ],
+      "rest_world": [
+        [
+          -0.618210793,
+          0.37486881,
+          0.690860927,
+          -0.387413472
+        ],
+        [
+          -0.188009322,
+          0.782906055,
+          -0.59305203,
+          0.265765786
+        ],
+        [
+          -0.763195872,
+          -0.496519446,
+          -0.413522184,
+          0.933708549
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "thumb_tip_observation_marker",
+      "semantic_alias": "thumb_tip_marker.L",
+      "source_name": "mixamorig:LeftHandThumb4",
+      "weighted": false
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            13974,
+            13975,
+            13976,
+            13977,
+            13978,
+            13979,
+            13980,
+            13981
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-finger-2-1",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            13918,
+            13919,
+            13920,
+            13921,
+            13922,
+            13923,
+            13924,
+            13925
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-finger-2-2",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 16,
+      "leaf_marker": false,
+      "length": 0.026895655,
+      "limits": null,
+      "mirror": "mixamorig:RightHandIndex1",
+      "name": "mixamorig:LeftHandIndex1",
+      "parent": "mixamorig:LeftHand",
+      "reference_fitted_head": [
+        -0.44520524,
+        0.24265252,
+        0.93103564
+      ],
+      "reference_fitted_length": 0.023351448,
+      "reference_fitted_tail": [
+        -0.44827586,
+        0.26073933,
+        0.91658819
+      ],
+      "rest_head": [
+        -0.44333929,
+        0.23740768,
+        0.94104987
+      ],
+      "rest_local": [
+        [
+          0.971387029,
+          -0.236000299,
+          0.026665986,
+          -0.028783694
+        ],
+        [
+          0.237502068,
+          0.965242207,
+          -0.109087721,
+          0.095357016
+        ],
+        [
+          5.454e-06,
+          0.112299576,
+          0.993674338,
+          -0.000780707
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.219409883,
+        0.851871669,
+        -0.227676645,
+        0.417537242
+      ],
+      "rest_tail": [
+        -0.4482798,
+        0.25892541,
+        0.92568904
+      ],
+      "rest_world": [
+        [
+          -0.555043876,
+          -0.183691144,
+          0.811285317,
+          -0.443339348
+        ],
+        [
+          -0.563945115,
+          0.800045252,
+          -0.204678938,
+          0.237407684
+        ],
+        [
+          -0.611467242,
+          -0.571126163,
+          -0.547651887,
+          0.941049874
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "index_01",
+      "semantic_alias": "index_01.L",
+      "source_name": "mixamorig:LeftHandIndex1",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            13918,
+            13919,
+            13920,
+            13921,
+            13922,
+            13923,
+            13924,
+            13925
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-finger-2-2",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            13910,
+            13911,
+            13912,
+            13913,
+            13914,
+            13915,
+            13916,
+            13917
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-finger-2-3",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 17,
+      "leaf_marker": false,
+      "length": 0.025024022,
+      "limits": null,
+      "mirror": "mixamorig:RightHandIndex2",
+      "name": "mixamorig:LeftHandIndex2",
+      "parent": "mixamorig:LeftHandIndex1",
+      "reference_fitted_head": [
+        -0.44827586,
+        0.26073933,
+        0.91658819
+      ],
+      "reference_fitted_length": 0.020803984,
+      "reference_fitted_tail": [
+        -0.44772607,
+        0.27473548,
+        0.90120602
+      ],
+      "rest_head": [
+        -0.44843897,
+        0.25876221,
+        0.92551434
+      ],
+      "rest_local": [
+        [
+          1.000000119,
+          4.7e-08,
+          4.32e-07,
+          0.000287205
+        ],
+        [
+          -1.5e-08,
+          0.977278769,
+          -0.211959317,
+          0.02689416
+        ],
+        [
+          -3.13e-07,
+          0.211959347,
+          0.977278709,
+          -2.6e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.173655987,
+        0.822751641,
+        -0.317178011,
+        0.43854475
+      ],
+      "rest_tail": [
+        -0.4486281,
+        0.27724203,
+        0.90864241
+      ],
+      "rest_world": [
+        [
+          -0.555044174,
+          -0.007557948,
+          0.831786633,
+          -0.448439002
+        ],
+        [
+          -0.563945055,
+          0.738483548,
+          -0.36960566,
+          0.258762211
+        ],
+        [
+          -0.611467123,
+          -0.674229383,
+          -0.414153337,
+          0.92551434
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "index_02",
+      "semantic_alias": "index_02.L",
+      "source_name": "mixamorig:LeftHandIndex2",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            13910,
+            13911,
+            13912,
+            13913,
+            13914,
+            13915,
+            13916,
+            13917
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-finger-2-3",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            13854,
+            13855,
+            13856,
+            13857,
+            13858,
+            13859,
+            13860,
+            13861
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-finger-2-4",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 18,
+      "leaf_marker": false,
+      "length": 0.022044488,
+      "limits": null,
+      "mirror": "mixamorig:RightHandIndex3",
+      "name": "mixamorig:LeftHandIndex3",
+      "parent": "mixamorig:LeftHandIndex2",
+      "reference_fitted_head": [
+        -0.44772607,
+        0.27473548,
+        0.90120602
+      ],
+      "reference_fitted_length": 0.024773325,
+      "reference_fitted_tail": [
+        -0.4441936,
+        0.2899605,
+        0.88198525
+      ],
+      "rest_head": [
+        -0.44855571,
+        0.27731538,
+        0.90872246
+      ],
+      "rest_local": [
+        [
+          1.0,
+          -1.335e-06,
+          -3.43e-07,
+          -0.000130519
+        ],
+        [
+          1.366e-06,
+          0.999701381,
+          -0.024438472,
+          0.025023652
+        ],
+        [
+          3.58e-07,
+          0.024438424,
+          0.999701321,
+          7e-09
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.168283448,
+        0.818814278,
+        -0.327208161,
+        0.440634429
+      ],
+      "rest_tail": [
+        -0.44827414,
+        0.2933909,
+        0.89364076
+      ],
+      "rest_world": [
+        [
+          -0.555043876,
+          0.012772623,
+          0.831723034,
+          -0.448555738
+        ],
+        [
+          -0.563944161,
+          0.729231119,
+          -0.387542456,
+          0.277315408
+        ],
+        [
+          -0.611468196,
+          -0.684148431,
+          -0.397552282,
+          0.90872246
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "index_03",
+      "semantic_alias": "index_03.L",
+      "source_name": "mixamorig:LeftHandIndex3",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": false,
+      "fit": {
+        "kind": "leaf_from_parent_segment",
+        "note": "Unweighted observation/leaf marker; fitted by the parent's local head/tail similarity transform, preserving source rest local orientation ratio.",
+        "parent": "mixamorig:LeftHandIndex3"
+      },
+      "index": 19,
+      "leaf_marker": true,
+      "length": 0.02204451,
+      "limits": null,
+      "mirror": "mixamorig:RightHandIndex4",
+      "name": "mixamorig:LeftHandIndex4",
+      "parent": "mixamorig:LeftHandIndex3",
+      "reference_fitted_head": [
+        -0.44409525,
+        0.29006544,
+        0.88208723
+      ],
+      "reference_fitted_length": 0.024773394,
+      "reference_fitted_tail": [
+        -0.44056275,
+        0.30529049,
+        0.8628664
+      ],
+      "rest_head": [
+        -0.44818714,
+        0.29347903,
+        0.89373708
+      ],
+      "rest_local": [
+        [
+          1.0,
+          -5.52e-07,
+          6e-08,
+          -0.000156924
+        ],
+        [
+          5.27e-07,
+          0.99999994,
+          3.78e-07,
+          0.022043932
+        ],
+        [
+          -1.34e-07,
+          -3.86e-07,
+          1.0,
+          -3e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.168283284,
+        0.818814397,
+        -0.327207863,
+        0.440634489
+      ],
+      "rest_tail": [
+        -0.44790557,
+        0.30955458,
+        0.87865537
+      ],
+      "rest_world": [
+        [
+          -0.555043995,
+          0.012772615,
+          0.831722975,
+          -0.448187172
+        ],
+        [
+          -0.563943744,
+          0.729231536,
+          -0.387542218,
+          0.293479025
+        ],
+        [
+          -0.611468494,
+          -0.684147894,
+          -0.39755255,
+          0.893737078
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "index_tip_observation_marker",
+      "semantic_alias": "index_tip_marker.L",
+      "source_name": "mixamorig:LeftHandIndex4",
+      "weighted": false
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            13966,
+            13967,
+            13968,
+            13969,
+            13970,
+            13971,
+            13972,
+            13973
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-finger-3-1",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            13926,
+            13927,
+            13928,
+            13929,
+            13930,
+            13931,
+            13932,
+            13933
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-finger-3-2",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 20,
+      "leaf_marker": false,
+      "length": 0.029557583,
+      "limits": null,
+      "mirror": "mixamorig:RightHandMiddle1",
+      "name": "mixamorig:LeftHandMiddle1",
+      "parent": "mixamorig:LeftHand",
+      "reference_fitted_head": [
+        -0.45971614,
+        0.2257707,
+        0.92200196
+      ],
+      "reference_fitted_length": 0.030745795,
+      "reference_fitted_tail": [
+        -0.46624872,
+        0.24332947,
+        0.8976233
+      ],
+      "rest_head": [
+        -0.45333937,
+        0.22251712,
+        0.92919278
+      ],
+      "rest_local": [
+        [
+          0.999920487,
+          -0.012610286,
+          0.00018388,
+          -0.007374138
+        ],
+        [
+          0.012611672,
+          0.999806881,
+          -0.015072994,
+          0.097046301
+        ],
+        [
+          6.169e-06,
+          0.015074052,
+          0.999886453,
+          0.000267705
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.335951179,
+        0.828559637,
+        -0.230355784,
+        0.384137958
+      ],
+      "rest_tail": [
+        -0.4645634,
+        0.2422659,
+        0.91028094
+      ],
+      "rest_world": [
+        [
+          -0.47914964,
+          -0.379734427,
+          0.79133904,
+          -0.453339428
+        ],
+        [
+          -0.733687997,
+          0.668146074,
+          -0.123623766,
+          0.222517118
+        ],
+        [
+          -0.481785804,
+          -0.639830232,
+          -0.598748565,
+          0.929192781
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "middle_01",
+      "semantic_alias": "middle_01.L",
+      "source_name": "mixamorig:LeftHandMiddle1",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            13926,
+            13927,
+            13928,
+            13929,
+            13930,
+            13931,
+            13932,
+            13933
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-finger-3-2",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            13902,
+            13903,
+            13904,
+            13905,
+            13906,
+            13907,
+            13908,
+            13909
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-finger-3-3",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 21,
+      "leaf_marker": false,
+      "length": 0.028386793,
+      "limits": null,
+      "mirror": "mixamorig:RightHandMiddle2",
+      "name": "mixamorig:LeftHandMiddle2",
+      "parent": "mixamorig:LeftHandMiddle1",
+      "reference_fitted_head": [
+        -0.46624872,
+        0.24332947,
+        0.8976233
+      ],
+      "reference_fitted_length": 0.025192596,
+      "reference_fitted_tail": [
+        -0.46862951,
+        0.25804064,
+        0.87731123
+      ],
+      "rest_head": [
+        -0.46461779,
+        0.24218249,
+        0.91022658
+      ],
+      "rest_local": [
+        [
+          0.999999881,
+          3.28e-07,
+          7.3e-07,
+          0.000113398
+        ],
+        [
+          -7.5e-08,
+          0.958191037,
+          -0.2861287,
+          0.029557303
+        ],
+        [
+          -7.45e-07,
+          0.2861287,
+          0.958191097,
+          -1.83e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.276881188,
+        0.786548078,
+        -0.34773159,
+        0.42867434
+      ],
+      "rest_tail": [
+        -0.46851909,
+        0.25935194,
+        0.88796002
+      ],
+      "rest_world": [
+        [
+          -0.479150236,
+          -0.137433514,
+          0.866906643,
+          -0.464617819
+        ],
+        [
+          -0.733687937,
+          0.604839146,
+          -0.309631497,
+          0.242182493
+        ],
+        [
+          -0.481785297,
+          -0.784398973,
+          -0.390642136,
+          0.910226583
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "middle_02",
+      "semantic_alias": "middle_02.L",
+      "source_name": "mixamorig:LeftHandMiddle2",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            13902,
+            13903,
+            13904,
+            13905,
+            13906,
+            13907,
+            13908,
+            13909
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-finger-3-3",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            13862,
+            13863,
+            13864,
+            13865,
+            13866,
+            13867,
+            13868,
+            13869
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-finger-3-4",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 22,
+      "leaf_marker": false,
+      "length": 0.025927602,
+      "limits": null,
+      "mirror": "mixamorig:RightHandMiddle3",
+      "name": "mixamorig:LeftHandMiddle3",
+      "parent": "mixamorig:LeftHandMiddle2",
+      "reference_fitted_head": [
+        -0.46862951,
+        0.25804064,
+        0.87731123
+      ],
+      "reference_fitted_length": 0.024552702,
+      "reference_fitted_tail": [
+        -0.46846235,
+        0.27063233,
+        0.85623384
+      ],
+      "rest_head": [
+        -0.46848026,
+        0.25941125,
+        0.88799912
+      ],
+      "rest_local": [
+        [
+          1.0,
+          -4.02e-07,
+          7.15e-07,
+          -8.0958e-05
+        ],
+        [
+          2.46e-07,
+          0.997552752,
+          0.069919161,
+          0.028386645
+        ],
+        [
+          -5.51e-07,
+          -0.069919154,
+          0.997552693,
+          4.5e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.291706949,
+        0.798230886,
+        -0.320004582,
+        0.418726236
+      ],
+      "rest_tail": [
+        -0.47360641,
+        0.2756162,
+        0.86841947
+      ],
+      "rest_world": [
+        [
+          -0.479150802,
+          -0.197710335,
+          0.855175555,
+          -0.468480289
+        ],
+        [
+          -0.733687639,
+          0.625008404,
+          -0.266584426,
+          0.259411246
+        ],
+        [
+          -0.481785297,
+          -0.755165815,
+          -0.444530994,
+          0.887999117
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "middle_03",
+      "semantic_alias": "middle_03.L",
+      "source_name": "mixamorig:LeftHandMiddle3",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": false,
+      "fit": {
+        "kind": "leaf_from_parent_segment",
+        "note": "Unweighted observation/leaf marker; fitted by the parent's local head/tail similarity transform, preserving source rest local orientation ratio.",
+        "parent": "mixamorig:LeftHandMiddle3"
+      },
+      "index": 23,
+      "leaf_marker": true,
+      "length": 0.025927584,
+      "limits": null,
+      "mirror": "mixamorig:RightHandMiddle4",
+      "name": "mixamorig:LeftHandMiddle4",
+      "parent": "mixamorig:LeftHandMiddle3",
+      "reference_fitted_head": [
+        -0.4684476,
+        0.27065554,
+        0.8562479
+      ],
+      "reference_fitted_length": 0.024552686,
+      "reference_fitted_tail": [
+        -0.46828043,
+        0.2832472,
+        0.83517051
+      ],
+      "rest_head": [
+        -0.4735907,
+        0.27564007,
+        0.8684352
+      ],
+      "rest_local": [
+        [
+          0.999999881,
+          2.24e-07,
+          0.0,
+          -3.2634e-05
+        ],
+        [
+          -1.42e-07,
+          0.999999762,
+          -1.34e-07,
+          0.025927536
+        ],
+        [
+          -1.34e-07,
+          3e-08,
+          0.999999821,
+          7e-09
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.291706979,
+        0.798230886,
+        -0.320004672,
+        0.418726146
+      ],
+      "rest_tail": [
+        -0.47871685,
+        0.29184499,
+        0.84885556
+      ],
+      "rest_world": [
+        [
+          -0.479150891,
+          -0.19771038,
+          0.855175436,
+          -0.473590732
+        ],
+        [
+          -0.733687639,
+          0.625008106,
+          -0.266584456,
+          0.27564007
+        ],
+        [
+          -0.481785059,
+          -0.755165815,
+          -0.444530815,
+          0.868435204
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "middle_tip_observation_marker",
+      "semantic_alias": "middle_tip_marker.L",
+      "source_name": "mixamorig:LeftHandMiddle4",
+      "weighted": false
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            13958,
+            13959,
+            13960,
+            13961,
+            13962,
+            13963,
+            13964,
+            13965
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-finger-4-1",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            13934,
+            13935,
+            13936,
+            13937,
+            13938,
+            13939,
+            13940,
+            13941
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-finger-4-2",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 24,
+      "leaf_marker": false,
+      "length": 0.027198574,
+      "limits": null,
+      "mirror": "mixamorig:RightHandRing1",
+      "name": "mixamorig:LeftHandRing1",
+      "parent": "mixamorig:LeftHand",
+      "reference_fitted_head": [
+        -0.46642235,
+        0.21017683,
+        0.91560924
+      ],
+      "reference_fitted_length": 0.026914908,
+      "reference_fitted_tail": [
+        -0.47482672,
+        0.22196491,
+        0.8929196
+      ],
+      "rest_head": [
+        -0.46342731,
+        0.21047118,
+        0.92308861
+      ],
+      "rest_local": [
+        [
+          0.979077995,
+          0.202766627,
+          -0.017091095,
+          0.009240404
+        ],
+        [
+          -0.203485623,
+          0.975620866,
+          -0.082204349,
+          0.096986577
+        ],
+        [
+          6.05e-06,
+          0.083962187,
+          0.996469021,
+          -0.002575457
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.411667049,
+        0.776787937,
+        -0.297103167,
+        0.372639865
+      ],
+      "rest_tail": [
+        -0.47479987,
+        0.22364944,
+        0.90218979
+      ],
+      "rest_world": [
+        [
+          -0.383339554,
+          -0.418131024,
+          0.823539495,
+          -0.463427335
+        ],
+        [
+          -0.860980988,
+          0.484519929,
+          -0.154765204,
+          0.210471183
+        ],
+        [
+          -0.334309131,
+          -0.76837939,
+          -0.545738518,
+          0.92308861
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "ring_01",
+      "semantic_alias": "ring_01.L",
+      "source_name": "mixamorig:LeftHandRing1",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            13934,
+            13935,
+            13936,
+            13937,
+            13938,
+            13939,
+            13940,
+            13941
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-finger-4-2",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            13894,
+            13895,
+            13896,
+            13897,
+            13898,
+            13899,
+            13900,
+            13901
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-finger-4-3",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 25,
+      "leaf_marker": false,
+      "length": 0.025182422,
+      "limits": null,
+      "mirror": "mixamorig:RightHandRing2",
+      "name": "mixamorig:LeftHandRing2",
+      "parent": "mixamorig:LeftHandRing1",
+      "reference_fitted_head": [
+        -0.47482672,
+        0.22196491,
+        0.8929196
+      ],
+      "reference_fitted_length": 0.022458336,
+      "reference_fitted_tail": [
+        -0.47857025,
+        0.2322855,
+        0.87332755
+      ],
+      "rest_head": [
+        -0.47476664,
+        0.2237241,
+        0.902219
+      ],
+      "rest_local": [
+        [
+          0.999999881,
+          -5.2e-08,
+          3.28e-07,
+          -8.6784e-05
+        ],
+        [
+          1.64e-07,
+          0.973353088,
+          -0.229311064,
+          0.027198426
+        ],
+        [
+          -3.28e-07,
+          0.229311064,
+          0.973353028,
+          -9.3e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.365902632,
+        0.737302244,
+        -0.384779721,
+        0.417666554
+      ],
+      "rest_tail": [
+        -0.48025998,
+        0.23470666,
+        0.88023353
+      ],
+      "rest_world": [
+        [
+          -0.383339882,
+          -0.21814242,
+          0.897476673,
+          -0.474766672
+        ],
+        [
+          -0.860980809,
+          0.436119676,
+          -0.261747241,
+          0.223724097
+        ],
+        [
+          -0.334309071,
+          -0.873048365,
+          -0.354998499,
+          0.902218997
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "ring_02",
+      "semantic_alias": "ring_02.L",
+      "source_name": "mixamorig:LeftHandRing2",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            13894,
+            13895,
+            13896,
+            13897,
+            13898,
+            13899,
+            13900,
+            13901
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-finger-4-3",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            13870,
+            13871,
+            13872,
+            13873,
+            13874,
+            13875,
+            13876,
+            13877
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-finger-4-4",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 26,
+      "leaf_marker": false,
+      "length": 0.022193927,
+      "limits": null,
+      "mirror": "mixamorig:RightHandRing3",
+      "name": "mixamorig:LeftHandRing3",
+      "parent": "mixamorig:LeftHandRing2",
+      "reference_fitted_head": [
+        -0.47857025,
+        0.2322855,
+        0.87332755
+      ],
+      "reference_fitted_length": 0.024311029,
+      "reference_fitted_tail": [
+        -0.48097837,
+        0.24163812,
+        0.85101712
+      ],
+      "rest_head": [
+        -0.48029223,
+        0.2346341,
+        0.88020545
+      ],
+      "rest_local": [
+        [
+          1.0,
+          -1.5e-08,
+          -3.58e-07,
+          8.4206e-05
+        ],
+        [
+          6e-08,
+          0.993471086,
+          0.114084721,
+          0.025182307
+        ],
+        [
+          3.5e-07,
+          -0.114084736,
+          0.993471026,
+          1.15e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.38916862,
+        0.75808233,
+        -0.342024803,
+        0.396078259
+      ],
+      "rest_tail": [
+        -0.48737445,
+        0.24491285,
+        0.86185443
+      ],
+      "rest_world": [
+        [
+          -0.383339584,
+          -0.319106549,
+          0.866730452,
+          -0.480292261
+        ],
+        [
+          -0.860980868,
+          0.463133603,
+          -0.210283414,
+          0.234634101
+        ],
+        [
+          -0.33430925,
+          -0.826848328,
+          -0.452282071,
+          0.880205452
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "ring_03",
+      "semantic_alias": "ring_03.L",
+      "source_name": "mixamorig:LeftHandRing3",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": false,
+      "fit": {
+        "kind": "leaf_from_parent_segment",
+        "note": "Unweighted observation/leaf marker; fitted by the parent's local head/tail similarity transform, preserving source rest local orientation ratio.",
+        "parent": "mixamorig:LeftHandRing3"
+      },
+      "index": 27,
+      "leaf_marker": true,
+      "length": 0.022193868,
+      "limits": null,
+      "mirror": "mixamorig:RightHandRing4",
+      "name": "mixamorig:LeftHandRing4",
+      "parent": "mixamorig:LeftHandRing3",
+      "reference_fitted_head": [
+        -0.48097938,
+        0.24163571,
+        0.85101616
+      ],
+      "reference_fitted_length": 0.024310974,
+      "reference_fitted_tail": [
+        -0.4833875,
+        0.25098833,
+        0.82870579
+      ],
+      "rest_head": [
+        -0.48737541,
+        0.24491067,
+        0.86185354
+      ],
+      "rest_local": [
+        [
+          1.0,
+          -8.9e-08,
+          2.53e-07,
+          2.548e-06
+        ],
+        [
+          9.7e-08,
+          1.000000119,
+          -8.9e-08,
+          0.022193991
+        ],
+        [
+          -2.24e-07,
+          3.7e-08,
+          1.000000119,
+          7.1e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.389168531,
+        0.758082449,
+        -0.342024863,
+        0.396078229
+      ],
+      "rest_tail": [
+        -0.4944576,
+        0.25518942,
+        0.84350258
+      ],
+      "rest_world": [
+        [
+          -0.383339822,
+          -0.31910646,
+          0.866730392,
+          -0.487375438
+        ],
+        [
+          -0.860980809,
+          0.463133693,
+          -0.210283667,
+          0.244910672
+        ],
+        [
+          -0.33430922,
+          -0.826848328,
+          -0.452282101,
+          0.86185354
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "ring_tip_observation_marker",
+      "semantic_alias": "ring_tip_marker.L",
+      "source_name": "mixamorig:LeftHandRing4",
+      "weighted": false
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            13950,
+            13951,
+            13952,
+            13953,
+            13954,
+            13955,
+            13956,
+            13957
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-finger-5-1",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            13942,
+            13943,
+            13944,
+            13945,
+            13946,
+            13947,
+            13948,
+            13949
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-finger-5-2",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 28,
+      "leaf_marker": false,
+      "length": 0.020076503,
+      "limits": null,
+      "mirror": "mixamorig:RightHandPinky1",
+      "name": "mixamorig:LeftHandPinky1",
+      "parent": "mixamorig:LeftHand",
+      "reference_fitted_head": [
+        -0.46791402,
+        0.19251502,
+        0.9086867
+      ],
+      "reference_fitted_length": 0.019316036,
+      "reference_fitted_tail": [
+        -0.47321546,
+        0.19836473,
+        0.89105761
+      ],
+      "rest_head": [
+        -0.4681063,
+        0.19305231,
+        0.9177435
+      ],
+      "rest_local": [
+        [
+          0.954440117,
+          0.290416002,
+          -0.068577006,
+          0.026917696
+        ],
+        [
+          -0.298402816,
+          0.928898036,
+          -0.219326675,
+          0.090743273
+        ],
+        [
+          5.059e-06,
+          0.229797632,
+          0.973238528,
+          -0.001021581
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.422472388,
+        0.729017735,
+        -0.368090928,
+        0.393140346
+      ],
+      "rest_tail": [
+        -0.47466242,
+        0.20052183,
+        0.90029961
+      ],
+      "rest_world": [
+        [
+          -0.333915502,
+          -0.326556951,
+          0.884229064,
+          -0.468106329
+        ],
+        [
+          -0.905402541,
+          0.372052372,
+          -0.204507753,
+          0.193052307
+        ],
+        [
+          -0.262196064,
+          -0.86887151,
+          -0.419899553,
+          0.917743504
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "pinky_01",
+      "semantic_alias": "pinky_01.L",
+      "source_name": "mixamorig:LeftHandPinky1",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            13942,
+            13943,
+            13944,
+            13945,
+            13946,
+            13947,
+            13948,
+            13949
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-finger-5-2",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            13886,
+            13887,
+            13888,
+            13889,
+            13890,
+            13891,
+            13892,
+            13893
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-finger-5-3",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 29,
+      "leaf_marker": false,
+      "length": 0.017170789,
+      "limits": null,
+      "mirror": "mixamorig:RightHandPinky2",
+      "name": "mixamorig:LeftHandPinky2",
+      "parent": "mixamorig:LeftHandPinky1",
+      "reference_fitted_head": [
+        -0.47321546,
+        0.19836473,
+        0.89105761
+      ],
+      "reference_fitted_length": 0.014155565,
+      "reference_fitted_tail": [
+        -0.47478509,
+        0.20295259,
+        0.87775844
+      ],
+      "rest_head": [
+        -0.47464773,
+        0.20056193,
+        0.90031123
+      ],
+      "rest_local": [
+        [
+          1.0,
+          -3.84e-07,
+          2.742e-06,
+          -4.4256e-05
+        ],
+        [
+          9.02e-07,
+          0.98253715,
+          -0.186066538,
+          0.020076558
+        ],
+        [
+          -2.697e-06,
+          0.186066553,
+          0.98253715,
+          -1.75e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.383887351,
+        0.691433549,
+        -0.434601814,
+        0.430896074
+      ],
+      "rest_tail": [
+        -0.47733203,
+        0.20618543,
+        0.88431102
+      ],
+      "rest_world": [
+        [
+          -0.333918154,
+          -0.156328753,
+          0.929548264,
+          -0.47464779
+        ],
+        [
+          -0.905401587,
+          0.327503562,
+          -0.270165443,
+          0.200561926
+        ],
+        [
+          -0.262195736,
+          -0.931827664,
+          -0.250899702,
+          0.900311232
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "pinky_02",
+      "semantic_alias": "pinky_02.L",
+      "source_name": "mixamorig:LeftHandPinky2",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            13886,
+            13887,
+            13888,
+            13889,
+            13890,
+            13891,
+            13892,
+            13893
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-finger-5-3",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            13878,
+            13879,
+            13880,
+            13881,
+            13882,
+            13883,
+            13884,
+            13885
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-finger-5-4",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 30,
+      "leaf_marker": false,
+      "length": 0.014688596,
+      "limits": null,
+      "mirror": "mixamorig:RightHandPinky3",
+      "name": "mixamorig:LeftHandPinky3",
+      "parent": "mixamorig:LeftHandPinky2",
+      "reference_fitted_head": [
+        -0.47478509,
+        0.20295259,
+        0.87775844
+      ],
+      "reference_fitted_length": 0.018040039,
+      "reference_fitted_tail": [
+        -0.47731131,
+        0.20844476,
+        0.86076146
+      ],
+      "rest_head": [
+        -0.47736499,
+        0.20609595,
+        0.88428539
+      ],
+      "rest_local": [
+        [
+          1.000000119,
+          8.72e-07,
+          -7.67e-07,
+          9.8735e-05
+        ],
+        [
+          -7.53e-07,
+          0.989437163,
+          0.144963086,
+          0.017170489
+        ],
+        [
+          9.69e-07,
+          -0.144963056,
+          0.989437103,
+          1.9e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.414187551,
+        0.721189022,
+        -0.383203626,
+        0.4018583
+      ],
+      "rest_tail": [
+        -0.48161629,
+        0.21143097,
+        0.87127697
+      ],
+      "rest_world": [
+        [
+          -0.333917171,
+          -0.289427906,
+          0.897067904,
+          -0.477365017
+        ],
+        [
+          -0.905402124,
+          0.3632074,
+          -0.219835088,
+          0.206095949
+        ],
+        [
+          -0.262195259,
+          -0.885613918,
+          -0.383329868,
+          0.88428539
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "pinky_03",
+      "semantic_alias": "pinky_03.L",
+      "source_name": "mixamorig:LeftHandPinky3",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": false,
+      "fit": {
+        "kind": "leaf_from_parent_segment",
+        "note": "Unweighted observation/leaf marker; fitted by the parent's local head/tail similarity transform, preserving source rest local orientation ratio.",
+        "parent": "mixamorig:LeftHandPinky3"
+      },
+      "index": 31,
+      "leaf_marker": true,
+      "length": 0.014688582,
+      "limits": null,
+      "mirror": "mixamorig:RightHandPinky4",
+      "name": "mixamorig:LeftHandPinky4",
+      "parent": "mixamorig:LeftHandPinky3",
+      "reference_fitted_head": [
+        -0.4772892,
+        0.20850578,
+        0.86077809
+      ],
+      "reference_fitted_length": 0.018040026,
+      "reference_fitted_tail": [
+        -0.47981539,
+        0.21399792,
+        0.84378111
+      ],
+      "rest_head": [
+        -0.48159805,
+        0.2114803,
+        0.8712914
+      ],
+      "rest_local": [
+        [
+          1.0,
+          0.0,
+          -3.8e-07,
+          -5.4568e-05
+        ],
+        [
+          -6.7e-08,
+          1.0,
+          1.5e-08,
+          0.014688529
+        ],
+        [
+          3.87e-07,
+          -8.2e-08,
+          1.0,
+          -1.9e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.41418764,
+        0.721188962,
+        -0.383203477,
+        0.401858419
+      ],
+      "rest_tail": [
+        -0.48584932,
+        0.21681531,
+        0.85828298
+      ],
+      "rest_world": [
+        [
+          -0.333916813,
+          -0.289427966,
+          0.897068024,
+          -0.481598079
+        ],
+        [
+          -0.905402243,
+          0.36320743,
+          -0.219834745,
+          0.211480305
+        ],
+        [
+          -0.262195379,
+          -0.885613918,
+          -0.383329839,
+          0.871291399
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "pinky_tip_observation_marker",
+      "semantic_alias": "pinky_tip_marker.L",
+      "source_name": "mixamorig:LeftHandPinky4",
+      "weighted": false
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "indices": [
+            1493,
+            15876
+          ],
+          "kind": "vertex_mean",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            14486,
+            14487,
+            14488,
+            14489,
+            14490,
+            14491,
+            14492,
+            14493
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-shoulder",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 32,
+      "leaf_marker": false,
+      "length": 0.104687675,
+      "limits": null,
+      "mirror": "mixamorig:LeftShoulder",
+      "name": "mixamorig:RightShoulder",
+      "parent": "mixamorig:Spine2",
+      "reference_fitted_head": [
+        0.05115823,
+        0.01427627,
+        1.32204437
+      ],
+      "reference_fitted_length": 0.118746628,
+      "reference_fitted_tail": [
+        0.15372597,
+        0.0207277,
+        1.26255488
+      ],
+      "rest_head": [
+        0.04915154,
+        0.02029851,
+        1.31719804
+      ],
+      "rest_local": [
+        [
+          -0.010557532,
+          -0.937054217,
+          0.349024355,
+          -0.04915154
+        ],
+        [
+          1.5568e-05,
+          -0.349043995,
+          -0.937106431,
+          0.116433144
+        ],
+        [
+          0.999944389,
+          -0.009888073,
+          0.003699629,
+          -0.00052076
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.69785881,
+        -0.693785727,
+        0.115683593,
+        0.135173395
+      ],
+      "rest_tail": [
+        0.14724956,
+        0.02021695,
+        1.28064287
+      ],
+      "rest_world": [
+        [
+          0.010557532,
+          0.937054217,
+          -0.349024355,
+          0.04915154
+        ],
+        [
+          0.99960357,
+          -0.000779202,
+          0.028144652,
+          0.020298513
+        ],
+        [
+          0.026101099,
+          -0.349183112,
+          -0.936690927,
+          1.317198038
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "clavicle",
+      "semantic_alias": "clavicle.R",
+      "source_name": "mixamorig:RightShoulder",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            14486,
+            14487,
+            14488,
+            14489,
+            14490,
+            14491,
+            14492,
+            14493
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-shoulder",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            14478,
+            14479,
+            14480,
+            14481,
+            14482,
+            14483,
+            14484,
+            14485
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-elbow",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 33,
+      "leaf_marker": false,
+      "length": 0.228216055,
+      "limits": null,
+      "mirror": "mixamorig:LeftArm",
+      "name": "mixamorig:RightArm",
+      "parent": "mixamorig:RightShoulder",
+      "reference_fitted_head": [
+        0.15372597,
+        0.0207277,
+        1.26255488
+      ],
+      "reference_fitted_length": 0.232315117,
+      "reference_fitted_tail": [
+        0.31051859,
+        0.02450189,
+        1.09117186
+      ],
+      "rest_head": [
+        0.14724956,
+        0.02021695,
+        1.28064287
+      ],
+      "rest_local": [
+        [
+          0.999637008,
+          0.01227448,
+          0.023982342,
+          1.2e-08
+        ],
+        [
+          1.12e-07,
+          0.890179813,
+          -0.455609113,
+          0.104687706
+        ],
+        [
+          -0.026940959,
+          0.45544377,
+          0.889856875,
+          -4.3e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.646019816,
+        -0.647734761,
+        0.265445441,
+        0.304362983
+      ],
+      "rest_tail": [
+        0.3013674,
+        0.02578414,
+        1.11241901
+      ],
+      "rest_world": [
+        [
+          0.019956857,
+          0.67531544,
+          -0.737258971,
+          0.147249579
+        ],
+        [
+          0.998482525,
+          0.024394292,
+          0.049372558,
+          0.020216949
+        ],
+        [
+          0.051326938,
+          -0.737125516,
+          -0.673803866,
+          1.280642867
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "upper_arm",
+      "semantic_alias": "upper_arm.R",
+      "source_name": "mixamorig:RightArm",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            14478,
+            14479,
+            14480,
+            14481,
+            14482,
+            14483,
+            14484,
+            14485
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-elbow",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            14470,
+            14471,
+            14472,
+            14473,
+            14474,
+            14475,
+            14476,
+            14477
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-hand",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 34,
+      "leaf_marker": false,
+      "length": 0.213105199,
+      "limits": null,
+      "mirror": "mixamorig:LeftForeArm",
+      "name": "mixamorig:RightForeArm",
+      "parent": "mixamorig:RightArm",
+      "reference_fitted_head": [
+        0.31051859,
+        0.02450189,
+        1.09117186
+      ],
+      "reference_fitted_length": 0.210723747,
+      "reference_fitted_tail": [
+        0.41989681,
+        0.15915169,
+        0.97154605
+      ],
+      "rest_head": [
+        0.3013674,
+        0.02578414,
+        1.11241901
+      ],
+      "rest_local": [
+        [
+          0.816705585,
+          0.576129675,
+          -0.032655925,
+          1.6e-08
+        ],
+        [
+          -0.576437294,
+          0.817141473,
+          -7.71e-07,
+          0.228215992
+        ],
+        [
+          0.026684117,
+          0.018824691,
+          0.999466598,
+          -8.1e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.41423133,
+        -0.816071332,
+        0.174221635,
+        0.363437504
+      ],
+      "rest_tail": [
+        0.41845748,
+        0.15282005,
+        0.98765677
+      ],
+      "rest_world": [
+        [
+          -0.39265117,
+          0.549447298,
+          -0.737517953,
+          0.301367462
+        ],
+        [
+          0.802721977,
+          0.59611845,
+          0.016739838,
+          0.02578414
+        ],
+        [
+          0.448845744,
+          -0.58544898,
+          -0.675120056,
+          1.112419009
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "forearm",
+      "semantic_alias": "forearm.R",
+      "source_name": "mixamorig:RightForeArm",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            14470,
+            14471,
+            14472,
+            14473,
+            14474,
+            14475,
+            14476,
+            14477
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-hand",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "indices": [
+            3115,
+            3648
+          ],
+          "kind": "vertex_mean",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 35,
+      "leaf_marker": false,
+      "length": 0.0867816,
+      "limits": null,
+      "mirror": "mixamorig:LeftHand",
+      "name": "mixamorig:RightHand",
+      "parent": "mixamorig:RightForeArm",
+      "reference_fitted_head": [
+        0.41989681,
+        0.15915169,
+        0.97154605
+      ],
+      "reference_fitted_length": 0.07212275,
+      "reference_fitted_tail": [
+        0.44941932,
+        0.2049316,
+        0.92427754
+      ],
+      "rest_head": [
+        0.41845748,
+        0.15282005,
+        0.98765677
+      ],
+      "rest_local": [
+        [
+          0.994200051,
+          0.086495489,
+          -0.063911736,
+          -2.2e-08
+        ],
+        [
+          -0.095016479,
+          0.984823048,
+          -0.145242527,
+          0.213105172
+        ],
+        [
+          0.050378896,
+          0.15047282,
+          0.987329662,
+          -7.7e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.34331575,
+        -0.829002142,
+        0.229397804,
+        0.377182215
+      ],
+      "rest_tail": [
+        0.45283771,
+        0.21001099,
+        0.93217486
+      ],
+      "rest_world": [
+        [
+          -0.479735732,
+          0.396169424,
+          -0.782881498,
+          0.418457568
+        ],
+        [
+          0.742268562,
+          0.659021974,
+          -0.121357374,
+          0.152820066
+        ],
+        [
+          0.467857957,
+          -0.639327765,
+          -0.610220492,
+          0.987656772
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "hand",
+      "semantic_alias": "hand.R",
+      "source_name": "mixamorig:RightHand",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            14446,
+            14447,
+            14448,
+            14449,
+            14450,
+            14451,
+            14452,
+            14453
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-finger-1-1",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            14438,
+            14439,
+            14440,
+            14441,
+            14442,
+            14443,
+            14444,
+            14445
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-finger-1-2",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 36,
+      "leaf_marker": false,
+      "length": 0.032486572,
+      "limits": null,
+      "mirror": "mixamorig:LeftHandThumb1",
+      "name": "mixamorig:RightHandThumb1",
+      "parent": "mixamorig:RightHand",
+      "reference_fitted_head": [
+        0.42081961,
+        0.1981567,
+        0.96307254
+      ],
+      "reference_fitted_length": 0.028003219,
+      "reference_fitted_tail": [
+        0.4018952,
+        0.21683951,
+        0.9542976
+      ],
+      "rest_head": [
+        0.41315112,
+        0.18997942,
+        0.9721629
+      ],
+      "rest_local": [
+        [
+          0.814161301,
+          0.565874219,
+          -0.130106777,
+          0.022878945
+        ],
+        [
+          -0.580638766,
+          0.793458521,
+          -0.18243368,
+          0.032292321
+        ],
+        [
+          -1.79e-07,
+          0.224075481,
+          0.974571764,
+          0.009099346
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.025410419,
+        -0.876826346,
+        0.203672081,
+        0.434796035
+      ],
+      "rest_tail": [
+        0.40884501,
+        0.21972881,
+        0.95984185
+      ],
+      "rest_world": [
+        [
+          -0.620613456,
+          -0.132550597,
+          -0.772832036,
+          0.413151205
+        ],
+        [
+          0.221672684,
+          0.915744066,
+          -0.335073441,
+          0.189979419
+        ],
+        [
+          0.752130449,
+          -0.379266798,
+          -0.538940251,
+          0.972162902
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "thumb_01",
+      "semantic_alias": "thumb_01.R",
+      "source_name": "mixamorig:RightHandThumb1",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            14438,
+            14439,
+            14440,
+            14441,
+            14442,
+            14443,
+            14444,
+            14445
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-finger-1-2",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            14430,
+            14431,
+            14432,
+            14433,
+            14434,
+            14435,
+            14436,
+            14437
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-finger-1-3",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 37,
+      "leaf_marker": false,
+      "length": 0.030049089,
+      "limits": null,
+      "mirror": "mixamorig:LeftHandThumb2",
+      "name": "mixamorig:RightHandThumb2",
+      "parent": "mixamorig:RightHandThumb1",
+      "reference_fitted_head": [
+        0.4018952,
+        0.21683951,
+        0.9542976
+      ],
+      "reference_fitted_length": 0.032600135,
+      "reference_fitted_tail": [
+        0.39075518,
+        0.24411404,
+        0.94034165
+      ],
+      "rest_head": [
+        0.40890604,
+        0.21970688,
+        0.959768
+      ],
+      "rest_local": [
+        [
+          1.0,
+          1.19e-07,
+          -8.72e-07,
+          -9.8355e-05
+        ],
+        [
+          -3.2e-07,
+          0.971815348,
+          -0.235743165,
+          0.032486431
+        ],
+        [
+          8.72e-07,
+          0.235743225,
+          0.971815348,
+          -5.2e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        0.02638454,
+        -0.846448243,
+        0.306320786,
+        0.434737593
+      ],
+      "rest_tail": [
+        0.39956066,
+        0.24407496,
+        0.94487476
+      ],
+      "rest_world": [
+        [
+          -0.620614111,
+          -0.311004668,
+          -0.719801545,
+          0.408906132
+        ],
+        [
+          0.221672073,
+          0.810942829,
+          -0.541510105,
+          0.219706878
+        ],
+        [
+          0.752130032,
+          -0.495628744,
+          -0.43434155,
+          0.959767997
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "thumb_02",
+      "semantic_alias": "thumb_02.R",
+      "source_name": "mixamorig:RightHandThumb2",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            14430,
+            14431,
+            14432,
+            14433,
+            14434,
+            14435,
+            14436,
+            14437
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-finger-1-3",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            14422,
+            14423,
+            14424,
+            14425,
+            14426,
+            14427,
+            14428,
+            14429
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-finger-1-4",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 38,
+      "leaf_marker": false,
+      "length": 0.024996895,
+      "limits": null,
+      "mirror": "mixamorig:LeftHandThumb3",
+      "name": "mixamorig:RightHandThumb3",
+      "parent": "mixamorig:RightHandThumb2",
+      "reference_fitted_head": [
+        0.39075518,
+        0.24411404,
+        0.94034165
+      ],
+      "reference_fitted_length": 0.02574564,
+      "reference_fitted_tail": [
+        0.38574052,
+        0.26303697,
+        0.92361999
+      ],
+      "rest_head": [
+        0.39786243,
+        0.24458994,
+        0.94704723
+      ],
+      "rest_local": [
+        [
+          1.000000119,
+          -3.28e-07,
+          -6.11e-07,
+          0.002801947
+        ],
+        [
+          3.43e-07,
+          0.999594986,
+          -0.028460786,
+          0.029918149
+        ],
+        [
+          5.44e-07,
+          0.028460756,
+          0.999595046,
+          3e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        0.032568902,
+        -0.842003167,
+        0.318336397,
+        0.434317797
+      ],
+      "rest_tail": [
+        0.38957936,
+        0.26446754,
+        0.93435407
+      ],
+      "rest_world": [
+        [
+          -0.620614648,
+          -0.331364572,
+          -0.710658193,
+          0.397862494
+        ],
+        [
+          0.221672073,
+          0.795202553,
+          -0.564371049,
+          0.24458994
+        ],
+        [
+          0.752129674,
+          -0.507789969,
+          -0.420060128,
+          0.947047234
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "thumb_03",
+      "semantic_alias": "thumb_03.R",
+      "source_name": "mixamorig:RightHandThumb3",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": false,
+      "fit": {
+        "kind": "leaf_from_parent_segment",
+        "note": "Unweighted observation/leaf marker; fitted by the parent's local head/tail similarity transform, preserving source rest local orientation ratio.",
+        "parent": "mixamorig:RightHandThumb3"
+      },
+      "index": 39,
+      "leaf_marker": true,
+      "length": 0.024996883,
+      "limits": null,
+      "mirror": "mixamorig:LeftHandThumb4",
+      "name": "mixamorig:RightHandThumb4",
+      "parent": "mixamorig:RightHandThumb3",
+      "reference_fitted_head": [
+        0.38764974,
+        0.26186779,
+        0.92195696
+      ],
+      "reference_fitted_length": 0.025745618,
+      "reference_fitted_tail": [
+        0.38263509,
+        0.28079069,
+        0.90523529
+      ],
+      "rest_head": [
+        0.39130592,
+        0.26375151,
+        0.93239492
+      ],
+      "rest_local": [
+        [
+          1.0,
+          -3e-08,
+          2.68e-07,
+          -0.002703805
+        ],
+        [
+          3e-08,
+          1.000000119,
+          -8.9e-08,
+          0.024850219
+        ],
+        [
+          -2.09e-07,
+          1.49e-07,
+          1.0,
+          1.04e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        0.032568887,
+        -0.842003047,
+        0.318336427,
+        0.434317857
+      ],
+      "rest_tail": [
+        0.38302284,
+        0.28362909,
+        0.91970176
+      ],
+      "rest_world": [
+        [
+          -0.620614529,
+          -0.331364632,
+          -0.710658252,
+          0.391305983
+        ],
+        [
+          0.221672192,
+          0.795202494,
+          -0.564371049,
+          0.263751507
+        ],
+        [
+          0.752129674,
+          -0.507790089,
+          -0.420059919,
+          0.932394922
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "thumb_tip_observation_marker",
+      "semantic_alias": "thumb_tip_marker.R",
+      "source_name": "mixamorig:RightHandThumb4",
+      "weighted": false
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            14414,
+            14415,
+            14416,
+            14417,
+            14418,
+            14419,
+            14420,
+            14421
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-finger-2-1",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            14358,
+            14359,
+            14360,
+            14361,
+            14362,
+            14363,
+            14364,
+            14365
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-finger-2-2",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 40,
+      "leaf_marker": false,
+      "length": 0.026884869,
+      "limits": null,
+      "mirror": "mixamorig:LeftHandIndex1",
+      "name": "mixamorig:RightHandIndex1",
+      "parent": "mixamorig:RightHand",
+      "reference_fitted_head": [
+        0.44520524,
+        0.24265252,
+        0.93103564
+      ],
+      "reference_fitted_length": 0.023351448,
+      "reference_fitted_tail": [
+        0.44827586,
+        0.26073933,
+        0.91658819
+      ],
+      "rest_head": [
+        0.44242766,
+        0.23552822,
+        0.94009161
+      ],
+      "rest_local": [
+        [
+          0.963424742,
+          0.26774314,
+          -0.011238851,
+          0.027638584
+        ],
+        [
+          -0.267978907,
+          0.962577045,
+          -0.040404998,
+          0.094412521
+        ],
+        [
+          9.7e-08,
+          0.041938961,
+          0.999120116,
+          0.00022212
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.219515473,
+        -0.863925815,
+        0.19444643,
+        0.409433454
+      ],
+      "rest_tail": [
+        0.44834408,
+        0.25778908,
+        0.92622632
+      ],
+      "rest_world": [
+        [
+          -0.568354428,
+          0.220064431,
+          -0.792808235,
+          0.442427754
+        ],
+        [
+          0.538515925,
+          0.828007162,
+          -0.1562206,
+          0.235528231
+        ],
+        [
+          0.622072279,
+          -0.515728533,
+          -0.589109719,
+          0.94009161
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "index_01",
+      "semantic_alias": "index_01.R",
+      "source_name": "mixamorig:RightHandIndex1",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            14358,
+            14359,
+            14360,
+            14361,
+            14362,
+            14363,
+            14364,
+            14365
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-finger-2-2",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            14350,
+            14351,
+            14352,
+            14353,
+            14354,
+            14355,
+            14356,
+            14357
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-finger-2-3",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 41,
+      "leaf_marker": false,
+      "length": 0.025498713,
+      "limits": null,
+      "mirror": "mixamorig:LeftHandIndex2",
+      "name": "mixamorig:RightHandIndex2",
+      "parent": "mixamorig:RightHandIndex1",
+      "reference_fitted_head": [
+        0.44827586,
+        0.26073933,
+        0.91658819
+      ],
+      "reference_fitted_length": 0.020803984,
+      "reference_fitted_tail": [
+        0.44772607,
+        0.27473548,
+        0.90120602
+      ],
+      "rest_head": [
+        0.44857645,
+        0.2575658,
+        0.92597306
+      ],
+      "rest_local": [
+        [
+          1.000000119,
+          1.9e-07,
+          -8.94e-07,
+          -0.000409946
+        ],
+        [
+          -4.47e-07,
+          0.963187873,
+          -0.268829644,
+          0.026881799
+        ],
+        [
+          8.79e-07,
+          0.268829644,
+          0.963187873,
+          -1.71e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.161938131,
+        -0.829557955,
+        0.309856743,
+        0.435429037
+      ],
+      "rest_tail": [
+        0.44854671,
+        0.27683082,
+        0.9092685
+      ],
+      "rest_world": [
+        [
+          -0.568355203,
+          -0.001167092,
+          -0.822782516,
+          0.44857654
+        ],
+        [
+          0.538515389,
+          0.755529702,
+          -0.373063117,
+          0.257565826
+        ],
+        [
+          0.622071981,
+          -0.655113399,
+          -0.428780735,
+          0.925973058
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "index_02",
+      "semantic_alias": "index_02.R",
+      "source_name": "mixamorig:RightHandIndex2",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            14350,
+            14351,
+            14352,
+            14353,
+            14354,
+            14355,
+            14356,
+            14357
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-finger-2-3",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            14294,
+            14295,
+            14296,
+            14297,
+            14298,
+            14299,
+            14300,
+            14301
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-finger-2-4",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 42,
+      "leaf_marker": false,
+      "length": 0.023026771,
+      "limits": null,
+      "mirror": "mixamorig:LeftHandIndex3",
+      "name": "mixamorig:RightHandIndex3",
+      "parent": "mixamorig:RightHandIndex2",
+      "reference_fitted_head": [
+        0.44772607,
+        0.27473548,
+        0.90120602
+      ],
+      "reference_fitted_length": 0.024773325,
+      "reference_fitted_tail": [
+        0.4441936,
+        0.2899605,
+        0.88198525
+      ],
+      "rest_head": [
+        0.44845283,
+        0.27691934,
+        0.90937155
+      ],
+      "rest_local": [
+        [
+          0.99999994,
+          -3.41e-07,
+          4.77e-07,
+          0.000165105
+        ],
+        [
+          3.08e-07,
+          0.998886168,
+          -0.047184348,
+          0.025498126
+        ],
+        [
+          -5.07e-07,
+          0.047184363,
+          0.998886168,
+          1.19e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.151617661,
+        -0.82201457,
+        0.329347014,
+        0.439129472
+      ],
+      "rest_tail": [
+        0.44753203,
+        0.29389203,
+        0.89383733
+      ],
+      "rest_world": [
+        [
+          -0.568354785,
+          -0.039988108,
+          -0.821811318,
+          0.44845289
+        ],
+        [
+          0.538515806,
+          0.737085283,
+          -0.408296525,
+          0.276919335
+        ],
+        [
+          0.622071981,
+          -0.674615681,
+          -0.397391737,
+          0.909371555
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "index_03",
+      "semantic_alias": "index_03.R",
+      "source_name": "mixamorig:RightHandIndex3",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": false,
+      "fit": {
+        "kind": "leaf_from_parent_segment",
+        "note": "Unweighted observation/leaf marker; fitted by the parent's local head/tail similarity transform, preserving source rest local orientation ratio.",
+        "parent": "mixamorig:RightHandIndex3"
+      },
+      "index": 43,
+      "leaf_marker": true,
+      "length": 0.023026748,
+      "limits": null,
+      "mirror": "mixamorig:LeftHandIndex4",
+      "name": "mixamorig:RightHandIndex4",
+      "parent": "mixamorig:RightHandIndex3",
+      "reference_fitted_head": [
+        0.44404238,
+        0.29011413,
+        0.88213652
+      ],
+      "reference_fitted_length": 0.024773302,
+      "reference_fitted_tail": [
+        0.44050995,
+        0.30533913,
+        0.86291575
+      ],
+      "rest_head": [
+        0.44739294,
+        0.29402289,
+        0.89399046
+      ],
+      "rest_local": [
+        [
+          1.0,
+          -8e-08,
+          -1.19e-07,
+          0.000244722
+        ],
+        [
+          5.2e-08,
+          0.99999994,
+          -1.01e-07,
+          0.023025472
+        ],
+        [
+          1.19e-07,
+          5.2e-08,
+          0.999999881,
+          7e-09
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.151617646,
+        -0.82201457,
+        0.329347044,
+        0.439129412
+      ],
+      "rest_tail": [
+        0.44647217,
+        0.31099555,
+        0.87845623
+      ],
+      "rest_world": [
+        [
+          -0.568354905,
+          -0.039988119,
+          -0.821811199,
+          0.44739303
+        ],
+        [
+          0.538515806,
+          0.737085164,
+          -0.408296615,
+          0.294022888
+        ],
+        [
+          0.622071922,
+          -0.674615681,
+          -0.397391737,
+          0.893990457
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "index_tip_observation_marker",
+      "semantic_alias": "index_tip_marker.R",
+      "source_name": "mixamorig:RightHandIndex4",
+      "weighted": false
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            14406,
+            14407,
+            14408,
+            14409,
+            14410,
+            14411,
+            14412,
+            14413
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-finger-3-1",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            14366,
+            14367,
+            14368,
+            14369,
+            14370,
+            14371,
+            14372,
+            14373
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-finger-3-2",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 44,
+      "leaf_marker": false,
+      "length": 0.028984931,
+      "limits": null,
+      "mirror": "mixamorig:LeftHandMiddle1",
+      "name": "mixamorig:RightHandMiddle1",
+      "parent": "mixamorig:RightHand",
+      "reference_fitted_head": [
+        0.45971614,
+        0.2257707,
+        0.92200196
+      ],
+      "reference_fitted_length": 0.030745795,
+      "reference_fitted_tail": [
+        0.46624872,
+        0.24332947,
+        0.8976233
+      ],
+      "rest_head": [
+        0.45492512,
+        0.22494769,
+        0.92763245
+      ],
+      "rest_local": [
+        [
+          0.999890566,
+          -0.014766529,
+          0.000891678,
+          0.007960424
+        ],
+        [
+          0.014793426,
+          0.998075008,
+          -0.060227968,
+          0.100356251
+        ],
+        [
+          -6.56e-07,
+          0.060234569,
+          0.998184264,
+          -0.000675024
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.337966412,
+        -0.819068789,
+        0.256977409,
+        0.38583371
+      ],
+      "rest_tail": [
+        0.46522444,
+        0.24348304,
+        0.9078716
+      ],
+      "rest_world": [
+        [
+          -0.473821998,
+          0.355334342,
+          -0.805748284,
+          0.454925179
+        ],
+        [
+          0.751936615,
+          0.639482737,
+          -0.160166696,
+          0.224947691
+        ],
+        [
+          0.458349317,
+          -0.681762099,
+          -0.570189953,
+          0.927632511
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "middle_01",
+      "semantic_alias": "middle_01.R",
+      "source_name": "mixamorig:RightHandMiddle1",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            14366,
+            14367,
+            14368,
+            14369,
+            14370,
+            14371,
+            14372,
+            14373
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-finger-3-2",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            14342,
+            14343,
+            14344,
+            14345,
+            14346,
+            14347,
+            14348,
+            14349
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-finger-3-3",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 45,
+      "leaf_marker": false,
+      "length": 0.027029545,
+      "limits": null,
+      "mirror": "mixamorig:LeftHandMiddle2",
+      "name": "mixamorig:RightHandMiddle2",
+      "parent": "mixamorig:RightHandMiddle1",
+      "reference_fitted_head": [
+        0.46624872,
+        0.24332947,
+        0.8976233
+      ],
+      "reference_fitted_length": 0.025192596,
+      "reference_fitted_tail": [
+        0.46862951,
+        0.25804064,
+        0.87731123
+      ],
+      "rest_head": [
+        0.46525916,
+        0.24342789,
+        0.90783811
+      ],
+      "rest_local": [
+        [
+          1.0,
+          5.51e-07,
+          -2.608e-06,
+          -7.3284e-05
+        ],
+        [
+          -1.192e-06,
+          0.96956867,
+          -0.244819134,
+          0.02898486
+        ],
+        [
+          2.518e-06,
+          0.244819134,
+          0.969568789,
+          -9.3e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.287791461,
+        -0.781115651,
+        0.356048614,
+        0.424574912
+      ],
+      "rest_tail": [
+        0.4692395,
+        0.25912696,
+        0.88619804
+      ],
+      "rest_world": [
+        [
+          -0.473824441,
+          0.147258207,
+          -0.868219733,
+          0.465259224
+        ],
+        [
+          0.751935422,
+          0.580811024,
+          -0.311852217,
+          0.243427888
+        ],
+        [
+          0.458348721,
+          -0.800608337,
+          -0.385931164,
+          0.907838166
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "middle_02",
+      "semantic_alias": "middle_02.R",
+      "source_name": "mixamorig:RightHandMiddle2",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            14342,
+            14343,
+            14344,
+            14345,
+            14346,
+            14347,
+            14348,
+            14349
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-finger-3-3",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            14302,
+            14303,
+            14304,
+            14305,
+            14306,
+            14307,
+            14308,
+            14309
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-finger-3-4",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 46,
+      "leaf_marker": false,
+      "length": 0.023430637,
+      "limits": null,
+      "mirror": "mixamorig:LeftHandMiddle3",
+      "name": "mixamorig:RightHandMiddle3",
+      "parent": "mixamorig:RightHandMiddle2",
+      "reference_fitted_head": [
+        0.46862951,
+        0.25804064,
+        0.87731123
+      ],
+      "reference_fitted_length": 0.024552702,
+      "reference_fitted_tail": [
+        0.46846235,
+        0.27063233,
+        0.85623384
+      ],
+      "rest_head": [
+        0.46919939,
+        0.25919065,
+        0.88623703
+      ],
+      "rest_local": [
+        [
+          1.0,
+          -1.401e-06,
+          9.69e-07,
+          8.4758e-05
+        ],
+        [
+          1.229e-06,
+          0.987520158,
+          0.157492563,
+          0.027029537
+        ],
+        [
+          -1.147e-06,
+          -0.157492653,
+          0.987520099,
+          -1.42e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.320431352,
+        -0.806799769,
+        0.293233335,
+        0.400514811
+      ],
+      "rest_tail": [
+        0.47581059,
+        0.27378035,
+        0.86913651
+      ],
+      "rest_world": [
+        [
+          -0.473823279,
+          0.282159299,
+          -0.834192812,
+          0.469199479
+        ],
+        [
+          0.751936495,
+          0.622675955,
+          -0.216486171,
+          0.259190649
+        ],
+        [
+          0.458348215,
+          -0.729836166,
+          -0.507204235,
+          0.886237085
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "middle_03",
+      "semantic_alias": "middle_03.R",
+      "source_name": "mixamorig:RightHandMiddle3",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": false,
+      "fit": {
+        "kind": "leaf_from_parent_segment",
+        "note": "Unweighted observation/leaf marker; fitted by the parent's local head/tail similarity transform, preserving source rest local orientation ratio.",
+        "parent": "mixamorig:RightHandMiddle3"
+      },
+      "index": 47,
+      "leaf_marker": true,
+      "length": 0.023430629,
+      "limits": null,
+      "mirror": "mixamorig:LeftHandMiddle4",
+      "name": "mixamorig:RightHandMiddle4",
+      "parent": "mixamorig:RightHandMiddle3",
+      "reference_fitted_head": [
+        0.46846792,
+        0.27062318,
+        0.85622829
+      ],
+      "reference_fitted_length": 0.024552702,
+      "reference_fitted_tail": [
+        0.46830073,
+        0.28321487,
+        0.8351509
+      ],
+      "rest_head": [
+        0.47581592,
+        0.27377167,
+        0.86913115
+      ],
+      "rest_local": [
+        [
+          0.999999881,
+          -8.9e-08,
+          -3.13e-07,
+          -1.1489e-05
+        ],
+        [
+          1.5e-08,
+          1.000000119,
+          4.5e-08,
+          0.023430705
+        ],
+        [
+          2.83e-07,
+          4.5e-08,
+          1.0,
+          1.38e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.320431322,
+        -0.806799829,
+        0.293233395,
+        0.400514692
+      ],
+      "rest_tail": [
+        0.48242709,
+        0.28836137,
+        0.85203063
+      ],
+      "rest_world": [
+        [
+          -0.473823488,
+          0.282159299,
+          -0.834192693,
+          0.475815982
+        ],
+        [
+          0.751936436,
+          0.622675955,
+          -0.216486394,
+          0.273771673
+        ],
+        [
+          0.458348036,
+          -0.729836226,
+          -0.507204413,
+          0.869131207
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "middle_tip_observation_marker",
+      "semantic_alias": "middle_tip_marker.R",
+      "source_name": "mixamorig:RightHandMiddle4",
+      "weighted": false
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            14398,
+            14399,
+            14400,
+            14401,
+            14402,
+            14403,
+            14404,
+            14405
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-finger-4-1",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            14374,
+            14375,
+            14376,
+            14377,
+            14378,
+            14379,
+            14380,
+            14381
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-finger-4-2",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 48,
+      "leaf_marker": false,
+      "length": 0.026088611,
+      "limits": null,
+      "mirror": "mixamorig:LeftHandRing1",
+      "name": "mixamorig:RightHandRing1",
+      "parent": "mixamorig:RightHand",
+      "reference_fitted_head": [
+        0.46642235,
+        0.21017683,
+        0.91560924
+      ],
+      "reference_fitted_length": 0.026914908,
+      "reference_fitted_tail": [
+        0.47482672,
+        0.22196491,
+        0.8929196
+      ],
+      "rest_head": [
+        0.46418682,
+        0.21159042,
+        0.92102081
+      ],
+      "rest_local": [
+        [
+          0.976356149,
+          -0.215452701,
+          0.017567247,
+          -0.009490758
+        ],
+        [
+          0.216167569,
+          0.973126352,
+          -0.079348721,
+          0.099449754
+        ],
+        [
+          8.49e-07,
+          0.081270084,
+          0.996692002,
+          -0.002270261
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.416825265,
+        -0.775166571,
+        0.300822318,
+        0.367259324
+      ],
+      "rest_tail": [
+        0.47528121,
+        0.22389184,
+        0.90086627
+      ],
+      "rest_world": [
+        [
+          -0.382754624,
+          0.425258458,
+          -0.820154905,
+          0.464186877
+        ],
+        [
+          0.867177606,
+          0.471525192,
+          -0.160208851,
+          0.211590424
+        ],
+        [
+          0.318593591,
+          -0.772540689,
+          -0.549253047,
+          0.921020806
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "ring_01",
+      "semantic_alias": "ring_01.R",
+      "source_name": "mixamorig:RightHandRing1",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            14374,
+            14375,
+            14376,
+            14377,
+            14378,
+            14379,
+            14380,
+            14381
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-finger-4-2",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            14334,
+            14335,
+            14336,
+            14337,
+            14338,
+            14339,
+            14340,
+            14341
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-finger-4-3",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 49,
+      "leaf_marker": false,
+      "length": 0.02440266,
+      "limits": null,
+      "mirror": "mixamorig:LeftHandRing2",
+      "name": "mixamorig:RightHandRing2",
+      "parent": "mixamorig:RightHandRing1",
+      "reference_fitted_head": [
+        0.47482672,
+        0.22196491,
+        0.8929196
+      ],
+      "reference_fitted_length": 0.022458336,
+      "reference_fitted_tail": [
+        0.47857025,
+        0.2322855,
+        0.87332755
+      ],
+      "rest_head": [
+        0.47525793,
+        0.22394459,
+        0.90088582
+      ],
+      "rest_local": [
+        [
+          1.000000119,
+          8.27e-07,
+          -9.91e-07,
+          6.0856e-05
+        ],
+        [
+          -7.45e-07,
+          0.971288681,
+          -0.237904891,
+          0.026088476
+        ],
+        [
+          6.11e-07,
+          0.237904936,
+          0.971288741,
+          -1.83e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.369818717,
+        -0.733539581,
+        0.391532272,
+        0.414555579
+      ],
+      "rest_tail": [
+        0.48057601,
+        0.23419063,
+        0.87938637
+      ],
+      "rest_world": [
+        [
+          -0.382755488,
+          0.217929527,
+          -0.897777915,
+          0.475258023
+        ],
+        [
+          0.867177248,
+          0.419873327,
+          -0.267788053,
+          0.223944589
+        ],
+        [
+          0.318593889,
+          -0.881029785,
+          -0.349692434,
+          0.90088582
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "ring_02",
+      "semantic_alias": "ring_02.R",
+      "source_name": "mixamorig:RightHandRing2",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            14334,
+            14335,
+            14336,
+            14337,
+            14338,
+            14339,
+            14340,
+            14341
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-finger-4-3",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            14310,
+            14311,
+            14312,
+            14313,
+            14314,
+            14315,
+            14316,
+            14317
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-finger-4-4",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 50,
+      "leaf_marker": false,
+      "length": 0.021335562,
+      "limits": null,
+      "mirror": "mixamorig:LeftHandRing3",
+      "name": "mixamorig:RightHandRing3",
+      "parent": "mixamorig:RightHandRing2",
+      "reference_fitted_head": [
+        0.47857025,
+        0.2322855,
+        0.87332755
+      ],
+      "reference_fitted_length": 0.024311029,
+      "reference_fitted_tail": [
+        0.48097837,
+        0.24163812,
+        0.85101712
+      ],
+      "rest_head": [
+        0.48060083,
+        0.23413417,
+        0.87936568
+      ],
+      "rest_local": [
+        [
+          0.99999994,
+          -5.51e-07,
+          3.04e-06,
+          -6.5014e-05
+        ],
+        [
+          2.2e-08,
+          0.990522087,
+          0.137353122,
+          0.024402589
+        ],
+        [
+          -3.077e-06,
+          -0.137353197,
+          0.990522087,
+          1.34e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.3974801,
+        -0.75875175,
+        0.340106159,
+        0.388114959
+      ],
+      "rest_tail": [
+        0.48783737,
+        0.24379222,
+        0.86177135
+      ],
+      "rest_world": [
+        [
+          -0.382752687,
+          0.339176834,
+          -0.859336674,
+          0.480600923
+        ],
+        [
+          0.867178023,
+          0.452674866,
+          -0.207576394,
+          0.234134167
+        ],
+        [
+          0.318594933,
+          -0.824648261,
+          -0.467389286,
+          0.879365683
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "ring_03",
+      "semantic_alias": "ring_03.R",
+      "source_name": "mixamorig:RightHandRing3",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": false,
+      "fit": {
+        "kind": "leaf_from_parent_segment",
+        "note": "Unweighted observation/leaf marker; fitted by the parent's local head/tail similarity transform, preserving source rest local orientation ratio.",
+        "parent": "mixamorig:RightHandRing3"
+      },
+      "index": 51,
+      "leaf_marker": true,
+      "length": 0.021335552,
+      "limits": null,
+      "mirror": "mixamorig:LeftHandRing4",
+      "name": "mixamorig:RightHandRing4",
+      "parent": "mixamorig:RightHandRing3",
+      "reference_fitted_head": [
+        0.48097658,
+        0.24164224,
+        0.85101873
+      ],
+      "reference_fitted_length": 0.024310971,
+      "reference_fitted_tail": [
+        0.48338467,
+        0.25099486,
+        0.82870835
+      ],
+      "rest_head": [
+        0.48783579,
+        0.24379583,
+        0.86177278
+      ],
+      "rest_local": [
+        [
+          1.000000119,
+          3e-08,
+          -2.09e-07,
+          4.143e-06
+        ],
+        [
+          0.0,
+          1.000000119,
+          9.7e-08,
+          0.021335438
+        ],
+        [
+          2.24e-07,
+          -8.9e-08,
+          1.000000119,
+          -7.1e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.397480071,
+        -0.75875181,
+        0.340106159,
+        0.38811484
+      ],
+      "rest_tail": [
+        0.49507231,
+        0.25345388,
+        0.84417844
+      ],
+      "rest_world": [
+        [
+          -0.382752895,
+          0.339176893,
+          -0.859336615,
+          0.487835884
+        ],
+        [
+          0.867178023,
+          0.452674925,
+          -0.207576573,
+          0.243795842
+        ],
+        [
+          0.318594843,
+          -0.824648261,
+          -0.467389435,
+          0.861772776
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "ring_tip_observation_marker",
+      "semantic_alias": "ring_tip_marker.R",
+      "source_name": "mixamorig:RightHandRing4",
+      "weighted": false
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            14390,
+            14391,
+            14392,
+            14393,
+            14394,
+            14395,
+            14396,
+            14397
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-finger-5-1",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            14382,
+            14383,
+            14384,
+            14385,
+            14386,
+            14387,
+            14388,
+            14389
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-finger-5-2",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 52,
+      "leaf_marker": false,
+      "length": 0.020380662,
+      "limits": null,
+      "mirror": "mixamorig:LeftHandPinky1",
+      "name": "mixamorig:RightHandPinky1",
+      "parent": "mixamorig:RightHand",
+      "reference_fitted_head": [
+        0.46791402,
+        0.19251502,
+        0.9086867
+      ],
+      "reference_fitted_length": 0.019316036,
+      "reference_fitted_tail": [
+        0.47321546,
+        0.19836473,
+        0.89105761
+      ],
+      "rest_head": [
+        0.46755508,
+        0.19327348,
+        0.91801625
+      ],
+      "rest_local": [
+        [
+          0.954486549,
+          -0.290489614,
+          0.067610323,
+          -0.026108429
+        ],
+        [
+          0.298253894,
+          0.929639757,
+          -0.216366574,
+          0.09063378
+        ],
+        [
+          -1.021e-06,
+          0.226684019,
+          0.973968327,
+          -0.000850866
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.422821164,
+        -0.730348825,
+        0.36940676,
+        0.389039189
+      ],
+      "rest_tail": [
+        0.4742845,
+        0.20080459,
+        0.90031403
+      ],
+      "rest_world": [
+        [
+          -0.339741409,
+          0.330186367,
+          -0.880654752,
+          0.467555135
+        ],
+        [
+          0.905041397,
+          0.369521946,
+          -0.21060355,
+          0.193273485
+        ],
+        [
+          0.25588274,
+          -0.868579686,
+          -0.424374282,
+          0.918016255
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "pinky_01",
+      "semantic_alias": "pinky_01.R",
+      "source_name": "mixamorig:RightHandPinky1",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            14382,
+            14383,
+            14384,
+            14385,
+            14386,
+            14387,
+            14388,
+            14389
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-finger-5-2",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            14326,
+            14327,
+            14328,
+            14329,
+            14330,
+            14331,
+            14332,
+            14333
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-finger-5-3",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 53,
+      "leaf_marker": false,
+      "length": 0.016957395,
+      "limits": null,
+      "mirror": "mixamorig:LeftHandPinky2",
+      "name": "mixamorig:RightHandPinky2",
+      "parent": "mixamorig:RightHandPinky1",
+      "reference_fitted_head": [
+        0.47321546,
+        0.19836473,
+        0.89105761
+      ],
+      "reference_fitted_length": 0.014155565,
+      "reference_fitted_tail": [
+        0.47478509,
+        0.20295259,
+        0.87775844
+      ],
+      "rest_head": [
+        0.47428083,
+        0.20081466,
+        0.90031689
+      ],
+      "rest_local": [
+        [
+          0.99999994,
+          1.12e-07,
+          -3.383e-06,
+          1.1072e-05
+        ],
+        [
+          -7e-07,
+          0.985693574,
+          -0.168547556,
+          0.020380713
+        ],
+        [
+          3.33e-06,
+          0.168547571,
+          0.985693514,
+          -2.05e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.388401687,
+        -0.696489453,
+        0.429854363,
+        0.423404992
+      ],
+      "rest_tail": [
+        0.47728282,
+        0.20638923,
+        0.88458586
+      ],
+      "rest_world": [
+        [
+          -0.339744598,
+          0.177030295,
+          -0.923706651,
+          0.474280924
+        ],
+        [
+          0.905040443,
+          0.328738779,
+          -0.269875675,
+          0.200814664
+        ],
+        [
+          0.255881935,
+          -0.927680612,
+          -0.271906853,
+          0.900316894
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "pinky_02",
+      "semantic_alias": "pinky_02.R",
+      "source_name": "mixamorig:RightHandPinky2",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            14326,
+            14327,
+            14328,
+            14329,
+            14330,
+            14331,
+            14332,
+            14333
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-finger-5-3",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            14318,
+            14319,
+            14320,
+            14321,
+            14322,
+            14323,
+            14324,
+            14325
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-finger-5-4",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 54,
+      "leaf_marker": false,
+      "length": 0.014920329,
+      "limits": null,
+      "mirror": "mixamorig:LeftHandPinky3",
+      "name": "mixamorig:RightHandPinky3",
+      "parent": "mixamorig:RightHandPinky2",
+      "reference_fitted_head": [
+        0.47478509,
+        0.20295259,
+        0.87775844
+      ],
+      "reference_fitted_length": 0.018040039,
+      "reference_fitted_tail": [
+        0.47731131,
+        0.20844476,
+        0.86076146
+      ],
+      "rest_head": [
+        0.47729629,
+        0.20635313,
+        0.88457561
+      ],
+      "rest_local": [
+        [
+          0.99999994,
+          5.48e-07,
+          -2.824e-06,
+          -3.9831e-05
+        ],
+        [
+          -6.74e-07,
+          0.999670923,
+          -0.02565176,
+          0.016957335
+        ],
+        [
+          2.846e-06,
+          0.025651701,
+          0.999670923,
+          8.2e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.382937908,
+        -0.690919161,
+        0.438753247,
+        0.428351313
+      ],
+      "rest_tail": [
+        0.47958323,
+        0.21115312,
+        0.87063479
+      ],
+      "rest_world": [
+        [
+          -0.339747369,
+          0.153277189,
+          -0.927942812,
+          0.477296352
+        ],
+        [
+          0.90503937,
+          0.321708322,
+          -0.278222114,
+          0.206353128
+        ],
+        [
+          0.255881786,
+          -0.934350014,
+          -0.248021454,
+          0.884575605
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "pinky_03",
+      "semantic_alias": "pinky_03.R",
+      "source_name": "mixamorig:RightHandPinky3",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": false,
+      "fit": {
+        "kind": "leaf_from_parent_segment",
+        "note": "Unweighted observation/leaf marker; fitted by the parent's local head/tail similarity transform, preserving source rest local orientation ratio.",
+        "parent": "mixamorig:RightHandPinky3"
+      },
+      "index": 55,
+      "leaf_marker": true,
+      "length": 0.014920339,
+      "limits": null,
+      "mirror": "mixamorig:LeftHandPinky4",
+      "name": "mixamorig:RightHandPinky4",
+      "parent": "mixamorig:RightHandPinky3",
+      "reference_fitted_head": [
+        0.47729957,
+        0.20847631,
+        0.86076993
+      ],
+      "reference_fitted_length": 0.018040104,
+      "reference_fitted_tail": [
+        0.47982582,
+        0.21396849,
+        0.84377289
+      ],
+      "rest_head": [
+        0.47957346,
+        0.21117909,
+        0.87064213
+      ],
+      "rest_local": [
+        [
+          0.99999994,
+          1.08e-07,
+          -9.7e-08,
+          2.867e-05
+        ],
+        [
+          -6.3e-08,
+          1.0,
+          6e-08,
+          0.014920413
+        ],
+        [
+          7.5e-08,
+          -6.7e-08,
+          1.0,
+          8.6e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.382937849,
+        -0.69091922,
+        0.438753247,
+        0.428351313
+      ],
+      "rest_tail": [
+        0.48186043,
+        0.2159791,
+        0.85670131
+      ],
+      "rest_world": [
+        [
+          -0.339747459,
+          0.153277218,
+          -0.927942812,
+          0.479573548
+        ],
+        [
+          0.90503931,
+          0.321708441,
+          -0.278222203,
+          0.211179093
+        ],
+        [
+          0.255881846,
+          -0.934350014,
+          -0.248021573,
+          0.870642126
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "pinky_tip_observation_marker",
+      "semantic_alias": "pinky_tip_marker.R",
+      "source_name": "mixamorig:RightHandPinky4",
+      "weighted": false
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            13846,
+            13847,
+            13848,
+            13849,
+            13850,
+            13851,
+            13852,
+            13853
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-upper-leg",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            13838,
+            13839,
+            13840,
+            13841,
+            13842,
+            13843,
+            13844,
+            13845
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-knee",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 56,
+      "leaf_marker": false,
+      "length": 0.414592318,
+      "limits": null,
+      "mirror": "mixamorig:RightUpLeg",
+      "name": "mixamorig:LeftUpLeg",
+      "parent": "mixamorig:Hips",
+      "reference_fitted_head": [
+        -0.0944228,
+        0.01743991,
+        0.81419992
+      ],
+      "reference_fitted_length": 0.371790913,
+      "reference_fitted_tail": [
+        -0.1338964,
+        0.04771971,
+        0.44575256
+      ],
+      "rest_head": [
+        -0.09469953,
+        0.03906166,
+        0.83653092
+      ],
+      "rest_local": [
+        [
+          -0.994557559,
+          0.104189761,
+          1.65e-06,
+          0.094699532
+        ],
+        [
+          -0.104188137,
+          -0.994541883,
+          -0.00562988,
+          -0.049798489
+        ],
+        [
+          -0.000584927,
+          -0.005599277,
+          0.999984324,
+          0.006998403
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.708128929,
+        0.036989968,
+        0.036783472,
+        0.704153538
+      ],
+      "rest_tail": [
+        -0.13789579,
+        0.03674027,
+        0.42420158
+      ],
+      "rest_world": [
+        [
+          0.994557559,
+          -0.104189761,
+          -1.65e-06,
+          -0.094699532
+        ],
+        [
+          -0.000584924,
+          -0.005599242,
+          0.999984205,
+          0.039061658
+        ],
+        [
+          -0.104188122,
+          -0.994541764,
+          -0.005629845,
+          0.836530924
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "thigh",
+      "semantic_alias": "thigh.L",
+      "source_name": "mixamorig:LeftUpLeg",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            13838,
+            13839,
+            13840,
+            13841,
+            13842,
+            13843,
+            13844,
+            13845
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-knee",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            13830,
+            13831,
+            13832,
+            13833,
+            13834,
+            13835,
+            13836,
+            13837
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-ankle",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 57,
+      "leaf_marker": false,
+      "length": 0.346787773,
+      "limits": null,
+      "mirror": "mixamorig:RightLeg",
+      "name": "mixamorig:LeftLeg",
+      "parent": "mixamorig:LeftUpLeg",
+      "reference_fitted_head": [
+        -0.1338964,
+        0.04771971,
+        0.44575256
+      ],
+      "reference_fitted_length": 0.3791345,
+      "reference_fitted_tail": [
+        -0.1639543,
+        0.02984402,
+        0.06823441
+      ],
+      "rest_head": [
+        -0.13789579,
+        0.03674027,
+        0.42420158
+      ],
+      "rest_local": [
+        [
+          0.999922514,
+          0.012448825,
+          4.9708e-05,
+          1.2e-08
+        ],
+        [
+          -0.01244893,
+          0.999915242,
+          0.003807319,
+          0.414592266
+        ],
+        [
+          -2.309e-06,
+          -0.003807684,
+          0.999992728,
+          9e-09
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.709685266,
+        0.032520518,
+        0.03246085,
+        0.703018963
+      ],
+      "rest_tail": [
+        -0.16973072,
+        0.0334757,
+        0.07889354
+      ],
+      "rest_world": [
+        [
+          0.995777488,
+          -0.091799848,
+          -0.000348896,
+          -0.137895793
+        ],
+        [
+          -0.000517483,
+          -0.009413674,
+          0.999955595,
+          0.03674027
+        ],
+        [
+          -0.091799051,
+          -0.995733023,
+          -0.009421522,
+          0.424201578
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "shin",
+      "semantic_alias": "shin.L",
+      "source_name": "mixamorig:LeftLeg",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            13830,
+            13831,
+            13832,
+            13833,
+            13834,
+            13835,
+            13836,
+            13837
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-ankle",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            13798,
+            13799,
+            13800,
+            13801,
+            13802,
+            13803,
+            13804,
+            13805
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-toe-2-1",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 58,
+      "leaf_marker": false,
+      "length": 0.133702763,
+      "limits": null,
+      "mirror": "mixamorig:RightFoot",
+      "name": "mixamorig:LeftFoot",
+      "parent": "mixamorig:LeftLeg",
+      "reference_fitted_head": [
+        -0.1639543,
+        0.02984402,
+        0.06823441
+      ],
+      "reference_fitted_length": 0.131154331,
+      "reference_fitted_tail": [
+        -0.163083,
+        0.15334348,
+        0.02409169
+      ],
+      "rest_head": [
+        -0.16973072,
+        0.0334757,
+        0.07889354
+      ],
+      "rest_local": [
+        [
+          0.986390948,
+          0.140568197,
+          0.08528436,
+          1.55e-07
+        ],
+        [
+          3.415e-06,
+          0.518691182,
+          -0.854961634,
+          0.346787781
+        ],
+        [
+          -0.164416686,
+          0.843326688,
+          0.511631906,
+          -2.3e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.276263058,
+        0.065929197,
+        -0.067170575,
+        0.956462324
+      ],
+      "rest_tail": [
+        -0.15742104,
+        0.14556319,
+        0.00705138
+      ],
+      "rest_world": [
+        [
+          0.982282937,
+          0.092064641,
+          0.16323109,
+          -0.169730723
+        ],
+        [
+          -0.164919853,
+          0.838333666,
+          0.519613385,
+          0.033475701
+        ],
+        [
+          -0.089004099,
+          -0.537327409,
+          0.838664114,
+          0.078893542
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "foot",
+      "semantic_alias": "foot.L",
+      "source_name": "mixamorig:LeftFoot",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            13798,
+            13799,
+            13800,
+            13801,
+            13802,
+            13803,
+            13804,
+            13805
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-toe-2-1",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            13726,
+            13727,
+            13728,
+            13729,
+            13730,
+            13731,
+            13732,
+            13733
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-l-toe-2-4",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 59,
+      "leaf_marker": false,
+      "length": 0.052279887,
+      "limits": null,
+      "mirror": "mixamorig:RightToeBase",
+      "name": "mixamorig:LeftToeBase",
+      "parent": "mixamorig:LeftFoot",
+      "reference_fitted_head": [
+        -0.163083,
+        0.15334348,
+        0.02409169
+      ],
+      "reference_fitted_length": 0.047551999,
+      "reference_fitted_tail": [
+        -0.16626856,
+        0.19916174,
+        0.01177371
+      ],
+      "rest_head": [
+        -0.15742101,
+        0.14556322,
+        0.00705143
+      ],
+      "rest_local": [
+        [
+          0.999997318,
+          -0.001181348,
+          -0.001924094,
+          4.17e-07
+        ],
+        [
+          -1.017e-06,
+          0.851958156,
+          -0.523609757,
+          0.133702755
+        ],
+        [
+          0.002257802,
+          0.523608387,
+          0.85195601,
+          1e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.005672034,
+        0.044212811,
+        -0.081980489,
+        0.995636582
+      ],
+      "rest_tail": [
+        -0.14891259,
+        0.19713698,
+        0.00608195
+      ],
+      "rest_world": [
+        [
+          0.98264873,
+          0.162743986,
+          0.088969767,
+          -0.157421008
+        ],
+        [
+          -0.163747087,
+          0.986493945,
+          0.004045394,
+          0.145563215
+        ],
+        [
+          -0.087109782,
+          -0.018543743,
+          0.996026099,
+          0.007051426
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "toe",
+      "semantic_alias": "toe.L",
+      "source_name": "mixamorig:LeftToeBase",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": false,
+      "fit": {
+        "kind": "leaf_from_parent_segment",
+        "note": "Unweighted observation/leaf marker; fitted by the parent's local head/tail similarity transform, preserving source rest local orientation ratio.",
+        "parent": "mixamorig:LeftToeBase"
+      },
+      "index": 60,
+      "leaf_marker": true,
+      "length": 0.0522799,
+      "limits": null,
+      "mirror": "mixamorig:RightToe_End",
+      "name": "mixamorig:LeftToe_End",
+      "parent": "mixamorig:LeftToeBase",
+      "reference_fitted_head": [
+        -0.16626857,
+        0.19916177,
+        0.01177371
+      ],
+      "reference_fitted_length": 0.047552017,
+      "reference_fitted_tail": [
+        -0.16945414,
+        0.24498004,
+        -0.00054427
+      ],
+      "rest_head": [
+        -0.14891259,
+        0.19713701,
+        0.00608196
+      ],
+      "rest_local": [
+        [
+          1.0,
+          -3.2e-08,
+          6.8e-08,
+          1.62e-07
+        ],
+        [
+          1.3e-08,
+          1.0,
+          1.9e-08,
+          0.052279949
+        ],
+        [
+          -6.5e-08,
+          -2.1e-08,
+          1.000000119,
+          1.3e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.005672041,
+        0.04421284,
+        -0.081980474,
+        0.995636582
+      ],
+      "rest_tail": [
+        -0.14040419,
+        0.2487108,
+        0.00511248
+      ],
+      "rest_world": [
+        [
+          0.98264873,
+          0.162743956,
+          0.088969834,
+          -0.148912609
+        ],
+        [
+          -0.163747057,
+          0.986493945,
+          0.004045403,
+          0.197137028
+        ],
+        [
+          -0.087109849,
+          -0.018543761,
+          0.996026099,
+          0.00608196
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "toe_tip_observation_marker",
+      "semantic_alias": "toe_tip_marker.L",
+      "source_name": "mixamorig:LeftToe_End",
+      "weighted": false
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            14286,
+            14287,
+            14288,
+            14289,
+            14290,
+            14291,
+            14292,
+            14293
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-upper-leg",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            14278,
+            14279,
+            14280,
+            14281,
+            14282,
+            14283,
+            14284,
+            14285
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-knee",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 61,
+      "leaf_marker": false,
+      "length": 0.414608403,
+      "limits": null,
+      "mirror": "mixamorig:LeftUpLeg",
+      "name": "mixamorig:RightUpLeg",
+      "parent": "mixamorig:Hips",
+      "reference_fitted_head": [
+        0.0944228,
+        0.01743991,
+        0.81419992
+      ],
+      "reference_fitted_length": 0.371790913,
+      "reference_fitted_tail": [
+        0.1338964,
+        0.04771971,
+        0.44575256
+      ],
+      "rest_head": [
+        0.09469953,
+        0.040755,
+        0.83653092
+      ],
+      "rest_local": [
+        [
+          -0.994557858,
+          -0.104187094,
+          -3.817e-06,
+          -0.094699532
+        ],
+        [
+          0.104181424,
+          -0.99450326,
+          -0.010485515,
+          -0.049798489
+        ],
+        [
+          0.001088651,
+          -0.010428693,
+          0.999945223,
+          0.00869175
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.709836543,
+        -0.037077457,
+        -0.036693383,
+        0.702432215
+      ],
+      "rest_tail": [
+        0.13789581,
+        0.03643119,
+        0.42420155
+      ],
+      "rest_world": [
+        [
+          0.994557858,
+          0.104187094,
+          3.817e-06,
+          0.094699532
+        ],
+        [
+          0.001088648,
+          -0.010428658,
+          0.999945104,
+          0.040755004
+        ],
+        [
+          0.104181409,
+          -0.99450314,
+          -0.01048548,
+          0.836530924
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "thigh",
+      "semantic_alias": "thigh.R",
+      "source_name": "mixamorig:RightUpLeg",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            14278,
+            14279,
+            14280,
+            14281,
+            14282,
+            14283,
+            14284,
+            14285
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-knee",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            14270,
+            14271,
+            14272,
+            14273,
+            14274,
+            14275,
+            14276,
+            14277
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-ankle",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 62,
+      "leaf_marker": false,
+      "length": 0.346773056,
+      "limits": null,
+      "mirror": "mixamorig:LeftLeg",
+      "name": "mixamorig:RightLeg",
+      "parent": "mixamorig:RightUpLeg",
+      "reference_fitted_head": [
+        0.1338964,
+        0.04771971,
+        0.44575256
+      ],
+      "reference_fitted_length": 0.3791345,
+      "reference_fitted_tail": [
+        0.1639543,
+        0.02984402,
+        0.06823441
+      ],
+      "rest_head": [
+        0.13789581,
+        0.03643119,
+        0.42420155
+      ],
+      "rest_local": [
+        [
+          0.999922812,
+          -0.01243787,
+          9.8531e-05,
+          -5.87e-07
+        ],
+        [
+          0.012438281,
+          0.999886155,
+          -0.008554097,
+          0.414608538
+        ],
+        [
+          7.866e-06,
+          0.008554853,
+          0.999963462,
+          -1e-09
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.707041562,
+        -0.032802802,
+        -0.032181252,
+        0.70567745
+      ],
+      "rest_tail": [
+        0.16973074,
+        0.03577689,
+        0.07889347
+      ],
+      "rest_world": [
+        [
+          0.995777011,
+          0.091805071,
+          -0.000789415,
+          0.137895808
+        ],
+        [
+          0.000966714,
+          -0.001886626,
+          0.999997914,
+          0.036431193
+        ],
+        [
+          0.091803372,
+          -0.995775402,
+          -0.001967756,
+          0.424201488
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "shin",
+      "semantic_alias": "shin.R",
+      "source_name": "mixamorig:RightLeg",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            14270,
+            14271,
+            14272,
+            14273,
+            14274,
+            14275,
+            14276,
+            14277
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-ankle",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            14238,
+            14239,
+            14240,
+            14241,
+            14242,
+            14243,
+            14244,
+            14245
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-toe-2-1",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 63,
+      "leaf_marker": false,
+      "length": 0.130938256,
+      "limits": null,
+      "mirror": "mixamorig:LeftFoot",
+      "name": "mixamorig:RightFoot",
+      "parent": "mixamorig:RightLeg",
+      "reference_fitted_head": [
+        0.1639543,
+        0.02984402,
+        0.06823441
+      ],
+      "reference_fitted_length": 0.131154331,
+      "reference_fitted_tail": [
+        0.163083,
+        0.15334348,
+        0.02409169
+      ],
+      "rest_head": [
+        0.16973074,
+        0.03577689,
+        0.07889347
+      ],
+      "rest_local": [
+        [
+          0.985509932,
+          -0.143180057,
+          -0.090932235,
+          -5.99e-07
+        ],
+        [
+          -2.181e-06,
+          0.536099315,
+          -0.844154656,
+          0.346772999
+        ],
+        [
+          0.169614896,
+          0.831923127,
+          0.528331399,
+          -6e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.28250733,
+        -0.067743145,
+        0.069309197,
+        0.95435673
+      ],
+      "rest_tail": [
+        0.15742028,
+        0.14455666,
+        0.00705863
+      ],
+      "rest_world": [
+        [
+          0.981214106,
+          -0.094015516,
+          -0.168462977,
+          0.169730738
+        ],
+        [
+          0.170567259,
+          0.830771565,
+          0.529835045,
+          0.035776895
+        ],
+        [
+          0.09014155,
+          -0.548615932,
+          0.831200957,
+          0.078893393
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "foot",
+      "semantic_alias": "foot.R",
+      "source_name": "mixamorig:RightFoot",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": true,
+      "fit": {
+        "head": {
+          "canonical_vertex_ids": [
+            14238,
+            14239,
+            14240,
+            14241,
+            14242,
+            14243,
+            14244,
+            14245
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-toe-2-1",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        },
+        "kind": "landmarks",
+        "tail": {
+          "canonical_vertex_ids": [
+            14166,
+            14167,
+            14168,
+            14169,
+            14170,
+            14171,
+            14172,
+            14173
+          ],
+          "kind": "cube_centroid",
+          "source_group": "joint-r-toe-2-4",
+          "source_metadata": "MPFB 2.0.18 rigs/standard/rig.mixamo.json"
+        }
+      },
+      "index": 64,
+      "leaf_marker": false,
+      "length": 0.052210965,
+      "limits": null,
+      "mirror": "mixamorig:LeftToeBase",
+      "name": "mixamorig:RightToeBase",
+      "parent": "mixamorig:RightFoot",
+      "reference_fitted_head": [
+        0.163083,
+        0.15334348,
+        0.02409169
+      ],
+      "reference_fitted_length": 0.047551999,
+      "reference_fitted_tail": [
+        0.16626856,
+        0.19916174,
+        0.01177371
+      ],
+      "rest_head": [
+        0.15742028,
+        0.14455669,
+        0.00705865
+      ],
+      "rest_local": [
+        [
+          0.999922037,
+          0.006684609,
+          0.010563153,
+          -2.12e-07
+        ],
+        [
+          4.92e-07,
+          0.844993651,
+          -0.534776628,
+          0.130938292
+        ],
+        [
+          -0.012500592,
+          0.534734964,
+          0.84492743,
+          4.1e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.005949799,
+        -0.04053105,
+        0.082070395,
+        0.995784223
+      ],
+      "rest_tail": [
+        0.14891154,
+        0.1960606,
+        0.00609263
+      ],
+      "rest_world": [
+        [
+          0.983243465,
+          -0.162966534,
+          -0.081696972,
+          0.157420292
+        ],
+        [
+          0.163931131,
+          0.986458182,
+          0.005196633,
+          0.144556686
+        ],
+        [
+          0.079743758,
+          -0.018502232,
+          0.996643662,
+          0.007058574
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "toe",
+      "semantic_alias": "toe.R",
+      "source_name": "mixamorig:RightToeBase",
+      "weighted": true
+    },
+    {
+      "canonical_vertex_ids": null,
+      "deform": false,
+      "fit": {
+        "kind": "leaf_from_parent_segment",
+        "note": "Unweighted observation/leaf marker; fitted by the parent's local head/tail similarity transform, preserving source rest local orientation ratio.",
+        "parent": "mixamorig:RightToeBase"
+      },
+      "index": 65,
+      "leaf_marker": true,
+      "length": 0.05221095,
+      "limits": null,
+      "mirror": "mixamorig:LeftToe_End",
+      "name": "mixamorig:RightToe_End",
+      "parent": "mixamorig:RightToeBase",
+      "reference_fitted_head": [
+        0.16626856,
+        0.19916174,
+        0.01177371
+      ],
+      "reference_fitted_length": 0.047551984,
+      "reference_fitted_tail": [
+        0.16945411,
+        0.24497998,
+        -0.00054426
+      ],
+      "rest_head": [
+        0.14891154,
+        0.1960606,
+        0.00609262
+      ],
+      "rest_local": [
+        [
+          0.999999762,
+          -7.7e-08,
+          -3.79e-07,
+          -1.07e-07
+        ],
+        [
+          6.9e-08,
+          0.999999821,
+          3.8e-08,
+          0.052210968
+        ],
+        [
+          3.93e-07,
+          -4.2e-08,
+          0.99999994,
+          -3e-09
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rest_orientation_xyzw": [
+        -0.005949805,
+        -0.040531244,
+        0.082070425,
+        0.995784283
+      ],
+      "rest_tail": [
+        0.14040279,
+        0.24756449,
+        0.0051266
+      ],
+      "rest_world": [
+        [
+          0.983243227,
+          -0.162966549,
+          -0.081697352,
+          0.148911551
+        ],
+        [
+          0.163931161,
+          0.986458004,
+          0.00519661,
+          0.196060598
+        ],
+        [
+          0.079744138,
+          -0.018502275,
+          0.996643662,
+          0.006092544
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "role": "toe_tip_observation_marker",
+      "semantic_alias": "toe_tip_marker.R",
+      "source_name": "mixamorig:RightToe_End",
+      "weighted": false
+    }
+  ],
+  "mirror_map": {
+    "mixamorig:LeftArm": "mixamorig:RightArm",
+    "mixamorig:LeftFoot": "mixamorig:RightFoot",
+    "mixamorig:LeftForeArm": "mixamorig:RightForeArm",
+    "mixamorig:LeftHand": "mixamorig:RightHand",
+    "mixamorig:LeftHandIndex1": "mixamorig:RightHandIndex1",
+    "mixamorig:LeftHandIndex2": "mixamorig:RightHandIndex2",
+    "mixamorig:LeftHandIndex3": "mixamorig:RightHandIndex3",
+    "mixamorig:LeftHandIndex4": "mixamorig:RightHandIndex4",
+    "mixamorig:LeftHandMiddle1": "mixamorig:RightHandMiddle1",
+    "mixamorig:LeftHandMiddle2": "mixamorig:RightHandMiddle2",
+    "mixamorig:LeftHandMiddle3": "mixamorig:RightHandMiddle3",
+    "mixamorig:LeftHandMiddle4": "mixamorig:RightHandMiddle4",
+    "mixamorig:LeftHandPinky1": "mixamorig:RightHandPinky1",
+    "mixamorig:LeftHandPinky2": "mixamorig:RightHandPinky2",
+    "mixamorig:LeftHandPinky3": "mixamorig:RightHandPinky3",
+    "mixamorig:LeftHandPinky4": "mixamorig:RightHandPinky4",
+    "mixamorig:LeftHandRing1": "mixamorig:RightHandRing1",
+    "mixamorig:LeftHandRing2": "mixamorig:RightHandRing2",
+    "mixamorig:LeftHandRing3": "mixamorig:RightHandRing3",
+    "mixamorig:LeftHandRing4": "mixamorig:RightHandRing4",
+    "mixamorig:LeftHandThumb1": "mixamorig:RightHandThumb1",
+    "mixamorig:LeftHandThumb2": "mixamorig:RightHandThumb2",
+    "mixamorig:LeftHandThumb3": "mixamorig:RightHandThumb3",
+    "mixamorig:LeftHandThumb4": "mixamorig:RightHandThumb4",
+    "mixamorig:LeftLeg": "mixamorig:RightLeg",
+    "mixamorig:LeftShoulder": "mixamorig:RightShoulder",
+    "mixamorig:LeftToeBase": "mixamorig:RightToeBase",
+    "mixamorig:LeftToe_End": "mixamorig:RightToe_End",
+    "mixamorig:LeftUpLeg": "mixamorig:RightUpLeg",
+    "mixamorig:RightArm": "mixamorig:LeftArm",
+    "mixamorig:RightFoot": "mixamorig:LeftFoot",
+    "mixamorig:RightForeArm": "mixamorig:LeftForeArm",
+    "mixamorig:RightHand": "mixamorig:LeftHand",
+    "mixamorig:RightHandIndex1": "mixamorig:LeftHandIndex1",
+    "mixamorig:RightHandIndex2": "mixamorig:LeftHandIndex2",
+    "mixamorig:RightHandIndex3": "mixamorig:LeftHandIndex3",
+    "mixamorig:RightHandIndex4": "mixamorig:LeftHandIndex4",
+    "mixamorig:RightHandMiddle1": "mixamorig:LeftHandMiddle1",
+    "mixamorig:RightHandMiddle2": "mixamorig:LeftHandMiddle2",
+    "mixamorig:RightHandMiddle3": "mixamorig:LeftHandMiddle3",
+    "mixamorig:RightHandMiddle4": "mixamorig:LeftHandMiddle4",
+    "mixamorig:RightHandPinky1": "mixamorig:LeftHandPinky1",
+    "mixamorig:RightHandPinky2": "mixamorig:LeftHandPinky2",
+    "mixamorig:RightHandPinky3": "mixamorig:LeftHandPinky3",
+    "mixamorig:RightHandPinky4": "mixamorig:LeftHandPinky4",
+    "mixamorig:RightHandRing1": "mixamorig:LeftHandRing1",
+    "mixamorig:RightHandRing2": "mixamorig:LeftHandRing2",
+    "mixamorig:RightHandRing3": "mixamorig:LeftHandRing3",
+    "mixamorig:RightHandRing4": "mixamorig:LeftHandRing4",
+    "mixamorig:RightHandThumb1": "mixamorig:LeftHandThumb1",
+    "mixamorig:RightHandThumb2": "mixamorig:LeftHandThumb2",
+    "mixamorig:RightHandThumb3": "mixamorig:LeftHandThumb3",
+    "mixamorig:RightHandThumb4": "mixamorig:LeftHandThumb4",
+    "mixamorig:RightLeg": "mixamorig:LeftLeg",
+    "mixamorig:RightShoulder": "mixamorig:LeftShoulder",
+    "mixamorig:RightToeBase": "mixamorig:LeftToeBase",
+    "mixamorig:RightToe_End": "mixamorig:LeftToe_End",
+    "mixamorig:RightUpLeg": "mixamorig:LeftUpLeg"
+  },
+  "name": "LAS Humanoid v1 \u2014 owner Mixamo-rigged MPFB2 female reference",
+  "notes": [
+    "Reference bind pose is the FBX imported rest skeleton (A-pose); source walking keyframes are not used as rest.",
+    "D3/editor FK validates local rotations before any IK/control layer is added."
+  ],
+  "provenance": {
+    "added_motion_root": "las_motion_root",
+    "joint_cubes_ranges": [
+      [
+        13606,
+        14597
+      ],
+      [
+        19150,
+        19157
+      ]
+    ],
+    "landmark_metadata_path": "rigs/standard/rig.mixamo.json",
+    "landmark_metadata_sha256": "b4e491bacdcae797e53b7692169cf6a160c50fcc1eda5f0982e92fac1561ae56",
+    "notes": [
+      "Original Mixamo names and parent hierarchy are preserved for all 65 source bones; one nondeforming las_motion_root was added above mixamorig:Hips with a compensating local transform so Hips rest world is unchanged.",
+      "13 unweighted leaf/end bones are preserved as observation markers and are not deform joints in our schema.",
+      "Source bone rest orientation/roll is preserved after canonical basis conversion; fitting applies only a minimal shortest-arc alignment from source bone direction to fitted landmark direction (no universal roll recomputation).",
+      "Weighted-bone fitting uses explicit anatomical landmarks from MPFB 2.0.18 standard rig metadata (joint cube centroids or mean canonical vertex positions), which track canonical morphs; leaf markers follow their parent segment similarity transform. No whole-skeleton scaling is used.",
+      "Source carry animation take is recorded for provenance only; it is not baked as bind/rest and animation integration is Phase E.",
+      "No optional twist helpers or extra deform bones were added; baseline native skeleton deformation is validated first."
+    ],
+    "source_actions": [
+      {
+        "frame_range": [
+          1.0,
+          30.0
+        ],
+        "name": "Armature|mixamo.com|Layer0"
+      }
+    ],
+    "source_armature_bones": 65,
+    "source_armature_object_rotation_euler_xyz": [
+      1.57079625,
+      -0.0,
+      0.0
+    ],
+    "source_armature_object_scale": [
+      0.01,
+      0.01,
+      0.01
+    ],
+    "source_fbx_bytes": 1330384,
+    "source_fbx_path": "/home/zach/Downloads/Walking (1).fbx",
+    "source_fbx_sha256": "db50d764660bc810dfe34d73ee57e916d55aa4ba694bfee4ca41b72bc2aac607",
+    "source_mesh_faces": 13378,
+    "source_mesh_object_rotation_euler_xyz": [
+      -1.57079661,
+      0.0,
+      0.0
+    ],
+    "source_mesh_object_scale": [
+      100.0,
+      100.0,
+      100.0
+    ],
+    "source_mesh_vertices": 13380,
+    "source_reference_name": "Owner Mixamo-rigged MPFB2 female mannequin with skin + Walking take (duplicate Walking (2).fbx verified identical skeleton/weights/mesh)",
+    "source_scene_fps": 30,
+    "topology_proof": {
+      "body_face_count": 13378,
+      "body_faces_matched": 13378,
+      "canonical_face_list_sha256": "181236e87811ffc32736683c9a0cbbd0b1872662b87a4df6d465170a9639866e",
+      "description": "Reference FBX body mesh and canonical hm08 body group have identical 13,380 vertices / 13,378 quad face vertex-index lists in identical order (0..13379), proving one-to-one vertex identity for weight transfer.",
+      "reference_face_list_sha256": "181236e87811ffc32736683c9a0cbbd0b1872662b87a4df6d465170a9639866e"
+    },
+    "total_joints": 66,
+    "unweighted_source_leaf_markers": 13,
+    "vertex_group_metadata_path": "mesh_metadata/basemesh_vertex_groups.json",
+    "vertex_group_metadata_sha256": "8cb1417bc55ae5ec8aa99f90734e81ed5fbb556511ff6a2c00e0534b70911444",
+    "weighted_source_bones": 52,
+    "weights_diagnostics": {
+      "body_exact_vertices": 13380,
+      "canonical_vertices": 19158,
+      "hidden_helper_nearest_body_vertices": 5248,
+      "influence_histogram": {
+        "1": 2788,
+        "2": 9957,
+        "3": 4832,
+        "4": 1420,
+        "5": 124,
+        "6": 34,
+        "7": 3
+      },
+      "max_influences": 7,
+      "unweighted_vertices": 0,
+      "visible_nonbody_to_head_vertices": 530,
+      "weight_sum_max": 1.00000001,
+      "weight_sum_min": 0.99999999,
+      "weights_on_root_controls_or_leaf_markers": 0
+    },
+    "weights_file": "las_mixamo_female_v1_weights.json.gz",
+    "weights_file_bytes": 206776,
+    "weights_file_sha256": "23931e8987703d624b8d7857abc7db4766b893d43509f829285b092dbac53962"
+  },
+  "rig_id": "las_mixamo_female_v1",
+  "schema_version": 1,
+  "semantic_aliases": {
+    "chest": "mixamorig:Spine2",
+    "clavicle.L": "mixamorig:LeftShoulder",
+    "clavicle.R": "mixamorig:RightShoulder",
+    "foot.L": "mixamorig:LeftFoot",
+    "foot.R": "mixamorig:RightFoot",
+    "forearm.L": "mixamorig:LeftForeArm",
+    "forearm.R": "mixamorig:RightForeArm",
+    "hand.L": "mixamorig:LeftHand",
+    "hand.R": "mixamorig:RightHand",
+    "head": "mixamorig:Head",
+    "head_top_marker": "mixamorig:HeadTop_End",
+    "index_01.L": "mixamorig:LeftHandIndex1",
+    "index_01.R": "mixamorig:RightHandIndex1",
+    "index_02.L": "mixamorig:LeftHandIndex2",
+    "index_02.R": "mixamorig:RightHandIndex2",
+    "index_03.L": "mixamorig:LeftHandIndex3",
+    "index_03.R": "mixamorig:RightHandIndex3",
+    "index_tip_marker.L": "mixamorig:LeftHandIndex4",
+    "index_tip_marker.R": "mixamorig:RightHandIndex4",
+    "middle_01.L": "mixamorig:LeftHandMiddle1",
+    "middle_01.R": "mixamorig:RightHandMiddle1",
+    "middle_02.L": "mixamorig:LeftHandMiddle2",
+    "middle_02.R": "mixamorig:RightHandMiddle2",
+    "middle_03.L": "mixamorig:LeftHandMiddle3",
+    "middle_03.R": "mixamorig:RightHandMiddle3",
+    "middle_tip_marker.L": "mixamorig:LeftHandMiddle4",
+    "middle_tip_marker.R": "mixamorig:RightHandMiddle4",
+    "neck_01": "mixamorig:Neck",
+    "pelvis": "mixamorig:Hips",
+    "pinky_01.L": "mixamorig:LeftHandPinky1",
+    "pinky_01.R": "mixamorig:RightHandPinky1",
+    "pinky_02.L": "mixamorig:LeftHandPinky2",
+    "pinky_02.R": "mixamorig:RightHandPinky2",
+    "pinky_03.L": "mixamorig:LeftHandPinky3",
+    "pinky_03.R": "mixamorig:RightHandPinky3",
+    "pinky_tip_marker.L": "mixamorig:LeftHandPinky4",
+    "pinky_tip_marker.R": "mixamorig:RightHandPinky4",
+    "ring_01.L": "mixamorig:LeftHandRing1",
+    "ring_01.R": "mixamorig:RightHandRing1",
+    "ring_02.L": "mixamorig:LeftHandRing2",
+    "ring_02.R": "mixamorig:RightHandRing2",
+    "ring_03.L": "mixamorig:LeftHandRing3",
+    "ring_03.R": "mixamorig:RightHandRing3",
+    "ring_tip_marker.L": "mixamorig:LeftHandRing4",
+    "ring_tip_marker.R": "mixamorig:RightHandRing4",
+    "root": "las_motion_root",
+    "shin.L": "mixamorig:LeftLeg",
+    "shin.R": "mixamorig:RightLeg",
+    "spine_01": "mixamorig:Spine",
+    "spine_02": "mixamorig:Spine1",
+    "thigh.L": "mixamorig:LeftUpLeg",
+    "thigh.R": "mixamorig:RightUpLeg",
+    "thumb_01.L": "mixamorig:LeftHandThumb1",
+    "thumb_01.R": "mixamorig:RightHandThumb1",
+    "thumb_02.L": "mixamorig:LeftHandThumb2",
+    "thumb_02.R": "mixamorig:RightHandThumb2",
+    "thumb_03.L": "mixamorig:LeftHandThumb3",
+    "thumb_03.R": "mixamorig:RightHandThumb3",
+    "thumb_tip_marker.L": "mixamorig:LeftHandThumb4",
+    "thumb_tip_marker.R": "mixamorig:RightHandThumb4",
+    "toe.L": "mixamorig:LeftToeBase",
+    "toe.R": "mixamorig:RightToeBase",
+    "toe_tip_marker.L": "mixamorig:LeftToe_End",
+    "toe_tip_marker.R": "mixamorig:RightToe_End",
+    "upper_arm.L": "mixamorig:LeftArm",
+    "upper_arm.R": "mixamorig:RightArm"
+  },
+  "sockets": [
+    {
+      "kind": "nondeforming_authoring_socket",
+      "local_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_translation": [
+        0.01150758,
+        0.03517887,
+        0.0010915
+      ],
+      "name": "socket_grip.L",
+      "note": "Primary grip in left palm",
+      "parent": "mixamorig:LeftHand",
+      "reference_world_position": [
+        -0.44009906,
+        0.17159781,
+        0.94311839
+      ]
+    },
+    {
+      "kind": "nondeforming_authoring_socket",
+      "local_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_translation": [
+        -0.01265158,
+        0.03480089,
+        -6.361e-05
+      ],
+      "name": "socket_grip.R",
+      "note": "Primary grip in right palm",
+      "parent": "mixamorig:RightHand",
+      "reference_world_position": [
+        0.44009906,
+        0.17159781,
+        0.94311839
+      ]
+    },
+    {
+      "kind": "nondeforming_authoring_socket",
+      "local_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_translation": [
+        -1e-08,
+        0.10536188,
+        2e-08
+      ],
+      "name": "socket_shield.L",
+      "note": "Forearm shield mount",
+      "parent": "mixamorig:LeftForeArm",
+      "reference_world_position": [
+        -0.3652077,
+        0.09182679,
+        1.03135896
+      ]
+    },
+    {
+      "kind": "nondeforming_authoring_socket",
+      "local_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_translation": [
+        -1e-08,
+        0.10536188,
+        1e-08
+      ],
+      "name": "socket_shield.R",
+      "note": "Forearm shield mount",
+      "parent": "mixamorig:RightForeArm",
+      "reference_world_position": [
+        0.3652077,
+        0.09182679,
+        1.03135896
+      ]
+    },
+    {
+      "kind": "nondeforming_authoring_socket",
+      "local_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_translation": [
+        0.08861848,
+        -0.04932712,
+        -0.0092482
+      ],
+      "name": "socket_hip.L",
+      "note": "Left hip prop mount",
+      "parent": "mixamorig:Hips",
+      "reference_world_position": [
+        -0.0944228,
+        0.01743991,
+        0.81419992
+      ]
+    },
+    {
+      "kind": "nondeforming_authoring_socket",
+      "local_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_translation": [
+        -0.10011674,
+        -0.04287198,
+        -0.00913784
+      ],
+      "name": "socket_hip.R",
+      "note": "Right hip prop mount",
+      "parent": "mixamorig:Hips",
+      "reference_world_position": [
+        0.0944228,
+        0.01743991,
+        0.81419992
+      ]
+    },
+    {
+      "kind": "nondeforming_authoring_socket",
+      "local_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_translation": [
+        0.0,
+        0.06227443,
+        -0.12458687
+      ],
+      "name": "socket_back",
+      "note": "Back mount on chest",
+      "parent": "mixamorig:Spine2",
+      "reference_world_position": [
+        0.0,
+        -0.11744481,
+        1.2526648
+      ]
+    },
+    {
+      "kind": "nondeforming_authoring_socket",
+      "local_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_translation": [
+        -0.07,
+        0.05135879,
+        -0.11559529
+      ],
+      "name": "socket_quiver",
+      "note": "Back-right quiver mount",
+      "parent": "mixamorig:Spine2",
+      "reference_world_position": [
+        0.07,
+        -0.10744481,
+        1.24266481
+      ]
+    },
+    {
+      "kind": "nondeforming_authoring_socket",
+      "local_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "socket_neck",
+      "note": "Neck accessory mount",
+      "parent": "mixamorig:Neck",
+      "reference_world_position": [
+        0.0,
+        -0.00124042,
+        1.34540117
+      ]
+    },
+    {
+      "kind": "nondeforming_authoring_socket",
+      "local_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_translation": [
+        -2.03e-06,
+        0.18559168,
+        0.01709415
+      ],
+      "name": "socket_headgear",
+      "note": "Headgear top mount",
+      "parent": "mixamorig:Head",
+      "reference_world_position": [
+        0.0,
+        0.03336301,
+        1.59075451
+      ]
+    },
+    {
+      "kind": "nondeforming_authoring_socket",
+      "local_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_translation": [
+        -0.00023072,
+        0.07825418,
+        0.0891434
+      ],
+      "name": "socket_eye",
+      "note": "Eye midpoint authoring reference (not first-person authority)",
+      "parent": "mixamorig:Head",
+      "reference_world_position": [
+        0.0,
+        0.10991714,
+        1.4865818
+      ]
+    }
+  ],
+  "twist_helpers": [],
+  "units": "metres",
+  "v2bm_aliases": {
+    "chest": "mixamorig:Spine2",
+    "clavicle.L": "mixamorig:LeftShoulder",
+    "clavicle.R": "mixamorig:RightShoulder",
+    "foot.L": "mixamorig:LeftFoot",
+    "foot.R": "mixamorig:RightFoot",
+    "forearm.L": "mixamorig:LeftForeArm",
+    "forearm.R": "mixamorig:RightForeArm",
+    "hand.L": "mixamorig:LeftHand",
+    "hand.R": "mixamorig:RightHand",
+    "head": "mixamorig:Head",
+    "head_top_marker": "mixamorig:HeadTop_End",
+    "index_01.L": "mixamorig:LeftHandIndex1",
+    "index_01.R": "mixamorig:RightHandIndex1",
+    "index_02.L": "mixamorig:LeftHandIndex2",
+    "index_02.R": "mixamorig:RightHandIndex2",
+    "index_03.L": "mixamorig:LeftHandIndex3",
+    "index_03.R": "mixamorig:RightHandIndex3",
+    "index_tip_marker.L": "mixamorig:LeftHandIndex4",
+    "index_tip_marker.R": "mixamorig:RightHandIndex4",
+    "middle_01.L": "mixamorig:LeftHandMiddle1",
+    "middle_01.R": "mixamorig:RightHandMiddle1",
+    "middle_02.L": "mixamorig:LeftHandMiddle2",
+    "middle_02.R": "mixamorig:RightHandMiddle2",
+    "middle_03.L": "mixamorig:LeftHandMiddle3",
+    "middle_03.R": "mixamorig:RightHandMiddle3",
+    "middle_tip_marker.L": "mixamorig:LeftHandMiddle4",
+    "middle_tip_marker.R": "mixamorig:RightHandMiddle4",
+    "neck_01": "mixamorig:Neck",
+    "pelvis": "mixamorig:Hips",
+    "pinky_01.L": "mixamorig:LeftHandPinky1",
+    "pinky_01.R": "mixamorig:RightHandPinky1",
+    "pinky_02.L": "mixamorig:LeftHandPinky2",
+    "pinky_02.R": "mixamorig:RightHandPinky2",
+    "pinky_03.L": "mixamorig:LeftHandPinky3",
+    "pinky_03.R": "mixamorig:RightHandPinky3",
+    "pinky_tip_marker.L": "mixamorig:LeftHandPinky4",
+    "pinky_tip_marker.R": "mixamorig:RightHandPinky4",
+    "ring_01.L": "mixamorig:LeftHandRing1",
+    "ring_01.R": "mixamorig:RightHandRing1",
+    "ring_02.L": "mixamorig:LeftHandRing2",
+    "ring_02.R": "mixamorig:RightHandRing2",
+    "ring_03.L": "mixamorig:LeftHandRing3",
+    "ring_03.R": "mixamorig:RightHandRing3",
+    "ring_tip_marker.L": "mixamorig:LeftHandRing4",
+    "ring_tip_marker.R": "mixamorig:RightHandRing4",
+    "root": "las_motion_root",
+    "shin.L": "mixamorig:LeftLeg",
+    "shin.R": "mixamorig:RightLeg",
+    "spine_01": "mixamorig:Spine",
+    "spine_02": "mixamorig:Spine1",
+    "thigh.L": "mixamorig:LeftUpLeg",
+    "thigh.R": "mixamorig:RightUpLeg",
+    "thumb_01.L": "mixamorig:LeftHandThumb1",
+    "thumb_01.R": "mixamorig:RightHandThumb1",
+    "thumb_02.L": "mixamorig:LeftHandThumb2",
+    "thumb_02.R": "mixamorig:RightHandThumb2",
+    "thumb_03.L": "mixamorig:LeftHandThumb3",
+    "thumb_03.R": "mixamorig:RightHandThumb3",
+    "thumb_tip_marker.L": "mixamorig:LeftHandThumb4",
+    "thumb_tip_marker.R": "mixamorig:RightHandThumb4",
+    "toe.L": "mixamorig:LeftToeBase",
+    "toe.R": "mixamorig:RightToeBase",
+    "toe_tip_marker.L": "mixamorig:LeftToe_End",
+    "toe_tip_marker.R": "mixamorig:RightToe_End",
+    "upper_arm.L": "mixamorig:LeftArm",
+    "upper_arm.R": "mixamorig:RightArm"
+  }
+}

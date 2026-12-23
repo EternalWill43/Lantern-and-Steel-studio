@@ -1,0 +1,37 @@
+{
+  "file": "f6_reduced_1000_animated.glb",
+  "bytes": 2323764,
+  "status": "pass",
+  "mesh_objects": 7,
+  "armature_bones": 66,
+  "triangles": 1075,
+  "materials": 6,
+  "images": 3,
+  "actions": [
+    "walk_in_place",
+    "walk_root_motion"
+  ],
+  "gltf_animations": [
+    "walk_root_motion",
+    "walk_in_place"
+  ],
+  "gltf_nodes": 72,
+  "gltf_meshes": 6,
+  "gltf_skins": 1,
+  "extras": {
+    "canonical_topology_preserved": true,
+    "notes": [
+      "Adaptive attribute-preserving spatial clustering; body cell 0.1394 m with finer protected head/hand/foot cells.",
+      "Original UV corners are retained per surviving triangle via separate render vertices; canonical hm08, rig and weights remain unchanged.",
+      "Weapon/shield rigid proxies remain untouched and are tracked separately from the complete-humanoid tier budget.",
+      "Offline authored derivative only; no runtime LOD selection or renderer integration (R3D-6/F6 boundary).",
+      "Part targets (original -> target): [(\"short_swept\", 768, 140), (\"knee_cloak\", 160, 50), (\"belt_pouch\", 192, 55), (\"wrist_bracer\", 512, 55), (\"cc0_elegant_blouse\", 3464, 220)]"
+    ],
+    "reduced_triangles_humanoid": 998,
+    "reduction_target": 1000,
+    "source": "/api/phase-f/reduction",
+    "unsupported_effects": [
+      "live cloth/secondary solvers omitted; see Character Studio"
+    ]
+  }
+}

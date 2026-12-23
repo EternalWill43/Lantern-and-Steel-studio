@@ -1,0 +1,230 @@
+{
+  "source": "Script-generated original LAS experiment. hm08 MPFB 2.0.18 CC0 fitted surface, canonical UVs and existing LAS v1 rig; no third-party textures or animations.",
+  "status": "Experimental modular equipment and animation proof only. Procedural primitive-based armor is not accepted production artwork. Existing bind-rig rights and distribution gates still apply.",
+  "pack": "hm08-mpfb2.0.18-8e761e6624b8",
+  "topology": "276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087",
+  "images": {
+    "deep_skin.jpg": {
+      "width": 2048,
+      "height": 2048,
+      "bytes": 1945110,
+      "rgba8_base_bytes": 16777216
+    },
+    "deep_eyes.png": {
+      "width": 512,
+      "height": 512,
+      "bytes": 4162,
+      "rgba8_base_bytes": 1048576
+    },
+    "ash.png": {
+      "width": 256,
+      "height": 512,
+      "bytes": 91987,
+      "rgba8_base_bytes": 524288
+    },
+    "forge.jpg": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 498551,
+      "rgba8_base_bytes": 4194304
+    },
+    "parts/watch_belt/watch.jpg": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 380361,
+      "rgba8_base_bytes": 4194304
+    }
+  },
+  "slots": {
+    "watch_belt": [
+      "belt"
+    ],
+    "watch_boot_L": [
+      "boot.L"
+    ],
+    "watch_boot_R": [
+      "boot.R"
+    ],
+    "watch_bracer_L": [
+      "wrist.L"
+    ],
+    "watch_bracer_R": [
+      "wrist.R"
+    ],
+    "watch_cuirass": [
+      "armor.chest"
+    ],
+    "watch_gambeson": [
+      "torso"
+    ],
+    "watch_gloves": [
+      "gloves"
+    ],
+    "watch_greave_L": [
+      "armor.shin.L"
+    ],
+    "watch_greave_R": [
+      "armor.shin.R"
+    ],
+    "watch_hose": [
+      "legs"
+    ],
+    "watch_pauldron_L": [
+      "armor.shoulder.L"
+    ],
+    "watch_pauldron_R": [
+      "armor.shoulder.R"
+    ],
+    "ash_swept": [
+      "hair"
+    ],
+    "watch_sword": [
+      "hands"
+    ],
+    "watch_shield": [
+      "accessory"
+    ]
+  },
+  "sha256": {
+    "art/lab/character-studio/tools/cs07_audit.py": "19cc235b902e068213534c8135aba40e6c6ccfc9ddf59833593d7c248cf9a467",
+    "art/lab/character-studio/tools/cs07_blender.py": "d8d21176c818687e73e88110411647a79b0744c6720ae27ad1e6fd0443cfd188",
+    "art/lab/character-studio/tools/cs07_fit.py": "adea6dd050bde396a516445e42c31138a84abd1e09b007526964e83daed145de",
+    "art/lab/character-studio/tools/cs07_forge.py": "6c561ef07f1e022f7ef4fe518d0be3c24f9793bf2d99fe0b1e0acb1a2ed6def4",
+    "art/lab/character-studio/tools/cs07_harness.py": "4802707d1328518fef1e671c6a3638689c36370768e8e03ed92c82f8ec62f292",
+    "art/lab/character-studio/tools/cs07_motion.py": "b387dfef97c35de8638d76d9b96ef4c0873d7e6d48057eea466c228427921b42",
+    "art/lab/character-studio/tools/cs07_pigment.py": "613627c58642a5b10fcc8e4bc241cf9da1e16faab610effa6b9985d2e95eebf2",
+    "art/lab/character-studio/tools/cs07_publish.py": "9bb15f0389a2e75363d97a80030b2d382f5e6199485160fa8777b5affc153b48",
+    "art/lab/character-studio/tools/cs07_recipes.py": "9f546b930938dab153fc103f106f16a7c55612e62853787a8295d6506a06d436",
+    "art/lab/character-studio/tools/cs07_review.js": "fd1dd4fe27c99ba9769aec9a09d427ca4337ba6bc31adee28b447cf25a7ff7ad",
+    "art/preview/character-studio/cs07/README.md": "5c7864d8e81582d4dfae765c34747c6b19d8a55eac61db04c37d061873604f76",
+    "art/preview/character-studio/cs07/action.jpg": "37e6e75a35a7fdd900c5a6f015124ebc691d646a2fda702e401558a962463398",
+    "art/preview/character-studio/cs07/appearance.jpg": "3fbac10345b9581bd9bab6244301d7c3ec3bec1c4b87ab9e886fe6e948b11ef3",
+    "art/preview/character-studio/cs07/attack_watch_cut.json": "401166c9e43387ba89b782bfc78fc58cf2212c85bcbed0f6406d5469a7d28893",
+    "art/preview/character-studio/cs07/blackguard.glb": "ea3b01cb6946d054d699421d70a130969102bdf144e5bc5419c17cf5e34e43af",
+    "art/preview/character-studio/cs07/blackguard_qem.glb": "bcc11b212248e856ec739499a7c38d5b207616881675e2a3294be8065a7b99e5",
+    "art/preview/character-studio/cs07/blender.json": "a03693917e9e83736b86e80d8e33fd42ec6c720bc460c49c6b660a96eb6fb2e7",
+    "art/preview/character-studio/cs07/combat.jpg": "c4b4c9aa83b17f51ea4a3f39456253f51142c61c106821322137f8af4a6efc2b",
+    "art/preview/character-studio/cs07/equipment/watch_shield_ash_watch_shield.json": "720e9cfa3d554ca553cfa9ebaea78d6c272c4111d8fd3a01bb380ef57921041c",
+    "art/preview/character-studio/cs07/equipment/watch_sword_ash_watch_sword.json": "404cbed69cde9e01eeee6cbf03d68c5a46c79e6d0758741115fb978a8421cbf4",
+    "art/preview/character-studio/cs07/finish.jpg": "302c006f5b2f9bf0cc7a90efebcc3b3dbe6c8a2dbc35a46b38ececd3e91a725b",
+    "art/preview/character-studio/cs07/fit.jpg": "888f629b45c3b7ddc89a49400b864d6bb42900bd0ab8b8bf9a59328217ff4620",
+    "art/preview/character-studio/cs07/geometry.json": "8875eb006c2a115b3ba8e9e25cf222105ec568af15891d7959c3a0442e64e20d",
+    "art/preview/character-studio/cs07/hands.jpg": "af491a451fbd6a0b3ef366623d22924b1baeb8528cc7ee905490950243548f6a",
+    "art/preview/character-studio/cs07/motion/authored_watch_advance.json": "98c966da605c8cf2aa329cc7abbac3c071132672bafe04b840187e839d88bd97",
+    "art/preview/character-studio/cs07/motion/authored_watch_block.json": "ace278d405d41d11585b215465952f68856f0d90f6ffebfd0d840b803f395428",
+    "art/preview/character-studio/cs07/motion/authored_watch_cut.json": "035a93d387bb79ba4711e1e0c035a2e9229ced1cdfed88f7fab4c3b15db6e45a",
+    "art/preview/character-studio/cs07/motion/authored_watch_idle.json": "e0393b3155dfbb517152e6beecdb85aa31562b9baf184c4ee4ff2fd6fb179de9",
+    "art/preview/character-studio/cs07/motion/authored_watch_march.json": "e1ccd06119ae863e13d7dac3adace37d3e95690c656c2cc91c28d6d89a18018a",
+    "art/preview/character-studio/cs07/motion/watch_advance.json.gz": "824ca9b6c5fd794054f4dbd980a217403caea488eab171b93adffc19df9c2951",
+    "art/preview/character-studio/cs07/motion/watch_block.json.gz": "7a73d16450fd1f567997608dea889d387a8d8e50c42cf6eb09c12cb575cfef53",
+    "art/preview/character-studio/cs07/motion/watch_cut.json.gz": "58ea410f44505c0eed408e25c9bd323b0a59c4e21cd327e2ccd251f355257fd5",
+    "art/preview/character-studio/cs07/motion/watch_idle.json.gz": "84dd76eb28683f97cad11db9b86c94b9718c5c8ef588d85b764a98c2385f04cd",
+    "art/preview/character-studio/cs07/motion/watch_march.json.gz": "3d7bc4e19fcaee0388e0fe2a31578937c0c9f551c4d821f9b3d0a0a403ed015f",
+    "art/preview/character-studio/cs07/motion-checks.json": "00f4d648fd1a12060f3b3460bbf83229ce4f8eb7a3a1ba1403c1bea1594ce531",
+    "art/preview/character-studio/cs07/perf/blackguard.json": "cd07ae4be003d384218698c4d74c965dd366e7037e712f8234d0cdeba9016ca5",
+    "art/preview/character-studio/cs07/perf/cs06u_baseline.json": "e9aca20e19366aec1527436f647f490b7756e3382f4f40cace354a4eef4f1bd1",
+    "art/preview/character-studio/cs07/perf/performance_summary.json": "482e71a84fc92323fa1ae29d5c23b95418b579c044b095195ad6a67907181215",
+    "art/preview/character-studio/cs07/perf/shots/cs07_salvage_blackguard_equipped_3q.png": "ff2e711061501df6d460d7ee9b244b978e6f6803e6787ccf51d75a80ad1b11f5",
+    "art/preview/character-studio/cs07/perf/shots/cs07_salvage_blackguard_equipped_3q_viewport.png": "69e4394ef6534e063f45e094ca8ccc2cd891ec4299c95bbacab8b0ecbe3f44fb",
+    "art/preview/character-studio/cs07/perf/shots/cs07_salvage_blackguard_walking.png": "8cc8d17dbf7fdd44f4086af8c6c14571180e4dd19a27182c4640cfc420a3e1ce",
+    "art/preview/character-studio/cs07/perf/shots/cs07_salvage_blackguard_walking_viewport.png": "c38b203c9501d1a25127647f5163f148bac9b5f63d6add2259316b519bd55f98",
+    "art/preview/character-studio/cs07/perf/shots/cs07_salvage_cs06u_baseline_equipped_3q.png": "7f51fe47e659213fe427c565767758f42a38cbf6899cac9ddd8eb4d95627cc24",
+    "art/preview/character-studio/cs07/perf/shots/cs07_salvage_cs06u_baseline_equipped_3q_viewport.png": "797cf883aa8a26a8cb1d346ae8bf978a3932ad13224a9fc676b066474fdf0c99",
+    "art/preview/character-studio/cs07/perf/shots/cs07_salvage_cs06u_baseline_walking.png": "995141ae597502466f946e019d6e904a1accc30ca45620ccc27d3fffd4b2741f",
+    "art/preview/character-studio/cs07/perf/shots/cs07_salvage_cs06u_baseline_walking_viewport.png": "c80f7e87ab0fc0af3deb25b3b52134ae6dc889818ed62174b73adfa90533e4e1",
+    "art/preview/character-studio/cs07/recipes/arms.json": "eab384fac623aab71d1e5215c427239c110200e55ae190b5d4ab0e2e1f7276fa",
+    "art/preview/character-studio/cs07/recipes/ash_female.json": "ed916a0584d3471f37417a7965de192b50cb684dcc75c52c8502b2e92d53b18b",
+    "art/preview/character-studio/cs07/recipes/ash_male.json": "76663ae138835ed80e3eea72ffe03c00907b1295a5e3ff754d7d5978655b7f7e",
+    "art/preview/character-studio/cs07/recipes/blackguard.json": "9889bfd9e750227ef72dd049333ec2af2684ba15ca324e35cf8e5aa318063f87",
+    "art/preview/character-studio/cs07/recipes/blackguard_block.json": "1bebbae1293091f667602edd3801393f51778ce58e73e145ca8f260e53824065",
+    "art/preview/character-studio/cs07/recipes/blackguard_cut.json": "fd16477c71ff9e388ec5345af7a3c2d3cded9ce878afe527611c03c09e8cba4e",
+    "art/preview/character-studio/cs07/recipes/fitting_female.json": "ebbe6b6a10ec6f7607a1192ae96838daca1571acdb38af8f075a0acde3dd296a",
+    "art/preview/character-studio/cs07/recipes/fitting_female_raw.json": "fff2f14166c8da86e2d930bdd1fce5f277a457b5427c3c69871259e6f5240014",
+    "art/preview/character-studio/cs07/recipes/fitting_male.json": "9a3b58a5791c57423dfde3e0ffea8c77ec9acb1f2d59f28ce9e13a03a1ccfa6f",
+    "art/preview/character-studio/cs07/recipes/fitting_male_raw.json": "5d14daa25f48544e2329a824e7fe2c1e14c7641b0ca04c8068552b588969f141",
+    "art/preview/character-studio/cs07/recipes/watch_block.json": "2c4e2ff5b109e766fd1d73942c6cc425ab30a1378d644fc7b0f4eabdc6b65b0c",
+    "art/preview/character-studio/cs07/recipes/watch_cut.json": "d8b78fa868ad57cee321602a0daf9e333243050ef49ae4a56d0bf9321c991d41",
+    "art/preview/character-studio/cs07/recipes/watch_idle.json": "9ca4170e4f845349bc1e6943d874b6a5fce50e97999b4aa4e4812dc5be97b813",
+    "art/preview/character-studio/cs07/regressions/animation-studio-browser.log": "dd086fda895de1fc17f8593a4e636f10dc3f3d23adcd4f9c3cbc6ce1d673cb9f",
+    "art/preview/character-studio/cs07/regressions/blender.log": "5ad12d907e289e674ea5bbaa2aed89b56e74bbe830b477897a1da644091240bd",
+    "art/preview/character-studio/cs07/regressions/character-studio-browser.log": "2228b6cce0671b46de8d95de1d845eec1b41ab65f89315ee3bfb08ec8718d9c2",
+    "art/preview/character-studio/cs07/regressions/cs06u-headed-manual-authoring.json": "e226e021c79e8728ef4ca39b3d8304124e6d6d04f275693b4fece4becfa2304c",
+    "art/preview/character-studio/cs07/regressions/cs06u-headed-manual-authoring.log": "d64d31a42d7ff4666c3a1e8702a7d0038d0cf2a792095d00422cb5f3070b1e40",
+    "art/preview/character-studio/cs07/regressions/workspace-tests.log": "9ff50da62e9e553cc35276f20340c8ca237318f2995b80f6649b3dfa7107208a",
+    "art/preview/character-studio/cs07/turnaround.jpg": "fc8cf817a9714ca3c379c74993fb7eb210547483e8d9eaa6b3bf882489fcb275",
+    "docs/character-studio-cs07-experimental.md": "c19aa3b2f88ca243e8882028dbecac4ad263c03116ac81937275e9e7298bb7b3",
+    "tools/character-studio/assets/ash.png": "69a7165f06d411ab2b7245c9a36b6b87b0c53fdb43636fa138c99a15d9f7c687",
+    "tools/character-studio/assets/deep_eyes.png": "10c566883674ba3bea687c76522f9995faf02b22c075beb78732c28654149f27",
+    "tools/character-studio/assets/deep_skin.jpg": "064d2db531e48e0908b68aa897fb70fb6eb5494ba58f5f7e1de452cac5b0229f",
+    "tools/character-studio/assets/forge.jpg": "5b3fdbdbe84e0567c3cc2bbe8152cdb20b210032babaca015d7f6e6426a25767",
+    "tools/character-studio/assets/parts/watch_belt/part.json": "98d32a53d3f6d99fefdf32a112126363c7e9b7ebf21f06ddc8d6c20601e9723a",
+    "tools/character-studio/assets/parts/watch_belt/watch.jpg": "4869ff08e86c3a41b0b789875021aabc137bab17b0c58c0d75039bbbc9f7e34e",
+    "tools/character-studio/assets/parts/watch_belt/watch.mhclo": "ea25a28674fdffc403cdad21e7c3f7a106c7b2717103bbc9f8c4f177c04e6ba5",
+    "tools/character-studio/assets/parts/watch_belt/watch.mhmat": "6e6357b1142aa8c7b555cf4e17574f64dce76e24dcc5a0df0153728d6663c3f0",
+    "tools/character-studio/assets/parts/watch_belt/watch.obj": "a25ce844eea6b7b08aa7ae1048cabe90c34871d91c55333d19794a473e86e839",
+    "tools/character-studio/assets/parts/watch_boot_L/part.json": "fccc45c678a50e79dfa85622ced462685820f0442a19921db21634a6aff9c26a",
+    "tools/character-studio/assets/parts/watch_boot_L/watch.jpg": "4869ff08e86c3a41b0b789875021aabc137bab17b0c58c0d75039bbbc9f7e34e",
+    "tools/character-studio/assets/parts/watch_boot_L/watch.mhclo": "935186df7481d65686a4e57b68670d601b7a42725914e571420b266ce93db1d8",
+    "tools/character-studio/assets/parts/watch_boot_L/watch.mhmat": "727b77b5e8e2e202956a39c5c1d6f4b29f49bc42efcdf965e25b6534beef1d9c",
+    "tools/character-studio/assets/parts/watch_boot_L/watch.obj": "2a6b9daea6ecc782e735fe21e035019c9ccab72649367ca513e5a75c0f434d62",
+    "tools/character-studio/assets/parts/watch_boot_R/part.json": "ce0417ba72df9d6d173b464c50a7837aaf4348cf26377bfd376bad44d2acc699",
+    "tools/character-studio/assets/parts/watch_boot_R/watch.jpg": "4869ff08e86c3a41b0b789875021aabc137bab17b0c58c0d75039bbbc9f7e34e",
+    "tools/character-studio/assets/parts/watch_boot_R/watch.mhclo": "a7205aafb913c4f7b5678ddf76a3c9a6f9ad55939b0b5c9afdd0ea5661219dab",
+    "tools/character-studio/assets/parts/watch_boot_R/watch.mhmat": "82222606702ee05f6c414ce072ba39eefa7da375cdf0118f88eeb3ff4a4cf3ef",
+    "tools/character-studio/assets/parts/watch_boot_R/watch.obj": "9966b8bf2b8331103da6226b80a83701f6c05081ee670fdeea0b9b18e12f2346",
+    "tools/character-studio/assets/parts/watch_bracer_L/part.json": "c583aad589c0aa3ce3a8b1121f29463cae9512a82c1bddb438a491a49a2049fd",
+    "tools/character-studio/assets/parts/watch_bracer_L/watch.jpg": "4869ff08e86c3a41b0b789875021aabc137bab17b0c58c0d75039bbbc9f7e34e",
+    "tools/character-studio/assets/parts/watch_bracer_L/watch.mhclo": "b95f0b207129ab1c0bebb33e1454da54c1d0b0b5cba466ba6716eddbe2eab38a",
+    "tools/character-studio/assets/parts/watch_bracer_L/watch.mhmat": "7906c3c21ff7ba06756fe3e7c2ea6c77aa3727916c3babdbaf449a9557172a75",
+    "tools/character-studio/assets/parts/watch_bracer_L/watch.obj": "34ba181b1c8764356325e3123c50100e411849b8cb50d3a1515eb51a3fc9b4aa",
+    "tools/character-studio/assets/parts/watch_bracer_R/part.json": "69d19bb8e2cfd5f2a6370efb6d6a6abf18bb555a2c9d0b9995708ce630f8bcab",
+    "tools/character-studio/assets/parts/watch_bracer_R/watch.jpg": "4869ff08e86c3a41b0b789875021aabc137bab17b0c58c0d75039bbbc9f7e34e",
+    "tools/character-studio/assets/parts/watch_bracer_R/watch.mhclo": "6dc764eb918ad316b88e2b943a1efd19219caecc755a39f28dce86e27e7a17b2",
+    "tools/character-studio/assets/parts/watch_bracer_R/watch.mhmat": "a3c60a45dfbbed8786a07460cd9e30c17102a3eeecb2213a90938e10fd2c65cd",
+    "tools/character-studio/assets/parts/watch_bracer_R/watch.obj": "48c7ab9fe4a487c79d410f9aa88d8859844241a257667b6dead4a570f364a2f9",
+    "tools/character-studio/assets/parts/watch_cuirass/part.json": "18a7c6344b6f8221163db7b87991ca1bbf436e5d6174906a3b8e8b045edbef50",
+    "tools/character-studio/assets/parts/watch_cuirass/watch.jpg": "4869ff08e86c3a41b0b789875021aabc137bab17b0c58c0d75039bbbc9f7e34e",
+    "tools/character-studio/assets/parts/watch_cuirass/watch.mhclo": "122ca08341239922c215bf25a547b7b6c456850f21162de2c4d68662155d2a63",
+    "tools/character-studio/assets/parts/watch_cuirass/watch.mhmat": "9123b7d6da0f26fdac4bde8fe4eaf86638827666274aace68bcaf169a46a9229",
+    "tools/character-studio/assets/parts/watch_cuirass/watch.obj": "9126b798f62d13d33e3a0b38cbd501c9e589608c99cbbe1c3f14fa70d6154a83",
+    "tools/character-studio/assets/parts/watch_gambeson/part.json": "40b2670f280011b7d0d09bb9cdc6e8ff675eb56a8bf1bff0a28396f8d084a8b2",
+    "tools/character-studio/assets/parts/watch_gambeson/watch.jpg": "4869ff08e86c3a41b0b789875021aabc137bab17b0c58c0d75039bbbc9f7e34e",
+    "tools/character-studio/assets/parts/watch_gambeson/watch.mhclo": "17783f02e73763af330e5dadb77716d6f4a2fd6f9f2cc71c072ee20a949ee873",
+    "tools/character-studio/assets/parts/watch_gambeson/watch.mhmat": "cfc9e237394dde1b8f79f55d9cb577d3be967cada5d243ba5b5bcb876fd49dd8",
+    "tools/character-studio/assets/parts/watch_gambeson/watch.obj": "b114dc271c758327ddc9bb18417ef3bc6bef36755c883b4b52859912491d1571",
+    "tools/character-studio/assets/parts/watch_gloves/part.json": "049f80c12e45dae0e28a74104881f4d3d9f95b28b3d122170f5ecae7c967d454",
+    "tools/character-studio/assets/parts/watch_gloves/watch.jpg": "4869ff08e86c3a41b0b789875021aabc137bab17b0c58c0d75039bbbc9f7e34e",
+    "tools/character-studio/assets/parts/watch_gloves/watch.mhclo": "008a7b763da28ed5cd5762c967a55cab73d069c196fb01f00967278b3735c5c7",
+    "tools/character-studio/assets/parts/watch_gloves/watch.mhmat": "9b131a5d86811e724203e6b6a498e703d7031093877ba9e6fcd7342e967ff0a7",
+    "tools/character-studio/assets/parts/watch_gloves/watch.obj": "dc47aae61ea1e2796ed6efecc7f5cfac63661bae499e6f2cc54526187b0d3832",
+    "tools/character-studio/assets/parts/watch_greave_L/part.json": "153d39295b40b34e99eb115c127dfe5437b3633b2cccfc6399b7d63ffb4026aa",
+    "tools/character-studio/assets/parts/watch_greave_L/watch.jpg": "4869ff08e86c3a41b0b789875021aabc137bab17b0c58c0d75039bbbc9f7e34e",
+    "tools/character-studio/assets/parts/watch_greave_L/watch.mhclo": "efad87c6cdb394f2feacdd678ad6b47eabc69067aeeacf9d8cbae236f4de0f7d",
+    "tools/character-studio/assets/parts/watch_greave_L/watch.mhmat": "740a92dda21736c400770c590f248198b757de14e06ce9752f0fdfe873d06bd4",
+    "tools/character-studio/assets/parts/watch_greave_L/watch.obj": "0ca81fe3190166355d9f3e1d9d93cd825cf592d650ca5f46c5334c392d596a37",
+    "tools/character-studio/assets/parts/watch_greave_R/part.json": "1bef1922768ce1e03640293089a39f595369dfdf5181dee91810c5817d1e68d8",
+    "tools/character-studio/assets/parts/watch_greave_R/watch.jpg": "4869ff08e86c3a41b0b789875021aabc137bab17b0c58c0d75039bbbc9f7e34e",
+    "tools/character-studio/assets/parts/watch_greave_R/watch.mhclo": "34a373011fc490088ceb5b16bcc7ad57123ed08704183225e8e810f568f8a2df",
+    "tools/character-studio/assets/parts/watch_greave_R/watch.mhmat": "0064556419f9f61463204dbb93045fc16d34a6d1aca2f88da8323e7600b657f3",
+    "tools/character-studio/assets/parts/watch_greave_R/watch.obj": "dad9a3912ad5daffd561299b621a78332c58403e31b8921f432158dfa91016fa",
+    "tools/character-studio/assets/parts/watch_hose/part.json": "554374358ea273dfba5096546e2b0154a4c9c1263d7a45efa8706e84afd04125",
+    "tools/character-studio/assets/parts/watch_hose/watch.jpg": "4869ff08e86c3a41b0b789875021aabc137bab17b0c58c0d75039bbbc9f7e34e",
+    "tools/character-studio/assets/parts/watch_hose/watch.mhclo": "8ca326c6033bdc5eb54f3a3cdd011e25d93db2ad6c2e72b763eea9e69c4647ae",
+    "tools/character-studio/assets/parts/watch_hose/watch.mhmat": "1227889bada4221abe448bf5586a05f2edc8b473debf4cb072bdd11c42aeba69",
+    "tools/character-studio/assets/parts/watch_hose/watch.obj": "660af8a13fc1bc84f6fb4d11694d64a2d462d31423c146c36b1aca6dccdcae6b",
+    "tools/character-studio/assets/parts/watch_pauldron_L/part.json": "492f364b809264b54e6f1988dd9aecfe62043e9b32ecd2d1f33ea84c94fb5ec1",
+    "tools/character-studio/assets/parts/watch_pauldron_L/watch.jpg": "4869ff08e86c3a41b0b789875021aabc137bab17b0c58c0d75039bbbc9f7e34e",
+    "tools/character-studio/assets/parts/watch_pauldron_L/watch.mhclo": "3565aa73d451cff38a1e8577009df9d41f9be14d6d865434edaa12d2c1405bb7",
+    "tools/character-studio/assets/parts/watch_pauldron_L/watch.mhmat": "5fee6fdac184e941d3acac010f18b86d4868c117ac5113edc3442144e5a73caa",
+    "tools/character-studio/assets/parts/watch_pauldron_L/watch.obj": "be57517b9e57864234f2b785fd9c9196770dd9a85521f060d83552ad5311850a",
+    "tools/character-studio/assets/parts/watch_pauldron_R/part.json": "7f78b64ab79e468463b9f601e8a1c26cc6c55fe48db468097c2ac325cbb6aeaf",
+    "tools/character-studio/assets/parts/watch_pauldron_R/watch.jpg": "4869ff08e86c3a41b0b789875021aabc137bab17b0c58c0d75039bbbc9f7e34e",
+    "tools/character-studio/assets/parts/watch_pauldron_R/watch.mhclo": "d2ff4303231228f3087696ec2b10a2b022d7778763c72211bc42a2b27b420b85",
+    "tools/character-studio/assets/parts/watch_pauldron_R/watch.mhmat": "03047520efb7f472e0a0d07837a94f1dfd0cc2b2c3a760455082b48e745462f7",
+    "tools/character-studio/assets/parts/watch_pauldron_R/watch.obj": "30d5015d1fe19b59fff5c9c45120662f43aebbf2359b2e4198ebd2c475667779",
+    "tools/character-studio/examples/cs07_export.rs": "affe983e9b05a6fed54154f6e55e7b856ef7a4b6fb3c233e81f82923b88015fa",
+    "tools/character-studio/src/attachments/swept.rs": "267f5c21b608544c9612e95c53b64672dda0e28bc8cc54f95db5e62d5b593ccf",
+    "tools/character-studio/src/attachments/watch.rs": "8815d77201dacd8610ea5ca581c73b095a191f2a53f4988ecbab948a307b7be9",
+    "tools/character-studio/web/pigment.js": "8458ca925fcd1531e4a783ee6f4d0c8d554ac6c889e374a8048acb32ba0f7767"
+  }
+}

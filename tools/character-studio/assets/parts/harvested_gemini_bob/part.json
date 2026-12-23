@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "part_id": "harvested_gemini_bob",
+  "revision": 1,
+  "display_name": "Harvested Gemini bob hairstyle (local pilot)",
+  "category": "hair",
+  "slots": [
+    "hair"
+  ],
+  "asset_pack": "hm08-mpfb2.0.18-8e761e6624b8",
+  "topology_sha256": "276d1527059b69b0b1271dbfba108d4fa0e487280d20c9ab9d750ef72c60b087",
+  "commercial_status": "experimental",
+  "commercial_notes": "Locally generated donor from owner-downloaded Gemini four-view plates passed through local Pixal3D multi-view + extracted hair shell; local evaluation only until commercial-use rights are verified.",
+  "rigid_joint": "mixamorig:Head",
+  "license": "LOCAL-EVALUATION-ONLY",
+  "source": "Owner-downloaded Gemini four-view webp plates -> local Pixal3D multi-view donor -> extracted hair shell; sources/derived donor local and ignored (art/lab/generated-asset-harvesting/gemini_bob_pilot)",
+  "source_asset": "gemini_hair_pilot_bob",
+  "derivation_script": "art/lab/generated-asset-harvesting/hair_pilot/extract_hair.py",
+  "source_hashes": {
+    "donor_glb_sha256": "aef75dea57ebe18017a38894f78cff70e20870c94bcde53e0394afe3f459b693",
+    "donor_texture_sha256": "7862211975183d1580e5c66cbdc2070e951b783dca8aff9e05dcdd454d2c1ec9",
+    "canonical_reference": "Character Studio /api/evaluate human_female neutral rest",
+    "source_front_sha256": "9a559dbac8f1761e8c6cc0538e2e8336f9ea062dec4470122ff9f48a77119e1f",
+    "source_back_sha256": "224d8667af1708f8f63a70f0b461f777ce79af468a2c56c052fa23804f419bb4",
+    "source_right_sha256": "a6de83699407bd363cca1b888cac2684ba33873aaee09b8b4535c8a68a42eee6",
+    "source_left_sha256": "200e7e38d996aba8bbdba6400948dd36f3130f6c1edea1e1177e8666f3b7b021"
+  },
+  "mhclo": "harvested_gemini_bob.mhclo",
+  "material": "harvested_gemini_bob.mhmat",
+  "default_tint": "#C9B79C",
+  "notes": "Experimental harvested hair pilot from owner-downloaded Gemini four-view plates: extracted/welded hair shell fitted to canonical scalp via MHCLO direct correspondence under rigid Head bone attachment; no secondary hair motion/collision yet."
+}

@@ -1,0 +1,899 @@
+{
+ "schema_version": 1,
+ "id": "dress.kirtle",
+ "name": "Fitted kirtle",
+ "category": "dress",
+ "revision": 1,
+ "description": "hm08-fitted sleeveless kirtle with folded lips, procedural folds and bodice seams; experimental data recipe.",
+ "measurements": "hm08_canonical_v1",
+ "parameters": {
+  "sides": {
+   "label": "Circumferential segments",
+   "type": "integer",
+   "default": 220,
+   "min": 24,
+   "max": 512,
+   "step": 4
+  },
+  "levels": {
+   "label": "Meridian levels",
+   "type": "integer",
+   "default": 108,
+   "min": 8,
+   "max": 240,
+   "step": 4
+  },
+  "fit_margin": {
+   "label": "Torso fit margin",
+   "type": "number",
+   "default": 8.0,
+   "min": 0.0,
+   "max": 40.0,
+   "step": 0.5,
+   "unit": "mm"
+  },
+  "fit_power": {
+   "label": "Torso section superellipse power",
+   "type": "number",
+   "default": 2.5,
+   "min": 1.5,
+   "max": 6.0,
+   "step": 0.05
+  },
+  "linen_color": {
+   "label": "Linen colour (linear RGB)",
+   "type": "color",
+   "default": [
+    0.205,
+    0.26,
+    0.125
+   ]
+  },
+  "linen_roughness": {
+   "label": "Linen roughness",
+   "type": "number",
+   "default": 0.84,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01
+  },
+  "thread_color": {
+   "label": "Seam thread colour (linear RGB)",
+   "type": "color",
+   "default": [
+    0.1435,
+    0.182,
+    0.0875
+   ]
+  }
+ },
+ "parameter_values": {},
+ "materials": {
+  "linen": {
+   "color": "$linen_color",
+   "metal": 0.0,
+   "rough": "$linen_roughness",
+   "double_sided": true
+  },
+  "thread": {
+   "color": "$thread_color",
+   "metal": 0.0,
+   "rough": 0.86,
+   "double_sided": true
+  }
+ },
+ "components": [
+  {
+   "id": "dress_body",
+   "enabled": true,
+   "material": "linen",
+   "anchor": {
+    "type": "anatomical_region",
+    "region": "torso",
+    "joint": "mixamorig:Spine2",
+    "layer": "outer",
+    "deform_mode": "flexible_candidate",
+    "notes": "hm08-fitted bodice and skirt; experimental, not skinned/fitted in MEC yet"
+   },
+   "transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_euler_deg": [
+     0,
+     0,
+     0
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "geometry": {
+    "type": "loft",
+    "sides": "$sides",
+    "levels": "$levels",
+    "sections": {
+     "op": "torso_enclosing",
+     "ys": [
+      1000,
+      1025,
+      1050,
+      1075,
+      1100,
+      1125,
+      1150,
+      1175,
+      1200,
+      1225,
+      1250,
+      1275,
+      1300,
+      1320,
+      1335
+     ],
+     "margin": "$fit_margin",
+     "power": "$fit_power",
+     "band": 14.0,
+     "xlim": 155.0,
+     "extra_margin_above_y": 1225.0,
+     "extra_margin": 5.0,
+     "prepend": [
+      [
+       270,
+       323,
+       263,
+       261,
+       12,
+       2.0
+      ],
+      [
+       300,
+       318,
+       258,
+       256,
+       12,
+       2.0
+      ],
+      [
+       360,
+       304,
+       244,
+       244,
+       14,
+       2.0
+      ],
+      [
+       450,
+       278,
+       218,
+       219,
+       16,
+       2.0
+      ],
+      [
+       560,
+       249,
+       190,
+       194,
+       18,
+       2.05
+      ],
+      [
+       680,
+       220,
+       164,
+       170,
+       20,
+       2.1
+      ],
+      [
+       780,
+       198,
+       147,
+       153,
+       22,
+       2.15
+      ],
+      [
+       850,
+       185,
+       136,
+       142,
+       24,
+       2.15
+      ],
+      [
+       900,
+       171,
+       121,
+       126,
+       36,
+       2.15
+      ],
+      [
+       950,
+       153,
+       103,
+       105,
+       52,
+       2.2
+      ],
+      [
+       985,
+       137,
+       90,
+       92,
+       57,
+       2.3
+      ]
+     ],
+     "append": [
+      [
+       1352,
+       126.0,
+       66.0,
+       68.0,
+       12.0,
+       2.45
+      ]
+     ]
+    },
+    "top": [
+     [
+      0,
+      1268
+     ],
+     [
+      10,
+      1272
+     ],
+     [
+      22,
+      1292
+     ],
+     [
+      32,
+      1316
+     ],
+     [
+      40,
+      1334
+     ],
+     [
+      48,
+      1338
+     ],
+     [
+      56,
+      1318
+     ],
+     [
+      62,
+      1285
+     ],
+     [
+      68,
+      1235
+     ],
+     [
+      74,
+      1180
+     ],
+     [
+      80,
+      1138
+     ],
+     [
+      86,
+      1118
+     ],
+     [
+      90,
+      1110
+     ],
+     [
+      96,
+      1114
+     ],
+     [
+      102,
+      1128
+     ],
+     [
+      108,
+      1140
+     ],
+     [
+      114,
+      1158
+     ],
+     [
+      120,
+      1190
+     ],
+     [
+      126,
+      1235
+     ],
+     [
+      132,
+      1285
+     ],
+     [
+      138,
+      1325
+     ],
+     [
+      144,
+      1338
+     ],
+     [
+      152,
+      1336
+     ],
+     [
+      162,
+      1320
+     ],
+     [
+      170,
+      1312
+     ],
+     [
+      180,
+      1314
+     ],
+     [
+      190,
+      1312
+     ],
+     [
+      198,
+      1320
+     ],
+     [
+      208,
+      1336
+     ],
+     [
+      216,
+      1338
+     ],
+     [
+      222,
+      1325
+     ],
+     [
+      228,
+      1285
+     ],
+     [
+      234,
+      1235
+     ],
+     [
+      240,
+      1190
+     ],
+     [
+      246,
+      1158
+     ],
+     [
+      252,
+      1140
+     ],
+     [
+      258,
+      1128
+     ],
+     [
+      264,
+      1114
+     ],
+     [
+      270,
+      1110
+     ],
+     [
+      274,
+      1118
+     ],
+     [
+      280,
+      1138
+     ],
+     [
+      286,
+      1180
+     ],
+     [
+      292,
+      1235
+     ],
+     [
+      298,
+      1285
+     ],
+     [
+      304,
+      1318
+     ],
+     [
+      312,
+      1338
+     ],
+     [
+      320,
+      1334
+     ],
+     [
+      328,
+      1316
+     ],
+     [
+      338,
+      1292
+     ],
+     [
+      350,
+      1272
+     ]
+    ],
+    "bottom": [
+     [
+      0.0,
+      305.48
+     ],
+     [
+      5.625,
+      309.42
+     ],
+     [
+      11.25,
+      305.09
+     ],
+     [
+      16.875,
+      299.93
+     ],
+     [
+      22.5,
+      297.34
+     ],
+     [
+      28.125,
+      294.78
+     ],
+     [
+      33.75,
+      292.77
+     ],
+     [
+      39.375,
+      296.69
+     ],
+     [
+      45.0,
+      306.54
+     ],
+     [
+      50.625,
+      312.34
+     ],
+     [
+      56.25,
+      305.89
+     ],
+     [
+      61.875,
+      293.14
+     ],
+     [
+      67.5,
+      287.86
+     ],
+     [
+      73.125,
+      294.4
+     ],
+     [
+      78.75,
+      303.74
+     ],
+     [
+      84.375,
+      306.88
+     ],
+     [
+      90.0,
+      304.95
+     ],
+     [
+      95.625,
+      302.84
+     ],
+     [
+      101.25,
+      300.03
+     ],
+     [
+      106.875,
+      294.31
+     ],
+     [
+      112.5,
+      290.23
+     ],
+     [
+      118.125,
+      295.21
+     ],
+     [
+      123.75,
+      306.95
+     ],
+     [
+      129.375,
+      312.97
+     ],
+     [
+      135.0,
+      305.99
+     ],
+     [
+      140.625,
+      293.9
+     ],
+     [
+      146.25,
+      289.5
+     ],
+     [
+      151.875,
+      294.76
+     ],
+     [
+      157.5,
+      301.41
+     ],
+     [
+      163.125,
+      304.07
+     ],
+     [
+      168.75,
+      305.06
+     ],
+     [
+      174.375,
+      305.81
+     ],
+     [
+      180.0,
+      302.35
+     ],
+     [
+      185.625,
+      293.74
+     ],
+     [
+      191.25,
+      288.32
+     ],
+     [
+      196.875,
+      294.33
+     ],
+     [
+      202.5,
+      307.01
+     ],
+     [
+      208.125,
+      312.65
+     ],
+     [
+      213.75,
+      305.77
+     ],
+     [
+      219.375,
+      295.31
+     ],
+     [
+      225.0,
+      291.8
+     ],
+     [
+      230.625,
+      295.01
+     ],
+     [
+      236.25,
+      298.64
+     ],
+     [
+      241.875,
+      301.28
+     ],
+     [
+      247.5,
+      305.43
+     ],
+     [
+      253.125,
+      308.56
+     ],
+     [
+      258.75,
+      304.13
+     ],
+     [
+      264.375,
+      293.22
+     ],
+     [
+      270.0,
+      287.22
+     ],
+     [
+      275.625,
+      294.01
+     ],
+     [
+      281.25,
+      306.56
+     ],
+     [
+      286.875,
+      311.42
+     ],
+     [
+      292.5,
+      305.41
+     ],
+     [
+      298.125,
+      297.36
+     ],
+     [
+      303.75,
+      294.51
+     ],
+     [
+      309.375,
+      295.03
+     ],
+     [
+      315.0,
+      295.67
+     ],
+     [
+      320.625,
+      298.75
+     ],
+     [
+      326.25,
+      305.97
+     ],
+     [
+      331.875,
+      310.82
+     ],
+     [
+      337.5,
+      305.3
+     ],
+     [
+      343.125,
+      292.96
+     ],
+     [
+      348.75,
+      287.07
+     ],
+     [
+      354.375,
+      294.09
+     ]
+    ],
+    "folds": [
+     [
+      5,
+      0.026,
+      300,
+      12,
+      0.68,
+      0.08
+     ],
+     [
+      9,
+      0.05,
+      10,
+      36,
+      0.66,
+      0.06
+     ],
+     [
+      14,
+      0.022,
+      78,
+      -24,
+      0.64,
+      0.05
+     ],
+     [
+      23,
+      0.01,
+      142,
+      18,
+      0.6,
+      0.04
+     ],
+     [
+      2,
+      0.012,
+      60,
+      8,
+      0.68,
+      0.1
+     ]
+    ],
+    "bumps": [
+     [
+      1162,
+      38,
+      46,
+      23,
+      4.5
+     ],
+     [
+      1162,
+      -38,
+      46,
+      23,
+      4.5
+     ]
+    ],
+    "top_lip": [
+     4.5,
+     9
+    ],
+    "bottom_lip": [
+     6,
+     12
+    ],
+    "caps": false,
+    "start_deg": 180.0
+   },
+   "decorations": [],
+   "metadata": {
+    "kind": "dress_body",
+    "evidence": "phase-1/2 Prisma kirtle fitted to hm08"
+   },
+   "tags": [
+    "dress",
+    "loft",
+    "experimental"
+   ]
+  },
+  {
+   "id": "bodiceSeamL",
+   "enabled": true,
+   "material": "thread",
+   "anchor": {
+    "type": "anatomical_region",
+    "region": "torso",
+    "joint": "mixamorig:Spine2",
+    "layer": "trim",
+    "deform_mode": "flexible_candidate",
+    "notes": ""
+   },
+   "transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_euler_deg": [
+     0,
+     0,
+     0
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "geometry": {
+    "type": "sweep",
+    "radius": 1.1,
+    "sides": 10,
+    "path": {
+     "kind": "loft_meridian",
+     "surface": "dress_body",
+     "deg": 25,
+     "y_start": 1020.0,
+     "y_end": 1310.0,
+     "clamp_top_margin": 9.0,
+     "offset": 0.6,
+     "samples": 56,
+     "min_step": 0.15
+    }
+   },
+   "decorations": [],
+   "metadata": {
+    "kind": "trim_seam"
+   },
+   "tags": [
+    "dress",
+    "trim"
+   ]
+  },
+  {
+   "id": "bodiceSeamR",
+   "enabled": true,
+   "material": "thread",
+   "anchor": {
+    "type": "anatomical_region",
+    "region": "torso",
+    "joint": "mixamorig:Spine2",
+    "layer": "trim",
+    "deform_mode": "flexible_candidate",
+    "notes": ""
+   },
+   "transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_euler_deg": [
+     0,
+     0,
+     0
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "geometry": {
+    "type": "sweep",
+    "radius": 1.1,
+    "sides": 10,
+    "path": {
+     "kind": "loft_meridian",
+     "surface": "dress_body",
+     "deg": -25,
+     "y_start": 1020.0,
+     "y_end": 1310.0,
+     "clamp_top_margin": 9.0,
+     "offset": 0.6,
+     "samples": 56,
+     "min_step": 0.15
+    }
+   },
+   "decorations": [],
+   "metadata": {
+    "kind": "trim_seam"
+   },
+   "tags": [
+    "dress",
+    "trim"
+   ]
+  }
+ ],
+ "metadata": {
+  "status": "experimental",
+  "source_template": "phase-2 Prisma laboratory reference port",
+  "notes": "Experimental procedural construction; fitting/binding/animation/optimization/owner review pending."
+ }
+}

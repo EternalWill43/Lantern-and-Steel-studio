@@ -1,0 +1,156 @@
+{
+  "algorithm": "qem",
+  "algorithm_label": "constrained attribute-aware QEM edge collapse (candidate)",
+  "all_weights_normalized": true,
+  "canonical_armor_worn_triangles": 3680,
+  "canonical_clothing_triangles": 16212,
+  "canonical_hair_triangles": 2496,
+  "canonical_hidden_part_triangles": 0,
+  "canonical_hidden_parts": [],
+  "canonical_humanoid_triangles_excl_weapons": 49984,
+  "canonical_masked_body_triangles": 17822,
+  "canonical_render_vertices": 29948,
+  "canonical_shield_triangles": 1044,
+  "canonical_triangles_excl_weapons": 49984,
+  "canonical_uv_degenerate_triangles": 0,
+  "canonical_visible_submitted_triangles": 34354,
+  "canonical_weapon_triangles": 1148,
+  "degenerate_triangles": 0,
+  "draw_primitives": 20,
+  "flipped_triangles": 0,
+  "folded_edge_pairs": 188,
+  "material_count": 20,
+  "max_weight_sum_error": 1.1920928955078125e-07,
+  "min_area_ratio": 2.335925711831994e-07,
+  "min_triangle_area_m2": 2.335925711831994e-07,
+  "neutral_body_surface_error_m": [
+    8.514314818050235e-05,
+    0.0003461087084721163,
+    0.0007024158195375892
+  ],
+  "neutral_normal_error_deg": [
+    15.067783427436074,
+    43.551162471485746,
+    89.86014978585006
+  ],
+  "neutral_part_surface_error_m": {
+    "ash_swept": [
+      0.0021487859654395376,
+      0.010511319777060803,
+      0.01714618791191426
+    ],
+    "watch_belt": [
+      0.0004012093718048597,
+      0.0017325884760690203,
+      0.013047855600012166
+    ],
+    "watch_boot_L": [
+      0.00025643200577478485,
+      0.002083361574502593,
+      0.003991125268224754
+    ],
+    "watch_boot_R": [
+      0.00025643226190583265,
+      0.0020833616531435815,
+      0.003991125268224754
+    ],
+    "watch_bracer_L": [
+      0.00010945254641473813,
+      0.00086843261158967,
+      0.0028181414519352233
+    ],
+    "watch_bracer_R": [
+      0.00012186354052770045,
+      0.0008684684998697049,
+      0.002818145409606285
+    ],
+    "watch_cuirass": [
+      0.0011371688921235459,
+      0.008459290851753795,
+      0.025567008685631377
+    ],
+    "watch_gambeson": [
+      0.002466687016935181,
+      0.009452449738871405,
+      0.04969343422803044
+    ],
+    "watch_gloves": [
+      0.008597354689625915,
+      0.0634508117585098,
+      0.20337162566816963
+    ],
+    "watch_greave_L": [
+      0.00033192529029886996,
+      0.0012798510709293657,
+      0.007150288628768604
+    ],
+    "watch_greave_R": [
+      0.0003549989161670811,
+      0.002649709094316047,
+      0.007150293300076145
+    ],
+    "watch_hose": [
+      0.01138724016619048,
+      0.011186362606153544,
+      0.36437869859591865
+    ],
+    "watch_pauldron_L": [
+      0.0009438889247336709,
+      0.005545706790375814,
+      0.015652210998539192
+    ],
+    "watch_pauldron_R": [
+      0.0008014789582924495,
+      0.006993521625387629,
+      0.011877726636059164
+    ]
+  },
+  "neutral_region_surface_error_m": {
+    "ears_temples": [
+      0.0005336056036552764,
+      0.0014080458371566603,
+      0.0021133146507004864
+    ],
+    "head_face": [
+      0.0005612846599357327,
+      0.0014262941141152227,
+      0.0027522916937093534
+    ],
+    "torso_limbs": [
+      0.0001779645447463632,
+      0.0009261629547191551,
+      0.0017617431490401755
+    ]
+  },
+  "nonmanifold_edges": 0,
+  "notes": [
+    "Constrained attribute-aware QEM edge collapse (constrained attribute-aware QEM edge collapse (candidate)); body source 27596 triangles (9774 visible after stable garment mask; 17822 masked source faces omitted) -> 2100 triangles, locked 394 exposed-boundary / 0 material-boundary vertices, 3837 collapses.",
+    "watch_belt QEM stopped at 516 triangles (target 330) due to topology/boundary constraints.",
+    "Protected-region quadric weights: head/face 8x + ear/temple guard, fingers up to 12x, hands 2x, blended joint loops 1\u20135x, feet 3.5x, eyes/teeth/lashes 6x; flattened regions collapse first. Face material assignments and per-corner UVs are preserved; original hm08 vertices, source part geometry and rig remain untouched.",
+    "Reduced vertices carry normalized linear source maps over canonical hm08 vertices so compatible morphs, weights and skinning reuse the same derivative topology. Rigid weapons/shields remain untouched and are reported separately from the humanoid tier budget.",
+    "Offline authored derivative only; no runtime LOD selection or renderer integration (R3D-6/F6 boundary).",
+    "Part targets (original -> target -> actual): [(\"watch_belt\", 1344, 330, 516), (\"watch_boot_L\", 360, 203, 202), (\"watch_boot_R\", 360, 203, 202), (\"watch_bracer_L\", 264, 203, 202), (\"watch_bracer_R\", 264, 203, 202), (\"watch_cuirass\", 1280, 563, 562), (\"watch_gambeson\", 4982, 848, 848), (\"watch_gloves\", 6866, 675, 674), (\"watch_greave_L\", 360, 203, 202), (\"watch_greave_R\", 360, 203, 202), (\"watch_hose\", 2300, 585, 584), (\"watch_pauldron_L\", 576, 203, 202), (\"watch_pauldron_R\", 576, 203, 202), (\"ash_swept\", 2496, 600, 600)]"
+  ],
+  "reduced_render_vertices": 12193,
+  "reduced_submitted_render_vertices": 12193,
+  "reduced_triangles_excl_weapons": 7500,
+  "reduced_untouched_parts": [
+    "watch_sword",
+    "watch_shield"
+  ],
+  "reduced_untouched_triangles": 2192,
+  "reduced_visible_submitted_triangles": 9692,
+  "texture_bytes": 2920171,
+  "tier": 7500,
+  "topology_memory_bytes": 1003363,
+  "unweighted_vertices": 0,
+  "uv_degenerate_triangles": 0,
+  "uv_min_triangle_area": 5.3492229312723794e-08,
+  "uv_nonfinite_components": 0,
+  "uv_seam_clusters": 939,
+  "walking_body_surface_error_m": [
+    8.586513759433551e-05,
+    0.000346086491942945,
+    0.0007024504971988343
+  ]
+}

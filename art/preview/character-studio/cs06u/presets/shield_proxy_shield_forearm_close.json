@@ -1,0 +1,124 @@
+{
+  "attachment": {
+    "adjustment": {
+      "offset_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1
+    },
+    "attachment_params": {
+      "mode_offsets": {
+        "forearm_strapped": {
+          "offset_m": [
+            0.015,
+            0,
+            0
+          ],
+          "rotation_deg": [
+            0,
+            12,
+            0
+          ]
+        }
+      },
+      "version": 1
+    },
+    "finger_closure": 1,
+    "grip_parameters": {
+      "handle_seat_offset_m": [
+        0,
+        0,
+        0
+      ],
+      "thumb_opposition": 1,
+      "version": 1
+    }
+  },
+  "compatibility": {
+    "attachment_mode": "forearm_strapped",
+    "attachment_types": [
+      "forearm_strapped",
+      "hand_gripped"
+    ],
+    "hand": "mixamorig:LeftHand",
+    "hand_compatibility": [
+      "mixamorig:LeftHand",
+      "mixamorig:LeftForeArm"
+    ],
+    "notes": "LAS Humanoid v1 named joints; local transform / support offsets / hand angles are rig-local and transfer across compatible proportions.",
+    "required_joints": [
+      "mixamorig:LeftHand",
+      "mixamorig:LeftHandIndex1",
+      "mixamorig:LeftHandIndex2",
+      "mixamorig:LeftHandIndex3",
+      "mixamorig:LeftHandMiddle1",
+      "mixamorig:LeftHandMiddle2",
+      "mixamorig:LeftHandMiddle3",
+      "mixamorig:LeftHandRing1",
+      "mixamorig:LeftHandRing2",
+      "mixamorig:LeftHandRing3",
+      "mixamorig:LeftHandPinky1",
+      "mixamorig:LeftHandPinky2",
+      "mixamorig:LeftHandPinky3",
+      "mixamorig:LeftHandThumb1",
+      "mixamorig:LeftHandThumb2",
+      "mixamorig:LeftHandThumb3"
+    ],
+    "rig_id": "las_mixamo_female_v1"
+  },
+  "description": "Shared item preset for Shield proxy · L (shield_proxy v1); character tints/visibility and later edits stay in the recipe.",
+  "grip": {
+    "constraints": {
+      "allowed_joints": [
+        "mixamorig:LeftHand",
+        "mixamorig:LeftHandIndex1",
+        "mixamorig:LeftHandIndex2",
+        "mixamorig:LeftHandIndex3",
+        "mixamorig:LeftHandMiddle1",
+        "mixamorig:LeftHandMiddle2",
+        "mixamorig:LeftHandMiddle3",
+        "mixamorig:LeftHandRing1",
+        "mixamorig:LeftHandRing2",
+        "mixamorig:LeftHandRing3",
+        "mixamorig:LeftHandPinky1",
+        "mixamorig:LeftHandPinky2",
+        "mixamorig:LeftHandPinky3",
+        "mixamorig:LeftHandThumb1",
+        "mixamorig:LeftHandThumb2",
+        "mixamorig:LeftHandThumb3"
+      ],
+      "finger_closure_range": [
+        0,
+        1
+      ],
+      "hand": "mixamorig:LeftHand",
+      "offset_limit_m": 0.1,
+      "policy": "authored joints win over procedural and animation claims; anatomical limit warnings are reported and values are never silently clamped; manual overrides require grip_mode manual",
+      "rotation_limit_deg": 180,
+      "support_offset_limit_m": 0.2
+    },
+    "manual_pose": {
+      "joint_rotations_deg": {},
+      "version": 1
+    },
+    "mode": "procedural"
+  },
+  "item": {
+    "contract_version": 1,
+    "equipment_id": "shield_proxy",
+    "revision": 1,
+    "semantic": "shield"
+  },
+  "name": "Shield forearm close",
+  "preset_id": "shield_proxy_shield_forearm_close",
+  "preset_revision": 1,
+  "schema_version": 1,
+  "source": "character_studio_ui"
+}

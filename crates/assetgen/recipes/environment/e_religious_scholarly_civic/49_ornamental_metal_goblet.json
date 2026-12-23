@@ -1,0 +1,1035 @@
+{
+  "schema_version": 1,
+  "id": "env.religious_scholarly.ornamental_metal_goblet",
+  "name": "Ornamental metal goblet",
+  "category": "environment.religious_scholarly",
+  "revision": 1,
+  "description": "Large ceremonial bronze goblet with a scalloped foot and gilt rim, twisted stem with lobed knop and gilt collar, and a broad fluted bowl with raised gold band, gold rim ring and dark garnet wine surface. Eight garnet cabochons ring the knop and six more sit on the bowl band; two looping bronze side handles end in gilded bosses. Uniform scale, flute count and depth, gem radius and metal/garnet colours are adjustable.",
+  "measurements": "",
+  "parameters": {
+    "overall_scale": {
+      "label": "Overall scale",
+      "type": "number",
+      "description": "Uniform scale of the complete goblet.",
+      "min": 0.8,
+      "max": 1.25,
+      "step": 0.05,
+      "default": 1.0
+    },
+    "flute_count": {
+      "label": "Bowl flute count",
+      "type": "integer",
+      "description": "Number of vertical lobes around the goblet bowl.",
+      "min": 6,
+      "max": 16,
+      "step": 1,
+      "default": 10
+    },
+    "flute_depth": {
+      "label": "Bowl flute depth",
+      "type": "number",
+      "description": "Radial depth of the bowl fluting as a fraction of bowl radius.",
+      "min": 0.0,
+      "max": 0.06,
+      "step": 0.002,
+      "default": 0.028
+    },
+    "gem_radius": {
+      "label": "Cabochon radius",
+      "type": "number",
+      "description": "Radius of the garnet cabochons around the knop and bowl band.",
+      "min": 14,
+      "max": 30,
+      "step": 1,
+      "default": 22,
+      "unit": "mm"
+    },
+    "metal_color": {
+      "label": "Metal colour",
+      "type": "color",
+      "description": "Linear RGB colour of the bowl, foot, twisted stem, knop and handles.",
+      "default": [
+        0.4,
+        0.255,
+        0.105
+      ]
+    },
+    "gem_color": {
+      "label": "Garnet colour",
+      "type": "color",
+      "description": "Linear RGB colour of the garnet cabochons and wine surface.",
+      "default": [
+        0.2,
+        0.015,
+        0.022
+      ]
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "aged_bronze": {
+      "color": "$metal_color",
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    },
+    "gold_accent": {
+      "color": [
+        0.6,
+        0.45,
+        0.18
+      ],
+      "metal": 0.9,
+      "rough": 0.38,
+      "double_sided": true
+    },
+    "garnet": {
+      "color": "$gem_color",
+      "metal": 0.15,
+      "rough": 0.18,
+      "double_sided": true,
+      "coat": 0.35
+    }
+  },
+  "texture_sets": {
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 640,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    }
+  },
+  "components": [
+    {
+      "id": "foot_base",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": 18,
+        "levels": 6,
+        "caps": true,
+        "sections": [
+          [
+            0,
+            232,
+            232,
+            232,
+            0,
+            2
+          ],
+          [
+            18,
+            238,
+            238,
+            238,
+            0,
+            2
+          ],
+          [
+            42,
+            222,
+            222,
+            222,
+            0,
+            2
+          ],
+          [
+            58,
+            178,
+            178,
+            178,
+            0,
+            2
+          ],
+          [
+            74,
+            112,
+            112,
+            112,
+            0,
+            2
+          ]
+        ],
+        "folds": [
+          [
+            10,
+            0.024,
+            0,
+            0,
+            0.05,
+            0.95
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$overall_scale",
+          "$overall_scale",
+          "$overall_scale"
+        ]
+      }
+    },
+    {
+      "id": "foot_gilt_rim",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "loft",
+        "sides": 18,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            10,
+            244,
+            244,
+            244,
+            0,
+            2
+          ],
+          [
+            22,
+            244,
+            244,
+            244,
+            0,
+            2
+          ],
+          [
+            34,
+            234,
+            234,
+            234,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$overall_scale",
+          "$overall_scale",
+          "$overall_scale"
+        ]
+      }
+    },
+    {
+      "id": "twisted_stem",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": 14,
+        "levels": 12,
+        "caps": true,
+        "sections": [
+          [
+            68,
+            82,
+            82,
+            82,
+            0,
+            2
+          ],
+          [
+            118,
+            50,
+            50,
+            50,
+            0,
+            2
+          ],
+          [
+            170,
+            92,
+            92,
+            92,
+            0,
+            2
+          ],
+          [
+            226,
+            38,
+            38,
+            38,
+            0,
+            2
+          ],
+          [
+            286,
+            54,
+            54,
+            54,
+            0,
+            2
+          ],
+          [
+            336,
+            78,
+            78,
+            78,
+            0,
+            2
+          ]
+        ],
+        "folds": [
+          [
+            6,
+            0.03,
+            0,
+            95,
+            0.08,
+            0.92
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$overall_scale",
+          "$overall_scale",
+          "$overall_scale"
+        ]
+      }
+    },
+    {
+      "id": "stem_knop",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": 14,
+        "levels": 5,
+        "caps": true,
+        "sections": [
+          [
+            126,
+            108,
+            108,
+            108,
+            0,
+            2
+          ],
+          [
+            160,
+            136,
+            136,
+            136,
+            0,
+            2
+          ],
+          [
+            186,
+            128,
+            128,
+            128,
+            0,
+            2
+          ],
+          [
+            212,
+            86,
+            86,
+            86,
+            0,
+            2
+          ]
+        ],
+        "folds": [
+          [
+            8,
+            0.04,
+            0,
+            0,
+            0.05,
+            0.95
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$overall_scale",
+          "$overall_scale",
+          "$overall_scale"
+        ]
+      }
+    },
+    {
+      "id": "stem_lower_collar",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "loft",
+        "sides": 14,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            320,
+            86,
+            86,
+            86,
+            0,
+            2
+          ],
+          [
+            334,
+            92,
+            92,
+            92,
+            0,
+            2
+          ],
+          [
+            346,
+            84,
+            84,
+            84,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$overall_scale",
+          "$overall_scale",
+          "$overall_scale"
+        ]
+      }
+    },
+    {
+      "id": "goblet_bowl",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": 18,
+        "levels": 16,
+        "caps": true,
+        "sections": [
+          [
+            326,
+            88,
+            88,
+            88,
+            0,
+            2
+          ],
+          [
+            356,
+            160,
+            160,
+            160,
+            0,
+            2
+          ],
+          [
+            402,
+            242,
+            242,
+            242,
+            0,
+            2
+          ],
+          [
+            470,
+            302,
+            302,
+            302,
+            0,
+            2
+          ],
+          [
+            560,
+            332,
+            332,
+            332,
+            0,
+            2
+          ],
+          [
+            628,
+            344,
+            344,
+            344,
+            0,
+            2
+          ],
+          [
+            664,
+            356,
+            356,
+            356,
+            0,
+            2
+          ]
+        ],
+        "folds": [
+          [
+            "$flute_count",
+            "$flute_depth",
+            0,
+            12,
+            0.14,
+            0.96
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$overall_scale",
+          "$overall_scale",
+          "$overall_scale"
+        ]
+      }
+    },
+    {
+      "id": "bowl_band",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "loft",
+        "sides": 18,
+        "levels": 4,
+        "caps": true,
+        "sections": [
+          [
+            444,
+            286,
+            286,
+            286,
+            0,
+            2
+          ],
+          [
+            454,
+            310,
+            310,
+            310,
+            0,
+            2
+          ],
+          [
+            472,
+            310,
+            310,
+            310,
+            0,
+            2
+          ],
+          [
+            482,
+            294,
+            294,
+            294,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$overall_scale",
+          "$overall_scale",
+          "$overall_scale"
+        ]
+      }
+    },
+    {
+      "id": "bowl_rim_ring",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "loft",
+        "sides": 18,
+        "levels": 4,
+        "caps": false,
+        "sections": [
+          [
+            636,
+            348,
+            348,
+            348,
+            0,
+            2
+          ],
+          [
+            656,
+            374,
+            374,
+            374,
+            0,
+            2
+          ],
+          [
+            678,
+            374,
+            374,
+            374,
+            0,
+            2
+          ],
+          [
+            692,
+            352,
+            352,
+            352,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$overall_scale",
+          "$overall_scale",
+          "$overall_scale"
+        ]
+      }
+    },
+    {
+      "id": "wine_surface",
+      "material": "garnet",
+      "geometry": {
+        "type": "loft",
+        "sides": 18,
+        "levels": 2,
+        "caps": true,
+        "sections": [
+          [
+            662,
+            330,
+            330,
+            330,
+            0,
+            2
+          ],
+          [
+            670,
+            328,
+            328,
+            328,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$overall_scale",
+          "$overall_scale",
+          "$overall_scale"
+        ]
+      }
+    },
+    {
+      "id": "handle_R",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": 28,
+        "sides": 8,
+        "path": [
+          [
+            332,
+            580,
+            0
+          ],
+          [
+            408,
+            608,
+            0
+          ],
+          [
+            456,
+            548,
+            0
+          ],
+          [
+            456,
+            466,
+            0
+          ],
+          [
+            404,
+            398,
+            0
+          ],
+          [
+            342,
+            392,
+            0
+          ],
+          [
+            316,
+            440,
+            0
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 36,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              334,
+              578,
+              0
+            ]
+          },
+          "material": "gold_accent"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 32,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              328,
+              420,
+              0
+            ]
+          },
+          "material": "gold_accent"
+        }
+      ],
+      "mirror": {
+        "axis": "x",
+        "as_id": "handle_L"
+      },
+      "transform": {
+        "scale": [
+          "$overall_scale",
+          "$overall_scale",
+          "$overall_scale"
+        ]
+      }
+    },
+    {
+      "id": "knop_gem_0",
+      "material": "garnet",
+      "geometry": {
+        "type": "sphere",
+        "radius": "$gem_radius",
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          126.0,
+          170,
+          0.0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$overall_scale",
+          "$overall_scale",
+          "$overall_scale"
+        ]
+      }
+    },
+    {
+      "id": "knop_gem_1",
+      "material": "garnet",
+      "geometry": {
+        "type": "sphere",
+        "radius": "$gem_radius",
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          89.1,
+          170,
+          89.1
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$overall_scale",
+          "$overall_scale",
+          "$overall_scale"
+        ]
+      }
+    },
+    {
+      "id": "knop_gem_2",
+      "material": "garnet",
+      "geometry": {
+        "type": "sphere",
+        "radius": "$gem_radius",
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          0.0,
+          170,
+          126.0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$overall_scale",
+          "$overall_scale",
+          "$overall_scale"
+        ]
+      }
+    },
+    {
+      "id": "knop_gem_3",
+      "material": "garnet",
+      "geometry": {
+        "type": "sphere",
+        "radius": "$gem_radius",
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          -89.1,
+          170,
+          89.1
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$overall_scale",
+          "$overall_scale",
+          "$overall_scale"
+        ]
+      }
+    },
+    {
+      "id": "knop_gem_4",
+      "material": "garnet",
+      "geometry": {
+        "type": "sphere",
+        "radius": "$gem_radius",
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          -126.0,
+          170,
+          0.0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$overall_scale",
+          "$overall_scale",
+          "$overall_scale"
+        ]
+      }
+    },
+    {
+      "id": "knop_gem_5",
+      "material": "garnet",
+      "geometry": {
+        "type": "sphere",
+        "radius": "$gem_radius",
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          -89.1,
+          170,
+          -89.1
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$overall_scale",
+          "$overall_scale",
+          "$overall_scale"
+        ]
+      }
+    },
+    {
+      "id": "knop_gem_6",
+      "material": "garnet",
+      "geometry": {
+        "type": "sphere",
+        "radius": "$gem_radius",
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          -0.0,
+          170,
+          -126.0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$overall_scale",
+          "$overall_scale",
+          "$overall_scale"
+        ]
+      }
+    },
+    {
+      "id": "knop_gem_7",
+      "material": "garnet",
+      "geometry": {
+        "type": "sphere",
+        "radius": "$gem_radius",
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          89.1,
+          170,
+          -89.1
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$overall_scale",
+          "$overall_scale",
+          "$overall_scale"
+        ]
+      }
+    },
+    {
+      "id": "bowl_gem_0",
+      "material": "garnet",
+      "geometry": {
+        "type": "sphere",
+        "radius": "$gem_radius",
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          270.2,
+          463,
+          156.0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$overall_scale",
+          "$overall_scale",
+          "$overall_scale"
+        ]
+      }
+    },
+    {
+      "id": "bowl_gem_1",
+      "material": "garnet",
+      "geometry": {
+        "type": "sphere",
+        "radius": "$gem_radius",
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          0.0,
+          463,
+          312.0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$overall_scale",
+          "$overall_scale",
+          "$overall_scale"
+        ]
+      }
+    },
+    {
+      "id": "bowl_gem_2",
+      "material": "garnet",
+      "geometry": {
+        "type": "sphere",
+        "radius": "$gem_radius",
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          -270.2,
+          463,
+          156.0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$overall_scale",
+          "$overall_scale",
+          "$overall_scale"
+        ]
+      }
+    },
+    {
+      "id": "bowl_gem_3",
+      "material": "garnet",
+      "geometry": {
+        "type": "sphere",
+        "radius": "$gem_radius",
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          -270.2,
+          463,
+          -156.0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$overall_scale",
+          "$overall_scale",
+          "$overall_scale"
+        ]
+      }
+    },
+    {
+      "id": "bowl_gem_4",
+      "material": "garnet",
+      "geometry": {
+        "type": "sphere",
+        "radius": "$gem_radius",
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          -0.0,
+          463,
+          -312.0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$overall_scale",
+          "$overall_scale",
+          "$overall_scale"
+        ]
+      }
+    },
+    {
+      "id": "bowl_gem_5",
+      "material": "garnet",
+      "geometry": {
+        "type": "sphere",
+        "radius": "$gem_radius",
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          270.2,
+          463,
+          -156.0
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$overall_scale",
+          "$overall_scale",
+          "$overall_scale"
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 49,
+    "category_code": "E",
+    "category_label": "Religious, scholarly and civic",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "floor_or_tabletop",
+      "origin": "base_center_y0"
+    },
+    "ornate": true
+  }
+}

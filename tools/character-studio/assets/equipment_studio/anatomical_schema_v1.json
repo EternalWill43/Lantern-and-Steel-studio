@@ -1,0 +1,53 @@
+{
+    "coordinates": {
+        "anatomical_measurements": "+X anatomical left, +Y up, +Z front (assetgen construction frame)",
+        "gltf": "+X right, +Y up, +Z forward (metres)",
+        "studio_canonical": "+X right, +Y forward, +Z up (metres)"
+    },
+    "docs": "docs/equipment-studio-anatomy-v1.md",
+    "example_path": "art/lab/character-studio/out/equipment_studio/examples/anatomical_export.dark_elf_female.json",
+    "generated_by": "GET /api/equipment-studio/anatomy",
+    "identity_fields": [
+        "asset_pack",
+        "topology_sha256",
+        "rig_id",
+        "joint_count",
+        "rig_identity_hash",
+        "config_hash",
+        "body_hash",
+        "measurement_contract_id",
+        "measurement_source"
+    ],
+    "required_top_level": [
+        "schema",
+        "schema_version",
+        "units",
+        "coordinate_systems",
+        "identity",
+        "character_config",
+        "body_dimensions",
+        "torso",
+        "neck_head_ears",
+        "arms",
+        "legs",
+        "joints",
+        "surface_landmarks",
+        "sampled_contours",
+        "authoritative_runtime",
+        "limitations"
+    ],
+    "schema": "las.equipment_studio.anatomy",
+    "schema_version": 1,
+    "section_notes": {
+        "arms": "upper arm/forearm limb rows, wrist/hand landmarks, finger helper landmarks and canonical finger joint chains",
+        "authoritative_runtime": "embedded measurement contract plus note that evaluated body mesh stays authoritative for live diagnostics",
+        "joints": "joint positions in mm, role map, fitted joint frames (head/tail/orientation/axes/bind_world) and nondeforming sockets",
+        "legs": "thigh/shin/foot rows, knee/ankle landmarks, toe helper landmarks and sole contour",
+        "neck_head_ears": "head sections, head/neck landmarks, conservative ear surface landmarks and preserved elf-ear detail controls",
+        "sampled_contours": "16-point torso/head rings and 12-point limb rings for offline authoring",
+        "surface_landmarks": "canonical hm08 helper-group landmarks converted to mm construction frame",
+        "torso.landmarks": "shoulders, bust, underbust, waist, abdomen and hips section metrics plus sampled 16-point rings"
+    },
+    "title": "Equipment Studio Anatomical Export v1",
+    "units": "mm"
+}

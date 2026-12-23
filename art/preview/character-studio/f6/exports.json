@@ -1,0 +1,81 @@
+{
+  "canonical_static_glb": {
+    "file": "f6_canonical_static.glb",
+    "bytes": 6286372,
+    "sha256": "5b2507d4d78543e7d23347a13f33afa6c1cb2ec7a058bef1ae40c619acab0f01",
+    "seconds": 0.118,
+    "headers": {
+      "X-Character-Studio-Glb-Bytes": "6286372",
+      "X-Character-Studio-Four-Influence-Max-Error-M": "0.000948154",
+      "X-Character-Studio-Part-Four-Influence-Max-Error-M": "0.000001983",
+      "X-Character-Studio-Modular-Part-Count": "7",
+      "X-Character-Studio-Animation-Count": "0",
+      "X-Character-Studio-Unsupported-Effects": "live_cloth_solver_not_exported: knee_cloak exported as static skinned geometry; use Character Studio offline cloth frames/cache | live_secondary_solver_not_exported: 2 chains (10 optional extension joints) are lab/baked API data, not live glTF physics | pose_driven_corrective_offsets_are_studio_only: blouse.fit.v1 rest clearance is baked into bind positions; pose-driven offsets are not a portable glTF morph driver"
+    }
+  },
+  "canonical_animated_glb": {
+    "file": "f6_canonical_animated.glb",
+    "bytes": 6368012,
+    "sha256": "88677624b5fc10cb5fb50a72560d2942442bcd3d23b5cf6d7e680d0e0aa14d92",
+    "seconds": 0.038,
+    "headers": {
+      "X-Character-Studio-Glb-Bytes": "6368012",
+      "X-Character-Studio-Four-Influence-Max-Error-M": "0.000948154",
+      "X-Character-Studio-Part-Four-Influence-Max-Error-M": "0.000001983",
+      "X-Character-Studio-Modular-Part-Count": "7",
+      "X-Character-Studio-Animation-Count": "2",
+      "X-Character-Studio-Unsupported-Effects": "live_cloth_solver_not_exported: knee_cloak exported as static skinned geometry; use Character Studio offline cloth frames/cache | live_secondary_solver_not_exported: 2 chains (10 optional extension joints) are lab/baked API data, not live glTF physics | pose_driven_corrective_offsets_are_studio_only: blouse.fit.v1 rest clearance is baked into bind positions; pose-driven offsets are not a portable glTF morph driver",
+      "X-Character-Studio-Animation-Names": "mixamo_walking__root_motion,mixamo_walking__in_place"
+    }
+  },
+  "reduced_5000_static_glb": {
+    "file": "f6_reduced_5000_static.glb",
+    "bytes": 2539284,
+    "sha256": "1462a3c45cf3179e19d3279a3db34325778510e2426430690031a637b2675319",
+    "seconds": 0.094,
+    "headers": {
+      "X-Character-Studio-Reduced-Triangles": "4974",
+      "X-Character-Studio-Reduction-Target": "5000"
+    }
+  },
+  "reduced_5000_animated_glb": {
+    "file": "f6_reduced_5000_animated.glb",
+    "bytes": 2614788,
+    "sha256": "bda91cc76cf704faf99f7e115039f521cb9201307037f7487ba2ed8355bf0d85",
+    "seconds": 0.096,
+    "headers": {
+      "X-Character-Studio-Reduced-Triangles": "4974",
+      "X-Character-Studio-Reduction-Target": "5000"
+    }
+  },
+  "reduced_2500_animated_glb": {
+    "file": "f6_reduced_2500_animated.glb",
+    "bytes": 2450140,
+    "sha256": "21149c2dc75c0d8b04b1a06bc3f340a5ea82b897c8823d6bef3ad86856ac5bc3",
+    "seconds": 0.088,
+    "headers": {
+      "X-Character-Studio-Reduced-Triangles": "2501",
+      "X-Character-Studio-Reduction-Target": "2500"
+    }
+  },
+  "reduced_1000_animated_glb": {
+    "file": "f6_reduced_1000_animated.glb",
+    "bytes": 2323764,
+    "sha256": "75ecd48bb1fc1b2f2766c1f95bbe9e1a95c7e222fee01f80038db9b960bfb04f",
+    "seconds": 0.079,
+    "headers": {
+      "X-Character-Studio-Reduced-Triangles": "998",
+      "X-Character-Studio-Reduction-Target": "1000"
+    }
+  },
+  "reduced_400_animated_glb": {
+    "file": "f6_reduced_400_animated.glb",
+    "bytes": 2262200,
+    "sha256": "72af5b2b9d1be31f208441db02db3a39136b844197974ea9b17f3cc9dea5f0b9",
+    "seconds": 0.074,
+    "headers": {
+      "X-Character-Studio-Reduced-Triangles": "400",
+      "X-Character-Studio-Reduction-Target": "400"
+    }
+  }
+}

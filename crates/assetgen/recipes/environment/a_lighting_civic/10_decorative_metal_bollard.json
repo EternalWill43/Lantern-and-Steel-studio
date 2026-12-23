@@ -1,0 +1,398 @@
+{
+  "schema_version": 1,
+  "id": "env.lighting.decorative_metal_bollard",
+  "name": "Decorative metal street bollard",
+  "category": "environment.lighting",
+  "revision": 1,
+  "description": "Octagonal stone foot supporting a twisted blackened-iron bollard with bronze collar, turned cap, finial and paired side chain rings.",
+  "measurements": "",
+  "parameters": {
+    "post_height": {
+      "label": "Iron shaft height",
+      "type": "number",
+      "description": "Height of the twisted iron shaft above the stone foot; collar, cap and finial follow.",
+      "min": 760,
+      "max": 1050,
+      "step": 20,
+      "default": 900,
+      "unit": "mm"
+    },
+    "detail": {
+      "label": "Shaft radial detail",
+      "type": "integer",
+      "description": "Radial segment count of the shaft, collar and cap.",
+      "min": 6,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    "iron_color": {
+      "label": "Blackened iron colour",
+      "type": "color",
+      "description": "Linear RGB colour of the shaft and cap.",
+      "default": [
+        0.055,
+        0.06,
+        0.072
+      ]
+    },
+    "bronze_color": {
+      "label": "Aged bronze colour",
+      "type": "color",
+      "description": "Linear RGB colour of the collar, finial and side chains.",
+      "default": [
+        0.4,
+        0.255,
+        0.105
+      ]
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "black_iron": {
+      "color": "$iron_color",
+      "metal": 0.86,
+      "rough": 0.52,
+      "double_sided": true,
+      "texture_set": "black_iron_tex"
+    },
+    "aged_bronze": {
+      "color": "$bronze_color",
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    },
+    "rough_stone": {
+      "color": [
+        0.088,
+        0.086,
+        0.08
+      ],
+      "metal": 0.0,
+      "rough": 0.85,
+      "double_sided": true
+    }
+  },
+  "texture_sets": {
+    "black_iron_tex": {
+      "pattern": "blackened_steel",
+      "size": 128,
+      "seed": 133,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.55
+    },
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 140,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    }
+  },
+  "components": [
+    {
+      "id": "stone_foot",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            0,
+            215,
+            215,
+            215,
+            0,
+            2
+          ],
+          [
+            90,
+            195,
+            195,
+            195,
+            0,
+            2
+          ],
+          [
+            155,
+            170,
+            170,
+            170,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "iron_shaft",
+      "material": "black_iron",
+      "geometry": {
+        "type": "loft",
+        "sides": "$detail",
+        "levels": 7,
+        "caps": true,
+        "sections": [
+          [
+            155,
+            122,
+            122,
+            122,
+            0,
+            2
+          ],
+          [
+            520,
+            108,
+            108,
+            108,
+            0,
+            2
+          ],
+          [
+            "$post_height",
+            94,
+            94,
+            94,
+            0,
+            2
+          ]
+        ],
+        "folds": [
+          [
+            5,
+            0.06,
+            0,
+            42,
+            0.04,
+            0.96
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bronze_collar",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": "$detail",
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            -32,
+            142,
+            142,
+            142,
+            0,
+            2
+          ],
+          [
+            22,
+            142,
+            142,
+            142,
+            0,
+            2
+          ],
+          [
+            48,
+            112,
+            112,
+            112,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$post_height",
+          0
+        ]
+      }
+    },
+    {
+      "id": "iron_cap",
+      "material": "black_iron",
+      "geometry": {
+        "type": "loft",
+        "sides": "$detail",
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            48,
+            112,
+            112,
+            112,
+            0,
+            2
+          ],
+          [
+            110,
+            68,
+            68,
+            68,
+            0,
+            2
+          ],
+          [
+            165,
+            30,
+            30,
+            30,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$post_height",
+          0
+        ]
+      }
+    },
+    {
+      "id": "bronze_finial",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "loft",
+        "sides": 8,
+        "levels": 3,
+        "caps": true,
+        "sections": [
+          [
+            165,
+            56,
+            56,
+            56,
+            0,
+            2
+          ],
+          [
+            205,
+            42,
+            42,
+            42,
+            0,
+            2
+          ],
+          [
+            250,
+            8,
+            8,
+            8,
+            0,
+            2
+          ]
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          "$post_height",
+          0
+        ]
+      }
+    },
+    {
+      "id": "chain_ring",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": 10,
+        "sides": 5,
+        "path": [
+          [
+            220.0,
+            560.0,
+            0.0
+          ],
+          [
+            206.249,
+            602.321,
+            0.0
+          ],
+          [
+            170.249,
+            628.476,
+            0.0
+          ],
+          [
+            125.751,
+            628.476,
+            0.0
+          ],
+          [
+            89.751,
+            602.321,
+            0.0
+          ],
+          [
+            76.0,
+            560.0,
+            0.0
+          ],
+          [
+            89.751,
+            517.679,
+            0.0
+          ],
+          [
+            125.751,
+            491.524,
+            0.0
+          ],
+          [
+            170.249,
+            491.524,
+            0.0
+          ],
+          [
+            206.249,
+            517.679,
+            0.0
+          ],
+          [
+            220.0,
+            560.0,
+            0.0
+          ]
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "chain_ring_L"
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 10,
+    "category_code": "A",
+    "category_label": "Lighting and civic infrastructure",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "floor",
+      "origin": "base_center_floor_y0",
+      "footprint_radius_mm": 215
+    }
+  }
+}

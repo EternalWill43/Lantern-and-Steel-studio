@@ -1,0 +1,1369 @@
+{
+  "schema_version": 1,
+  "id": "env.religious_scholarly.gothic_decorative_wall_relief",
+  "name": "Gothic decorative wall relief",
+  "category": "environment.religious_scholarly",
+  "revision": 1,
+  "description": "Wall-mounted Gothic carved relief panel: thick rough-stone frame with bottom and top rails, side posts, stepped crest block and garnet-set bronze finial, framing a dark carved stone slab. The slab carries a deep pointed-arch stone moulding with crockets, gilt inner archivolt, paired flanking lancet arches with bronze bosses, a ringed rosette with gilt beads and a large domed bronze central boss set with a garnet. Mounting plane z=0, front +Z, origin at lower mounting edge.",
+  "measurements": "",
+  "parameters": {
+    "width_scale": {
+      "label": "Width scale",
+      "type": "number",
+      "description": "Horizontal scale of the complete wall relief about its mounting centre.",
+      "min": 0.88,
+      "max": 1.12,
+      "step": 0.04,
+      "default": 1.0
+    },
+    "height_scale": {
+      "label": "Height scale",
+      "type": "number",
+      "description": "Vertical scale of the complete wall relief from its lower mounting edge.",
+      "min": 0.88,
+      "max": 1.12,
+      "step": 0.04,
+      "default": 1.0
+    },
+    "moulding_radius": {
+      "label": "Arch moulding radius",
+      "type": "number",
+      "description": "Section radius of the outer pointed-arch stone moulding.",
+      "min": 16,
+      "max": 34,
+      "step": 1,
+      "default": 24,
+      "unit": "mm"
+    },
+    "boss_radius": {
+      "label": "Central boss radius",
+      "type": "number",
+      "description": "Radius of the domed bronze central boss inside the rosette ring.",
+      "min": 38,
+      "max": 74,
+      "step": 2,
+      "default": 56,
+      "unit": "mm"
+    },
+    "stone_color": {
+      "label": "Stone colour",
+      "type": "color",
+      "description": "Linear RGB colour of the dark carved relief slab.",
+      "default": [
+        0.05,
+        0.052,
+        0.062
+      ]
+    },
+    "trim_color": {
+      "label": "Bronze ornament colour",
+      "type": "color",
+      "description": "Linear RGB colour of the arch frames, lancets, rosette ring, crockets and studs.",
+      "default": [
+        0.4,
+        0.255,
+        0.105
+      ]
+    }
+  },
+  "parameter_values": {},
+  "materials": {
+    "dark_stone": {
+      "color": "$stone_color",
+      "metal": 0.0,
+      "rough": 0.66,
+      "double_sided": true
+    },
+    "rough_stone": {
+      "color": [
+        0.088,
+        0.086,
+        0.08
+      ],
+      "metal": 0.0,
+      "rough": 0.85,
+      "double_sided": true
+    },
+    "aged_bronze": {
+      "color": "$trim_color",
+      "metal": 0.84,
+      "rough": 0.46,
+      "double_sided": true,
+      "texture_set": "aged_bronze_tex"
+    },
+    "gold_accent": {
+      "color": [
+        0.6,
+        0.45,
+        0.18
+      ],
+      "metal": 0.9,
+      "rough": 0.38,
+      "double_sided": true
+    },
+    "garnet": {
+      "color": [
+        0.2,
+        0.015,
+        0.022
+      ],
+      "metal": 0.15,
+      "rough": 0.18,
+      "double_sided": true,
+      "coat": 0.35
+    }
+  },
+  "texture_sets": {
+    "aged_bronze_tex": {
+      "pattern": "steel",
+      "size": 128,
+      "seed": 667,
+      "repeat": [
+        2.0,
+        2.0
+      ],
+      "relief": 0.42
+    }
+  },
+  "components": [
+    {
+      "id": "relief_slab",
+      "material": "dark_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1360,
+          1680,
+          70
+        ],
+        "pos": [
+          0,
+          840,
+          35
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "frame_bottom_rail",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1560,
+          120,
+          140
+        ],
+        "pos": [
+          0,
+          60,
+          100
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "frame_top_rail",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1560,
+          130,
+          150
+        ],
+        "pos": [
+          0,
+          1650,
+          105
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "frame_post_R",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          130,
+          1680,
+          130
+        ],
+        "pos": [
+          715,
+          840,
+          95
+        ]
+      },
+      "mirror": {
+        "axis": "x",
+        "as_id": "frame_post_L"
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "crest_block",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "box",
+        "size": [
+          440,
+          88,
+          140
+        ],
+        "pos": [
+          0,
+          1758,
+          100
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "crest_finial",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 48,
+        "seg": 8,
+        "rings": 5,
+        "position": [
+          0,
+          1836,
+          126
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 20,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              0,
+              1836,
+              142
+            ]
+          },
+          "material": "garnet"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "outer_arch",
+      "material": "rough_stone",
+      "geometry": {
+        "type": "sweep",
+        "radius": "$moulding_radius",
+        "sides": 8,
+        "path": [
+          [
+            -470,
+            150,
+            120
+          ],
+          [
+            -470,
+            520.0,
+            120
+          ],
+          [
+            -462.035,
+            648.478,
+            120
+          ],
+          [
+            -438.263,
+            774.989,
+            120
+          ],
+          [
+            -399.047,
+            897.595,
+            120
+          ],
+          [
+            -344.988,
+            1014.419,
+            120
+          ],
+          [
+            -276.914,
+            1123.671,
+            120
+          ],
+          [
+            -195.867,
+            1223.679,
+            120
+          ],
+          [
+            -103.089,
+            1312.911,
+            120
+          ],
+          [
+            0.0,
+            1390.0,
+            120
+          ],
+          [
+            103.089,
+            1312.911,
+            120
+          ],
+          [
+            195.867,
+            1223.679,
+            120
+          ],
+          [
+            276.914,
+            1123.671,
+            120
+          ],
+          [
+            344.988,
+            1014.419,
+            120
+          ],
+          [
+            399.047,
+            897.595,
+            120
+          ],
+          [
+            438.263,
+            774.989,
+            120
+          ],
+          [
+            462.035,
+            648.478,
+            120
+          ],
+          [
+            470,
+            520.0,
+            120
+          ],
+          [
+            470,
+            150,
+            120
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 21,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -438.263,
+              774.989,
+              142
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 21,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -344.988,
+              1014.419,
+              142
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 21,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -195.867,
+              1223.679,
+              142
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 21,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              0.0,
+              1390.0,
+              142
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 21,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              195.867,
+              1223.679,
+              142
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 21,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              344.988,
+              1014.419,
+              142
+            ]
+          },
+          "material": "aged_bronze"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 21,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              438.263,
+              774.989,
+              142
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "inner_gilt_arch",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "sweep",
+        "radius": 10,
+        "sides": 6,
+        "path": [
+          [
+            -422,
+            182,
+            132
+          ],
+          [
+            -422,
+            560.0,
+            132
+          ],
+          [
+            -412.627,
+            689.215,
+            132
+          ],
+          [
+            -384.705,
+            815.724,
+            132
+          ],
+          [
+            -338.817,
+            936.879,
+            132
+          ],
+          [
+            -275.925,
+            1050.144,
+            132
+          ],
+          [
+            -197.346,
+            1153.147,
+            132
+          ],
+          [
+            -104.725,
+            1243.731,
+            132
+          ],
+          [
+            0.0,
+            1320.0,
+            132
+          ],
+          [
+            104.725,
+            1243.731,
+            132
+          ],
+          [
+            197.346,
+            1153.147,
+            132
+          ],
+          [
+            275.925,
+            1050.144,
+            132
+          ],
+          [
+            338.817,
+            936.879,
+            132
+          ],
+          [
+            384.705,
+            815.724,
+            132
+          ],
+          [
+            412.627,
+            689.215,
+            132
+          ],
+          [
+            422,
+            560.0,
+            132
+          ],
+          [
+            422,
+            182,
+            132
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "lancet_arch_R",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": 13,
+        "sides": 6,
+        "path": [
+          [
+            196,
+            180,
+            126
+          ],
+          [
+            196,
+            470.0,
+            126
+          ],
+          [
+            202.61599999999999,
+            581.383,
+            126
+          ],
+          [
+            222.369,
+            691.199,
+            126
+          ],
+          [
+            254.984,
+            797.905,
+            126
+          ],
+          [
+            300.0,
+            900.0,
+            126
+          ],
+          [
+            345.016,
+            797.905,
+            126
+          ],
+          [
+            377.631,
+            691.199,
+            126
+          ],
+          [
+            397.384,
+            581.383,
+            126
+          ],
+          [
+            404,
+            470.0,
+            126
+          ],
+          [
+            404,
+            180,
+            126
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 24,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              300,
+              602,
+              144
+            ]
+          },
+          "material": "gold_accent"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 20,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              300,
+              900,
+              138
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "lancet_boss_R",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "sphere",
+        "radius": 26,
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          300,
+          742,
+          142
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "lancet_arch_L",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": 13,
+        "sides": 6,
+        "path": [
+          [
+            -404,
+            180,
+            126
+          ],
+          [
+            -404,
+            470.0,
+            126
+          ],
+          [
+            -397.384,
+            581.383,
+            126
+          ],
+          [
+            -377.631,
+            691.199,
+            126
+          ],
+          [
+            -345.016,
+            797.905,
+            126
+          ],
+          [
+            -300.0,
+            900.0,
+            126
+          ],
+          [
+            -254.984,
+            797.905,
+            126
+          ],
+          [
+            -222.369,
+            691.199,
+            126
+          ],
+          [
+            -202.61599999999999,
+            581.383,
+            126
+          ],
+          [
+            -196,
+            470.0,
+            126
+          ],
+          [
+            -196,
+            180,
+            126
+          ]
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 24,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              -300,
+              602,
+              144
+            ]
+          },
+          "material": "gold_accent"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 20,
+            "seg": 7,
+            "rings": 4,
+            "position": [
+              -300,
+              900,
+              138
+            ]
+          },
+          "material": "aged_bronze"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "lancet_boss_L",
+      "material": "gold_accent",
+      "geometry": {
+        "type": "sphere",
+        "radius": 26,
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          -300,
+          742,
+          142
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "rosette_ring",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sweep",
+        "radius": 9,
+        "sides": 5,
+        "path": [
+          [
+            150.0,
+            800.0,
+            132
+          ],
+          [
+            140.954,
+            851.303,
+            132
+          ],
+          [
+            114.907,
+            896.418,
+            132
+          ],
+          [
+            75.0,
+            929.904,
+            132
+          ],
+          [
+            26.047,
+            947.721,
+            132
+          ],
+          [
+            -26.047,
+            947.721,
+            132
+          ],
+          [
+            -75.0,
+            929.904,
+            132
+          ],
+          [
+            -114.907,
+            896.418,
+            132
+          ],
+          [
+            -140.954,
+            851.303,
+            132
+          ],
+          [
+            -150.0,
+            800.0,
+            132
+          ],
+          [
+            -140.954,
+            748.697,
+            132
+          ],
+          [
+            -114.907,
+            703.582,
+            132
+          ],
+          [
+            -75.0,
+            670.096,
+            132
+          ],
+          [
+            -26.047,
+            652.279,
+            132
+          ],
+          [
+            26.047,
+            652.279,
+            132
+          ],
+          [
+            75.0,
+            670.096,
+            132
+          ],
+          [
+            114.907,
+            703.582,
+            132
+          ],
+          [
+            140.954,
+            748.697,
+            132
+          ],
+          [
+            150.0,
+            800.0,
+            132
+          ]
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "central_boss",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": "$boss_radius",
+        "seg": 10,
+        "rings": 6,
+        "position": [
+          0,
+          800,
+          110
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              124.0,
+              800.0,
+              132
+            ]
+          },
+          "material": "gold_accent"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              87.7,
+              887.7,
+              132
+            ]
+          },
+          "material": "gold_accent"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              0.0,
+              924.0,
+              132
+            ]
+          },
+          "material": "gold_accent"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -87.7,
+              887.7,
+              132
+            ]
+          },
+          "material": "gold_accent"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -124.0,
+              800.0,
+              132
+            ]
+          },
+          "material": "gold_accent"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -87.7,
+              712.3,
+              132
+            ]
+          },
+          "material": "gold_accent"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -0.0,
+              676.0,
+              132
+            ]
+          },
+          "material": "gold_accent"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 16,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              87.7,
+              712.3,
+              132
+            ]
+          },
+          "material": "gold_accent"
+        },
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 24,
+            "seg": 8,
+            "rings": 5,
+            "position": [
+              0,
+              800,
+              168
+            ]
+          },
+          "material": "garnet"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "frame_corner_boss_top_-690",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 34,
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          -690,
+          1640,
+          182
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 14,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              -690,
+              1640,
+              200
+            ]
+          },
+          "material": "garnet"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "frame_corner_boss_bottom_-690",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 32,
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          -690,
+          72,
+          172
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "frame_corner_boss_top_690",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 34,
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          690,
+          1640,
+          182
+        ]
+      },
+      "decorations": [
+        {
+          "geometry": {
+            "type": "sphere",
+            "radius": 14,
+            "seg": 6,
+            "rings": 3,
+            "position": [
+              690,
+              1640,
+              200
+            ]
+          },
+          "material": "garnet"
+        }
+      ],
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "frame_corner_boss_bottom_690",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 32,
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          690,
+          72,
+          172
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "top_rail_stud_-260",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 26,
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          -260,
+          1650,
+          182
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "top_rail_stud_0",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 26,
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          0,
+          1650,
+          182
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "top_rail_stud_260",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 26,
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          260,
+          1650,
+          182
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "post_stud_R",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 30,
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          715,
+          840,
+          160
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    },
+    {
+      "id": "post_stud_L",
+      "material": "aged_bronze",
+      "geometry": {
+        "type": "sphere",
+        "radius": 30,
+        "seg": 7,
+        "rings": 4,
+        "position": [
+          -715,
+          840,
+          160
+        ]
+      },
+      "transform": {
+        "scale": [
+          "$width_scale",
+          "$height_scale",
+          1
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "status": "experimental",
+    "collection": "ENV-PROP-01",
+    "asset_number": 50,
+    "category_code": "E",
+    "category_label": "Religious, scholarly and civic",
+    "unit_system": "recipe_mm_y_up_plus_z_front_glb_metres",
+    "procedural_only": true,
+    "no_ai_inference": true,
+    "owner_visual_acceptance": false,
+    "placement": {
+      "type": "wall_mounted",
+      "mounting_plane": "z=0",
+      "normal": "+Z",
+      "origin": "bottom_center_mount_plane"
+    },
+    "architectural": true
+  }
+}

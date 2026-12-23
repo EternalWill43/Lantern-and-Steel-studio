@@ -1,0 +1,143 @@
+{
+  "status": "pass",
+  "static_glb": {
+    "file": "cs06u_authored_static.glb",
+    "bytes": 6256228
+  },
+  "animated_glb": {
+    "file": "cs06u_authored_walking.glb",
+    "bytes": 6295936,
+    "actions": [
+      "mixamo_walking__in_place"
+    ]
+  },
+  "armature_bones": 66,
+  "parts_compared": {
+    "cc0_elegant_blouse": {
+      "max_m": 0.0015427832258865237,
+      "rms_m": 0.0008668377001413324,
+      "vertices": 2026
+    },
+    "short_swept": {
+      "max_m": 2.4038948254201387e-07,
+      "rms_m": 1.1106821928253746e-07,
+      "vertices": 500
+    },
+    "wrist_bracer": {
+      "max_m": 2.682209014892578e-07,
+      "rms_m": 1.5452098247123812e-07,
+      "vertices": 256
+    },
+    "sword_proxy": {
+      "max_m": 4.045328978463658e-07,
+      "rms_m": 2.5758870627176833e-07,
+      "vertices": 124
+    },
+    "shield_proxy": {
+      "max_m": 6.757064738849294e-07,
+      "rms_m": 4.331321573519438e-07,
+      "vertices": 420
+    }
+  },
+  "posed_bone_head_max_error_m": 7.067647356437927e-07,
+  "posed_bone_axes_max_component_error": 2.6572476540254186e-06,
+  "support_vertex_group_weights": {
+    "shield_proxy_left_hand_min": 1.0,
+    "sword_proxy_right_hand_min": 1.0
+  },
+  "manual_joints": [
+    "mixamorig:RightHandThumb2",
+    "mixamorig:RightHand",
+    "mixamorig:RightHandIndex1",
+    "mixamorig:RightHandMiddle1"
+  ],
+  "manual_joint_bone_basis": {
+    "mixamorig:RightHandThumb2": {
+      "rotation_quat_xyzw": [
+        0.1285431981086731,
+        -0.022665631026029587,
+        0.17216256260871887,
+        0.9763824939727783
+      ],
+      "requested_deg": [
+        15,
+        0,
+        20
+      ]
+    },
+    "mixamorig:RightHand": {
+      "rotation_quat_xyzw": [
+        0.06779638677835464,
+        -0.054607778787612915,
+        0.031118225306272507,
+        0.995717465877533
+      ],
+      "requested_deg": [
+        8,
+        -6,
+        4
+      ]
+    },
+    "mixamorig:RightHandIndex1": {
+      "rotation_quat_xyzw": [
+        0.4591822922229767,
+        0.058776043355464935,
+        -0.018532030284404755,
+        0.8862017393112183
+      ],
+      "requested_deg": [
+        55,
+        5,
+        -5
+      ]
+    },
+    "mixamorig:RightHandMiddle1": {
+      "rotation_quat_xyzw": [
+        0.5143916010856628,
+        0.031420186161994934,
+        -0.001474431250244379,
+        0.8569783568382263
+      ],
+      "requested_deg": [
+        62,
+        3,
+        -2
+      ]
+    }
+  },
+  "animated_rotation_channels_for_all_manual_joints": true,
+  "animated_manual_joint_drift": 1.1102230246251565e-16,
+  "animated_body_joint_change": 0.012262575111175011,
+  "glb_grip_authoring": {
+    "applied": true,
+    "grip_mode": "manual",
+    "manual_constraints": [],
+    "manual_joints": [
+      "mixamorig:RightHand",
+      "mixamorig:RightHandIndex1",
+      "mixamorig:RightHandMiddle1",
+      "mixamorig:RightHandThumb2"
+    ],
+    "part_id": "sword_proxy",
+    "procedural_joints": [
+      "mixamorig:RightHandIndex1",
+      "mixamorig:RightHandIndex2",
+      "mixamorig:RightHandIndex3",
+      "mixamorig:RightHandMiddle1",
+      "mixamorig:RightHandMiddle2",
+      "mixamorig:RightHandMiddle3",
+      "mixamorig:RightHandRing1",
+      "mixamorig:RightHandRing2",
+      "mixamorig:RightHandRing3",
+      "mixamorig:RightHandPinky1",
+      "mixamorig:RightHandPinky2",
+      "mixamorig:RightHandPinky3",
+      "mixamorig:RightHandThumb1",
+      "mixamorig:RightHandThumb2",
+      "mixamorig:RightHandThumb3"
+    ],
+    "reachable": true,
+    "solver": "anatomical_handle_v1",
+    "unresolved": []
+  }
+}
