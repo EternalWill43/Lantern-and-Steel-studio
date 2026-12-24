@@ -1079,6 +1079,34 @@
     applyClipAt(id, 0);
   }
 
+  // One line per clip: is it clean, how deep is the worst contact and whose
+  // fault is it. Raw pair counts stay in the downloaded report.
+  function sweepLine(clip) {
+    const row = document.createElement('div');
+    const deepest = clip.frames.flatMap((f) => f.contacts.map((c) => ({ ...c, time: f.time_s })))
+      .reduce((a, c) => (!a || c.max_depth_mm > a.max_depth_mm ? c : a), null);
+    let text = `${clip.id}: no contacts in ${clip.samples} samples`;
+    if (deepest) {
+      const cause = clip.fit_depth_mm > 0.05
+        ? `${clip.fit_depth_mm.toFixed(1)} mm where the garment had room (fit)`
+        : 'the body closes the space there (pose)';
+      text = `${clip.id}: ${deepest.max_depth_mm.toFixed(1)} mm deepest, ${deepest.mesh} into ${deepest.against} at ${deepest.time.toFixed(2)} s; ${cause}`;
+    }
+    if (clip.peak_hand_hip_pairs) text += '. The bare hand also cuts the hip in this clip';
+    row.textContent = text;
+    return row;
+  }
+
+  function motionFitSummary(pieces) {
+    const fits = pieces.flatMap((p) => Object.values(p.validation?.motion_fit || {}));
+    if (!fits.length) return 'no flexible garments';
+    const count = (status) => fits.filter((f) => f.status === status).length;
+    const largest = Math.max(0, ...fits.map((f) => f.max_offset_mm || 0));
+    const parts = [`${count('corrected')} reshaped (up to ${largest.toFixed(1)} mm)`, `${count('clear')} already clear`];
+    if (count('off')) parts.push(`${count('off')} off`);
+    return parts.join(', ');
+  }
+
   function renderDiagnostics() {
     const payload = state.payload;
     if (!payload) return;
@@ -1101,6 +1129,7 @@
       ['Pieces / equipped / visible', `${pieces.length} / ${equipped.length} / ${visible.length}`],
       ['Recipe validation', allValid ? 'all valid' : 'FAILED', allValid ? 'ok' : 'err'],
       ['Rest body/equip pairs', restPairs, restPairs > 0 ? 'warn' : 'ok'],
+      ['Garments fitted to clips', motionFitSummary(visible)],
       ['Aux remapped slots', auxSlots.length ? auxSlots.join(', ') : 'none', auxSlots.length ? 'warn' : 'ok'],
       ['Conservative body mask', `${maskCount} tris (toggle ${state.bodyMask ? 'ON' : 'off'})`],
       ['Assembly outer bounds mm', Array.isArray(bounds) ? bounds.map((x) => Number(x).toFixed(0)).join(', ') : '—'],
@@ -1478,11 +1507,13 @@
           const blob = await res.blob();
           if (sweep) {
             const report = JSON.parse(await blob.text());
-            status.textContent = 'Peak raw pairs: ' + report.clips.map(c => `${c.id}: ${c.peak_pairs} at ${c.worst_time_s.toFixed(3)} s (${c.samples} samples)`).join(' · ');
-            const overlaps = report.clips.filter(c => c.peak_hand_hip_pairs);
-            const bent = [...new Set(report.clips.flatMap(c => c.rigidity.filter(r => r.plate && r.max_edge_change_mm > 0.1).map(r => r.mesh)))];
-            if (bent.length) status.textContent += ` · Plates that stretch: ${bent.join(', ')}`;
-            if (overlaps.length) status.textContent += ' · Bare hand/hip peaks (separate): ' + overlaps.map(c => `${c.id}: ${c.peak_hand_hip_pairs}`).join(', ');
+            status.replaceChildren(...report.clips.map(sweepLine));
+            const bent = [...new Set(report.clips.flatMap(c => (c.rigidity || []).filter(r => r.plate && r.max_edge_change_mm > 0.1).map(r => r.mesh)))];
+            if (bent.length) {
+              const row = document.createElement('div');
+              row.textContent = `Plates that stretch: ${bent.join(', ')}`;
+              status.append(row);
+            }
           } else {
             const header = new DataView(await blob.slice(0, 20).arrayBuffer());
             const doc = JSON.parse(await blob.slice(20, 20 + header.getUint32(12, true)).text());

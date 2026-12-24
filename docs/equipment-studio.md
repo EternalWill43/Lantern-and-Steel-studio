@@ -272,7 +272,7 @@ edited recipe/assembly JSON for validation/regeneration in Equipment Studio.
 | `GET /equipment-studio` | Equipment Studio UI page |
 | `GET /api/equipment-studio` | Index, character/assembly summary, endpoints, schema pointer |
 | `GET /api/equipment-studio/preview` | Full viewer payload: body, skeleton, materials, pieces, clips, mask, diagnostics |
-| `GET /api/equipment-studio/sweep` | All stored samples; body and cross-slot pairs, affected faces and worst frames |
+| `GET /api/equipment-studio/sweep` | All stored samples; body and cross-slot pairs, affected faces, penetration depth and worst frames |
 | `GET /api/equipment-studio/export?budget=7500` | Experimental dressed GLB with reduced body; 5000 and 4000 comparison tiers; HTTP 422 on rejection |
 | `POST /api/equipment-studio/character/import` | Atomic character config import/evaluation (raw config JSON body) |
 | `GET /api/equipment-studio/anatomy` | Versioned anatomical export v1 (`?download=1`) |

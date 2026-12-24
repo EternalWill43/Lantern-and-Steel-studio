@@ -22,6 +22,7 @@ pub mod landmarks;
 pub mod macro_model;
 pub mod mixamo_import;
 pub mod morph;
+pub mod motion_fit;
 pub mod obj;
 pub mod parts;
 pub mod preset;

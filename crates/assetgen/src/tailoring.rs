@@ -11,8 +11,10 @@ use std::collections::BTreeMap;
 use std::f64::consts::{PI, TAU};
 
 mod lower;
+mod motion;
 pub(crate) use lower::build_lower;
 pub use lower::{LowerLayer, LowerSpec};
+pub use motion::{MotionFitMode, MotionFitSpec};
 
 /// Horizontal ray parity for points within a closed band of a garment.
 /// Callers must exclude openings. Use half-open intervals at shared edges.
@@ -73,10 +75,20 @@ pub struct TorsoSpec {
     /// Hem, waist, bust.
     pub ease_mm: [f64; 3],
     pub strap_width_mm: f64,
+    /// Clip-aware correction of flexible layers. Omitted uses the defaults.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub motion_fit: Option<MotionFitSpec>,
 }
 
 impl TorsoSpec {
     pub fn validate(&self) -> Result<()> {
+        if let Some(m) = &self.motion_fit {
+            ensure!(
+                !self.layer.rigid(),
+                "motion_fit reshapes flexible layers; a rigid plate follows its joint"
+            );
+            m.validate()?;
+        }
         ensure!(
             self.plate_section.is_none() || self.layer.rigid(),
             "plate_section requires the plate layer"
@@ -294,11 +306,43 @@ fn pattern(
 
 // Sparse triangles can cut inside a convex shoulder even with three valid
 // corners. Sample the face and edges, sharing the strongest correction at
-// each pattern vertex. Final BVH validation remains mandatory.
+// each pattern vertex. A tight curve can slip between those samples, so go
+// on with a finer grid while any panel still crosses skin. Final BVH
+// validation remains mandatory.
 fn support_panels(
     body: &BodySurfaceIndex<'_>,
     mesh: &mut RenderMesh,
     clearance: f64,
+) -> Result<()> {
+    const COARSE: [Vec3; 4] = [
+        [0.5, 0.5, 0.],
+        [0., 0.5, 0.5],
+        [0.5, 0., 0.5],
+        [1. / 3., 1. / 3., 1. / 3.],
+    ];
+    support_pass(body, mesh, clearance, &COARSE)?;
+    let fine = crate::clearance::face_lattice(6);
+    for _ in 0..3 {
+        let hits = crate::report::count_triangle_intersections(
+            &body.context.positions_mm,
+            &body.context.skin_faces,
+            &mesh.verts,
+            &mesh.faces,
+            1,
+        );
+        if hits == (0, false) {
+            break;
+        }
+        support_pass(body, mesh, clearance, &fine)?;
+    }
+    Ok(())
+}
+
+fn support_pass(
+    body: &BodySurfaceIndex<'_>,
+    mesh: &mut RenderMesh,
+    clearance: f64,
+    samples: &[Vec3],
 ) -> Result<()> {
     for _ in 0..5 {
         let mut shifts = vec![[0.; 3]; mesh.verts.len()];
@@ -306,12 +350,8 @@ fn support_panels(
         for face in &mesh.faces {
             let ids = face.map(|v| v as usize);
             let [a, b, c] = ids.map(|i| mesh.verts[i]);
-            for p in [
-                mul(add(a, b), 0.5),
-                mul(add(b, c), 0.5),
-                mul(add(a, c), 0.5),
-                mul(add(add(a, b), c), 1. / 3.),
-            ] {
+            for s in samples {
+                let p = add(add(mul(a, s[0]), mul(b, s[1])), mul(c, s[2]));
                 let h = body.nearest_hit(p).context("missing panel support")?;
                 let d = clearance - dot(sub(p, h.point), h.normal);
                 if d > 0.01 {

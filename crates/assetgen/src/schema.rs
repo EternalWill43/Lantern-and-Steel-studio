@@ -1091,7 +1091,8 @@ fn base_recipe_schema() -> Value {
                     "layer":{"enum":["trousers","boots"]},
                     "clearance_mm":{"type":"number","minimum":1,"maximum":10},
                     "thickness_mm":{"type":"number","minimum":0.1,"maximum":6},
-                    "ease_mm":{"type":"array","minItems":3,"maxItems":3,"items":{"type":"number","minimum":0,"maximum":20},"description":"Bottom, middle and top"}
+                    "ease_mm":{"type":"array","minItems":3,"maxItems":3,"items":{"type":"number","minimum":0,"maximum":20},"description":"Bottom, middle and top"},
+                    "motion_fit":{"$ref":"#/$defs/motion_fit"}
                 }
             },
             "tailored_torso": {
@@ -1104,7 +1105,21 @@ fn base_recipe_schema() -> Value {
                     "clearance_mm":{"type":"number","minimum":1,"maximum":15},
                     "thickness_mm":{"type":"number","minimum":0.1,"maximum":20},
                     "ease_mm":{"type":"array","minItems":3,"maxItems":3,"items":{"type":"number","minimum":0,"maximum":30},"description":"Hem, waist, bust"},
-                    "strap_width_mm":{"type":"number","minimum":18,"maximum":42}
+                    "strap_width_mm":{"type":"number","minimum":18,"maximum":42},
+                    "motion_fit":{"$ref":"#/$defs/motion_fit"}
+                }
+            },
+            "motion_fit": {
+                "type":"object", "additionalProperties":false,
+                "description":"Clip-aware correction of flexible tailored garments, solved once when Equipment Studio fits the piece. Omit for the defaults; not allowed on plate.",
+                "properties":{
+                    "mode":{"enum":["clips","off"],"description":"Default clips. off keeps the resting pattern."},
+                    "clearance_mm":{"type":"number","minimum":0,"maximum":5,"description":"Skin gap in sampled poses. Default 1."},
+                    "max_offset_mm":{"type":"number","minimum":0,"maximum":40,"description":"Longest correction of any vertex. Default 25."},
+                    "press_mm":{"type":"number","minimum":0,"maximum":15,"description":"How far a passing limb the garment does not cover, such as a hand at the hip, may press it inward. Default 6; 0 ignores those contacts."},
+                    "falloff":{"type":"number","minimum":0,"maximum":0.9,"description":"Spread to neighbouring vertices. Default 0.35."},
+                    "iterations":{"type":"integer","minimum":1,"maximum":64,"description":"Default 48."},
+                    "clips":{"type":"array","items":{"type":"string"},"description":"Clip ids to clear. Empty or omitted: all stored clips."}
                 }
             },
             "fitting": fitting_schema(),

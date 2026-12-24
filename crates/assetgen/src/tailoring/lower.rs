@@ -17,10 +17,16 @@ pub struct LowerSpec {
     pub thickness_mm: f64,
     /// Bottom, middle, top of the pattern, in millimetres.
     pub ease_mm: [f64; 3],
+    /// Clip-aware correction. Omitted uses the defaults.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub motion_fit: Option<MotionFitSpec>,
 }
 
 impl LowerSpec {
     pub fn validate(&self) -> Result<()> {
+        if let Some(m) = &self.motion_fit {
+            m.validate()?;
+        }
         ensure!(
             (1.0..=10.0).contains(&self.clearance_mm)
                 && (0.1..=6.).contains(&self.thickness_mm)
@@ -252,16 +258,20 @@ fn boots(
     for (side, sign) in [("Left", 1.), ("Right", -1.)] {
         let knee = m.joint(&format!("mixamorig:{side}Leg"))?[1];
         let ankle = m.joint(&format!("mixamorig:{side}Foot"))?[1];
-        let foot: Vec<_> = body
+        let side: Vec<_> = body
             .context
             .skin_faces
             .iter()
             .flatten()
             .map(|&v| body.context.positions_mm[v as usize])
-            .filter(|p| p[0] * sign > 0. && p[1] < ankle * 0.52)
+            .filter(|p| p[0] * sign > 0.)
             .map(|p| [sign * p[0], p[1], p[2]])
             .collect();
-        let floor = extent(&foot, 1).0;
+        let floor = extent(&side, 1).0;
+        let foot: Vec<_> = side
+            .into_iter()
+            .filter(|p| p[1] < floor + (ankle - floor) * 0.52)
+            .collect();
         ensure!(
             ankle > floor + 20. && knee > ankle + 100.,
             "unsupported foot landmarks"
@@ -367,6 +377,28 @@ pub(crate) fn build_lower(
     }
     support_panels(body, &mut mesh, spec.clearance_mm)?;
     let mut weights = inherit(body, &mesh)?;
+    // Close-set thighs can put the other leg nearest to an inseam panel.
+    // Follow the skin a panel wraps, not the skin it happens to face.
+    let mut faces: [Vec<[u32; 3]>; 2] = Default::default();
+    for f in &body.context.skin_faces {
+        let x: f64 = f
+            .iter()
+            .map(|&v| body.context.positions_mm[v as usize][0])
+            .sum();
+        faces[(x < 0.) as usize].push(*f);
+    }
+    let own = faces.map(|f| crate::body_surface::SurfaceBvh::build(&f, &body.context.positions_mm));
+    let legs = match spec.layer {
+        LowerLayer::Boots => 0..mesh.verts.len(),
+        LowerLayer::Trousers => 5 * HIP + LEG - OUTER - 1..mesh.verts.len(),
+    };
+    for i in legs {
+        let p = mesh.verts[i];
+        let hit = body
+            .hit_in(&own[(p[0] < 0.) as usize], p)
+            .context("missing leg surface")?;
+        weights[i] = body.weights_for_hit(&hit);
+    }
     if spec.layer == LowerLayer::Trousers {
         // A nearest hit in the gap can come from either thigh. Share the
         // combined thigh influence equally across the welded inseam.

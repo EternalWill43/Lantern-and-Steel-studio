@@ -260,6 +260,22 @@ impl Rigidity {
         b.solid_deviation_mm = b.solid_deviation_mm.max(away * 1000.);
     }
 
+    /// Fold another sample's worst values into this one.
+    pub(crate) fn merge(&mut self, other: Rigidity) {
+        for (name, o) in other.0 {
+            match self.0.get_mut(&name) {
+                Some(b) => {
+                    b.edge_change_mm = b.edge_change_mm.max(o.edge_change_mm);
+                    b.edge_strain = b.edge_strain.max(o.edge_strain);
+                    b.solid_deviation_mm = b.solid_deviation_mm.max(o.solid_deviation_mm);
+                }
+                None => {
+                    self.0.insert(name, o);
+                }
+            }
+        }
+    }
+
     pub(crate) fn report(&self) -> Value {
         self.0
             .iter()
