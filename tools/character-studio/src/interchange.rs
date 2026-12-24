@@ -547,7 +547,7 @@ fn cloth_cache_checksum(cache: &ClothCache) -> String {
     ] {
         qi(&mut h, v, 1e6);
     }
-    qi(&mut h, d.cost_ms, 1e3);
+    // `cost_ms` is wall-clock time and stays out of the content hash.
     for v in [
         d.collision_events as u64,
         d.frames_with_visible_penetration as u64,
