@@ -1,0 +1,3 @@
+# Recipes and fixtures are hash-pinned and embedded, so every platform must
+# check out the same bytes.
+* text=auto eol=lf

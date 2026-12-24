@@ -5,6 +5,7 @@
 //! additional variants without invalidating existing recipes or editor code.
 use crate::math::Vec3;
 use crate::measurements::{BackAdjust, ExtraRow};
+use crate::prop_geometry::{ChamferBoxSpec, ExtrudeSpec, LatheSpec, UvSpec};
 use anyhow::{Context, Result, ensure};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -58,6 +59,7 @@ pub struct MaterialDef {
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct TextureSetDef {
     /// weave | leather | steel | blackened_steel | botanical_embroidery | mail
+    /// or one of `prop_textures::PROP_PATTERNS`.
     pub pattern: String,
     #[serde(default = "default_texture_size")]
     pub size: u32,
@@ -77,6 +79,16 @@ pub struct TextureSetDef {
     pub metallic: Option<f64>,
     #[serde(default)]
     pub relief: Option<f64>,
+    /// Physical `[along grain, across]` tile size; replaces `repeat`.
+    #[serde(default)]
+    pub tile_mm: Option<[f64; 2]>,
+    /// Boards, blocks, strands, threads or dents per tile (prop patterns).
+    #[serde(default)]
+    pub cells: Option<u32>,
+    #[serde(default)]
+    pub wear: Option<f64>,
+    #[serde(default)]
+    pub motif: Option<String>,
 }
 
 fn default_texture_size() -> u32 {
@@ -759,6 +771,9 @@ pub enum GeometrySpec {
     SurfaceConformingStrip(SurfaceConformingStripSpec),
     TailoredTorso(crate::tailoring::TorsoSpec),
     TailoredLower(crate::tailoring::LowerSpec),
+    Lathe(LatheSpec),
+    Extrude(ExtrudeSpec),
+    ChamferBox(ChamferBoxSpec),
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -768,6 +783,9 @@ pub enum DecorationGeometry {
     Sphere(SphereSpec),
     Box(BoxSpec),
     SurfaceRivets(RivetsSpec),
+    Lathe(LatheSpec),
+    Extrude(ExtrudeSpec),
+    ChamferBox(ChamferBoxSpec),
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -803,6 +821,11 @@ pub struct ComponentRecipe {
     #[serde(default)]
     pub fitting: Option<FittingSpec>,
     #[serde(default)]
+    pub uv: Option<UvSpec>,
+    /// Hard/soft shading split; prop primitives default to 50 degrees.
+    #[serde(default)]
+    pub crease_angle_deg: Option<f64>,
+    #[serde(default)]
     pub metadata: Value,
     #[serde(default)]
     pub tags: Vec<String>,
@@ -830,6 +853,8 @@ pub struct ResolvedRecipe {
     pub components: Vec<ComponentRecipe>,
     #[serde(default)]
     pub equipment_rig: Option<EquipmentRigSpec>,
+    #[serde(default)]
+    pub budget: Option<crate::prop_schema::BudgetSpec>,
     #[serde(default)]
     pub metadata: Value,
 }
@@ -1210,10 +1235,13 @@ pub fn resolve_recipe_value(raw: &Value) -> Result<(ResolvedRecipe, Value)> {
         }
     }
     let mut resolved = raw.clone();
-    for section in ["materials", "components", "metadata"] {
+    for section in ["materials", "texture_sets", "components", "metadata"] {
         if let Some(value) = resolved.get_mut(section) {
             substitute(value, &context)?;
         }
+    }
+    if let Some(d) = crate::prop_schema::diagnose(&resolved, false).first() {
+        anyhow::bail!("{}: {}", d.path.as_deref().unwrap_or("$"), d.message);
     }
     let recipe: ResolvedRecipe =
         serde_json::from_value(resolved.clone()).context("parse resolved recipe")?;
@@ -1367,7 +1395,8 @@ fn apply_lod_to_value(value: &mut Value, factor: f64, omit_details: bool) {
                         "rings" => 4u64,
                         _ => 4u64,
                     };
-                    let scaled = ((v as f64 * factor).round() as u64).max(min);
+                    // Never raise counts already below the garment minimums.
+                    let scaled = ((v as f64 * factor).round() as u64).max(min.min(v));
                     map.insert(key.to_string(), json!(scaled));
                 }
             }

@@ -133,8 +133,20 @@ pub fn glb_bytes(output: &GenerationOutput) -> Result<Vec<u8>> {
                     "pbrMetallicRoughness": pbr,
                 });
                 doc["normalTexture"] = json!({"index": normal, "scale": 1.0});
+                // Prop patterns store cavity occlusion in the ORM red channel and
+                // let dark detail (lead cames, char) mask emission.
+                let prop = output
+                    .texture_sets
+                    .get(set_name)
+                    .is_some_and(|t| crate::prop_textures::is_prop_pattern(&t.pattern));
+                if prop {
+                    doc["occlusionTexture"] = json!({"index": orm, "strength": 1.0});
+                }
                 if let Some(em) = mat.emissive {
                     doc["emissiveFactor"] = json!(em);
+                    if prop {
+                        doc["emissiveTexture"] = json!({"index": base});
+                    }
                     if let Some(strength) = mat.emissive_strength {
                         doc["extensions"] = json!({
                             "KHR_materials_emissive_strength": {"emissiveStrength": strength}

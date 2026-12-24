@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "id": "prop.flanged_mace",
+  "name": "Flanged mace",
+  "category": "prop.armament",
+  "revision": 1,
+  "description": "Six sharp-edged forged flanges around a turned core on a wrapped haft.",
+  "measurements": "",
+  "parameters": {
+    "size": {
+      "label": "Uniform size",
+      "type": "number",
+      "description": "Scales every part; texture density stays physical.",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.05,
+      "default": 1
+    },
+    "wear": {
+      "label": "Wear",
+      "type": "number",
+      "description": "Grime, weathering, chipping and rust amount.",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.35
+    },
+    "seed": {
+      "label": "Texture seed",
+      "type": "integer",
+      "description": "Selects another deterministic texture variation.",
+      "min": 1,
+      "max": 9999,
+      "step": 1,
+      "default": 7
+    },
+    "wood_color": {
+      "label": "Wood colour",
+      "type": "color",
+      "description": "Linear RGB of the light wood grain.",
+      "default": [0.34, 0.205, 0.105]
+    },
+    "metal_color": {
+      "label": "Iron colour",
+      "type": "color",
+      "description": "Linear RGB of the iron fittings.",
+      "default": [0.2, 0.205, 0.215]
+    }
+  },
+  "parameter_values": {},
+  "budget": {
+    "max_triangles": 280,
+    "max_texture_size": 128,
+    "max_texture_bytes": 240000
+  },
+  "texture_sets": {
+    "haft": {
+      "pattern": "wood_grain",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": "$wood_color",
+      "tile_mm": [420, 110]
+    },
+    "iron": {
+      "pattern": "forged_metal",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": "$metal_color",
+      "tile_mm": [110, 110],
+      "cells": 5
+    },
+    "grip": {
+      "pattern": "worn_leather",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": [0.1, 0.045, 0.022],
+      "tile_mm": [80, 80],
+      "cells": 12
+    }
+  },
+  "materials": {
+    "haft": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "haft",
+      "double_sided": false
+    },
+    "iron": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "iron",
+      "double_sided": false
+    },
+    "grip": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "grip",
+      "double_sided": false
+    }
+  },
+  "components": [
+    {
+      "id": "haft",
+      "material": "haft",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "lathe",
+        "profile": [[0, -150], [17, -146], [14, -60], [15, 390]],
+        "sides": 8
+      }
+    },
+    {
+      "id": "grip",
+      "material": "grip",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "lathe",
+        "profile": [[17, -95], [17.5, 70]],
+        "sides": 8
+      }
+    },
+    {
+      "id": "butt",
+      "material": "iron",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "lathe",
+        "profile": [[0, -172], [18, -166], [24, -152], [18, -138], [0, -136]],
+        "sides": 8
+      }
+    },
+    {
+      "id": "core",
+      "material": "iron",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "lathe",
+        "profile": [[17, 370], [30, 392], [27, 470], [34, 520], [14, 548], [0, 580]],
+        "sides": 8
+      }
+    },
+    {
+      "id": "flange_1",
+      "material": "iron",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "extrude",
+        "outline": [[22, 392], [52, 418], [72, 465], [52, 512], [22, 526]],
+        "depth": 14,
+        "taper": [1, 0.5, 0.12, 0.5, 1],
+        "rot": [0, 0, 0]
+      }
+    },
+    {
+      "id": "flange_2",
+      "material": "iron",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "extrude",
+        "outline": [[22, 392], [52, 418], [72, 465], [52, 512], [22, 526]],
+        "depth": 14,
+        "taper": [1, 0.5, 0.12, 0.5, 1],
+        "rot": [0, 60, 0]
+      }
+    },
+    {
+      "id": "flange_3",
+      "material": "iron",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "extrude",
+        "outline": [[22, 392], [52, 418], [72, 465], [52, 512], [22, 526]],
+        "depth": 14,
+        "taper": [1, 0.5, 0.12, 0.5, 1],
+        "rot": [0, 120, 0]
+      }
+    },
+    {
+      "id": "flange_4",
+      "material": "iron",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "extrude",
+        "outline": [[22, 392], [52, 418], [72, 465], [52, 512], [22, 526]],
+        "depth": 14,
+        "taper": [1, 0.5, 0.12, 0.5, 1],
+        "rot": [0, 180, 0]
+      }
+    },
+    {
+      "id": "flange_5",
+      "material": "iron",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "extrude",
+        "outline": [[22, 392], [52, 418], [72, 465], [52, 512], [22, 526]],
+        "depth": 14,
+        "taper": [1, 0.5, 0.12, 0.5, 1],
+        "rot": [0, 240, 0]
+      }
+    },
+    {
+      "id": "flange_6",
+      "material": "iron",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "extrude",
+        "outline": [[22, 392], [52, 418], [72, 465], [52, 512], [22, 526]],
+        "depth": 14,
+        "taper": [1, 0.5, 0.12, 0.5, 1],
+        "rot": [0, 300, 0]
+      }
+    }
+  ],
+  "metadata": {
+    "placement": {
+      "type": "handheld",
+      "grip_origin": "y = 0, long axis +Y"
+    },
+    "status": "experimental"
+  }
+}

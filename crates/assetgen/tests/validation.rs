@@ -126,7 +126,7 @@ fn machine_readable_schema_and_templates_are_validated() {
             .as_array()
             .unwrap()
             .len(),
-        10
+        13
     );
     assert_eq!(
         schema["$defs"]["tailored_lower"]["properties"]["layer"]["enum"],
@@ -137,7 +137,7 @@ fn machine_readable_schema_and_templates_are_validated() {
             .as_array()
             .unwrap()
             .len(),
-        4
+        7
     );
     assert_eq!(
         schema["x-limits"]["max_components"].as_u64().unwrap() as usize,

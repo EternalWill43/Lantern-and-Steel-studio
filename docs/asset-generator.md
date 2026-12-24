@@ -904,6 +904,86 @@ gameplay lighting.
   details, per-asset table, palette, limitations/unsuccessful experiments and
   reproduction commands: [Environment props](environment-props.md).
 
+## Textured low-triangle props — PROP-KIT-01 (experimental, 2026-12-24)
+
+Seventeen textured medieval props live in `crates/assetgen/recipes/medieval_props/`.
+They are ordinary schema v1 recipes: edit the JSON, or pick one from the second
+group of the Studio prop selector
+(`GET /api/asset-generator/collections/medieval_props/recipes/<id>`). Each
+exposes `size`, `wear`, `seed` and most expose colours. To add one, write the
+recipe file and an entry in `recipes/collections.json`; a test checks that the
+two agree. The six built-in templates are unchanged.
+
+| Recipe | Triangles | Texture sets (128 px) | PNG KiB | GLB KiB |
+|---|---:|---:|---:|---:|
+| `prop.crate` | 236 | 2 | 56 | 100 |
+| `prop.barrel` | 280 | 2 | 77 | 103 |
+| `prop.torch` | 131 | 3 | 106 | 133 |
+| `prop.lantern` | 160 | 2 | 74 | 100 |
+| `prop.chest` | 228 | 2 | 67 | 103 |
+| `prop.table` | 168 | 2 | 57 | 88 |
+| `prop.stool` | 120 | 2 | 64 | 85 |
+| `prop.round_shield` | 254 | 3 | 101 | 127 |
+| `prop.heater_shield` | 288 | 3 | 128 | 156 |
+| `prop.arming_sword` | 176 | 3 | 136 | 159 |
+| `prop.bearded_axe` | 112 | 3 | 142 | 161 |
+| `prop.flanged_mace` | 272 | 3 | 138 | 176 |
+| `prop.spear` | 110 | 3 | 112 | 135 |
+| `prop.bucket` | 204 | 3 | 136 | 159 |
+| `prop.signpost` | 115 | 3 | 116 | 139 |
+| `prop.stone_well` | 206 | 4 | 175 | 210 |
+| `prop.grain_sack` | 162 | 2 | 98 | 115 |
+
+Triangles are GLB index counts. A texture set is three 128 px RGB PNGs: base
+colour, normal, and occlusion/roughness/metallic packed together.
+
+### Recipe fields for props
+
+All fields are optional; recipes that omit them keep their previous geometry
+and UVs.
+
+| Field | Purpose |
+|---|---|
+| `geometry.type: "lathe"` | `profile` of `[radius, y]` (outside upward, inside back down), `sides`, `start_deg`, `squash` (X/Z), `pos`, `rot` |
+| `geometry.type: "extrude"` | XY `outline`, Z `depth`, per-point `taper` (0 = sharp edge), `pos`, `rot` |
+| `geometry.type: "chamfer_box"` | `size`, `chamfer`, `pos`, `rot`; 44 triangles |
+| component `crease_angle_deg` | edges sharper than this shade hard (new primitives default to 50) |
+| component `uv` | `projection` (`auto`, `box`, `cylinder`, `fit`), `axis` for the grain, `offset` in tiles, `quarter_turn` |
+| `texture_sets.*.tile_mm` | physical size of one tile `[along grain, across]`; bakes UVs at constant density even after scaling; excludes `repeat` |
+| `texture_sets.*.cells`, `wear`, `motif` | boards/blocks/strands per tile; 0–1 weathering; `plain`, `pale`, `quarterly`, `bend`, `chevron`, `cross` for painted wood |
+| `budget` | `max_triangles`, `max_texture_size`, `max_texture_bytes`; generation fails when exceeded |
+
+Seamless patterns: `wood_grain`, `wood_planks`, `painted_wood`, `forged_metal`,
+`brushed_metal`, `rusted_metal`, `worn_leather`, `cloth_weave`, `rough_stone`,
+`stone_blocks`, `rope_twist`, `leaded_glass`. Grain runs along U; use
+`quarter_turn` to course `stone_blocks` around a lathe. `$parameters` work
+inside `texture_sets`. `metadata.prop_report` records triangles, texture bytes
+and texel density when a recipe uses `budget` or `tile_mm`.
+
+### Texture fixes that affect older recipes
+
+- Generated normal maps had an inverted green channel for glTF, so relief lit
+  upside down. Normal PNGs and their hashes change for older textured recipes;
+  their other exported data does not.
+- The Studio preview redraws after textures decode, matches GLB image
+  orientation, applies occlusion and emission maps, and has a small neutral
+  environment so metal is not black.
+- LOD derivation no longer raises a count authored below its minimum.
+
+### Generation time
+
+Texture sets are generated on one thread each. On the 32-thread development PC
+(shared with other work), a kit prop generates in about 14 ms, down from 29 ms
+when sets ran in sequence. PNG encoding is the largest cost; the fastest
+compression setting would halve it again but grows GLBs by 17%. Measure with
+`cargo run --release -p las-assetgen --example prop_timing`. The server also caches the
+neutral-body context it used to rebuild on every request; a full generate request
+now averages about 50 ms instead of 105 ms.
+
+Limits: the older patterns (`weave`, `leather`, `steel`, …) are not seamless;
+OBJ export carries no materials or textures. Owner visual review and in-engine
+checks are pending.
+
 ## Gates, owner review and retirement
 
 Generated assets are deliberately marked experimental with gates reporting

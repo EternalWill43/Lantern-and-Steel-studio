@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "id": "prop.stone_well",
+  "name": "Covered stone well",
+  "category": "prop.street",
+  "revision": 1,
+  "description": "Coursed stone well ring with visible inner wall, timber gantry, rope drum and shingled roof.",
+  "measurements": "",
+  "parameters": {
+    "size": {
+      "label": "Uniform size",
+      "type": "number",
+      "description": "Scales every part; texture density stays physical.",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.05,
+      "default": 1
+    },
+    "wear": {
+      "label": "Wear",
+      "type": "number",
+      "description": "Grime, weathering, chipping and rust amount.",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.35
+    },
+    "seed": {
+      "label": "Texture seed",
+      "type": "integer",
+      "description": "Selects another deterministic texture variation.",
+      "min": 1,
+      "max": 9999,
+      "step": 1,
+      "default": 7
+    },
+    "wood_color": {
+      "label": "Wood colour",
+      "type": "color",
+      "description": "Linear RGB of the light wood grain.",
+      "default": [0.34, 0.205, 0.105]
+    }
+  },
+  "parameter_values": {},
+  "budget": {
+    "max_triangles": 260,
+    "max_texture_size": 128,
+    "max_texture_bytes": 320000
+  },
+  "texture_sets": {
+    "blocks": {
+      "pattern": "stone_blocks",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": [0.33, 0.32, 0.3],
+      "tile_mm": [760, 760],
+      "cells": 4
+    },
+    "timber": {
+      "pattern": "wood_grain",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": "$wood_color",
+      "tile_mm": [700, 200],
+      "secondary_color": [0.07, 0.042, 0.022]
+    },
+    "roof": {
+      "pattern": "wood_planks",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": "$wood_color",
+      "tile_mm": [700, 520],
+      "cells": 4
+    },
+    "rope": {
+      "pattern": "rope_twist",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": [0.45, 0.33, 0.18],
+      "tile_mm": [110, 60],
+      "cells": 4
+    }
+  },
+  "materials": {
+    "blocks": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "blocks",
+      "double_sided": false
+    },
+    "timber": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "timber",
+      "double_sided": false
+    },
+    "roof": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "roof",
+      "double_sided": false
+    },
+    "rope": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "rope",
+      "double_sided": false
+    },
+    "water": {
+      "color": [0.012, 0.03, 0.035],
+      "rough": 0.06,
+      "double_sided": false
+    }
+  },
+  "components": [
+    {
+      "id": "ring",
+      "material": "blocks",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "lathe",
+        "profile": [[640, 0], [620, 760], [470, 760], [470, 60]],
+        "sides": 14
+      },
+      "uv": {
+        "quarter_turn": true
+      }
+    },
+    {
+      "id": "water",
+      "material": "water",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "lathe",
+        "profile": [[470, 240], [0, 240]],
+        "sides": 14
+      }
+    },
+    {
+      "id": "post_left",
+      "material": "timber",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [100, 1500, 110],
+        "pos": [-545, 1400, 0]
+      }
+    },
+    {
+      "id": "post_right",
+      "material": "timber",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [100, 1500, 110],
+        "pos": [545, 1400, 0]
+      }
+    },
+    {
+      "id": "drum",
+      "material": "timber",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "lathe",
+        "profile": [[0, -590], [58, -590], [58, 590], [0, 590]],
+        "sides": 6,
+        "pos": [0, 1560, 0],
+        "rot": [0, 0, 90]
+      }
+    },
+    {
+      "id": "rope",
+      "material": "rope",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "sweep",
+        "radius": 16,
+        "sides": 5,
+        "path": [[60, 1540, 58], [60, 900, 58], [60, 250, 40]]
+      }
+    },
+    {
+      "id": "roof_front",
+      "material": "roof",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [1460, 46, 760],
+        "pos": [0, 2220, 300],
+        "rot": [38, 0, 0]
+      },
+      "uv": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "roof_back",
+      "material": "roof",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [1460, 46, 760],
+        "pos": [0, 2220, -300],
+        "rot": [-38, 0, 0]
+      },
+      "uv": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "gable_left",
+      "material": "timber",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "extrude",
+        "outline": [[-460, 0], [460, 0], [0, 350]],
+        "depth": 50,
+        "pos": [-545, 2060, 0],
+        "rot": [0, 90, 0]
+      }
+    },
+    {
+      "id": "gable_right",
+      "material": "timber",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "extrude",
+        "outline": [[-460, 0], [460, 0], [0, 350]],
+        "depth": 50,
+        "pos": [545, 2060, 0],
+        "rot": [0, 90, 0]
+      }
+    }
+  ],
+  "metadata": {
+    "placement": {
+      "type": "floor",
+      "base_y_mm": 0
+    },
+    "status": "experimental"
+  }
+}

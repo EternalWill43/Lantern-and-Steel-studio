@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "id": "prop.bucket",
+  "name": "Stave bucket",
+  "category": "prop.container",
+  "revision": 1,
+  "description": "Open coopered bucket with real inner walls, iron hoops and a rope handle.",
+  "measurements": "",
+  "parameters": {
+    "size": {
+      "label": "Uniform size",
+      "type": "number",
+      "description": "Scales every part; texture density stays physical.",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.05,
+      "default": 1
+    },
+    "wear": {
+      "label": "Wear",
+      "type": "number",
+      "description": "Grime, weathering, chipping and rust amount.",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.35
+    },
+    "seed": {
+      "label": "Texture seed",
+      "type": "integer",
+      "description": "Selects another deterministic texture variation.",
+      "min": 1,
+      "max": 9999,
+      "step": 1,
+      "default": 7
+    },
+    "wood_color": {
+      "label": "Wood colour",
+      "type": "color",
+      "description": "Linear RGB of the light wood grain.",
+      "default": [0.34, 0.205, 0.105]
+    },
+    "metal_color": {
+      "label": "Iron colour",
+      "type": "color",
+      "description": "Linear RGB of the iron fittings.",
+      "default": [0.2, 0.205, 0.215]
+    }
+  },
+  "parameter_values": {},
+  "budget": {
+    "max_triangles": 250,
+    "max_texture_size": 128,
+    "max_texture_bytes": 240000
+  },
+  "texture_sets": {
+    "staves": {
+      "pattern": "wood_planks",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": "$wood_color",
+      "tile_mm": [420, 250],
+      "cells": 4
+    },
+    "iron": {
+      "pattern": "rusted_metal",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": "$metal_color",
+      "tile_mm": [160, 160]
+    },
+    "rope": {
+      "pattern": "rope_twist",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": [0.45, 0.33, 0.18],
+      "tile_mm": [72, 40],
+      "cells": 4
+    }
+  },
+  "materials": {
+    "staves": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "staves",
+      "double_sided": false
+    },
+    "iron": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "iron",
+      "double_sided": true
+    },
+    "rope": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "rope",
+      "double_sided": false
+    }
+  },
+  "components": [
+    {
+      "id": "staves",
+      "material": "staves",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "lathe",
+        "profile": [[0, 0], [128, 0], [164, 290], [152, 290], [118, 22], [0, 22]],
+        "sides": 12
+      }
+    },
+    {
+      "id": "hoop_low",
+      "material": "iron",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "lathe",
+        "profile": [[135, 42], [139.5, 76]],
+        "sides": 12
+      }
+    },
+    {
+      "id": "hoop_high",
+      "material": "iron",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "lathe",
+        "profile": [[156, 212], [160.5, 246]],
+        "sides": 12
+      }
+    },
+    {
+      "id": "handle",
+      "material": "rope",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "sweep",
+        "radius": 8,
+        "sides": 5,
+        "path": [[168, 262, 0], [145.49, 349.5, 0], [84, 413.55, 0], [0, 437, 0], [-84, 413.55, 0], [-145.49, 349.5, 0], [-168, 262, 0]]
+      }
+    }
+  ],
+  "metadata": {
+    "placement": {
+      "type": "floor",
+      "base_y_mm": 0
+    },
+    "status": "experimental"
+  }
+}

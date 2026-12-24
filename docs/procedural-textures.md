@@ -10,6 +10,9 @@ tiles.
 This document records the cobblestone pilot, why it exists, how to reproduce it,
 what the measured cost was, and where this technique does and does not fit.
 
+For textures generated inside Asset Generator recipes, see
+[textured low-triangle props](asset-generator.md#textured-low-triangle-props--prop-kit-01-experimental-2026-12-24).
+
 ## Why: the edge-compatibility problem
 
 Direct generation makes one tile look good by itself. It does not make different

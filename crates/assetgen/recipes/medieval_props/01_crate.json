@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "id": "prop.crate",
+  "name": "Framed shipping crate",
+  "category": "prop.container",
+  "revision": 1,
+  "description": "Plank crate with corner posts, rails and diagonal braces; silhouette comes from the raised frame.",
+  "measurements": "",
+  "parameters": {
+    "size": {
+      "label": "Uniform size",
+      "type": "number",
+      "description": "Scales every part; texture density stays physical.",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.05,
+      "default": 1
+    },
+    "wear": {
+      "label": "Wear",
+      "type": "number",
+      "description": "Grime, weathering, chipping and rust amount.",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.35
+    },
+    "seed": {
+      "label": "Texture seed",
+      "type": "integer",
+      "description": "Selects another deterministic texture variation.",
+      "min": 1,
+      "max": 9999,
+      "step": 1,
+      "default": 7
+    },
+    "wood_color": {
+      "label": "Wood colour",
+      "type": "color",
+      "description": "Linear RGB of the light wood grain.",
+      "default": [0.34, 0.205, 0.105]
+    }
+  },
+  "parameter_values": {},
+  "budget": {
+    "max_triangles": 260,
+    "max_texture_size": 128,
+    "max_texture_bytes": 200000
+  },
+  "texture_sets": {
+    "planks": {
+      "pattern": "wood_planks",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": "$wood_color",
+      "tile_mm": [660, 440],
+      "cells": 4
+    },
+    "frame": {
+      "pattern": "wood_grain",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": "$wood_color",
+      "tile_mm": [420, 140],
+      "cells": 3,
+      "secondary_color": [0.075, 0.042, 0.022]
+    }
+  },
+  "materials": {
+    "planks": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "planks",
+      "double_sided": false
+    },
+    "frame": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "frame",
+      "double_sided": false
+    }
+  },
+  "components": [
+    {
+      "id": "body",
+      "material": "planks",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [660, 660, 660],
+        "pos": [0, 350, 0]
+      }
+    },
+    {
+      "id": "post_1",
+      "material": "frame",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [62, 712, 62],
+        "pos": [-325, 356, -325]
+      }
+    },
+    {
+      "id": "post_2",
+      "material": "frame",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [62, 712, 62],
+        "pos": [-325, 356, 325]
+      }
+    },
+    {
+      "id": "post_3",
+      "material": "frame",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [62, 712, 62],
+        "pos": [325, 356, -325]
+      }
+    },
+    {
+      "id": "post_4",
+      "material": "frame",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [62, 712, 62],
+        "pos": [325, 356, 325]
+      }
+    },
+    {
+      "id": "rail_x_1",
+      "material": "frame",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [588, 62, 54],
+        "pos": [0, 31, -325]
+      }
+    },
+    {
+      "id": "rail_z_1",
+      "material": "frame",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [54, 62, 588],
+        "pos": [-325, 31, 0]
+      }
+    },
+    {
+      "id": "rail_x_2",
+      "material": "frame",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [588, 62, 54],
+        "pos": [0, 31, 325]
+      }
+    },
+    {
+      "id": "rail_z_2",
+      "material": "frame",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [54, 62, 588],
+        "pos": [325, 31, 0]
+      }
+    },
+    {
+      "id": "rail_x_3",
+      "material": "frame",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [588, 62, 54],
+        "pos": [0, 681, -325]
+      }
+    },
+    {
+      "id": "rail_z_3",
+      "material": "frame",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [54, 62, 588],
+        "pos": [-325, 681, 0]
+      }
+    },
+    {
+      "id": "rail_x_4",
+      "material": "frame",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [588, 62, 54],
+        "pos": [0, 681, 325]
+      }
+    },
+    {
+      "id": "rail_z_4",
+      "material": "frame",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [54, 62, 588],
+        "pos": [325, 681, 0]
+      }
+    },
+    {
+      "id": "brace_front",
+      "material": "frame",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "extrude",
+        "outline": [[-294, -294], [-256, -294], [294, 256], [294, 294], [256, 294], [-294, -256]],
+        "depth": 26,
+        "pos": [0, 356, 338]
+      },
+      "uv": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "brace_back",
+      "material": "frame",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "extrude",
+        "outline": [[-294, -294], [-256, -294], [294, 256], [294, 294], [256, 294], [-294, -256]],
+        "depth": 26,
+        "pos": [0, 356, -338]
+      },
+      "uv": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "brace_left",
+      "material": "frame",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "extrude",
+        "outline": [[-294, -294], [-256, -294], [294, 256], [294, 294], [256, 294], [-294, -256]],
+        "depth": 26,
+        "pos": [-338, 356, 0],
+        "rot": [0, 90, 0]
+      },
+      "uv": {
+        "axis": "z"
+      }
+    },
+    {
+      "id": "brace_right",
+      "material": "frame",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "extrude",
+        "outline": [[-294, -294], [-256, -294], [294, 256], [294, 294], [256, 294], [-294, -256]],
+        "depth": 26,
+        "pos": [338, 356, 0],
+        "rot": [0, 90, 0]
+      },
+      "uv": {
+        "axis": "z"
+      }
+    }
+  ],
+  "metadata": {
+    "placement": {
+      "type": "floor",
+      "base_y_mm": 0
+    },
+    "status": "experimental"
+  }
+}

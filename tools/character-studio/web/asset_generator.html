@@ -43,11 +43,12 @@
             <p id="ag-measurement-note" class="hint"></p>
           </section>
           <section class="panel-section">
-            <h3>Environment props (ENV-PROP-01)</h3>
-            <label class="field-label" for="ag-env-prop-select">Procedural environment prop collection</label>
+            <h3>Prop collections</h3>
+            <label class="field-label" for="ag-env-prop-select">Prop recipe</label>
             <select id="ag-env-prop-select" class="text-input"></select>
             <div class="ag-button-row rig-gap-6">
-              <button id="ag-load-env-btn" class="btn small" type="button">Load environment prop</button>
+              <button id="ag-load-env-btn" class="btn small" type="button" title="Reload the chosen prop with its default parameters">Reset prop</button>
+              <button id="ag-variation-btn" class="btn small" type="button" title="Next texture seed for the current recipe" disabled>New texture variation</button>
             </div>
             <p id="ag-env-prop-note" class="hint"></p>
           </section>
@@ -91,7 +92,7 @@
               <button id="ag-export-obj-btn" class="btn small" type="button">Export OBJ</button>
               <button id="ag-export-json-btn" class="btn small" type="button">Export JSON</button>
             </div>
-            <p class="hint">GLB/OBJ are metres, Y-up, +Z front. GLB embeds the versioned recipe, generator metadata and experimental gates. No textures or AI inference are required.</p>
+            <p class="hint">GLB/OBJ are metres, Y-up, +Z front. GLB embeds the versioned recipe, generator metadata and experimental gates. Generated PBR textures are embedded as PNG; no AI inference is used.</p>
           </section>
           <section class="panel-section">
             <h3>Validation &amp; status</h3>

@@ -801,8 +801,8 @@ fn extract_measurements_impl(
 // ---------------------------------------------------------------------------
 // Recipes are authored outside the built-in character templates and stay
 // authoritative as JSON files under their collection recipe roots. Studio
-// exposes them through the embedded `collections.json` registry (updated by
-// art/tools/collection_pipeline.py) so selecting, inspecting, editing
+// exposes them through the embedded `collections.json` registry (edited by hand;
+// `crates/assetgen/tests/props.rs` checks it against the recipe files) so selecting, inspecting, editing
 // parameters, regenerating and exporting collection assets does not change the
 // built-in template count.
 

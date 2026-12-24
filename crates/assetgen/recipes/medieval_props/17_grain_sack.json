@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "id": "prop.grain_sack",
+  "name": "Tied grain sack",
+  "category": "prop.container",
+  "revision": 1,
+  "description": "Slumped woven sack with a gathered neck and rope tie.",
+  "measurements": "",
+  "parameters": {
+    "size": {
+      "label": "Uniform size",
+      "type": "number",
+      "description": "Scales every part; texture density stays physical.",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.05,
+      "default": 1
+    },
+    "wear": {
+      "label": "Wear",
+      "type": "number",
+      "description": "Grime, weathering, chipping and rust amount.",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.35
+    },
+    "seed": {
+      "label": "Texture seed",
+      "type": "integer",
+      "description": "Selects another deterministic texture variation.",
+      "min": 1,
+      "max": 9999,
+      "step": 1,
+      "default": 7
+    },
+    "cloth_color": {
+      "label": "Cloth colour",
+      "type": "color",
+      "description": "Linear RGB of the sackcloth.",
+      "default": [0.4, 0.29, 0.16]
+    }
+  },
+  "parameter_values": {},
+  "budget": {
+    "max_triangles": 200,
+    "max_texture_size": 128,
+    "max_texture_bytes": 240000
+  },
+  "texture_sets": {
+    "cloth": {
+      "pattern": "cloth_weave",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": "$cloth_color",
+      "tile_mm": [110, 110],
+      "cells": 14
+    },
+    "rope": {
+      "pattern": "rope_twist",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": [0.3, 0.2, 0.1],
+      "tile_mm": [72, 40],
+      "cells": 4
+    }
+  },
+  "materials": {
+    "cloth": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "cloth",
+      "double_sided": true
+    },
+    "rope": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "rope",
+      "double_sided": false
+    }
+  },
+  "components": [
+    {
+      "id": "sack",
+      "material": "cloth",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "lathe",
+        "profile": [[0, 0], [170, 8], [222, 90], [212, 250], [150, 390], [52, 470], [84, 545], [60, 552], [0, 500]],
+        "sides": 9,
+        "squash": [1, 0.82]
+      },
+      "crease_angle_deg": 85,
+      "deformations": [
+        {
+          "op": "bulge",
+          "center": [120, 120, 150],
+          "radius": 220,
+          "height": 34
+        },
+        {
+          "op": "sag",
+          "center": [-150, 330, 0],
+          "radius": 240,
+          "drop": [-14, -34, 8]
+        }
+      ]
+    },
+    {
+      "id": "tie",
+      "material": "rope",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "lathe",
+        "profile": [[56, 458], [66, 470], [56, 482]],
+        "sides": 9,
+        "squash": [1, 0.82]
+      },
+      "crease_angle_deg": 85,
+      "deformations": [
+        {
+          "op": "sag",
+          "center": [-150, 330, 0],
+          "radius": 240,
+          "drop": [-14, -34, 8]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "placement": {
+      "type": "floor",
+      "base_y_mm": 0
+    },
+    "status": "experimental"
+  }
+}

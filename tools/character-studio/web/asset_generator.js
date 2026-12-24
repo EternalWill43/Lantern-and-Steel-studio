@@ -318,6 +318,26 @@
     return tex;
   }
 
+  // Soft procedural sky so metallic maps have something to reflect.
+  function makeEnvironment(renderer) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 256; canvas.height = 128;
+    const ctx = canvas.getContext('2d');
+    const sky = ctx.createLinearGradient(0, 0, 0, 128);
+    sky.addColorStop(0, '#c9d6e4'); sky.addColorStop(0.46, '#8d9aa8');
+    sky.addColorStop(0.54, '#4d4a46'); sky.addColorStop(1, '#1c1b1a');
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, 256, 128);
+    ctx.fillStyle = '#fff4e0'; ctx.fillRect(150, 18, 44, 26);
+    ctx.fillStyle = '#dfe9f6'; ctx.fillRect(28, 30, 26, 30);
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.mapping = THREE.EquirectangularReflectionMapping;
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const env = pmrem.fromEquirectangular(tex).texture;
+    pmrem.dispose(); tex.dispose();
+    return env;
+  }
+
   function setupViewer() {
     const host = $('ag-viewport');
     if (typeof THREE === 'undefined') {
@@ -347,6 +367,7 @@
       const rim = new THREE.DirectionalLight(0xffffff, 0.9);
       rim.position.set(0.5, 2.0, -3.0);
       scene.add(rim);
+      scene.environment = makeEnvironment(renderer);
       const group = new THREE.Group();
       scene.add(group);
       const rigOverlay = new THREE.Group();
@@ -429,6 +450,7 @@
     for (const mesh of state.meshes) {
       state.group.remove(mesh);
       mesh.geometry?.dispose?.();
+      for (const map of Object.values(mesh.material?.userData?.maps || {})) map?.dispose?.();
       mesh.material?.dispose?.();
     }
     state.meshes = [];
@@ -439,7 +461,8 @@
       color: 0xffffff,
       roughness: 0.5,
       metalness: 0.0,
-      side: THREE.DoubleSide,
+      side: def?.double_sided === false ? THREE.FrontSide : THREE.DoubleSide,
+      envMapIntensity: 0.8,
       wireframe: state.showWire,
     });
     material.userData = {
@@ -458,7 +481,10 @@
       const loader = new THREE.TextureLoader();
       const load = (url, colorSpace) => {
         if (!url) return null;
-        const tex = loader.load(url);
+        // Decoding is asynchronous; redraw as each map arrives.
+        const tex = loader.load(url, () => renderViewer());
+        tex.flipY = false; // match glTF: V = 0 is the first image row
+        tex.anisotropy = 8;
         if (colorSpace && THREE.SRGBColorSpace) tex.colorSpace = colorSpace;
         tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.RepeatWrapping;
         tex.repeat.set(Number(texDef.repeat?.[0] || 1), Number(texDef.repeat?.[1] || 1));
@@ -469,13 +495,8 @@
         normal: load(texDef.normal_data_url, null),
         orm: load(texDef.metallic_roughness_data_url, null),
       };
+      maps.emission = texDef.masks_emission ? maps.base : null;
       material.userData.maps = maps;
-      material.needsUpdate = true;
-      if (maps.base && typeof maps.base.addEventListener === 'function') {
-        // TextureLoader updates asynchronously; refresh when decoded.
-        const once = () => refreshMaterialLook();
-        maps.base.addEventListener('update', once, { once: true });
-      }
     }
     applyMaterialLook(material);
     return material;
@@ -489,6 +510,8 @@
     material.normalMap = null;
     material.roughnessMap = null;
     material.metalnessMap = null;
+    material.aoMap = null;
+    material.emissiveMap = null;
     material.emissive = new THREE.Color(0x000000);
     material.emissiveIntensity = 1.0;
     if (state.showUv) {
@@ -509,10 +532,15 @@
       if (info.maps?.base) {
         material.map = info.maps.base;
         material.color.setRGB(1, 1, 1);
-        if (info.maps.normal) material.normalMap = info.maps.normal;
+        if (info.maps.normal) {
+          material.normalMap = info.maps.normal;
+          // glTF +Y is image-up while derivative tangents follow +V (as GLTFLoader).
+          material.normalScale.set(1, -1);
+        }
         if (info.maps.orm) {
           material.roughnessMap = info.maps.orm;
           material.metalnessMap = info.maps.orm;
+          material.aoMap = info.maps.orm;
           material.roughness = 1.0;
           material.metalness = 1.0;
         }
@@ -520,6 +548,7 @@
       if (info.emissive) {
         material.emissive.setRGB(info.emissive[0], info.emissive[1], info.emissive[2]);
         material.emissiveIntensity = Number.isFinite(info.emissiveStrength) ? info.emissiveStrength : 1.0;
+        material.emissiveMap = info.maps?.emission || null;
       }
     }
     material.needsUpdate = true;
@@ -690,7 +719,11 @@
       state.group.add(mesh);
       state.meshes.push(mesh);
     }
-    fitCameraToOutput();
+    // Keep the user's view while they tweak one recipe; reframe for a new one.
+    if (state.framedId !== output.id) {
+      state.framedId = output.id;
+      fitCameraToOutput();
+    }
     rebuildRigOverlays();
     renderViewer();
   }
@@ -741,20 +774,27 @@
       ? `rig: ${rig.contract} · LAS66 ${rig.canonical_joint_count} + aux ${rig.auxiliary_joint_count} · ${rig.component_rigs?.length || 0} components · max ${rig.validation?.max_influences ?? '—'} influences\n`
       : '';
     const texLine = output.textures && Object.keys(output.textures).length
-      ? `textures: ${Object.entries(output.textures).map(([k, v]) => `${k}(${v.pattern})`).join(', ')}\n`
+      ? `textures: ${Object.entries(output.textures).map(([k, v]) => `${k}(${v.pattern} ${v.size}px)`).join(', ')}\n`
+      : '';
+    const prop = meta.prop_report;
+    const density = Object.values(prop?.texel_density_px_per_m || {});
+    const propLine = prop
+      ? `prop budget: ${prop.triangles}/${prop.budget?.max_triangles ?? '∞'} tris · ${formatBytes(prop.texture_bytes)} textures · ${density.length ? `${Math.min(...density)}–${Math.max(...density)} px/m` : 'untextured'}\n`
       : '';
     $('ag-status').textContent =
       `generator: ${meta.generator_version || output.generator_version}\n` +
       `recipe: ${output.id} rev ${output.revision} · sha256 ${(output.recipe_sha256 || '').slice(0, 16)}…\n` +
       `measurements: ${meta.measurements?.asset_pack || '—'} · torso points ${meta.measurements?.torso_points ?? '—'} · topology ${(meta.measurements?.topology_sha256 || '').slice(0, 12)}…\n` +
-      texLine + rigLine;
+      texLine + propLine + rigLine;
     $('ag-gates').textContent =
       'Experimental gates pending: MEC fitting / masking / binding · animation · optimization / LOD budget · owner visual acceptance. No promotion to canonical parts.';
     const g = output.gates || {};
     $('ag-summary').textContent =
       `experimental · recipe ${output.id} r${output.revision} · ${v.total_triangles ?? 0} tris · export GLB/OBJ/JSON`;
-    $('ag-viewport-status').textContent =
-      `${output.name || output.id} · ${output.meshes?.length ?? 0} meshes · ${v.total_triangles ?? 0} tris · bounds in mm (recipe units)`;
+    const budget = prop?.budget?.max_triangles;
+    $('ag-viewport-status').textContent = prop
+      ? `${output.name || output.id} · ${prop.triangles}${budget ? ` / ${budget}` : ''} tris · ${prop.textures.length} texture sets, up to ${prop.largest_texture_px} px, ${formatBytes(prop.texture_bytes)}`
+      : `${output.name || output.id} · ${output.meshes?.length ?? 0} meshes · ${v.total_triangles ?? 0} tris · bounds in mm (recipe units)`;
     $('ag-status-chip').textContent = `experimental · ${output.category || 'asset'}`;
     $('ag-status-chip').classList.toggle('ag-status-chip-ok', !!v.ok);
   }
@@ -854,6 +894,7 @@ function buildParameters() {
   const params = recipe?.parameters || {};
   const values = recipe?.parameter_values || {};
   const entries = Object.entries(params);
+  $('ag-variation-btn').disabled = !params.seed;
   if (!entries.length) {
     const p = document.createElement('p');
     p.className = 'hint';
@@ -988,28 +1029,28 @@ async function loadTemplate(id) {
 }
 
 async function loadEnvironmentProp(id, route = '/api/asset-generator/environment-props') {
-  $('ag-load-env-btn').disabled = true;
+  // Only the latest pick wins when several are made quickly.
+  const seq = state.propSeq = (state.propSeq || 0) + 1;
   try {
     const res = await fetch(`${route}/${encodeURIComponent(id)}`);
     const text = await res.text();
+    if (seq !== state.propSeq) return false;
     if (!res.ok) {
       let data = null;
       try { data = JSON.parse(text); } catch (_) {}
       throw new Error(data?.error?.message || text || `HTTP ${res.status}`);
     }
     const ok = await ingestText(text, {
-      sourceName: `environment prop ${id}`,
+      sourceName: `prop ${id}`,
       putInEditorOnError: false,
     });
-    if (ok) toast(`Loaded environment prop ${id}`);
+    if (ok) toast(`Loaded prop ${id}`);
     return ok;
   } catch (err) {
     renderDiagnostics(null, `Environment prop load failed: ${err.message || err}`);
     $('ag-json-status').textContent =
       `Environment prop load failed${state.output ? ' · previous preview retained' : ''}.`;
     return false;
-  } finally {
-    $('ag-load-env-btn').disabled = false;
   }
 }
 
@@ -1128,6 +1169,10 @@ async function loadCatalog() {
   const envSelect = $('ag-env-prop-select');
   if (envSelect) {
     envSelect.replaceChildren();
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = 'Choose a prop…';
+    envSelect.appendChild(placeholder);
     const registered = catalog.collections || [];
     const props = [];
     for (const collection of registered) {
@@ -1135,27 +1180,32 @@ async function loadCatalog() {
         ? collection.recipe_endpoint.replace(/\/\{id\}$/, '')
         : `/api/asset-generator/collections/${collection.slug}/recipes`;
       for (const prop of collection.assets || []) {
-        props.push({ prop, route });
+        props.push({ prop, route, group: collection.label || collection.collection });
       }
     }
     if (!registered.length) {
       for (const prop of catalog.environment_props || []) {
-        props.push({ prop, route: '/api/asset-generator/environment-props' });
+        props.push({ prop, route: '/api/asset-generator/environment-props', group: 'Environment props' });
       }
     }
-    for (const { prop, route } of props) {
+    let groupEl = null;
+    for (const { prop, route, group } of props) {
+      if (groupEl?.label !== group) {
+        groupEl = document.createElement('optgroup');
+        groupEl.label = group;
+        envSelect.appendChild(groupEl);
+      }
       const option = document.createElement('option');
       option.value = prop.id;
       option.dataset.route = route;
       option.textContent = `${String(prop.asset_number ?? '').padStart(2, '0')} · ${prop.name} (${prop.category_code || prop.category || 'env'})`;
-      envSelect.appendChild(option);
+      groupEl.appendChild(option);
     }
     const envCount = props.length;
-    const collectionName = registered[0]?.collection || 'ENV-PROP-01';
     const envNote = $('ag-env-prop-note');
     if (envNote) {
       envNote.textContent = envCount
-        ? `${collectionName} experimental collection: ${envCount} data-driven collection recipes. Load one into the editor like an imported recipe, adjust its parameters, regenerate and export GLB; built-in character templates stay unchanged.`
+        ? `${envCount} props, experimental. Pick one to load it, then adjust its parameters or JSON and export GLB. The medieval kit is textured and stays under 300 triangles per prop.`
         : 'Environment prop recipes are not available in this checkout.';
     }
   }
@@ -1222,12 +1272,20 @@ function bindUi() {
     const id = $('ag-template-select').value;
     if (id) loadTemplate(id);
   });
-  $('ag-load-env-btn').addEventListener('click', () => {
+  const loadSelectedProp = () => {
     const select = $('ag-env-prop-select');
     const id = select.value;
     if (!id) return;
     const route = select.selectedOptions[0]?.dataset.route || '/api/asset-generator/environment-props';
     loadEnvironmentProp(id, route);
+  };
+  $('ag-env-prop-select').addEventListener('change', loadSelectedProp);
+  $('ag-load-env-btn').addEventListener('click', loadSelectedProp);
+  $('ag-variation-btn').addEventListener('click', () => {
+    const seed = $('ag-param-seed');
+    if (!seed) return;
+    seed.value = Number(seed.value) >= Number(seed.max || Infinity) ? seed.min || 1 : Number(seed.value) + 1;
+    seed.dispatchEvent(new Event('input'));
   });
   $('ag-generate-btn').addEventListener('click', () => generate());
   $('ag-recipe-id').addEventListener('input', (ev) => {

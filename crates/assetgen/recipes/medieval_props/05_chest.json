@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "id": "prop.chest",
+  "name": "Iron-bound chest",
+  "category": "prop.container",
+  "revision": 1,
+  "description": "Plank chest with a barrel lid, wrapped iron straps, side handles and a shield-shaped lock plate.",
+  "measurements": "",
+  "parameters": {
+    "size": {
+      "label": "Uniform size",
+      "type": "number",
+      "description": "Scales every part; texture density stays physical.",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.05,
+      "default": 1
+    },
+    "wear": {
+      "label": "Wear",
+      "type": "number",
+      "description": "Grime, weathering, chipping and rust amount.",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.35
+    },
+    "seed": {
+      "label": "Texture seed",
+      "type": "integer",
+      "description": "Selects another deterministic texture variation.",
+      "min": 1,
+      "max": 9999,
+      "step": 1,
+      "default": 7
+    },
+    "wood_color": {
+      "label": "Wood colour",
+      "type": "color",
+      "description": "Linear RGB of the light wood grain.",
+      "default": [0.34, 0.205, 0.105]
+    },
+    "metal_color": {
+      "label": "Iron colour",
+      "type": "color",
+      "description": "Linear RGB of the iron fittings.",
+      "default": [0.2, 0.205, 0.215]
+    }
+  },
+  "parameter_values": {},
+  "budget": {
+    "max_triangles": 300,
+    "max_texture_size": 128,
+    "max_texture_bytes": 200000
+  },
+  "texture_sets": {
+    "planks": {
+      "pattern": "wood_planks",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": "$wood_color",
+      "tile_mm": [860, 420],
+      "cells": 4
+    },
+    "iron": {
+      "pattern": "forged_metal",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": "$metal_color",
+      "tile_mm": [200, 200]
+    }
+  },
+  "materials": {
+    "planks": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "planks",
+      "double_sided": false
+    },
+    "iron": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "iron",
+      "double_sided": false
+    }
+  },
+  "components": [
+    {
+      "id": "body",
+      "material": "planks",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [860, 330, 480],
+        "pos": [0, 185, 0]
+      }
+    },
+    {
+      "id": "lid",
+      "material": "planks",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "extrude",
+        "outline": [[-240, 0], [240, 0], [240, 70], [170, 165], [0, 205], [-170, 165], [-240, 70]],
+        "depth": 860,
+        "pos": [0, 352, 0],
+        "rot": [0, 90, 0]
+      },
+      "uv": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "plinth",
+      "material": "planks",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [890, 40, 510],
+        "pos": [0, 20, 0]
+      }
+    },
+    {
+      "id": "strap_lid_left",
+      "material": "iron",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "extrude",
+        "outline": [[-247, 0], [247, 0], [247, 70], [174.9, 169.9], [0, 212], [-174.9, 169.9], [-247, 70]],
+        "depth": 56,
+        "pos": [-300, 352, 0],
+        "rot": [0, 90, 0]
+      }
+    },
+    {
+      "id": "strap_body_left",
+      "material": "iron",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [56, 310, 494],
+        "pos": [-300, 190, 0]
+      }
+    },
+    {
+      "id": "handle_left",
+      "material": "iron",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "sweep",
+        "radius": 9,
+        "sides": 4,
+        "path": [[-428, 250, -70], [-462, 215, -55], [-462, 215, 55], [-428, 250, 70]]
+      }
+    },
+    {
+      "id": "strap_lid_right",
+      "material": "iron",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "extrude",
+        "outline": [[-247, 0], [247, 0], [247, 70], [174.9, 169.9], [0, 212], [-174.9, 169.9], [-247, 70]],
+        "depth": 56,
+        "pos": [300, 352, 0],
+        "rot": [0, 90, 0]
+      }
+    },
+    {
+      "id": "strap_body_right",
+      "material": "iron",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [56, 310, 494],
+        "pos": [300, 190, 0]
+      }
+    },
+    {
+      "id": "handle_right",
+      "material": "iron",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "sweep",
+        "radius": 9,
+        "sides": 4,
+        "path": [[428, 250, -70], [462, 215, -55], [462, 215, 55], [428, 250, 70]]
+      }
+    },
+    {
+      "id": "lock",
+      "material": "iron",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "extrude",
+        "outline": [[-48, 60], [-48, -25], [0, -70], [48, -25], [48, 60]],
+        "depth": 16,
+        "pos": [0, 322, 247]
+      }
+    },
+    {
+      "id": "hasp",
+      "material": "iron",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "chamfer_box",
+        "size": [44, 96, 18],
+        "chamfer": 6,
+        "pos": [0, 372, 256]
+      }
+    }
+  ],
+  "metadata": {
+    "placement": {
+      "type": "floor",
+      "base_y_mm": 0
+    },
+    "status": "experimental"
+  }
+}

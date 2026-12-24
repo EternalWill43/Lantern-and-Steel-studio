@@ -14,7 +14,7 @@ use std::collections::{BTreeMap, HashMap};
 use std::io::{Read, Write};
 use std::net::{SocketAddr, TcpListener, TcpStream};
 use std::path::{Path, PathBuf};
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
 const MAX_HEADER_BYTES: usize = 32 * 1024;
@@ -61,6 +61,11 @@ pub struct AppState {
     pub custom_model_warnings: Vec<String>,
     /// Local experimental generated-asset recipe store (never canonical parts).
     pub asset_generator_store_dir: PathBuf,
+    /// Neutral-body measurements and surface; constant for a loaded pack.
+    pub asset_generator_body: OnceLock<(
+        las_assetgen::measurements::Measurements,
+        Option<las_assetgen::body_surface::BodySurfaceContext>,
+    )>,
     /// Equipment Studio in-memory session + persisted outfit assembly store.
     pub equipment_studio: Mutex<crate::equipment_studio::EquipmentStudioState>,
 }
@@ -138,6 +143,7 @@ impl AppState {
             custom_models_dir: custom_dir,
             custom_model_warnings: custom_warnings,
             asset_generator_store_dir,
+            asset_generator_body: OnceLock::new(),
             equipment_studio: Mutex::new(crate::equipment_studio::EquipmentStudioState::new(
                 crate::equipment_studio::default_store_dir(),
             )),
@@ -999,28 +1005,31 @@ fn asset_generator_api(req: &Request, app: &AppState, path: &str) -> Option<Resp
     if path == "/api/asset-generator/schema" && req.method == "GET" {
         return Some(Response::json(200, &crate::asset_generator::schema_json()));
     }
-    let measurements = match crate::asset_generator::extract_measurements(&app.pack) {
-        Ok(m) => m,
-        Err(e) => {
-            return Some(Response::error(
-                500,
-                "asset_generator_measurement_failed",
-                format!("{e:#}"),
-            ));
-        }
-    };
-    let neutral_state =
-        CharacterState::human_female(&app.pack.asset_pack, &app.pack.topology_sha256);
-    let body_surface =
-        crate::asset_generator::build_body_surface_context(&app.pack, &neutral_state).ok();
+    if app.asset_generator_body.get().is_none() {
+        let measurements = match crate::asset_generator::extract_measurements(&app.pack) {
+            Ok(m) => m,
+            Err(e) => {
+                return Some(Response::error(
+                    500,
+                    "asset_generator_measurement_failed",
+                    format!("{e:#}"),
+                ));
+            }
+        };
+        let neutral = CharacterState::human_female(&app.pack.asset_pack, &app.pack.topology_sha256);
+        let surface = crate::asset_generator::build_body_surface_context(&app.pack, &neutral).ok();
+        // A concurrent first request computes the same value; either may win.
+        let _ = app.asset_generator_body.set((measurements, surface));
+    }
+    let (measurements, body_surface) = app.asset_generator_body.get()?;
     let process = |req: &Request, include_preview: bool| match asset_generator_request_from_body(
         &req.body,
-        &measurements,
+        measurements,
     ) {
         Ok(request) => {
             let (result, output, source_text) = run_asset_generator_request(
                 request,
-                &measurements,
+                measurements,
                 body_surface.as_ref(),
                 include_preview,
             );
@@ -1030,7 +1039,7 @@ fn asset_generator_api(req: &Request, app: &AppState, path: &str) -> Option<Resp
     };
     match (req.method.as_str(), path) {
         ("GET", "/api/asset-generator/catalog") => {
-            match crate::asset_generator::catalog_json(&measurements) {
+            match crate::asset_generator::catalog_json(measurements) {
                 Ok(v) => Some(Response::json(200, &v)),
                 Err(e) => Some(Response::error(
                     500,
@@ -1217,7 +1226,7 @@ fn asset_generator_api(req: &Request, app: &AppState, path: &str) -> Option<Resp
                     match crate::asset_generator::save_recipe_with_body(
                         &app.asset_generator_store_dir,
                         &out.raw_recipe,
-                        &measurements,
+                        measurements,
                         body_surface.as_ref(),
                     ) {
                         Ok(v) => Some(Response::json(200, &v)),
