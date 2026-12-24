@@ -16,7 +16,7 @@ use glam::{DQuat, DVec3};
 use las_assetgen::body_surface::BodySurfaceContext;
 use las_assetgen::clearance::{SignedSurface, SurfaceTopology, face_lattice};
 use las_assetgen::las66_hierarchy::EQUIPMENT_PIVOTS;
-use pose_compose::layers::CarriageConfig;
+use pose_compose::layers::CarriageArm;
 use serde::Deserialize;
 use serde_json::{Value, json};
 use std::collections::BTreeSet;
@@ -267,28 +267,45 @@ fn least_turns(
     })
 }
 
-/// Smallest outward turn per arm. `held` moves with the arms like a vambrace
-/// does but never stands in their way. `gaits` are the uncorrected samples; the
-/// `looks` the uncorrected normal walk at look limits, each with its look
-/// amount, which decide what is added there. The result is `config` with new
-/// angles, plus a report naming the deciding poses.
-#[allow(clippy::too_many_arguments)]
+/// One set of poses to size arms on: the uncorrected samples, and the same
+/// stances at look limits, each with its look amount.
+pub struct Sizing<'a> {
+    pub poses: &'a [MotionSample],
+    pub looks: &'a [MotionSample],
+    pub look_amounts: &'a [f64],
+}
+
+/// Everything that decides how wide an arm is held.
+pub struct Dress<'a> {
+    pub fitted: &'a FittedRig,
+    pub body: &'a BodySurfaceContext,
+    pub worn: &'a [Worn<'a>],
+    /// Moves with the arms like a vambrace does but never stands in their way.
+    pub held: &'a [Worn<'a>],
+}
+
+/// Smallest turn per arm. The `poses` decide the steady angle, the `looks`
+/// what is added there. Returns `arms` with new angles, plus a report naming
+/// the deciding poses.
 pub fn measure(
-    config: &CarriageConfig,
-    skin_gap_mm: f64,
-    fitted: &FittedRig,
-    body: &BodySurfaceContext,
-    worn: &[Worn<'_>],
-    held: &[Worn<'_>],
-    gaits: &[MotionSample],
-    looks: (&[MotionSample], &[f64]),
-) -> Result<(CarriageConfig, Value)> {
+    arms: &[CarriageArm],
+    max_deg: f64,
+    [skin, gear]: [f64; 2],
+    dress: &Dress<'_>,
+    sizing: &Sizing<'_>,
+) -> Result<(Vec<CarriageArm>, Vec<Value>)> {
+    let &Dress {
+        fitted,
+        body,
+        worn,
+        held,
+    } = dress;
     let lib = action_library()?;
-    let joints = carriage_joints(&lib.skeleton, config);
-    let trees: Vec<_> = joints.iter().map(|a| below(fitted, a.0)).collect();
+    let joints = carriage_joints(&lib.skeleton, arms);
     // What the arms must miss is everything neither arm moves.
+    let trees: Vec<_> = joints.iter().map(|a| below(fitted, a.0)).collect();
     let still = obstacles(body, worn, |w| trees.iter().all(|t| share(w, t) < 1e-3));
-    let arms = joints
+    let turning = joints
         .iter()
         .zip(&trees)
         .map(|(&(joint, axis), tree)| {
@@ -307,15 +324,15 @@ pub fn measure(
         })
         .collect::<Result<Vec<_>>>()?;
     let gaps = Gaps {
-        skin: skin_gap_mm,
-        gear: config.gear_clearance_mm,
-        widest: config.max_out_deg.to_radians(),
+        skin,
+        gear,
+        widest: max_deg.to_radians(),
     };
-    let found = least_turns(&arms, &still, &gaps, fitted, gaits, true);
-    let looked = least_turns(&arms, &still, &gaps, fitted, looks.0, false);
-    let mut out = config.clone();
+    let found = least_turns(&turning, &still, &gaps, fitted, sizing.poses, true);
+    let looked = least_turns(&turning, &still, &gaps, fitted, sizing.looks, false);
+    let mut out = arms.to_vec();
     let mut report = Vec::new();
-    for (a, arm) in arms.iter().enumerate() {
+    for (a, arm) in turning.iter().enumerate() {
         let mut worst = (0f64, false, 0);
         for (i, need) in found.iter().enumerate() {
             if need[a].0 > worst.0 {
@@ -323,31 +340,27 @@ pub fn measure(
             }
         }
         // Round up so the stored number never gives clearance away.
-        let deg = ((worst.0.to_degrees() * 100.0).ceil() / 100.0).min(config.max_out_deg);
+        let deg = ((worst.0.to_degrees() * 100.0).ceil() / 100.0).min(max_deg);
         // Every look has to be covered by its own share of the addition.
         let more = looked
             .iter()
-            .zip(looks.1)
+            .zip(sizing.look_amounts)
             .map(|(need, amount)| ((need[a].0.to_degrees() - deg) / amount.max(0.05)).max(0.0))
             .fold(0f64, f64::max);
-        let more = ((more * 100.0).ceil() / 100.0).min(config.max_out_deg - deg);
-        out.arms[a].out_deg = deg;
-        out.arms[a].look_out_deg = more;
+        let more = ((more * 100.0).ceil() / 100.0).min(max_deg - deg);
+        out[a].out_deg = deg;
+        out[a].look_out_deg = more;
         report.push(json!({
             "joint": fitted.joints[arm.joint].name,
             "out_deg": deg,
             "look_out_deg": more,
-            "decided_by": gaits.get(worst.2).filter(|_| worst.0 > 0.0)
+            "decided_by": sizing.poses.get(worst.2).filter(|_| worst.0 > 0.0)
                 .map(|g| json!({"clip": g.clip, "time_s": g.time_s})),
             // Even the widest carriage touches: the body leaves no room.
             "blocked": worst.1 || looked.iter().any(|n| n[a].1),
         }));
     }
-    Ok((
-        out,
-        json!({"arms": report, "skin_gap_mm": skin_gap_mm, "gear_gap_mm": config.gear_clearance_mm,
-            "worn_pieces": worn.len(), "held_items": held.len(), "samples": gaits.len()}),
-    ))
+    Ok((out, report))
 }
 
 /// Turn one arm of one clip away from part of the body, only while it is near.

@@ -14,7 +14,7 @@
 use anyhow::{Context, Result, anyhow, ensure};
 use glam::{DMat3, DQuat, DVec3};
 use pose_compose::layers::{
-    AimConfig, CarriageConfig, ClipDeclaration, LayerModel, LayerSkeleton, carriage_turn,
+    AimConfig, CarriageArm, CarriageConfig, ClipDeclaration, LayerModel, LayerSkeleton, carriage_turn,
 };
 use pose_compose::{InterpolationMode, PoseClip, PoseFrame};
 use serde::{Deserialize, Serialize};
@@ -1036,8 +1036,8 @@ fn bind_world(sk: &LayerSkeleton, joint: usize) -> DQuat {
 
 /// Joint of every arm in a carriage with its turning axis in the joint's own
 /// bind frame, where the layer model applies it.
-pub fn carriage_joints(sk: &LayerSkeleton, c: &CarriageConfig) -> Vec<(usize, DVec3)> {
-    let arms = c.arms.iter().filter_map(|a| {
+pub fn carriage_joints(sk: &LayerSkeleton, arms: &[CarriageArm]) -> Vec<(usize, DVec3)> {
+    let arms = arms.iter().filter_map(|a| {
         let j = sk.joints.iter().position(|n| *n == a.joint)?;
         Some((j, bind_world(sk, j).inverse() * DVec3::from(a.axis)))
     });
@@ -1045,8 +1045,11 @@ pub fn carriage_joints(sk: &LayerSkeleton, c: &CarriageConfig) -> Vec<(usize, DV
 }
 
 /// Rotations that apply a carriage in full: premultiply each joint's own.
-pub fn carriage_turns(sk: &LayerSkeleton, c: &CarriageConfig) -> Vec<(usize, pose_compose::Quat)> {
-    let arms = c.arms.iter().filter_map(|a| {
+pub fn carriage_turns(
+    sk: &LayerSkeleton,
+    arms: &[CarriageArm],
+) -> Vec<(usize, pose_compose::Quat)> {
+    let arms = arms.iter().filter_map(|a| {
         let j = sk.joints.iter().position(|n| *n == a.joint)?;
         Some((j, carriage_turn(a, bind_world(sk, j).to_array(), 1.0, 0.0)))
     });
@@ -1055,7 +1058,7 @@ pub fn carriage_turns(sk: &LayerSkeleton, c: &CarriageConfig) -> Vec<(usize, pos
 
 /// The library as full-body clips on a fitted character, for contact sweeps and
 /// GLB export: every gait cycle, then every scripted sequence as composed by the
-/// layer model. Between them they exercise every action clip. The normal gaits
+/// layer model. Between them they exercise every action clip. The gaits
 /// carry the arms as `carriage` says. Same shape as
 /// `fighter::build_character_clips`, whose output is unaffected.
 pub fn build_combat_clips(
@@ -1082,7 +1085,7 @@ pub fn build_combat_clips(
     let mut out = Vec::new();
     let mut model = lib.model.clone();
     model.arm_carriage = carriage.clone();
-    let turns = carriage_turns(&lib.skeleton, carriage);
+    let held = [&carriage.arms, &carriage.guard].map(|a| carriage_turns(&lib.skeleton, a));
     let normal = &model.locomotion.normal;
     let is_normal = |id: &String| {
         *id == normal.idle_clip_id
@@ -1095,11 +1098,9 @@ pub fn build_combat_clips(
         }
         let clip = &lib.clips[&d.clip_id];
         let mut frames = clip.frames.clone();
-        if is_normal(&d.clip_id) {
-            for f in &mut frames {
-                for &(j, q) in &turns {
-                    f.rotations[j] = pose_compose::quat_mul(q, f.rotations[j]);
-                }
+        for f in &mut frames {
+            for &(j, q) in &held[usize::from(!is_normal(&d.clip_id))] {
+                f.rotations[j] = pose_compose::quat_mul(q, f.rotations[j]);
             }
         }
         out.push(make_clip(

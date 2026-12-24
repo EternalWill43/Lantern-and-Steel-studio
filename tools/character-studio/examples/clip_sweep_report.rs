@@ -2,10 +2,12 @@
 //! summary, the evidence in `art/preview/equipment-studio/clip-sweep`.
 //!
 //!   CHARACTER_STUDIO_MPFB_DATA=... cargo run --release -p character-studio \
-//!     --example clip_sweep_report -- <out.json> [body substring] [kit]
+//!     --example clip_sweep_report -- <out.json> [body substring] [kit] [clip substring]
 use character_studio::assets::AssetPack;
+use character_studio::clip_sweep::sweep_only;
 use character_studio::equipment_studio::*;
 use character_studio::fighter::preset_state;
+use character_studio::motion_set::clip_set;
 use character_studio::preset::MacroProfile;
 use character_studio::rigid_armor::FITTED;
 use serde_json::{Value, json};
@@ -70,7 +72,10 @@ fn main() -> anyhow::Result<()> {
                 equip.insert(slot, (start.elapsed().as_secs_f64() * 100.).round() / 100.);
             }
             let start = Instant::now();
-            let sweep = sweep_clips(&pack, &s)?;
+            let set = clip_set()?;
+            let sweep = sweep_only(&pack, &s, |id| {
+                set.group(id).is_some_and(|g| g.sweep) && wanted(3, id)
+            })?;
             let sweep_s = start.elapsed().as_secs_f64();
             let mut clips = vec![];
             for c in sweep["clips"].as_array().into_iter().flatten() {
@@ -82,7 +87,11 @@ fn main() -> anyhow::Result<()> {
                         .flatten()
                     {
                         let pair = format!("{} into {}", short(&h["mesh"]), short(&h["against"]));
-                        *by.entry(pair).or_default() += h["pairs"].as_u64().unwrap_or(0);
+                        let own = h["body_self_pairs"].as_u64().unwrap_or(0);
+                        let real = h["pairs"].as_u64().unwrap_or(0) - own;
+                        if real > 0 {
+                            *by.entry(pair).or_default() += real;
+                        }
                     }
                 }
                 let mut most: Vec<_> = by.into_iter().collect();
@@ -94,7 +103,8 @@ fn main() -> anyhow::Result<()> {
                     .filter_map(|r| r["max_edge_change_mm"].as_f64())
                     .fold(0., f64::max);
                 clips.push(json!({"id":c["id"],"samples":c["samples"],"pairs":c["pairs"],"peak_pairs":c["peak_pairs"],
-                    "max_depth_mm":c["max_depth_mm"],"fit_depth_mm":c["fit_depth_mm"],
+                    "body_self_pairs":c["body_self_pairs"],"equipment_pairs":c["equipment_pairs"],
+                    "equipment_depth_mm":c["equipment_depth_mm"],"max_depth_mm":c["max_depth_mm"],"fit_depth_mm":c["fit_depth_mm"],
                     "hand_hip_pairs":c["hand_hip_pairs"],"leg_pairs":c["leg_pairs"],"arm_head_pairs":c["arm_head_pairs"],
                     "weapon_pairs":c["weapon_pairs"],"weapon_depth_mm":c["weapon_depth_mm"],
                     "plate_edge_change_mm":bend,"most":most}));
@@ -108,15 +118,27 @@ fn main() -> anyhow::Result<()> {
                 sum("arm_head_pairs"),
                 sum("weapon_pairs")
             );
+            eprintln!(
+                "  arms {}",
+                sweep["arm_carriage_armed"]["guard"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .chain(sweep["arm_carriage_armed"]["arms"].as_array().into_iter().flatten())
+                    .map(|a| format!("{} {}+{} {} |", short(&a["joint"]), a["out_deg"], a["look_out_deg"], a["blocked"]))
+                    .collect::<String>()
+            );
             for c in clips
                 .iter()
-                .filter(|c| c["pairs"] != 0 || c["weapon_pairs"] != 0)
+                .filter(|c| c["equipment_pairs"] != 0 || c["body_self_pairs"] != 0 || c["weapon_pairs"] != 0)
             {
                 eprintln!(
-                    "  {:26} pairs {:>6} depth {:>5} fit {:>5}  {}",
+                    "  {:26} self {:>5} gear {:>5} depth {:>5} gear {:>5} fit {:>5}  {}",
                     c["id"].as_str().unwrap_or(""),
-                    c["pairs"],
+                    c["body_self_pairs"],
+                    c["equipment_pairs"],
                     c["max_depth_mm"],
+                    c["equipment_depth_mm"],
                     c["fit_depth_mm"],
                     c["most"]
                 );

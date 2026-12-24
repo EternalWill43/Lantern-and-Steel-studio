@@ -1238,10 +1238,10 @@
     return Math.min(y * y + p * p, 1);
   }
   /** Hold the arms of flat pose `q` away from the body. */
-  function carryArms(work, model, weight, q, look) {
-    if (weight <= 0 || !model.arm_carriage) return;
-    model.arm_carriage.arms.forEach((arm, i) => {
-      const { joint, bind } = work.carriage[i];
+  function carryArms(work, arms, prepared, weight, q, look) {
+    if (weight <= 0 || !arms) return;
+    arms.forEach((arm, i) => {
+      const { joint, bind } = prepared[i];
       work.tmp.set(carriageTurn(arm, bind, weight, look));
       mulAt(q, joint * 4, work.tmp, 0, q, joint * 4);
     });
@@ -1275,12 +1275,14 @@
     });
     const path = [...wanted].sort((a, b) => a - b);
     const m = path.length;
+    const prepare = (arms) => (arms || []).map((a) => {
+      const joint = skeleton.joints.indexOf(a.joint);
+      return { joint, bind: bindWorld(joint) };
+    });
     return {
       n, order,
-      carriage: ((model.arm_carriage && model.arm_carriage.arms) || []).map((a) => {
-        const joint = skeleton.joints.indexOf(a.joint);
-        return { joint, bind: bindWorld(joint) };
-      }),
+      carriage: prepare(model.arm_carriage && model.arm_carriage.arms),
+      guard: prepare(model.arm_carriage && model.arm_carriage.guard),
       aimPath: path.map((joint) => {
         const bone = boneOf[joint], p = skeleton.parents[joint];
         const scale = bone >= 0 ? model.aim.bones[bone].scale_by_layer : null;
@@ -1316,11 +1318,15 @@
     claims.fill(-1);
     activity.fill(0);
     const carried = model.layers.findIndex((l) => l.kind === 'carriage' && l.enabled !== false);
+    const limit = model.aim.max_yaw_deg;
+    const yaw = clamp(rt.look_yaw.x - rt.body_yaw.x, -limit, limit), pitch = rt.look_pitch.x;
+    const look = lookAmount(model.aim, yaw, pitch), turns = model.arm_carriage || {};
+    let carry = 0;
     if (carried >= 0) {
-      const w = clamp(orOne(model.layers[carried].weight), 0, 1) * (1 - g);
-      activity[carried] = w;
-      const limit = model.aim.max_yaw_deg;
-      carryArms(work, model, w, work.base.q, lookAmount(model.aim, clamp(rt.look_yaw.x - rt.body_yaw.x, -limit, limit), rt.look_pitch.x));
+      carry = clamp(orOne(model.layers[carried].weight), 0, 1);
+      activity[carried] = carry * (1 - g);
+      carryArms(work, turns.arms, work.carriage, carry * (1 - g), work.base.q, look);
+      carryArms(work, turns.guard, work.guard, carry * g, work.base.q, look);
     }
     let aimWeight = 0;
     for (let k = 0; k < rt.history.length; k++) {
@@ -1337,6 +1343,7 @@
         activity[prepared.layer] += (w - activity[prepared.layer]) * alpha;
         if (!track || w <= 1e-9) continue;
         sampleFlat(flatClip(clips, track.clip_id), local, state.duration_s == null, s);
+        if (!prepared.additive) carryArms(work, turns.guard, work.guard, carry * orZero(track.guard_carry), s.q, look);
         const { joints, weights } = prepared;
         for (let i = 0; i < joints.length; i++) {
           const j = joints[i], mw = weights[i] * w;
@@ -1354,8 +1361,6 @@
       if (alpha >= 1) { work.target = work.pose; work.pose = out; } else blendFlat(work.pose, out, alpha);
     }
 
-    const limit = model.aim.max_yaw_deg;
-    const yaw = clamp(rt.look_yaw.x - rt.body_yaw.x, -limit, limit), pitch = rt.look_pitch.x;
     for (let i = 0; i < model.layers.length; i++) {
       const l = model.layers[i];
       if (l.kind === 'base') activity[i] = 1;

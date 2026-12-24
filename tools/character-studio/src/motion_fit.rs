@@ -15,7 +15,7 @@ use crate::rig::FittedRig;
 use anyhow::{Context, Result, ensure};
 use glam::{DMat3, DMat4, DVec3, DVec4};
 use las_assetgen::body_surface::BodySurfaceContext;
-use las_assetgen::clearance::{SignedSurface, SurfaceTopology, face_lattice, max_depth};
+use las_assetgen::clearance::{SignedSurface, SurfaceTopology, face_lattice};
 use las_assetgen::generator::{ComponentInfo, GeneratedMesh};
 use las_assetgen::math::{dot, len, lerp, sub};
 use las_assetgen::mesh::{RenderMesh, recompute_normals};
@@ -99,15 +99,30 @@ impl MotionSample {
     }
 }
 
-/// Deepest point of the listed faces below another garment, in millimetres.
+/// Deepest point of the listed faces below another garment, in millimetres,
+/// and the deepest of those that `free` accepts.
 pub fn depth_between(
     under: &[[f64; 3]],
     under_faces: &[[u32; 3]],
     verts: &[[f64; 3]],
     faces: impl IntoIterator<Item = [u32; 3]>,
-) -> f64 {
+    free: impl Fn([u32; 3], [f64; 3]) -> bool,
+) -> [f64; 2] {
     let topology = SurfaceTopology::new(under_faces.to_vec());
-    max_depth(&SignedSurface::new(&topology, under), verts, faces).0
+    let surface = SignedSurface::new(&topology, under);
+    let lattice = face_lattice(6);
+    let mut out = [0.; 2];
+    for f in faces {
+        for &b in &lattice {
+            let hit = surface.query(mix(verts, f, b));
+            let depth = hit.map_or(0., |h| -h.distance);
+            out[0] = depth.max(out[0]);
+            if depth > out[1] && free(f, b) {
+                out[1] = depth;
+            }
+        }
+    }
+    out
 }
 
 /// Measures garment contacts against posed skin for the clip sweep.
@@ -132,6 +147,44 @@ pub struct Contact {
     /// free: the garment sank by itself. Elsewhere the body closed that
     /// space, by folding or by bringing another limb against it.
     pub fit_mm: f64,
+    /// Deepest point where the posed skin leaves room for the material itself.
+    pub gear_mm: f64,
+}
+
+/// Where two triangles cross: the middle of the points their edges cut.
+pub fn crossing(a: [[f64; 3]; 3], b: [[f64; 3]; 3]) -> [f64; 3] {
+    let (a, b) = (a.map(DVec3::from_array), b.map(DVec3::from_array));
+    let (mut sum, mut found) = (DVec3::ZERO, 0.);
+    for (e, t) in [(a, b), (b, a)] {
+        let n = (t[1] - t[0]).cross(t[2] - t[0]);
+        for k in 0..3 {
+            let (p, q) = (e[k], e[(k + 1) % 3]);
+            let (dp, dq) = ((p - t[0]).dot(n), (q - t[0]).dot(n));
+            if (dp <= 0.) == (dq <= 0.) {
+                continue;
+            }
+            let at = p + (q - p) * (dp / (dp - dq));
+            if (0..3).all(|i| (t[(i + 1) % 3] - t[i]).cross(at - t[i]).dot(n) >= -1e-9) {
+                sum += at;
+                found += 1.;
+            }
+        }
+    }
+    if found == 0. {
+        // Only touching: any shared point serves.
+        return ((a[0] + a[1] + a[2] + b[0] + b[1] + b[2]) / 6.).to_array();
+    }
+    (sum / found).to_array()
+}
+
+/// Barycentric coordinates of the point of `t`'s plane nearest `p`.
+fn barycentric(t: [[f64; 3]; 3], p: [f64; 3]) -> [f64; 3] {
+    let (t, p) = (t.map(DVec3::from_array), DVec3::from_array(p));
+    let n = (t[1] - t[0]).cross(t[2] - t[0]);
+    let area = n.length_squared().max(1e-18);
+    let u = (t[2] - t[1]).cross(p - t[1]).dot(n) / area;
+    let v = (t[0] - t[2]).cross(p - t[2]).dot(n) / area;
+    [u, v, 1. - u - v].map(|b| b.clamp(0., 1.))
 }
 
 pub fn skin_topology(body: &BodySurfaceContext) -> SurfaceTopology {
@@ -191,20 +244,36 @@ impl PosedRuler<'_> {
             .collect()
     }
 
+    /// Whether the bare skin under this spot of a garment has `material_mm`
+    /// of free space above it. Where it does not, the body touches itself, or
+    /// all but, and nothing worn there can avoid a contact.
+    pub fn has_space(&self, mesh: usize, f: [u32; 3], b: [f64; 3], material_mm: f64) -> bool {
+        let p = mix(&self.ruler.rest[mesh], f, b);
+        Anchor::new(&self.ruler.rest_skin, self.ruler.body, p)
+            .is_none_or(|a| a.room(&self.surface, &self.skin, material_mm) >= material_mm)
+    }
+
+    /// The same at a posed point of face `f`.
+    pub fn has_space_at(
+        &self,
+        mesh: usize,
+        verts: &[[f64; 3]],
+        f: [u32; 3],
+        at: [f64; 3],
+        material_mm: f64,
+    ) -> bool {
+        let b = barycentric(f.map(|v| verts[v as usize]), at);
+        self.has_space(mesh, f, b, material_mm)
+    }
+
     pub fn contact(
         &self,
         mesh: usize,
         verts: &[[f64; 3]],
         faces: impl IntoIterator<Item = [u32; 3]>,
+        material_mm: f64,
     ) -> Contact {
         let lattice = face_lattice(6);
-        let mix = |v: &[[f64; 3]], f: [u32; 3], b: [f64; 3]| {
-            (0..3)
-                .fold(DVec3::ZERO, |p, k| {
-                    p + DVec3::from_array(v[f[k] as usize]) * b[k]
-                })
-                .to_array()
-        };
         let mut deep = Vec::new();
         for f in faces {
             for &b in &lattice {
@@ -219,8 +288,14 @@ impl PosedRuler<'_> {
         // From the deepest point down, stop at the first with its space free.
         let mut out = Contact {
             depth_mm: deep.first().map_or(0., |d| d.0),
-            fit_mm: 0.,
+            ..Default::default()
         };
+        for &(depth, f, b) in &deep {
+            if self.has_space(mesh, f, b, material_mm) {
+                out.gear_mm = depth;
+                break;
+            }
+        }
         for (depth, f, b) in deep {
             let p = mix(&self.ruler.rest[mesh], f, b);
             let free = Anchor::new(&self.ruler.rest_skin, self.ruler.body, p).is_none_or(|a| {
@@ -234,6 +309,14 @@ impl PosedRuler<'_> {
         }
         out
     }
+}
+
+fn mix(v: &[[f64; 3]], f: [u32; 3], b: [f64; 3]) -> [f64; 3] {
+    (0..3)
+        .fold(DVec3::ZERO, |p, k| {
+            p + DVec3::from_array(v[f[k] as usize]) * b[k]
+        })
+        .to_array()
 }
 
 pub fn canonical_to_mm(verts_m: &[[f64; 3]]) -> Vec<[f64; 3]> {

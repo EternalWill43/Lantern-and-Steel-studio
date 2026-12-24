@@ -97,6 +97,13 @@ pub struct CarriageConfig {
     pub fit_clearance_mm: f64,
     pub max_out_deg: f64,
     pub arms: Vec<CarriageArm>,
+    /// Largest turn of a guard arm.
+    #[serde(default)]
+    pub max_guard_deg: f64,
+    /// Turns that hold a guarding arm off the chest. The guarded gaits take
+    /// them in full, action tracks by their `guard_carry`.
+    #[serde(default)]
+    pub guard: Vec<CarriageArm>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -169,6 +176,9 @@ pub struct ActionTrack {
     pub clip_id: String,
     #[serde(default = "one")]
     pub weight: f64,
+    /// Share of the guard carriage this arm takes while the track plays.
+    #[serde(default)]
+    pub guard_carry: f64,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -368,7 +378,8 @@ impl LayerModel {
             errors.push("at most one 'carriage' layer is allowed".into());
         }
         let c = &self.arm_carriage;
-        for arm in &c.arms {
+        let normal = c.arms.iter().map(|a| (a, c.max_out_deg));
+        for (arm, max) in normal.chain(c.guard.iter().map(|a| (a, c.max_guard_deg))) {
             if !known.contains(arm.joint.as_str()) {
                 errors.push(format!("arm_carriage uses unknown joint '{}'", arm.joint));
             }
@@ -377,9 +388,9 @@ impl LayerModel {
                 errors.push(format!("arm_carriage axis of '{}' must be unit", arm.joint));
             }
             let widest = arm.out_deg + arm.look_out_deg;
-            if !(arm.out_deg >= 0.0 && arm.look_out_deg >= 0.0 && widest <= c.max_out_deg) {
+            if !(arm.out_deg >= 0.0 && arm.look_out_deg >= 0.0 && widest <= max) {
                 errors.push(format!(
-                    "arm_carriage angles of '{}' must add up to 0..max_out_deg",
+                    "arm_carriage angles of '{}' must add up to 0..{max}",
                     arm.joint
                 ));
             }
@@ -390,6 +401,7 @@ impl LayerModel {
             ("gear_clearance_mm", c.gear_clearance_mm),
             ("fit_clearance_mm", c.fit_clearance_mm),
             ("max_out_deg", c.max_out_deg),
+            ("max_guard_deg", c.max_guard_deg),
             ("sensitivity_deg_per_px", a.sensitivity_deg_per_px),
             ("max_yaw_deg", a.max_yaw_deg),
             ("max_pitch_up_deg", a.max_pitch_up_deg),
@@ -466,6 +478,11 @@ impl LayerModel {
         }
         for (id, s) in &self.states {
             for (layer, track) in &s.tracks {
+                if !(0.0..=1.0).contains(&track.guard_carry) {
+                    errors.push(format!(
+                        "state '{id}' track '{layer}' guard_carry must be 0..1"
+                    ));
+                }
                 match self.layer(layer).map(|l| l.kind) {
                     Some(LayerKind::Override | LayerKind::Additive) => {}
                     _ => errors.push(format!(
@@ -881,6 +898,7 @@ pub struct LayerWork {
     order: Vec<PreparedLayer>,
     /// Joint and actor-space bind orientation per entry of the carriage.
     carriage: Vec<(usize, Quat)>,
+    guard: Vec<(usize, Quat)>,
     aim_path: Vec<AimStep>,
     aim_scratch: Vec<AimScratch>,
     base: SampledPose,
@@ -987,10 +1005,16 @@ impl LayerWork {
             }
             q
         };
-        let carriage = model.arm_carriage.arms.iter().filter_map(|a| {
-            let j = skeleton.joints.iter().position(|n| *n == a.joint)?;
-            Some((j, bind_world(j)))
-        });
+        let prepare = |arms: &[CarriageArm]| -> Vec<(usize, Quat)> {
+            arms.iter()
+                .filter_map(|a| {
+                    let j = skeleton.joints.iter().position(|n| *n == a.joint)?;
+                    Some((j, bind_world(j)))
+                })
+                .collect()
+        };
+        let carriage = prepare(&model.arm_carriage.arms);
+        let guard = prepare(&model.arm_carriage.guard);
         // Aim only has to walk its bones and their ancestors.
         let bone_of = |j: usize| {
             let name = &skeleton.joints[j];
@@ -1028,7 +1052,8 @@ impl LayerWork {
             aim: Vec::with_capacity(model.aim.bones.len()),
             aim_scratch: vec![rest; aim_path.len()],
             aim_path,
-            carriage: carriage.collect(),
+            carriage,
+            guard,
             order,
             base: pose.clone(),
             target: pose.clone(),
@@ -1071,21 +1096,20 @@ impl LayerWork {
         let pitch = rt.look_pitch.x;
         self.claims.fill(-1);
         self.activity.fill(0.0);
-        // Guarded gaits hold the hands in front and need no extra room.
+        // Normal gaits hold the hands off the hips, guarded ones off the chest.
+        let look = look_amount(&model.aim, yaw, pitch);
+        let mut carry = 0.0;
         if let Some(i) = model
             .layers
             .iter()
             .position(|l| l.kind == LayerKind::Carriage && l.enabled)
         {
-            let w = model.layers[i].weight.clamp(0.0, 1.0) * (1.0 - g);
-            self.activity[i] = w;
-            carry_arms(
-                &model.arm_carriage,
-                &self.carriage,
-                w,
-                look_amount(&model.aim, yaw, pitch),
-                &mut self.base.rotations,
-            );
+            carry = model.layers[i].weight.clamp(0.0, 1.0);
+            self.activity[i] = carry * (1.0 - g);
+            let c = &model.arm_carriage;
+            let q = &mut self.base.rotations;
+            carry_arms(&c.arms, &self.carriage, carry * (1.0 - g), look, q);
+            carry_arms(&c.guard, &self.guard, carry * g, look, q);
         }
 
         // 2. ACTION: each entered state is a complete pose over the same base.
@@ -1111,6 +1135,12 @@ impl LayerWork {
                 };
                 let clip = find_clip(clips, &track.clip_id, n)?;
                 sample_clip_into(clip, local, state.duration_s.is_none(), &mut self.sample);
+                if !prepared.additive {
+                    // Arms outside the mask are never read from the sample.
+                    let arms = &model.arm_carriage.guard;
+                    let (w, q) = (carry * track.guard_carry, &mut self.sample.rotations);
+                    carry_arms(arms, &self.guard, w, look, q);
+                }
                 let (out, s) = (&mut self.target, &self.sample);
                 for &(j, mask) in &prepared.mask {
                     let mw = mask * w;
@@ -1229,7 +1259,7 @@ impl LayerWork {
 }
 
 fn carry_arms(
-    cfg: &CarriageConfig,
+    turns: &[CarriageArm],
     arms: &[(usize, Quat)],
     weight: f64,
     look: f64,
@@ -1238,7 +1268,7 @@ fn carry_arms(
     if weight <= 0.0 {
         return;
     }
-    for (arm, &(j, bind)) in cfg.arms.iter().zip(arms) {
+    for (arm, &(j, bind)) in turns.iter().zip(arms) {
         rotations[j] = quat_mul(carriage_turn(arm, bind, weight, look), rotations[j]);
     }
 }

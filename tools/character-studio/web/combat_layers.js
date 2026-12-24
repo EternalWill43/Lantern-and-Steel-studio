@@ -250,7 +250,10 @@
       const f = Q.flatClip(L.data.clips, L.clip.id);
       Q.sampleFlat(f, L.clip.phase * f.length, true, w.pose);
       const layer = L.model.layers.find((l) => l.kind === 'carriage' && l.enabled !== false);
-      if (layer && isNormalGait(L.clip.id)) Q.carryArms(w, L.model, layer.weight ?? 1, w.pose.q, 0);
+      if (layer) {
+        const held = isNormalGait(L.clip.id) ? 'arms' : 'guard';
+        Q.carryArms(w, L.model.arm_carriage[held], held === 'arms' ? w.carriage : w.guard, layer.weight ?? 1, w.pose.q, 0);
+      }
       w.claims.fill(-1);
     }
     for (let j = 0; j < w.n; j++) {
@@ -358,7 +361,7 @@
   const layerChip = (id) => el('span', { className: 'cl-chip', textContent: id, style: `--chip:${color(id)}` });
   function layerBones(layer) {
     if (layer.kind === 'aim') return L.model.aim.bones.length;
-    if (layer.kind === 'carriage') return L.model.arm_carriage.arms.length;
+    if (layer.kind === 'carriage') return new Set([...L.model.arm_carriage.arms, ...(L.model.arm_carriage.guard || [])].map((a) => a.joint)).size;
     return Q.layerMask(L.model, layer, L.data.joints).filter((w) => w > 0).length;
   }
 
@@ -592,7 +595,7 @@
       const clip = state.tracks?.[l.id]?.clip_id;
       const what = clip ? ` · ${clip} ${o.state_time_s.toFixed(2)}s` : l.kind === 'base' ? ` · phase ${L.rt.phase_cycles.toFixed(2)}` : '';
       const arms = l.kind === 'carriage'
-        ? L.model.arm_carriage.arms.map((a) => ` · ${a.joint.replace('mixamorig:', '')} ${a.out_deg.toFixed(1)}°`).join('') : '';
+        ? L.model.arm_carriage[L.rt.stance.x > 0.5 ? 'guard' : 'arms'].map((a) => ` · ${a.joint.replace('mixamorig:', '')} ${a.out_deg.toFixed(1)}°`).join('') : '';
       if (n) n.textContent = `${(w.activity[i] * 100).toFixed(0)}%${what}${arms}`;
     });
     const aim = {};
