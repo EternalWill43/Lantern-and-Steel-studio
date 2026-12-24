@@ -901,7 +901,7 @@
     const stripComps = (p.component_reports || []).filter((c) => c.body_aware);
     for (const c of stripComps) {
       const ba = c.body_aware;
-      if (ba.operation === 'tailored_torso' || ba.operation === 'tailored_lower') {
+      if (['tailored_torso', 'tailored_lower', 'tailored_arm'].includes(ba.operation)) {
         lines.push(`${ba.layer}${ba.plate_section ? ' / ' + ba.plate_section : ''} over ${ba.underlying_mesh || 'body'} · ease ${ba.ease_mm.join('/')} mm · clearance ${ba.clearance_mm} mm · thickness ${ba.thickness_mm} mm`);
         continue;
       }
@@ -1257,7 +1257,7 @@
       if (data.rebuilt_slots?.length > 1 || isTailored(data.piece) || isTailored(existing)) {
         await reloadPreview();
         selectPiece(slot);
-        toast(`Fitted: ${data.rebuilt_slots.join(', ')}`);
+        toastFit(data.piece, `Fitted: ${data.rebuilt_slots.join(', ')}`);
         return;
       }
       const piece = data.piece;
@@ -1274,7 +1274,7 @@
       renderMaterialControls();
       renderDiagnostics();
       refreshOverlays();
-      toast(`Piece '${slot}' updated independently`);
+      toastFit(piece, `Piece '${slot}' updated independently`);
     } catch (err) {
       state.lastValidation = {
         ok: false,
@@ -1285,8 +1285,14 @@
     }
   }
 
+  // A piece that cuts through skin or another layer must not look like a success.
+  function toastFit(piece, message) {
+    const clash = piece?.warnings?.find((w) => w.startsWith('not fitted: '));
+    toast(clash || message, Boolean(clash));
+  }
+
   function isTailored(piece) {
-    return piece?.component_reports?.some(c => ['tailored_torso', 'tailored_lower', 'fitted_plate'].includes(c.geometry_type));
+    return piece?.component_reports?.some(c => ['tailored_torso', 'tailored_lower', 'tailored_arm', 'fitted_plate'].includes(c.geometry_type));
   }
 
   async function handlePieceState(patch, successMessage) {
@@ -1487,7 +1493,8 @@
         $('es-slot-input').value = f.suggested_slot;
         $('es-layer-input').value = '';
         $('es-recipe-text').value = f.recipe_text;
-        $('es-recipe-file-name').textContent = `${button.textContent} → ${f.suggested_slot} · click Apply & regenerate piece`;
+        $('es-recipe-file-name').textContent = `${button.textContent} → ${f.suggested_slot}`;
+        handleApplyPiece();
       };
     }
     $('es-tier').onchange = renderDiagnostics;

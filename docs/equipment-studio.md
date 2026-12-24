@@ -2,8 +2,8 @@
 
 **D54 update:** [procedural tailoring](procedural-tailoring.md) describes the
 JSON format, fitted torso layers, full clip sweep and **7,500 triangle**
-budgeted derivative. Use **Tailored linen** then **Apply & regenerate piece**
-to compare with the revision 3 default. Save the current assembly first.
+budgeted derivative. A new session opens in fitted linen, sleeves, trousers,
+boots, bracers, cuirass and pauldrons. Garment and armor buttons equip at once.
 
 **Status:** implemented on `main` (D51 single-checkout policy); experimental
 authoring tooling, **not** artistic acceptance or production promotion. Owner
@@ -23,13 +23,11 @@ The bundled demonstration uses the owner's `dark_elf_female.json` config
 (byte-identical copy at
 `tools/character-studio/assets/equipment_studio/owner_dark_elf_female.json`,
 SHA-256 `e8a20eb9d3cfd525ed81a70e769b27a19780d9e9533642b9258c9af45fd294b5`)
-and now loads the owner's **dark elf linen tunic** fixture by default
-(`tools/character-studio/assets/equipment_studio/fixtures/dark_elf_linen_tunic.json`,
-revision 3) whose shoulder straps are built with the new
-`surface_conforming_strip` operation against the evaluated body surface. Plain
-fitted tunic and bracer engineering fixtures remain available under
-`fixtures/` and in the UI. This is a focused tunic-fitting demonstration, not
-a complete outfit, class kit or artistic pass.
+and opens in a fitted light outfit built from the `tailored_*` and `fitted_*`
+fixtures under `tools/character-studio/assets/equipment_studio/fixtures/`. Its
+budgeted export is 7,500 triangles by GLB index count. The earlier dark elf linen
+tunic, plain tunic and plain bracers stay available as **Load** buttons. They are
+not refitted to layers, and the page warns when one cuts through another piece.
 
 ## Launch and URL
 

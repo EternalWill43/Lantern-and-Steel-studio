@@ -3,10 +3,11 @@ use character_studio::assets::AssetPack;
 use character_studio::equipment_studio::{
     ANATOMY_SCHEMA, ANATOMY_SCHEMA_VERSION, DARK_ELF_LINEN_TUNIC_TEXT, EquipmentSession,
     FIXTURE_BRACERS_TEXT, FIXTURE_TUNIC_TEXT, OUTFIT_ASSEMBLY_SCHEMA,
-    OUTFIT_ASSEMBLY_SCHEMA_VERSION, SetPieceRequest, SetPieceStateRequest, anatomy_schema_json,
-    build_authoring_bundle, build_full_report, build_preview_json, export_session_glb,
-    load_assembly_document, save_assembly,
+    OUTFIT_ASSEMBLY_SCHEMA_VERSION, OWNER_CHARACTER_TEXT, SetPieceRequest, SetPieceStateRequest,
+    anatomy_schema_json, build_authoring_bundle, build_full_report, build_preview_json,
+    export_budget_glb, export_session_glb, load_assembly_document, save_assembly,
 };
+use character_studio::glb::parse_glb;
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
 use std::io::{Read, Write};
@@ -107,18 +108,94 @@ fn http_post_json(addr: SocketAddr, path: &str, body: &str) -> (u16, String, Vec
 }
 
 #[test]
+fn new_sessions_open_in_a_fitted_outfit() {
+    let Some(pack) = load_pack_or_skip() else {
+        return;
+    };
+    let mut s = EquipmentSession::default_for_pack(&pack, temp_store_dir("default")).unwrap();
+    let slots: Vec<_> = s.pieces.iter().map(|p| p.slot.as_str()).collect();
+    assert_eq!(
+        slots,
+        [
+            "torso",
+            "legs",
+            "feet",
+            "sleeves",
+            "bracers",
+            "cuirass",
+            "shoulders"
+        ]
+    );
+    for (slot, cp) in &s.compiled {
+        assert!(cp.warnings.is_empty(), "{slot}: {:?}", cp.warnings);
+    }
+    let preview = build_preview_json(&pack, &s).unwrap();
+    assert_eq!(
+        preview["diagnostics"]["rest_body_equipment_intersection_pairs"],
+        0
+    );
+    let glb = export_budget_glb(&pack, &s, 7500).unwrap();
+    let doc = parse_glb(&glb.bytes).unwrap();
+    let triangles: u64 = doc.json["meshes"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .flat_map(|m| m["primitives"].as_array().unwrap())
+        .map(|p| {
+            let i = p["indices"].as_u64().unwrap() as usize;
+            doc.json["accessors"][i]["count"].as_u64().unwrap() / 3
+        })
+        .sum();
+    eprintln!("default outfit: {triangles} triangles in the budgeted file");
+    assert!(triangles <= 7500);
+
+    // The older bracers have no fit against the sleeves they now cover.
+    let mut wear = |slot: &str, text: &str| {
+        let req = json!({"slot":slot,"recipe_text":text,"equipped":true});
+        s.set_piece(&pack, serde_json::from_value(req).unwrap())
+    };
+    let piece = wear("forearms", FIXTURE_BRACERS_TEXT).unwrap()["piece"].take();
+    let warnings = piece["warnings"].to_string();
+    assert!(
+        warnings.contains("not fitted: 'forearms' cuts through"),
+        "{warnings}"
+    );
+    // Static Asset Generator models are refused with a reason.
+    for id in [
+        "armor_gothic",
+        "armor_steel",
+        "dress_dark_elf",
+        "dress_kirtle",
+    ] {
+        let templates =
+            Path::new(env!("CARGO_MANIFEST_DIR")).join("../../crates/assetgen/templates");
+        let text = std::fs::read_to_string(templates.join(format!("{id}.json"))).unwrap();
+        let error = format!("{:#}", wear("extra", &text).unwrap_err());
+        assert!(error.contains("without an equipment_rig"), "{id}: {error}");
+    }
+    assert_eq!(s.pieces.len(), 8);
+}
+
+#[test]
 fn equipment_studio_anatomy_piece_independence_assembly_bundle_and_glb() {
     let Some(pack) = load_pack_or_skip() else {
         return;
     };
     let store_dir = temp_store_dir("backend");
-    let mut session = EquipmentSession::default_for_pack(&pack, store_dir.clone())
-        .expect("default equipment studio session");
-    assert_eq!(
-        session.pieces.len(),
-        1,
-        "default demonstrates the surface-conforming linen tunic on the owner character"
-    );
+    let mut session =
+        EquipmentSession::from_character(&pack, OWNER_CHARACTER_TEXT, "owner", store_dir.clone())
+            .expect("owner session");
+    session
+        .set_piece(
+            &pack,
+            serde_json::from_value(json!({
+                "slot":"torso","recipe_text":DARK_ELF_LINEN_TUNIC_TEXT,"equipped":true,
+                "recipe_file":"dark_elf_linen_tunic.json"
+            }))
+            .unwrap(),
+        )
+        .expect("surface-conforming linen tunic");
+    assert_eq!(session.pieces.len(), 1);
     assert_eq!(session.pieces[0].slot, "torso");
     assert_eq!(
         session.pieces[0].recipe_id,
@@ -580,6 +657,21 @@ fn equipment_studio_http_routes_preserve_previous_state_on_failures() {
     let index: Value = serde_json::from_slice(&body).unwrap();
     assert_eq!(index["schema"], "las.equipment_studio.index");
     assert_eq!(index["character"]["name"], "Dark elf female");
+    // Trade the default outfit for the single tunic these routes are checked on.
+    let (_, _, body) = http_get(addr, "/api/equipment-studio/preview");
+    let preview: Value = serde_json::from_slice(&body).unwrap();
+    for p in preview["pieces"].as_array().unwrap() {
+        let body = json!({"slot": p["slot"]}).to_string();
+        let (status, _, _) = http_post_json(addr, "/api/equipment-studio/pieces/remove", &body);
+        assert_eq!(status, 200);
+    }
+    let tunic = json!({"slot":"torso","recipe_text":DARK_ELF_LINEN_TUNIC_TEXT,"equipped":true});
+    let (status, _, _) = http_post_json(
+        addr,
+        "/api/equipment-studio/pieces/apply",
+        &tunic.to_string(),
+    );
+    assert_eq!(status, 200);
     let (status, _, body) = http_get(addr, "/api/equipment-studio/preview");
     assert_eq!(status, 200);
     let preview: Value = serde_json::from_slice(&body).unwrap();

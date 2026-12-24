@@ -27,7 +27,7 @@ use las_assetgen::generator::GenerationOutput;
 use las_assetgen::measurements::{
     LimbMeasurement, LimbRow, MeasurementSocket, Measurements, TorsoRow,
 };
-use las_assetgen::tailoring::{LEVELS, Layer, LowerLayer, SIDES};
+use las_assetgen::tailoring::{ArmLayer, LEVELS, Layer, LowerLayer, SIDES};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
@@ -38,6 +38,25 @@ pub const EQUIPMENT_STUDIO_SCHEMA_VERSION: u32 = 1;
 pub const DRESSED_BUDGET: usize = 7500;
 pub const ARTICULATED_PLATE: &str =
     include_str!("../assets/equipment_studio/fixtures/articulated_plate.json");
+/// Arm patterns, inner first.
+pub const ARMS: [(&str, &str); 2] = [
+    (
+        "sleeves",
+        include_str!("../assets/equipment_studio/fixtures/tailored_sleeves.json"),
+    ),
+    (
+        "bracers",
+        include_str!("../assets/equipment_studio/fixtures/tailored_bracers.json"),
+    ),
+];
+/// What a new session wears: a fitted light outfit within the dressed budget.
+pub fn default_outfit() -> impl Iterator<Item = (&'static str, &'static str)> {
+    [TAILORED[0]]
+        .into_iter()
+        .chain(LOWER)
+        .chain(ARMS)
+        .chain(crate::rigid_armor::FITTED.into_iter().take(2))
+}
 pub const LOWER: [(&str, &str); 2] = [
     (
         "legs",
@@ -498,13 +517,7 @@ pub fn build_character_data(
         measurements,
         body_surface,
         fitted,
-        rig_joint_names: pack
-            .rig
-            .spec
-            .joints
-            .iter()
-            .map(|j| j.name.clone())
-            .collect(),
+        rig_joint_names: crate::rigid_armor::palette(pack),
         clips,
         swept,
         motion,
@@ -596,11 +609,48 @@ fn named_torso_landmark(rows: &[TorsoRow], row: &TorsoRow, method: &str) -> Valu
     })
 }
 
-fn pose_clip_entry(clips: &[FighterClip]) -> Vec<Value> {
+/// The viewer's skeleton with the equipment pivots after the LAS66 joints.
+fn preview_skeleton(pack: &AssetPack, character: &CharacterData) -> Result<Value> {
+    let mut skeleton = build_skeleton_preview_for(pack, &character.fitted)?;
+    let joints = skeleton["joints"].as_array_mut().context("joint list")?;
+    let fitted = &character.fitted.joints;
+    let pivots = las_assetgen::las66_hierarchy::EQUIPMENT_PIVOTS;
+    for p in &pivots {
+        let find = |name: &str| fitted.iter().position(|j| j.name == name);
+        let (base, driver) = (
+            find(p.base).context("pivot base")?,
+            find(p.driver).context("pivot driver")?,
+        );
+        // Shares the driver's bind frame, so its bone starts at the same place.
+        let mut joint = joints[driver].clone();
+        let local = fitted[base].bind_world.inverse() * fitted[driver].bind_world;
+        joint["index"] = json!(joints.len());
+        joint["name"] = json!(p.name);
+        joint["parent"] = json!(base);
+        joint["parent_name"] = json!(p.base);
+        joint["role"] = json!("equipment_pivot");
+        joint["weighted"] = json!(false);
+        joint["rest_local"] = json!(local.as_mat4().to_cols_array());
+        joints.push(joint);
+    }
+    Ok(skeleton)
+}
+
+fn pose_clip_entry(pack: &AssetPack, character: &CharacterData) -> Result<Vec<Value>> {
+    let clips = &character.clips;
     clips
         .iter()
         .map(|c| {
-            json!({
+            let mut locals = c.local_matrices.clone();
+            for (frame, state) in locals.iter_mut().zip(&c.states) {
+                let solve = pack
+                    .rig
+                    .solve_pose(&character.fitted, state)
+                    .map_err(|e| anyhow::anyhow!(e))?;
+                let pivots = crate::rigid_armor::pivot_locals(&character.fitted, &solve);
+                frame.extend(pivots.map(|(_, _, m)| m.as_mat4().to_cols_array()));
+            }
+            Ok(json!({
                 "id": c.id,
                 "label": c.label,
                 "looped": c.looped,
@@ -609,8 +659,8 @@ fn pose_clip_entry(clips: &[FighterClip]) -> Vec<Value> {
                 "source": c.source,
                 "variant_id": c.variant_id,
                 "sample_times": c.sample_times,
-                "joint_local_matrices": c.local_matrices,
-            })
+                "joint_local_matrices": locals,
+            }))
         })
         .collect()
 }
@@ -1326,13 +1376,16 @@ fn effective_extra_material(base: &ExtraMaterial, ov: Option<&MaterialOverride>)
 enum FitLayer {
     Torso(Layer),
     Lower(LowerLayer),
+    Arm(ArmLayer),
 }
 
 impl FitLayer {
     fn same_region(self, other: Self) -> bool {
         matches!(
             (self, other),
-            (Self::Torso(_), Self::Torso(_)) | (Self::Lower(_), Self::Lower(_))
+            (Self::Torso(_), Self::Torso(_))
+                | (Self::Lower(_), Self::Lower(_))
+                | (Self::Arm(_), Self::Arm(_))
         )
     }
 }
@@ -1349,6 +1402,9 @@ fn pattern_layer(record: &PieceRecord) -> Result<Option<FitLayer>> {
             }
             las_assetgen::recipe::GeometrySpec::TailoredLower(spec) => {
                 (FitLayer::Lower(spec.layer), false)
+            }
+            las_assetgen::recipe::GeometrySpec::TailoredArm(spec) => {
+                (FitLayer::Arm(spec.layer), false)
             }
             _ => continue,
         };
@@ -1370,7 +1426,7 @@ pub(crate) fn pattern_mesh(cp: &CompiledPiece) -> Result<&las_assetgen::mesh::Re
         .find(|c| {
             matches!(
                 c.geometry_type.as_str(),
-                "tailored_torso" | "tailored_lower"
+                "tailored_torso" | "tailored_lower" | "tailored_arm"
             )
         })
         .context("missing tailored component")?;
@@ -1459,7 +1515,13 @@ fn stage_fit(
             staged.insert(record.slot.clone(), cp);
         }
     }
-    crate::rigid_armor::refit_plates(character, records, previous, &mut staged)?;
+    crate::rigid_armor::refit_plates(
+        character,
+        records,
+        previous,
+        changed.map(|c| c.0),
+        &mut staged,
+    )?;
     // At the waist the trouser top sits inside the shirt. Neither pattern
     // drives the other, but edits must preserve the overlap without crossing.
     if let Some(legs) = layers.get(&FitLayer::Lower(LowerLayer::Trousers)) {
@@ -1550,7 +1612,7 @@ pub(crate) fn compile_piece_within(
     );
     let rig = output.rig.as_ref().with_context(|| {
         format!(
-            "recipe '{}' did not export las_equipment_rig_v1 equipment rig",
+            "recipe '{}' is a static model without an equipment_rig, so it cannot follow a character. Add equipment_rig and bind its components, or start from a tailored or fitted_plate recipe (did not export las_equipment_rig_v1)",
             record.recipe_id
         )
     })?;
@@ -1875,7 +1937,7 @@ pub(crate) fn compile_piece_within(
             "layer": layer,
             "components": comps.len(),
             "geometry_types": comps.iter().filter_map(|c| c["geometry_type"].as_str()).collect::<BTreeSet<_>>().into_iter().collect::<Vec<_>>(),
-            "envelope_supported": comps.iter().any(|c| c["geometry_type"].as_str().is_some_and(|g| g.contains("shell") || g.contains("loft") || matches!(g,"tailored_torso"|"tailored_lower"|"fitted_plate"))),
+            "envelope_supported": comps.iter().any(|c| c["geometry_type"].as_str().is_some_and(|g| g.contains("shell") || g.contains("loft") || matches!(g,"tailored_torso"|"tailored_lower"|"tailored_arm"|"fitted_plate"))),
             "components_detail": comps,
         }));
     }
@@ -2151,20 +2213,12 @@ impl EquipmentSession {
             "bundled owner config (dark_elf_female.json)",
             store_dir,
         )?;
-        session.set_piece(
-            pack,
-            SetPieceRequest {
-                slot: "torso".into(),
-                name: Some("Charcoal linen sleeveless tunic (surface-conforming straps)".into()),
-                recipe_text: DARK_ELF_LINEN_TUNIC_TEXT.to_string(),
-                recipe_file: Some("dark_elf_linen_tunic.json".into()),
-                equipped: true,
-                hidden: false,
-                layer: None,
-                recipe: None,
-                material_overrides: BTreeMap::new(),
-            },
-        )?;
+        for (slot, text) in default_outfit() {
+            session
+                .pieces
+                .push(PieceRecord::from_recipe_text(slot, None, None, None, text)?);
+        }
+        session.compiled = stage_fit(&session.character, &session.pieces, &BTreeMap::new(), None)?;
         Ok(session)
     }
 
@@ -2182,6 +2236,64 @@ impl EquipmentSession {
             store_dir,
             revision: 1,
         })
+    }
+
+    /// Pieces outside the fitted patterns keep whatever shape their recipe
+    /// gives them. Name what each one cuts through at rest.
+    pub fn note_contacts(&mut self) {
+        const NOTE: &str = "not fitted: ";
+        let fitted = |cp: &CompiledPiece| {
+            cp.output.components.iter().any(|c| {
+                c.geometry_type.starts_with("tailored_") || c.geometry_type == "fitted_plate"
+            })
+        };
+        let worn: Vec<&str> = self
+            .pieces
+            .iter()
+            .filter(|p| p.equipped)
+            .map(|p| p.slot.as_str())
+            .collect();
+        let mut notes = BTreeMap::new();
+        for (slot, cp) in self.compiled.iter().filter(|(_, cp)| !fitted(cp)) {
+            let mut hits = Vec::new();
+            if worn.contains(&slot.as_str()) {
+                let mut against = |name: &str, verts: &[[f64; 3]], faces: &[[u32; 3]]| {
+                    let pairs: usize = cp
+                        .output
+                        .meshes
+                        .iter()
+                        .map(|m| {
+                            let m = &m.mesh;
+                            las_assetgen::report::count_triangle_intersections(
+                                verts, faces, &m.verts, &m.faces, 10_000,
+                            )
+                            .0
+                        })
+                        .sum();
+                    if pairs > 0 {
+                        hits.push(format!("{name} ({pairs} triangle pairs)"));
+                    }
+                };
+                let body = &self.character.body_surface;
+                against("the body", &body.positions_mm, &body.skin_faces);
+                for other in worn.iter().filter(|o| *o != slot) {
+                    for m in &self.compiled[*other].output.meshes {
+                        against(&format!("'{other}'"), &m.mesh.verts, &m.mesh.faces);
+                    }
+                }
+            }
+            notes.insert(slot.clone(), hits);
+        }
+        for (slot, hits) in notes {
+            let warnings = &mut self.compiled.get_mut(&slot).expect("listed").warnings;
+            warnings.retain(|w| !w.starts_with(NOTE));
+            if !hits.is_empty() {
+                warnings.push(format!(
+                    "{NOTE}'{slot}' cuts through {} at rest and is not refitted to the body or layers; use a tailored_torso, tailored_lower, tailored_arm or fitted_plate recipe",
+                    hits.join(", ")
+                ));
+            }
+        }
     }
 
     pub fn set_piece(&mut self, pack: &AssetPack, req: SetPieceRequest) -> Result<Value> {
@@ -2224,6 +2336,7 @@ impl EquipmentSession {
         let rebuilt: Vec<_> = staged.keys().cloned().collect();
         self.pieces = records;
         self.compiled.extend(staged);
+        self.note_contacts();
         self.revision += 1;
         let cp = self.compiled.get(&slot).expect("inserted");
         let piece = piece_preview_json(pack, &self.character, &record, cp);
@@ -2280,6 +2393,7 @@ impl EquipmentSession {
             self.compiled.extend(staged);
         }
         self.pieces = records;
+        self.note_contacts();
         self.revision += 1;
         let record = self.pieces[idx].clone();
         let cp = self
@@ -2321,6 +2435,7 @@ impl EquipmentSession {
         self.pieces = records;
         self.compiled.extend(staged);
         self.compiled.remove(slot);
+        self.note_contacts();
         self.revision += 1;
         Ok(json!({
             "ok": true,
@@ -2348,6 +2463,7 @@ impl EquipmentSession {
         self.character = new_character;
         self.pieces = records;
         self.compiled = compiled;
+        self.note_contacts();
         self.revision += 1;
         Ok(json!({
             "ok": true,
@@ -2594,7 +2710,7 @@ fn build_body_preview(pack: &AssetPack, character: &CharacterData) -> Result<Val
 }
 
 pub fn build_preview_json(pack: &AssetPack, session: &EquipmentSession) -> Result<Value> {
-    let skeleton = build_skeleton_preview_for(pack, &session.character.fitted)?;
+    let skeleton = preview_skeleton(pack, &session.character)?;
     let body_part = build_body_preview(pack, &session.character)?;
     let mut materials: BTreeMap<String, Value> = body_part["materials"]
         .as_object()
@@ -2630,7 +2746,7 @@ pub fn build_preview_json(pack: &AssetPack, session: &EquipmentSession) -> Resul
         .collect();
     let mask = compute_body_mask(pack, session);
     let layers = assembly_layers_json(session);
-    let clips_json = pose_clip_entry(&session.character.clips);
+    let clips_json = pose_clip_entry(pack, &session.character)?;
     let validation_summary = json!({
         "all_piece_recipes_valid": session.compiled.values().all(|c| c.validation["ok"] == true),
         "all_weights_normalized_max4": session.compiled.values().all(|c| c.rigging["all_weights_normalized_max4"] == true),
@@ -2675,7 +2791,7 @@ pub fn build_preview_json(pack: &AssetPack, session: &EquipmentSession) -> Resul
             "layers_outer_surfaces": layers,
         },
         "fixtures": {
-            "tailored": TAILORED.into_iter().chain([("plate",ARTICULATED_PLATE)]).chain(LOWER).chain(crate::rigid_armor::FITTED).map(|(slot,text)|json!({"suggested_slot":slot,"recipe_text":text})).collect::<Vec<_>>(),
+            "tailored": TAILORED.into_iter().chain([("plate",ARTICULATED_PLATE)]).chain(LOWER).chain(crate::rigid_armor::FITTED).chain(ARMS).map(|(slot,text)|json!({"suggested_slot":slot,"recipe_text":text})).collect::<Vec<_>>(),
             "dark_elf_linen_tunic": {
                 "label": "Dark elf linen tunic (surface-conforming straps demonstration)",
                 "suggested_slot": "torso",
@@ -2805,7 +2921,13 @@ fn assembly_layers_json(session: &EquipmentSession) -> Value {
                     c["geometry_type"].as_str().is_some_and(|g| {
                         g.contains("shell")
                             || g.contains("loft")
-                            || matches!(g, "tailored_torso" | "tailored_lower" | "fitted_plate")
+                            || matches!(
+                                g,
+                                "tailored_torso"
+                                    | "tailored_lower"
+                                    | "tailored_arm"
+                                    | "fitted_plate"
+                            )
                     })
                 })),
             );
@@ -2870,6 +2992,8 @@ fn pattern_mask(pack: &AssetPack, session: &EquipmentSession) -> BTreeSet<u32> {
         let positions = &session.character.body_surface.positions_mm;
         let covered: Vec<_> = if let FitLayer::Lower(l) = layer {
             lower_coverage(mesh, l, positions)
+        } else if let FitLayer::Arm(_) = layer {
+            las_assetgen::tailoring::arm_covers(mesh, positions)
         } else {
             if matches!(layer, FitLayer::Torso(Layer::Plate)) {
                 continue;
@@ -3207,12 +3331,7 @@ fn pose_mesh_arrays(
     solve: &RigSolve,
     meshes: &[ExtraSkinnedMesh],
 ) -> (Vec<[f64; 3]>, Vec<[u32; 3]>) {
-    let skin_mats: Vec<_> = fitted
-        .joints
-        .iter()
-        .enumerate()
-        .map(|(i, j)| solve.posed_world[i] * j.bind_world.inverse())
-        .collect();
+    let skin_mats = crate::rigid_armor::skin_matrices(fitted, solve);
     let mut verts = Vec::new();
     let mut faces = Vec::new();
     for mesh in meshes {
@@ -3801,6 +3920,7 @@ pub fn load_assembly_document(
     }
     session.pieces = records;
     session.compiled = stage_fit(&session.character, &session.pieces, &BTreeMap::new(), None)?;
+    session.note_contacts();
     session.store_dir = store_dir.to_path_buf();
     session.revision = 1;
     let summary = session.assembly_summary();
@@ -3943,6 +4063,7 @@ fn reduced_motion_report(
                     *by_mesh.entry(&mesh.name).or_insert(0usize) += 1;
                     let lower = mesh.extras["component_geometry"] == "tailored_lower";
                     if lower
+                        || mesh.extras["component_geometry"] == "tailored_arm"
                         || (mesh.extras["component_geometry"] == "tailored_torso"
                             && mesh.extras["physical_layer"] != "plate")
                     {
@@ -4102,6 +4223,7 @@ fn export_outfit(
                 for m in extra_meshes.iter().filter(|m| {
                     m.extras["component_geometry"] == "tailored_torso"
                         || m.extras["component_geometry"] == "tailored_lower"
+                        || m.extras["component_geometry"] == "tailored_arm"
                 }) {
                     let (v, f) = mesh_arrays_canonical(std::slice::from_ref(m));
                     ensure!(

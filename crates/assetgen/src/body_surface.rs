@@ -307,6 +307,54 @@ impl SurfaceBvh {
         }
         best
     }
+
+    /// Visit every triangle a ray crosses beyond `t > 0`, in no particular
+    /// order, with its distance and whether the ray leaves through it.
+    pub(crate) fn crossings(&self, o: Vec3, d: Vec3, mut visit: impl FnMut(f64, bool)) {
+        if self.nodes.is_empty() {
+            return;
+        }
+        let mut stack = vec![0usize];
+        while let Some(ni) = stack.pop() {
+            let node = &self.nodes[ni];
+            let (mut near, mut far) = (0.0_f64, f64::INFINITY);
+            for k in 0..3 {
+                if d[k].abs() < 1e-12 {
+                    if o[k] < node.min[k] || o[k] > node.max[k] {
+                        far = -1.;
+                    }
+                    continue;
+                }
+                let (a, b) = ((node.min[k] - o[k]) / d[k], (node.max[k] - o[k]) / d[k]);
+                near = near.max(a.min(b));
+                far = far.min(a.max(b));
+            }
+            if near > far {
+                continue;
+            }
+            if let (Some(l), Some(r)) = (node.left, node.right) {
+                stack.extend([l, r]);
+                continue;
+            }
+            for &ti in &self.order[node.start..node.end] {
+                let [a, b, c] = self.tris[ti].p;
+                let (e, f) = (sub(b, a), sub(c, a));
+                let h = cross(d, f);
+                let det = dot(e, h);
+                if det.abs() < 1e-12 {
+                    continue;
+                }
+                let rel = sub(o, a);
+                let u = dot(rel, h) / det;
+                let q = cross(rel, e);
+                let v = dot(d, q) / det;
+                let t = dot(f, q) / det;
+                if u >= 0. && v >= 0. && u + v <= 1. && t > 0. {
+                    visit(t, dot(d, cross(e, f)) > 0.);
+                }
+            }
+        }
+    }
 }
 
 fn closest_point_on_triangle(p: Vec3, a: Vec3, b: Vec3, c: Vec3) -> (Vec3, [f64; 3]) {

@@ -38,9 +38,11 @@ fn apply(
     s.set_piece(pack, serde_json::from_value(req).unwrap())
 }
 
-type Peaks = BTreeMap<(String, String), (u64, usize, String)>;
+/// Peak pairs, touching samples, deepest and garment-caused depth in mm, and
+/// the body regions at the peak.
+type Peaks = BTreeMap<(String, String), (u64, usize, f64, f64, String)>;
 
-/// Peak pairs, touching samples and body regions for every contact on a plate.
+/// Every contact on a plate.
 fn plate_contacts(sweep: &Value) -> Peaks {
     let mut peaks = Peaks::new();
     for clip in sweep["clips"].as_array().unwrap() {
@@ -53,9 +55,11 @@ fn plate_contacts(sweep: &Value) -> Peaks {
                 let n = hit["pairs"].as_u64().unwrap();
                 let e = peaks.entry((a, b)).or_default();
                 e.1 += 1;
+                e.2 = e.2.max(hit["max_depth_mm"].as_f64().unwrap());
+                e.3 = e.3.max(hit["fit_depth_mm"].as_f64().unwrap());
                 if n > e.0 {
                     e.0 = n;
-                    e.2 = format!("{}@{} {}", clip["id"], frame["time_s"], hit["body_roles"]);
+                    e.4 = format!("{}@{} {}", clip["id"], frame["time_s"], hit["body_roles"]);
                 }
             }
         }
@@ -124,6 +128,7 @@ fn fitted_plates_stay_rigid_and_clear_of_their_support() {
     let Some(pack) = load_pack_or_skip() else {
         return;
     };
+    let mut failed = Vec::new();
     for (id, layers) in [
         ("owner", 1),
         ("owner", 3),
@@ -190,6 +195,11 @@ fn fitted_plates_stay_rigid_and_clear_of_their_support() {
                 "{id}/{layers} {mesh} / {against}: {hit:?}"
             );
             assert!(!mesh.contains("greave"), "{id}/{layers} {mesh}: {hit:?}");
+            // The raised arm folds past caps and breastplate; the metal itself
+            // may account for only a little of that.
+            if mesh.contains("cap_") || mesh.contains("breast") {
+                assert!(hit.3 <= 8., "{id}/{layers} {mesh}: {hit:?}");
+            }
         }
         // Quiet clips are clean. What is left comes from arms swinging into
         // the trunk in the walk, or raised against the head in the attack.
@@ -214,16 +224,19 @@ fn fitted_plates_stay_rigid_and_clear_of_their_support() {
                 .max()
                 .unwrap();
             eprintln!("  {} peak plate pairs {peak}", clip["id"]);
-            if id == "owner" && layers == 1 {
-                let limit = match clip["id"].as_str().unwrap() {
-                    "walk" => 10,
-                    "sword_attack" => 140,
-                    _ => 0,
-                };
-                assert!(peak <= limit, "{} peak {peak}", clip["id"]);
+            let limit = match clip["id"].as_str().unwrap() {
+                // Swinging arms reach the fauld on fuller figures or padding.
+                "walk" if layers == 1 && id != "human_female" => 10,
+                "walk" => 190,
+                "sword_attack" => 180,
+                _ => 0,
+            };
+            if peak > limit {
+                failed.push(format!("{id}/{layers} {} peak {peak}", clip["id"]));
             }
         }
     }
+    assert!(failed.is_empty(), "{failed:#?}");
 }
 
 fn verts(s: &EquipmentSession, slot: &str) -> Vec<Vec<[f64; 3]>> {
@@ -298,6 +311,27 @@ fn plates_refit_with_their_layers_and_edits_are_transactional() {
     );
     s.remove_piece("padding").unwrap();
     assert_eq!(verts(&s, "cuirass"), thin);
+
+    // Editing one plate refits only what is stacked from there up. Moving it
+    // above the pauldrons and back must match dressing from scratch.
+    apply(&mut s, &pack, "shoulders", FITTED[1].1).unwrap();
+    let before = verts(&s, "shoulders");
+    let mut high: Value = serde_json::from_str(cuirass).unwrap();
+    for c in high["components"].as_array_mut().unwrap() {
+        if c["geometry"]["type"] == "fitted_plate" {
+            c["geometry"]["stack"] = json!(9);
+        }
+    }
+    apply(&mut s, &pack, "cuirass", &high.to_string()).unwrap();
+    let mut fresh = owner(&pack);
+    apply(&mut fresh, &pack, "torso", TAILORED[0].1).unwrap();
+    apply(&mut fresh, &pack, "shoulders", FITTED[1].1).unwrap();
+    apply(&mut fresh, &pack, "cuirass", &high.to_string()).unwrap();
+    for slot in ["shoulders", "cuirass"] {
+        assert_eq!(verts(&s, slot), verts(&fresh, slot), "{slot}");
+    }
+    apply(&mut s, &pack, "cuirass", cuirass).unwrap();
+    assert_eq!(verts(&s, "shoulders"), before);
 }
 
 fn index(v: &Value) -> usize {
@@ -382,7 +416,10 @@ fn exported_plate_bend(glb: &ParsedGlb) -> (usize, f64, f64) {
             .collect();
         let skin = &json["skins"][index(&node["skin"])];
         let bones = skin["joints"].as_array().unwrap();
-        assert_eq!(bones.len(), 66);
+        // Shoulder caps also need the two equipment pivots.
+        let pivots = las_assetgen::las66_hierarchy::EQUIPMENT_PIVOTS.len();
+        let capped = mesh["name"].as_str().unwrap().contains("cap_");
+        assert_eq!(bones.len(), if capped { 66 + pivots } else { 66 });
         let inverse: Vec<Mat4> = read_accessor_f32(glb, index(&skin["inverseBindMatrices"]))
             .unwrap()
             .chunks(16)

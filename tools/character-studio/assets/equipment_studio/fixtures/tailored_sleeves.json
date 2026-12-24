@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "clothing.tailored_sleeves",
+  "name": "Fitted linen sleeves",
+  "revision": 1,
+  "materials": {"linen": {"color":[0.085,0.09,0.105],"rough":0.91,"metal":0,"double_sided":true,"dye_channel":0}},
+  "equipment_rig": {"schema_version":1,"contract":"las_equipment_rig_v1","base_rig":"LAS Humanoid v1"},
+  "components": [{
+    "id": "sleeves",
+    "material": "linen",
+    "anchor": {"type":"anatomical_joint","joint":"mixamorig:LeftArm","region":"arms","layer":"sleeve"},
+    "geometry": {
+      "type": "tailored_arm",
+      "layer": "sleeve",
+      "span": [0.38, 1.78],
+      "clearance_mm": 2,
+      "ease_mm": [2,5,1],
+      "thickness_mm": 1.5,
+      "motion_fit": {"mode": "off"}
+    },
+    "rig": {"mode":"inherited_body_weights"}
+  }]
+}

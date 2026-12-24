@@ -4,10 +4,11 @@ use crate::assets::AssetPack;
 use crate::equipment_studio::{CharacterData, CompiledPiece, PieceRecord, compile_piece_within};
 use crate::fighter::FighterClip;
 use crate::glb::ExtraSkinnedMesh;
-use crate::rig::FittedRig;
+use crate::rig::{FittedRig, RigSolve};
 use anyhow::{Context, Result, ensure};
 use glam::{DMat4, DVec3};
 use las_assetgen::generator::GenerationOutput;
+use las_assetgen::las66_hierarchy::EQUIPMENT_PIVOTS;
 use las_assetgen::recipe::GeometrySpec;
 use las_assetgen::rigid_armor::{
     FitWorld, OccupiedLayer, Rigid, SweptPoses, edge_strain, rigid_deviation,
@@ -38,6 +39,51 @@ pub const FITTED: [(&str, &str); 5] = [
         include_str!("../assets/equipment_studio/fixtures/fitted_helmet.json"),
     ),
 ];
+
+/// Each equipment pivot relative to its base joint, and its driving joint.
+/// Interpolating the whole local transform keeps it rigid in every pose.
+pub(crate) fn pivot_locals(
+    fitted: &FittedRig,
+    solve: &RigSolve,
+) -> [(usize, usize, DMat4); EQUIPMENT_PIVOTS.len()] {
+    let find = |name: &str| {
+        let at = fitted.joints.iter().position(|j| j.name == name);
+        at.expect("LAS66 joint")
+    };
+    EQUIPMENT_PIVOTS.map(|p| {
+        let (base, driver) = (find(p.base), find(p.driver));
+        let part = |b: DMat4, d: DMat4| {
+            let (_, r, t) = (b.inverse() * d).to_scale_rotation_translation();
+            (r, t)
+        };
+        let (r0, t0) = part(
+            fitted.joints[base].bind_world,
+            fitted.joints[driver].bind_world,
+        );
+        let (r1, t1) = part(solve.posed_world[base], solve.posed_world[driver]);
+        let local = DMat4::from_rotation_translation(r0.slerp(r1, p.share), t0.lerp(t1, p.share));
+        (base, driver, local)
+    })
+}
+
+/// Rest-to-posed matrix of every LAS66 joint, then of the equipment pivots.
+pub(crate) fn skin_matrices(fitted: &FittedRig, solve: &RigSolve) -> Vec<DMat4> {
+    let joints = fitted.joints.iter().zip(&solve.posed_world);
+    joints
+        .map(|(j, posed)| *posed * j.bind_world.inverse())
+        .chain(pivot_locals(fitted, solve).map(|(base, driver, local)| {
+            solve.posed_world[base] * local * fitted.joints[driver].bind_world.inverse()
+        }))
+        .collect()
+}
+
+/// Joint names in the order of `skin_matrices`.
+pub(crate) fn palette(pack: &AssetPack) -> Vec<String> {
+    let joints = pack.rig.spec.joints.iter().map(|j| j.name.clone());
+    joints
+        .chain(EQUIPMENT_PIVOTS.map(|p| p.name.to_string()))
+        .collect()
+}
 
 /// Joint transforms of every stored sample in the generator's mm frame.
 pub(crate) fn swept_poses(
@@ -70,22 +116,14 @@ pub(crate) fn swept_poses(
             .solve_pose(fitted, state)
             .map_err(|e| anyhow::anyhow!(e))?;
         samples.push(
-            fitted
-                .joints
-                .iter()
-                .zip(&solve.posed_world)
-                .map(|(j, posed)| convert(*posed * j.bind_world.inverse()))
+            skin_matrices(fitted, &solve)
+                .into_iter()
+                .map(convert)
                 .collect(),
         );
     }
     Ok(SweptPoses {
-        joints: pack
-            .rig
-            .spec
-            .joints
-            .iter()
-            .map(|j| j.name.clone())
-            .collect(),
+        joints: palette(pack),
         samples,
     })
 }
@@ -103,7 +141,9 @@ fn stack(record: &PieceRecord) -> Result<Option<u32>> {
     for c in recipe.components.iter().filter(|c| c.enabled) {
         match &c.geometry {
             GeometrySpec::FittedPlate(spec) => order = order.max(Some(spec.stack)),
-            GeometrySpec::TailoredTorso(_) | GeometrySpec::TailoredLower(_) => tailored = true,
+            GeometrySpec::TailoredTorso(_)
+            | GeometrySpec::TailoredLower(_)
+            | GeometrySpec::TailoredArm(_) => tailored = true,
             _ => {}
         }
     }
@@ -112,6 +152,16 @@ fn stack(record: &PieceRecord) -> Result<Option<u32>> {
         "keep fitted_plate and tailored garments in separate pieces"
     );
     Ok(order)
+}
+
+/// Stacking order a compiled piece was fitted with.
+fn compiled_stack(cp: &CompiledPiece) -> Option<u32> {
+    let components = cp.raw_recipe["components"].as_array()?;
+    components
+        .iter()
+        .filter(|c| c["geometry"]["type"] == "fitted_plate" && c["enabled"] != false)
+        .map(|c| c["geometry"]["stack"].as_u64().unwrap_or(0) as u32)
+        .max()
 }
 
 pub(crate) fn is_plate(record: &PieceRecord) -> Result<bool> {
@@ -146,6 +196,7 @@ pub(crate) fn refit_plates(
     character: &CharacterData,
     records: &[PieceRecord],
     previous: &BTreeMap<String, CompiledPiece>,
+    changed: Option<&str>,
     staged: &mut BTreeMap<String, CompiledPiece>,
 ) -> Result<()> {
     let mut plates = Vec::new();
@@ -174,7 +225,32 @@ pub(crate) fn refit_plates(
             .with_context(|| format!("missing fitted piece '{}'", r.slot))?;
         occupy(cp, &mut world.layers);
     }
-    for (_, r) in plates {
+    // A plate only rests on what lies beneath it, so editing one leaves the
+    // plates stacked before both its old and its new place alone.
+    let first = changed.map_or(0, |slot| {
+        let place = |order: u32| {
+            plates
+                .iter()
+                .position(|(o, r)| (*o, r.slot.as_str()) >= (order, slot))
+                .unwrap_or(plates.len())
+        };
+        let Some(now) = plates.iter().find(|(_, r)| r.slot == slot) else {
+            return 0;
+        };
+        match previous.get(slot) {
+            Some(cp) => compiled_stack(cp).map_or(0, |old| place(old).min(place(now.0))),
+            None => place(now.0),
+        }
+    });
+    for (i, (_, r)) in plates.into_iter().enumerate() {
+        if i < first
+            && let Some(kept) = previous.get(&r.slot)
+        {
+            if r.equipped {
+                occupy(kept, &mut world.layers);
+            }
+            continue;
+        }
         let cp = compile_piece_within(character, r, None, Some(&world))
             .with_context(|| format!("fit rigid slot '{}'", r.slot))?;
         if r.equipped {

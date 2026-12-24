@@ -59,11 +59,9 @@ impl Motion {
                 samples.push(MotionSample {
                     clip: clip.id.clone(),
                     time_s,
-                    matrices: fitted
-                        .joints
-                        .iter()
-                        .zip(&solve.posed_world)
-                        .map(|(j, world)| to_mm * *world * j.bind_world.inverse() * from_mm)
+                    matrices: crate::rigid_armor::skin_matrices(fitted, &solve)
+                        .into_iter()
+                        .map(|m| to_mm * m * from_mm)
                         .collect(),
                 });
             }
@@ -263,15 +261,7 @@ impl Anchor {
         let t = self.face.map(|i| DVec3::from_array(skin[i as usize]));
         let normal = (t[1] - t[0]).cross(t[2] - t[0]).normalize_or_zero();
         let base = (0..3).fold(DVec3::ZERO, |p, k| p + t[k] * self.barycentric[k]);
-        let mut height = 0.;
-        while height < limit {
-            height += 0.5;
-            let p = base + normal * height;
-            if posed.query(p.to_array()).is_none_or(|h| h.distance < 0.) {
-                return height - 0.5;
-            }
-        }
-        limit
+        posed.clear_height(base.to_array(), normal.to_array(), limit)
     }
 }
 
@@ -941,6 +931,7 @@ pub fn fit_piece(
         let (spec, clearance) = match &c.geometry {
             GeometrySpec::TailoredTorso(t) if !t.layer.rigid() => (&t.motion_fit, t.clearance_mm),
             GeometrySpec::TailoredLower(t) => (&t.motion_fit, t.clearance_mm),
+            GeometrySpec::TailoredArm(t) => (&t.motion_fit, t.clearance_mm),
             _ => continue,
         };
         let spec = spec.clone().unwrap_or_default();
@@ -1066,6 +1057,9 @@ fn resting_checks(
     let hits =
         count_triangle_intersections(&inner.verts, &inner.faces, &after.verts, &after.faces, 1);
     ensure!(hits == (0, false), "resting contact with the inner garment");
+    if matches!(geometry, GeometrySpec::TailoredArm(_)) {
+        return Ok(());
+    }
     let cuff = after.bounds().context("missing boot cuff")?[4];
     ensure!(
         inner

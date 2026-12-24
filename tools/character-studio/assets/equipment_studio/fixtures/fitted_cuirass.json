@@ -3,7 +3,7 @@
  "id": "armor.fitted_cuirass",
  "name": "Fitted cuirass with abdominal lame and fauld",
  "category": "armor",
- "revision": 1,
+ "revision": 2,
  "materials": {
   "steel": {
    "color": [0.33, 0.36, 0.41],
@@ -140,22 +140,25 @@
      "from": "mixamorig:Spine",
      "to": "mixamorig:Neck"
     },
-    "span": [0.22, 0.7],
+    "span": [0.22, 0.66],
     "trim": [
-     [-58, 0.22, 0.46],
-     [-46, 0.22, 0.56],
-     [-30, 0.22, 0.68],
+     [-58, 0.22, 0.40],
+     [-46, 0.22, 0.48],
+     [-34, 0.22, 0.60],
+     [-24, 0.22, 0.66],
      [0, 0.22, 0.64],
-     [30, 0.22, 0.68],
-     [46, 0.22, 0.56],
-     [58, 0.22, 0.46]
+     [24, 0.22, 0.66],
+     [34, 0.22, 0.60],
+     [46, 0.22, 0.48],
+     [58, 0.22, 0.40]
     ],
     "arc_deg": [-58, 58],
     "columns": 10,
-    "rows": 4,
+    "rows": 5,
     "clearance_mm": 3,
     "thickness_mm": 2,
     "ridge_mm": 5,
+    "relief_mm": 25,
     "max_lift_mm": 20,
     "overlap": {
      "component": "lame",
