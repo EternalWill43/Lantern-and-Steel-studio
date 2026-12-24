@@ -22,6 +22,7 @@ pub mod prop_textures;
 pub mod recipe;
 pub mod report;
 pub mod rigging;
+pub mod rigid_armor;
 pub mod schema;
 pub mod surface;
 pub mod tailoring;

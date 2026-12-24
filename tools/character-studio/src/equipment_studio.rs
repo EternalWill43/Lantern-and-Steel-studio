@@ -337,6 +337,7 @@ pub struct CharacterData {
     pub fitted: FittedRig,
     pub rig_joint_names: Vec<String>,
     pub clips: Vec<FighterClip>,
+    pub swept: las_assetgen::rigid_armor::SweptPoses,
     pub anatomy: Value,
     pub config_hash: String,
     pub body_hash: String,
@@ -431,6 +432,7 @@ pub fn build_character_data(
         .context("fit canonical LAS rig to selected character")?;
     let clips = build_character_clips(pack, &fit_state, &fitted, false)
         .context("build reusable character animation clips")?;
+    let swept = crate::rigid_armor::swept_poses(pack, &fitted, &clips)?;
     let raw_config_sha256 = sha256_hex(raw_config_text.as_bytes());
     let mut body_hasher = Sha256::new();
     body_hasher.update(b"las-equipment-body-v1\n");
@@ -501,6 +503,7 @@ pub fn build_character_data(
             .map(|j| j.name.clone())
             .collect(),
         clips,
+        swept,
         anatomy,
         config_hash,
         body_hash,
@@ -1389,6 +1392,9 @@ fn stage_fit(
     let mut invalidated = BTreeSet::new();
     invalidated.extend(changed.and_then(|(_, old)| old));
     for r in records {
+        if crate::rigid_armor::is_plate(r)? {
+            continue;
+        }
         let layer = pattern_layer(r)?;
         let dirty = changed.is_none_or(|(slot, _)| slot == r.slot);
         if let Some(l) = layer.filter(|_| r.equipped) {
@@ -1445,6 +1451,7 @@ fn stage_fit(
             staged.insert(record.slot.clone(), cp);
         }
     }
+    crate::rigid_armor::refit_plates(character, records, previous, &mut staged)?;
     // At the waist the trouser top sits inside the shirt. Neither pattern
     // drives the other, but edits must preserve the overlap without crossing.
     if let Some(legs) = layers.get(&FitLayer::Lower(LowerLayer::Trousers)) {
@@ -1494,15 +1501,25 @@ fn compile_piece(
     record: &PieceRecord,
     inner: Option<&las_assetgen::mesh::RenderMesh>,
 ) -> Result<CompiledPiece> {
+    compile_piece_within(character, record, inner, None)
+}
+
+pub(crate) fn compile_piece_within(
+    character: &CharacterData,
+    record: &PieceRecord,
+    inner: Option<&las_assetgen::mesh::RenderMesh>,
+    world: Option<&las_assetgen::rigid_armor::FitWorld>,
+) -> Result<CompiledPiece> {
     let raw: Value =
         serde_json::from_str(&record.recipe_text).context("recipe text is not valid JSON")?;
-    let checked = las_assetgen::diagnostics::validate_over(
+    let checked = las_assetgen::diagnostics::validate_within(
         &raw,
         &character.measurements,
         Some(&character.body_surface),
         Some(&record.recipe_text),
         false,
         inner,
+        world,
     );
     if !checked.0.ok {
         bail!(
@@ -1831,7 +1848,7 @@ fn compile_piece(
             "layer": layer,
             "components": comps.len(),
             "geometry_types": comps.iter().filter_map(|c| c["geometry_type"].as_str()).collect::<BTreeSet<_>>().into_iter().collect::<Vec<_>>(),
-            "envelope_supported": comps.iter().any(|c| c["geometry_type"].as_str().is_some_and(|g| g.contains("shell") || g.contains("loft") || matches!(g,"tailored_torso"|"tailored_lower"))),
+            "envelope_supported": comps.iter().any(|c| c["geometry_type"].as_str().is_some_and(|g| g.contains("shell") || g.contains("loft") || matches!(g,"tailored_torso"|"tailored_lower"|"fitted_plate"))),
             "components_detail": comps,
         }));
     }
@@ -1926,6 +1943,7 @@ fn compile_piece(
         }
     });
     let mut warnings = output.validation.warnings.clone();
+    warnings.extend(crate::rigid_armor::stretch_warnings(&output));
     if !auxiliary_remapped.is_empty() {
         warnings.push(format!(
             "auxiliary joint deformation remapped to canonical parent ({} joints); not a full auxiliary-chain simulation",
@@ -2220,14 +2238,15 @@ impl EquipmentSession {
             records[idx].material_overrides = overrides.clone();
         }
         let mut rebuilt = Vec::new();
+        let layer = pattern_layer(&records[idx])?;
         if records[idx].equipped != self.pieces[idx].equipped
-            && let Some(layer) = pattern_layer(&records[idx])?
+            && (layer.is_some() || crate::rigid_armor::any_plates(&records)?)
         {
             let staged = stage_fit(
                 &self.character,
                 &records,
                 &self.compiled,
-                Some((&slot, Some(layer))),
+                Some((&slot, layer)),
             )?;
             rebuilt.extend(staged.keys().cloned());
             self.compiled.extend(staged);
@@ -2628,7 +2647,7 @@ pub fn build_preview_json(pack: &AssetPack, session: &EquipmentSession) -> Resul
             "layers_outer_surfaces": layers,
         },
         "fixtures": {
-            "tailored": TAILORED.into_iter().chain([("plate",ARTICULATED_PLATE)]).chain(LOWER).map(|(slot,text)|json!({"suggested_slot":slot,"recipe_text":text})).collect::<Vec<_>>(),
+            "tailored": TAILORED.into_iter().chain([("plate",ARTICULATED_PLATE)]).chain(LOWER).chain(crate::rigid_armor::FITTED).map(|(slot,text)|json!({"suggested_slot":slot,"recipe_text":text})).collect::<Vec<_>>(),
             "dark_elf_linen_tunic": {
                 "label": "Dark elf linen tunic (surface-conforming straps demonstration)",
                 "suggested_slot": "torso",
@@ -2758,7 +2777,7 @@ fn assembly_layers_json(session: &EquipmentSession) -> Value {
                     c["geometry_type"].as_str().is_some_and(|g| {
                         g.contains("shell")
                             || g.contains("loft")
-                            || matches!(g, "tailored_torso" | "tailored_lower")
+                            || matches!(g, "tailored_torso" | "tailored_lower" | "fitted_plate")
                     })
                 })),
             );
@@ -3231,6 +3250,7 @@ pub fn sweep_clips(pack: &AssetPack, session: &EquipmentSession) -> Result<Value
         let mut peak = 0;
         let mut worst = 0;
         let mut hand_peak = 0;
+        let mut rigidity = crate::rigid_armor::Rigidity::default();
         for (i, state) in clip.states.iter().enumerate() {
             let solve = pack
                 .rig
@@ -3251,6 +3271,9 @@ pub fn sweep_clips(pack: &AssetPack, session: &EquipmentSession) -> Result<Value
                     )
                 })
                 .collect();
+            for (_, mesh, (v, f)) in &posed {
+                rigidity.record(mesh, v, f);
+            }
             let mut pairs = vec![];
             let mut total = 0;
             for (idx, (slot, mesh, (v, f))) in posed.iter().enumerate() {
@@ -3282,6 +3305,8 @@ pub fn sweep_clips(pack: &AssetPack, session: &EquipmentSession) -> Result<Value
                     if other_slot != slot
                         || (mesh.extras["plate_section"].is_string()
                             && other.extras["plate_section"].is_string())
+                        || (mesh.extras["component_geometry"] == "fitted_plate"
+                            && other.extras["component_geometry"] == "fitted_plate")
                     {
                         record(&other.name, ov, of);
                     }
@@ -3295,7 +3320,7 @@ pub fn sweep_clips(pack: &AssetPack, session: &EquipmentSession) -> Result<Value
         }
         clips.push(
             json!({"id":clip.id,"samples":frames.len(),"peak_pairs":peak,"peak_hand_hip_pairs":hand_peak,
-            "worst_sample":worst,"worst_time_s":clip.sample_times[worst],"frames":frames}),
+            "worst_sample":worst,"worst_time_s":clip.sample_times[worst],"rigidity":rigidity.report(),"frames":frames}),
         );
     }
     Ok(

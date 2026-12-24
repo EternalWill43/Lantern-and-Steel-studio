@@ -41,6 +41,7 @@ fn default_material() -> MaterialDef {
         emissive: None,
         emissive_strength: None,
         dye_channel: None,
+        stiffness: None,
     }
 }
 

@@ -1,0 +1,99 @@
+{
+ "schema_version": 1,
+ "id": "armor.fitted_helmet",
+ "name": "Fitted open helmet and gorget",
+ "category": "armor",
+ "revision": 1,
+ "materials": {
+  "steel": {
+   "color": [0.33, 0.36, 0.41],
+   "rough": 0.36,
+   "metal": 0.88,
+   "double_sided": true,
+   "stiffness": "rigid"
+  },
+  "dark": {
+   "color": [0.12, 0.14, 0.18],
+   "rough": 0.4,
+   "metal": 0.85,
+   "double_sided": true,
+   "stiffness": "rigid"
+  }
+ },
+ "equipment_rig": {
+  "schema_version": 1,
+  "contract": "las_equipment_rig_v1",
+  "base_rig": "LAS Humanoid v1"
+ },
+ "components": [
+  {
+   "id": "gorget",
+   "material": "dark",
+   "anchor": {
+    "type": "anatomical_joint",
+    "joint": "mixamorig:Neck",
+    "region": "neck",
+    "layer": "plate"
+   },
+   "geometry": {
+    "type": "fitted_plate",
+    "axis": {
+     "from": "mixamorig:Neck",
+     "to": "mixamorig:Head"
+    },
+    "span": [0.25, 0.8],
+    "columns": 10,
+    "rows": 1,
+    "clearance_mm": 3,
+    "thickness_mm": 2,
+    "flare_mm": [6, 0],
+    "relief_mm": 25,
+    "stack": 5
+   },
+   "rig": {
+    "mode": "articulated_rigid",
+    "joint": "mixamorig:Neck"
+   }
+  },
+  {
+   "id": "skull",
+   "material": "steel",
+   "anchor": {
+    "type": "anatomical_joint",
+    "joint": "mixamorig:Head",
+    "region": "head",
+    "layer": "plate"
+   },
+   "geometry": {
+    "type": "fitted_plate",
+    "axis": {
+     "from": "mixamorig:Head",
+     "to": "mixamorig:HeadTop_End"
+    },
+    "span": [0.3, 0.7],
+    "trim": [
+     [-180, 0.2, 0.7],
+     [-110, 0.3, 0.7],
+     [-85, 0.6, 0.7],
+     [-60, 0.62, 0.7],
+     [0, 0.68, 0.7],
+     [60, 0.62, 0.7],
+     [85, 0.6, 0.7],
+     [110, 0.3, 0.7],
+     [180, 0.2, 0.7]
+    ],
+    "columns": 12,
+    "rows": 1,
+    "dome_deg": 90,
+    "clearance_mm": 3,
+    "thickness_mm": 2,
+    "ridge_mm": 0,
+    "stack": 5
+   },
+   "rig": {
+    "mode": "articulated_rigid",
+    "joint": "mixamorig:Head"
+   }
+  }
+ ]
+}

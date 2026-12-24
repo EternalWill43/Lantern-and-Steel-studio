@@ -1,0 +1,56 @@
+{
+ "schema_version": 1,
+ "id": "armor.fitted_vambraces",
+ "name": "Fitted vambraces",
+ "category": "armor",
+ "revision": 1,
+ "materials": {
+  "steel": {
+   "color": [0.33, 0.36, 0.41],
+   "rough": 0.36,
+   "metal": 0.88,
+   "double_sided": true,
+   "stiffness": "rigid"
+  }
+ },
+ "equipment_rig": {
+  "schema_version": 1,
+  "contract": "las_equipment_rig_v1",
+  "base_rig": "LAS Humanoid v1"
+ },
+ "components": [
+  {
+   "id": "vambrace_L",
+   "material": "steel",
+   "anchor": {
+    "type": "anatomical_joint",
+    "joint": "mixamorig:LeftForeArm",
+    "region": "forearm",
+    "layer": "plate"
+   },
+   "mirror": {
+    "axis": "x",
+    "as_id": "vambrace_R"
+   },
+   "geometry": {
+    "type": "fitted_plate",
+    "axis": {
+     "from": "mixamorig:LeftForeArm",
+     "to": "mixamorig:LeftHand"
+    },
+    "span": [0.36, 0.78],
+    "relief_mm": 30,
+    "columns": 10,
+    "rows": 2,
+    "clearance_mm": 2,
+    "thickness_mm": 2,
+    "flare_mm": [2, 1],
+    "stack": 4
+   },
+   "rig": {
+    "mode": "articulated_rigid",
+    "joint": "mixamorig:LeftForeArm"
+   }
+  }
+ ]
+}

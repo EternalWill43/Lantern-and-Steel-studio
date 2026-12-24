@@ -28,6 +28,7 @@ pub mod preset;
 pub mod qem;
 pub mod reduce;
 pub mod rig;
+pub mod rigid_armor;
 pub mod secondary;
 pub mod studio;
 pub mod target;

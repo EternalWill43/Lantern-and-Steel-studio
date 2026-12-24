@@ -1,0 +1,104 @@
+{
+ "schema_version": 1,
+ "id": "armor.fitted_pauldrons",
+ "name": "Fitted two-lame pauldrons",
+ "category": "armor",
+ "revision": 1,
+ "materials": {
+  "steel": {
+   "color": [0.33, 0.36, 0.41],
+   "rough": 0.36,
+   "metal": 0.88,
+   "double_sided": true,
+   "stiffness": "rigid"
+  },
+  "dark": {
+   "color": [0.12, 0.14, 0.18],
+   "rough": 0.4,
+   "metal": 0.85,
+   "double_sided": true,
+   "stiffness": "rigid"
+  }
+ },
+ "equipment_rig": {
+  "schema_version": 1,
+  "contract": "las_equipment_rig_v1",
+  "base_rig": "LAS Humanoid v1"
+ },
+ "components": [
+  {
+   "id": "lower_L",
+   "material": "dark",
+   "anchor": {
+    "type": "anatomical_joint",
+    "joint": "mixamorig:LeftArm",
+    "region": "upper_arm",
+    "layer": "plate"
+   },
+   "mirror": {
+    "axis": "x",
+    "as_id": "lower_R"
+   },
+   "geometry": {
+    "type": "fitted_plate",
+    "axis": {
+     "from": "mixamorig:LeftArm",
+     "to": "mixamorig:LeftForeArm",
+     "reference": "up"
+    },
+    "span": [0.24, 0.48],
+    "relief_mm": 25,
+    "arc_deg": [-60, 60],
+    "columns": 6,
+    "rows": 2,
+    "clearance_mm": 3,
+    "thickness_mm": 2,
+    "flare_mm": [0, 2],
+    "stack": 3
+   },
+   "rig": {
+    "mode": "articulated_rigid",
+    "joint": "mixamorig:LeftArm"
+   }
+  },
+  {
+   "id": "cap_L",
+   "material": "steel",
+   "anchor": {
+    "type": "anatomical_joint",
+    "joint": "mixamorig:LeftArm",
+    "region": "shoulder",
+    "layer": "plate"
+   },
+   "mirror": {
+    "axis": "x",
+    "as_id": "cap_R"
+   },
+   "geometry": {
+    "type": "fitted_plate",
+    "axis": {
+     "from": "mixamorig:LeftArm",
+     "to": "mixamorig:LeftForeArm",
+     "reference": "up"
+    },
+    "span": [0.04, 0.3],
+    "overlap": {
+     "component": "lower_L",
+     "min_mm": 6
+    },
+    "relief_mm": 25,
+    "arc_deg": [-58, 58],
+    "columns": 6,
+    "rows": 3,
+    "clearance_mm": 3,
+    "thickness_mm": 2,
+    "max_lift_mm": 25,
+    "stack": 3
+   },
+   "rig": {
+    "mode": "articulated_rigid",
+    "joint": "mixamorig:LeftArm"
+   }
+  }
+ ]
+}
