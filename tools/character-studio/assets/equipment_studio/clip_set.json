@@ -84,7 +84,7 @@
       "gear_clearance_mm": 6,
       "fit_clearance_mm": 25,
       "max_deg": 60,
-      "ease_s": 0.3
+      "ease_s": 0.2
     }
   ]
 }

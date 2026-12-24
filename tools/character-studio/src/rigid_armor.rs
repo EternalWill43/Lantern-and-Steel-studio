@@ -224,16 +224,20 @@ pub(crate) fn refit_plates(
             continue;
         }
         let joints = plate_joints(r)?;
-        let mut fit = |count| {
-            world.poses = crate::motion_set::plate_poses(character, &joints, count);
+        let mut fit = |count, basic| {
+            world.poses = crate::motion_set::plate_poses(character, &joints, count, basic);
             compile_piece_within(character, r, None, Some(&world))
         };
         // Cutting an edge clear of every pose can stop it just where the body
         // touches it at rest, which rejects the plate. Fewer poses ask for less;
         // `swept_samples` in the report tells how many were used.
         let most = crate::motion_set::FIT_POSES;
-        let cp = fit(most)
-            .or_else(|e| fit(most / 2).or_else(|_| fit(most / 4)).map_err(|_| e))
+        let cp = fit(most, true)
+            .or_else(|e| {
+                fit(most / 2, false)
+                    .or_else(|_| fit(most / 4, false))
+                    .map_err(|_| e)
+            })
             .with_context(|| format!("fit rigid slot '{}'", r.slot))?;
         if r.equipped {
             occupy(&cp, &mut world.layers);
