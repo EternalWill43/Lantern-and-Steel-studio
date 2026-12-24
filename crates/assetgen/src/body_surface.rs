@@ -188,14 +188,14 @@ struct BvhNode {
     end: usize,
 }
 
-struct SurfaceBvh {
+pub(crate) struct SurfaceBvh {
     tris: Vec<Tri>,
     order: Vec<usize>,
     nodes: Vec<BvhNode>,
 }
 
 impl SurfaceBvh {
-    fn build(faces: &[[u32; 3]], positions: &[Vec3]) -> Self {
+    pub(crate) fn build(faces: &[[u32; 3]], positions: &[Vec3]) -> Self {
         let tris: Vec<Tri> = faces.iter().map(|&f| Tri::new(f, positions)).collect();
         let order: Vec<usize> = (0..tris.len()).collect();
         let mut bvh = Self {
@@ -271,7 +271,7 @@ impl SurfaceBvh {
         d
     }
 
-    fn nearest(&self, p: Vec3) -> Option<(usize, Vec3, [f64; 3], f64)> {
+    pub(crate) fn nearest(&self, p: Vec3) -> Option<(usize, Vec3, [f64; 3], f64)> {
         if self.nodes.is_empty() {
             return None;
         }
@@ -459,8 +459,13 @@ impl<'a> BodySurfaceIndex<'a> {
     }
 
     pub fn nearest_hit(&self, p: Vec3) -> Option<SurfaceHit> {
-        let (ti, point, bary, d2) = self.bvh.nearest(p)?;
-        let tri = &self.bvh.tris[ti];
+        self.hit_in(&self.bvh, p)
+    }
+
+    /// As `nearest_hit`, restricted to a subset of this body's skin.
+    pub(crate) fn hit_in(&self, bvh: &SurfaceBvh, p: Vec3) -> Option<SurfaceHit> {
+        let (ti, point, bary, d2) = bvh.nearest(p)?;
+        let tri = &bvh.tris[ti];
         let mut n = [0.0_f64; 3];
         for k in 0..3 {
             let cv = tri.v[k] as usize;

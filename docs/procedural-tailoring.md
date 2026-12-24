@@ -138,6 +138,7 @@ authoring ZIP. Example complete recipe:
 | `thickness_mm` | 0.1–20. Adds occupied space; the visible fabric uses a single surface. Articulated plates also turn their edges inward by this distance. |
 | `strap_width_mm` | 18–42. Target across the shoulder; width blends into the sewn ends. The shorter rigid chest band omits straps. |
 | `plate_section` | Optional, only for `plate`. Use `chest` or `abdomen` with `articulated_rigid`. Omit for the original one-piece cuirass. |
+| `motion_fit` | Optional, flexible layers and `tailored_lower` only. See [Fitting to stored clips](#fitting-to-stored-clips). On by default. |
 
 The flexible pattern uses inherited weights. The rigid fixture uses
 `{"mode":"rigid_single_joint","joint":"mixamorig:Spine2","driving_joint":"mixamorig:Spine2"}`.
@@ -171,7 +172,8 @@ layer fitting.
 * **Check all clip samples** downloads `GET /api/equipment-studio/sweep`.
   Inspect frame time, body roles, counts and up to 64 affected face IDs per
   contact. It checks the full authoring body, visible inter-slot pairs and
-  distinct articulated plate sections in the same slot. It excludes imported
+  distinct articulated plate sections in the same slot. Contacts carry
+  `max_depth_mm`, `fit_depth_mm` and `submerged_faces`. It excludes imported
   optional parts, other same-slot collisions and time between
   recorded frames. The ordinary report retains fast single-frame checks.
 * **Export budgeted GLB** calls `GET /api/equipment-studio/export?budget=7500`.
@@ -527,3 +529,85 @@ applied six recipes, exported the GLB and completed the sweep with no browser
 errors. A second capture took longer than the harness's ten-second browser
 shutdown deadline after saving results; the temporary processes exited.
 The release Studio stayed running. Managed build cache: approximately 31 GiB.
+
+## Fitting to stored clips
+
+2026-12-24. A garment that clears skin at rest can still cut into it once both
+are skinned. Equipment Studio now corrects flexible patterns against every
+stored clip sample when a piece is fitted. The result is an ordinary bind mesh
+with the same vertices, faces and weights. Nothing runs per frame.
+
+```json
+"motion_fit": {"mode": "clips", "clearance_mm": 1, "max_offset_mm": 25,
+               "press_mm": 6, "falloff": 0.35, "iterations": 48, "clips": []}
+```
+
+These are the defaults, used when the field is absent. Existing recipes keep
+validating and gain the correction. `{"mode":"off"}` restores the resting fit.
+
+| Field | Contract |
+|---|---|
+| `mode` | `clips` or `off`. |
+| `clearance_mm` | 0–5. Gap wanted above posed skin. The resting `clearance_mm` is separate and unchanged. |
+| `max_offset_mm` | 0–40. Furthest any bind vertex may move. |
+| `press_mm` | 0–15. How far a passing hand or arm may push cloth inward. |
+| `falloff` | 0–0.9. How strongly neighbours follow a moved vertex. |
+| `iterations` | 1–64 per pass. |
+| `clips` | Clip ids to use. Empty means all. An unknown id rejects the edit. |
+
+**Method** (`tools/character-studio/src/motion_fit.rs`). Pose skin and cloth at
+each sample and measure signed distance on a grid over every panel. Pull each
+violation back through the blended skinning matrix to a bind-space offset, and
+keep a step only if it lowers the total violation. Skin the garment covers
+pushes it out; the layer below does too. Other limbs may only press it inward,
+since growing a garment around a passing hand would hide a contact by inflating
+the fit. Hems, cuffs and waistbands stay level. Samples where the bare body
+leaves no space for cloth are conceded. The result must still pass the resting
+skin, fold and layer checks, or it is scaled back. Each piece records what
+happened in `validation.motion_fit`.
+
+Three resting faults were fixed on the way. Leg panels take weights from their
+own leg instead of the nearer thigh. Panel support continues on a finer grid
+while a panel still crosses skin; before, boots were rejected outright on a
+tall, muscular male body. The boot footprint is now measured from the foot's
+own floor level.
+
+**Reading depth.** `max_depth_mm` is the deepest sampled gear point below skin.
+`fit_depth_mm` counts only points whose resting space above the covered skin is
+still free in that pose, so the garment is at fault. The remainder is the body
+folding, or another limb closing that space. `submerged_faces` counts panels
+wholly below skin, which intersect nothing and so have no pairs.
+
+**Measurements.** Linen, gambeson, mail, trousers and boots with `motion_fit`
+off and on. Pairs are summed over the clip; depth is the maximum in
+millimetres. Idle, guard, rest and garment-to-garment contacts are zero in
+every row. Reproduce with
+`cargo test -p character-studio --test garment_motion -- --nocapture`.
+
+| Body | Walk pairs | Walk depth | Attack pairs | Attack depth | Attack `fit_depth_mm` |
+|---|---:|---:|---:|---:|---:|
+| Owner | 244 → 244 | 11.15 → 11.15 | 0 → 0 | 0 → 0 | 0 → 0 |
+| Female presets | 1348 → 1038 | 12.64 → 12.64 | 56 → 6 | 7.46 → 0.40 | 1.07 → 0.00 |
+| Male presets | 249 → 7 | 4.37 → 0.68 | 392 → 222 | 20.69 → 16.50 | 14.12 → 9.87 |
+| Heavy female | 2656 → 1884 | 14.61 → 14.61 | 120 → 40 | 11.13 → 6.98 | 1.37 → 0.41 |
+| Tall, muscular male | 253 → 0 | 6.07 → 0.00 | 264 → 216 | 18.46 → 12.12 | 18.46 → 11.46 |
+| Lean male | 14 → 3 | 1.29 → 0.25 | 418 → 212 | 17.49 → 16.01 | 10.58 → 8.13 |
+
+The human and dark elf presets differ only at the ears. The last three rows are
+the human presets with changed macro weight, muscle and height. The dressed
+female export is 7,499 triangles by GLB index count.
+
+**Still open.**
+
+* Hand contacts in walk on the owner and female bodies. The source hand passes
+  through the bare hip, so the clip needs correcting. On the female body one
+  sample (0.033 s) also keeps 1.06 mm between the thighs. The heavy female body
+  is worse: 12 mm of its hand contact counts as fit.
+* `sword_attack` from 0.20 to 0.30 s on male bodies. The raised arm folds the
+  shoulder against the collarbone and the strap sits in that crease. Depth
+  falls but 8 to 12 mm remains where the metric still blames the garment.
+  A narrower strap or a denser shoulder panel is the next thing to try.
+* The owner's reduced export with hair now peaks at 33 walk pairs instead of
+  32, 108 in total instead of 106. The changed cloth weights lead QEM to a
+  slightly different body under the same hand contact.
+* Poses between samples, transitions and appearance have not been reviewed.

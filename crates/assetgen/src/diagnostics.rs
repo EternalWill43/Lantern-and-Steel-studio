@@ -705,6 +705,63 @@ impl Checker {
     }
 }
 
+fn check_motion_fit(
+    c: &mut Checker,
+    geometry: &Map<String, Value>,
+    path: &str,
+    component: Option<&str>,
+) {
+    let Some(value) = geometry.get("motion_fit") else {
+        return;
+    };
+    let path = member_path(path, "motion_fit");
+    let Some(obj) = c.check_object(value, &path, component) else {
+        return;
+    };
+    let keys = &[
+        "mode",
+        "clearance_mm",
+        "max_offset_mm",
+        "press_mm",
+        "falloff",
+        "iterations",
+        "clips",
+    ];
+    c.check_keys(obj, keys, &path, component);
+    if obj.contains_key("mode") {
+        c.required_tag(
+            obj,
+            "mode",
+            &path,
+            component,
+            "missing motion fit mode",
+            "unknown motion fit mode",
+            &["clips", "off"],
+        );
+    }
+    for (key, hi) in [
+        ("clearance_mm", 5.),
+        ("max_offset_mm", 40.),
+        ("press_mm", 15.),
+        ("falloff", 0.9),
+    ] {
+        c.check_optional_number(obj, key, &path, component, Some(0.), Some(hi), None, false);
+    }
+    c.check_optional_number(
+        obj,
+        "iterations",
+        &path,
+        component,
+        Some(1.),
+        Some(64.),
+        None,
+        true,
+    );
+    if let Some(clips) = obj.get("clips") {
+        c.check_string_array(clips, &member_path(&path, "clips"), component);
+    }
+}
+
 fn validate_parameter_defs(c: &mut Checker, raw: &Value) {
     let Some(params_val) = raw.get("parameters") else {
         return;
@@ -1648,9 +1705,17 @@ fn validate_geometry(
             );
         }
         "tailored_lower" => {
-            let keys = &["type", "layer", "clearance_mm", "thickness_mm", "ease_mm"];
+            let keys = &[
+                "type",
+                "layer",
+                "clearance_mm",
+                "thickness_mm",
+                "ease_mm",
+                "motion_fit",
+            ];
             c.check_keys(obj, keys, path, component);
-            for &key in &keys[2..] {
+            check_motion_fit(c, obj, path, component);
+            for &key in &keys[2..5] {
                 c.require_key(obj, key, path, component);
             }
             c.required_tag(
@@ -1686,8 +1751,10 @@ fn validate_geometry(
                 "ease_mm",
                 "strap_width_mm",
                 "plate_section",
+                "motion_fit",
             ];
             c.check_keys(obj, keys, path, component);
+            check_motion_fit(c, obj, path, component);
             for &key in &keys[2..6] {
                 c.require_key(obj, key, path, component);
             }

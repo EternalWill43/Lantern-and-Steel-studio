@@ -8,6 +8,7 @@
 //! models. Coordinates in recipes/measurements are millimetres, `+Y` up, `+Z`
 //! front, `+X` anatomical left; GLB/OBJ exports convert to metres.
 pub mod body_surface;
+pub mod clearance;
 pub mod deform;
 pub mod diagnostics;
 pub mod export;
