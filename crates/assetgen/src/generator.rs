@@ -1004,12 +1004,7 @@ pub fn generate_within(
                 )
                 .with_context(|| format!("component '{}' fitted_plate", comp.id))?;
                 // Later plates in this recipe stack over this one.
-                let names = if fit_world.poses.joints.is_empty() {
-                    &idx.context.joint_names
-                } else {
-                    &fit_world.poses.joints
-                };
-                let carrier = names
+                let carrier = crate::rigid_armor::plate_joints(idx.context, &fit_world)
                     .iter()
                     .position(|n| n == joint)
                     .context("unknown plate joint")? as u16;

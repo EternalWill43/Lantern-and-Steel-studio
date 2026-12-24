@@ -498,13 +498,7 @@ pub fn build_character_data(
         measurements,
         body_surface,
         fitted,
-        rig_joint_names: pack
-            .rig
-            .spec
-            .joints
-            .iter()
-            .map(|j| j.name.clone())
-            .collect(),
+        rig_joint_names: crate::rigid_armor::palette(pack),
         clips,
         swept,
         motion,
@@ -596,11 +590,48 @@ fn named_torso_landmark(rows: &[TorsoRow], row: &TorsoRow, method: &str) -> Valu
     })
 }
 
-fn pose_clip_entry(clips: &[FighterClip]) -> Vec<Value> {
+/// The viewer's skeleton with the equipment pivots after the LAS66 joints.
+fn preview_skeleton(pack: &AssetPack, character: &CharacterData) -> Result<Value> {
+    let mut skeleton = build_skeleton_preview_for(pack, &character.fitted)?;
+    let joints = skeleton["joints"].as_array_mut().context("joint list")?;
+    let fitted = &character.fitted.joints;
+    let pivots = las_assetgen::las66_hierarchy::EQUIPMENT_PIVOTS;
+    for p in &pivots {
+        let find = |name: &str| fitted.iter().position(|j| j.name == name);
+        let (base, driver) = (
+            find(p.base).context("pivot base")?,
+            find(p.driver).context("pivot driver")?,
+        );
+        // Shares the driver's bind frame, so its bone starts at the same place.
+        let mut joint = joints[driver].clone();
+        let local = fitted[base].bind_world.inverse() * fitted[driver].bind_world;
+        joint["index"] = json!(joints.len());
+        joint["name"] = json!(p.name);
+        joint["parent"] = json!(base);
+        joint["parent_name"] = json!(p.base);
+        joint["role"] = json!("equipment_pivot");
+        joint["weighted"] = json!(false);
+        joint["rest_local"] = json!(local.as_mat4().to_cols_array());
+        joints.push(joint);
+    }
+    Ok(skeleton)
+}
+
+fn pose_clip_entry(pack: &AssetPack, character: &CharacterData) -> Result<Vec<Value>> {
+    let clips = &character.clips;
     clips
         .iter()
         .map(|c| {
-            json!({
+            let mut locals = c.local_matrices.clone();
+            for (frame, state) in locals.iter_mut().zip(&c.states) {
+                let solve = pack
+                    .rig
+                    .solve_pose(&character.fitted, state)
+                    .map_err(|e| anyhow::anyhow!(e))?;
+                let pivots = crate::rigid_armor::pivot_locals(&character.fitted, &solve);
+                frame.extend(pivots.map(|(_, _, m)| m.as_mat4().to_cols_array()));
+            }
+            Ok(json!({
                 "id": c.id,
                 "label": c.label,
                 "looped": c.looped,
@@ -609,8 +640,8 @@ fn pose_clip_entry(clips: &[FighterClip]) -> Vec<Value> {
                 "source": c.source,
                 "variant_id": c.variant_id,
                 "sample_times": c.sample_times,
-                "joint_local_matrices": c.local_matrices,
-            })
+                "joint_local_matrices": locals,
+            }))
         })
         .collect()
 }
@@ -2594,7 +2625,7 @@ fn build_body_preview(pack: &AssetPack, character: &CharacterData) -> Result<Val
 }
 
 pub fn build_preview_json(pack: &AssetPack, session: &EquipmentSession) -> Result<Value> {
-    let skeleton = build_skeleton_preview_for(pack, &session.character.fitted)?;
+    let skeleton = preview_skeleton(pack, &session.character)?;
     let body_part = build_body_preview(pack, &session.character)?;
     let mut materials: BTreeMap<String, Value> = body_part["materials"]
         .as_object()
@@ -2630,7 +2661,7 @@ pub fn build_preview_json(pack: &AssetPack, session: &EquipmentSession) -> Resul
         .collect();
     let mask = compute_body_mask(pack, session);
     let layers = assembly_layers_json(session);
-    let clips_json = pose_clip_entry(&session.character.clips);
+    let clips_json = pose_clip_entry(pack, &session.character)?;
     let validation_summary = json!({
         "all_piece_recipes_valid": session.compiled.values().all(|c| c.validation["ok"] == true),
         "all_weights_normalized_max4": session.compiled.values().all(|c| c.rigging["all_weights_normalized_max4"] == true),
@@ -3207,12 +3238,7 @@ fn pose_mesh_arrays(
     solve: &RigSolve,
     meshes: &[ExtraSkinnedMesh],
 ) -> (Vec<[f64; 3]>, Vec<[u32; 3]>) {
-    let skin_mats: Vec<_> = fitted
-        .joints
-        .iter()
-        .enumerate()
-        .map(|(i, j)| solve.posed_world[i] * j.bind_world.inverse())
-        .collect();
+    let skin_mats = crate::rigid_armor::skin_matrices(fitted, solve);
     let mut verts = Vec::new();
     let mut faces = Vec::new();
     for mesh in meshes {

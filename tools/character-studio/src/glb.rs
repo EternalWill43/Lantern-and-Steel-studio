@@ -1075,6 +1075,14 @@ pub(crate) fn export_with_body(
     // Generated Asset Generator equipment meshes share the same canonical skin.
     let mut extra_reports = Vec::<ExtraGlbMeshReport>::new();
     let mut extra_nodes = Vec::<Value>::new();
+    // Meshes on an equipment pivot use a second skin. The LAS66 skin of the
+    // body, hair and every other garment stays exactly as it was.
+    let palette = crate::rigid_armor::palette(pack);
+    let pivoted = |m: &ExtraSkinnedMesh| {
+        let mut joints = m.weights.iter().flatten().map(|w| w.0 as usize);
+        joints.any(|j| j >= rig.spec.joints.len())
+    };
+    let any_pivot = extra_meshes.iter().any(pivoted);
     for extra in extra_meshes {
         let v_count = extra.positions_canonical_m.len();
         if v_count == 0
@@ -1135,7 +1143,7 @@ pub(crate) fn export_with_body(
             push_f32(&mut ex_uv, extra.uvs[vi][1]);
             let mut entries = extra.weights[vi].clone();
             for (j, _) in &entries {
-                if *j as usize >= rig.spec.joints.len() {
+                if *j as usize >= palette.len() {
                     bail!(
                         "generated equipment mesh '{}' references invalid joint index {j}",
                         extra.name
@@ -1237,7 +1245,7 @@ pub(crate) fn export_with_body(
         extra_nodes.push(json!({
             "name": format!("Equipment:{}", extra.name),
             "mesh": mesh_index,
-            "skin": 0,
+            "skin": usize::from(pivoted(extra)),
             "extras": node_extras,
         }));
         extra_reports.push(ExtraGlbMeshReport {
@@ -1346,6 +1354,45 @@ pub(crate) fn export_with_body(
         }
         attachment_socket_nodes += 1;
     }
+    let pivot_node_start = nodes.len();
+    if any_pivot {
+        let pivots = las_assetgen::las66_hierarchy::EQUIPMENT_PIVOTS;
+        let locals = crate::rigid_armor::pivot_locals(&fitted, base_solve);
+        for (p, (base, _, local)) in pivots.iter().zip(locals) {
+            let idx = nodes.len();
+            let mut node = json!({
+                "name": p.name,
+                "extras": {"kind": "equipment_pivot", "base": p.base, "driver": p.driver, "share": p.share},
+            });
+            if animated {
+                let (_, r, t) = local.to_scale_rotation_translation();
+                node["translation"] = json!([t.x, t.y, t.z]);
+                node["rotation"] = json!([r.x, r.y, r.z, r.w]);
+            } else {
+                node["matrix"] = json!(mat4_to_cols_f32(local));
+            }
+            nodes.push(node);
+            if let Some(Value::Array(kids)) = nodes[base].get_mut("children") {
+                kids.push(json!(idx));
+            } else {
+                nodes[base]["children"] = json!([idx]);
+            }
+        }
+    }
+    let pivot_ibm = any_pivot.then(|| {
+        let drivers = crate::rigid_armor::pivot_locals(&fitted, base_solve).map(|p| p.1);
+        let mut bytes = Vec::new();
+        for i in (0..joint_nodes.len()).chain(drivers) {
+            for v in mat4_to_cols_f32((g * fitted.joints[i].bind_world).inverse()) {
+                push_f32(&mut bytes, v);
+            }
+        }
+        let view = bin.add_view(&bytes, None, None, 4);
+        add_acc(
+            &mut accessors,
+            json!({"bufferView": view, "componentType": 5126, "count": bytes.len() / 64, "type": "MAT4"}),
+        )
+    });
     let mut scene_nodes = vec![0usize, body_node_index];
     scene_nodes.extend(part_node_start..extra_node_start);
     scene_nodes.extend(extra_node_start..socket_node_start);
@@ -1362,6 +1409,7 @@ pub(crate) fn export_with_body(
             solve.posed_local[idx]
         }
     };
+    let pivot_count = las_assetgen::las66_hierarchy::EQUIPMENT_PIVOTS.len();
     let mut animations_json = Vec::<Value>::new();
     let mut animation_reports = Vec::<GlbAnimationReport>::new();
     let pelvis_idx = rig.pelvis_joint_index();
@@ -1535,6 +1583,34 @@ pub(crate) fn export_with_body(
                 "rotation",
             );
         }
+        // A pivot sits at a fixed offset from its base joint: rotation only.
+        for k in 0..if any_pivot { pivot_count } else { 0 } {
+            let mut bytes = Vec::with_capacity(clip.frames.len() * 16);
+            let mut prev = glam::DQuat::IDENTITY;
+            for (i, solve) in frame_states.iter().enumerate() {
+                let local = crate::rigid_armor::pivot_locals(&fitted, solve)[k].2;
+                let mut q = local.to_scale_rotation_translation().1.normalize();
+                if i > 0 && prev.dot(q) < 0. {
+                    q = -q;
+                }
+                prev = q;
+                for v in q.to_array() {
+                    push_f32(&mut bytes, v as f32);
+                }
+            }
+            add_sampler(
+                &mut samplers,
+                &mut channels,
+                time_acc,
+                &mut bin,
+                &mut accessors,
+                &bytes,
+                "VEC4",
+                clip.frames.len(),
+                pivot_node_start + k,
+                "rotation",
+            );
+        }
         // Translation channels: root for root-motion variant and pelvis/Hips.
         // Always export root translation: root_motion carries source travel;
         // in_place explicitly keys zero so switching animations cannot inherit
@@ -1691,6 +1767,16 @@ pub(crate) fn export_with_body(
         "bufferViews": bin.views,
         "buffers": [{"byteLength": bin.data.len()}],
     });
+    if let Some(ibm) = pivot_ibm {
+        let joints = (0..joint_nodes.len()).chain(pivot_node_start..pivot_node_start + pivot_count);
+        let skins = gltf["skins"].as_array_mut().context("skin list")?;
+        skins.push(json!({
+            "name": format!("{} with equipment pivots", rig.spec.rig_id),
+            "joints": joints.collect::<Vec<_>>(),
+            "skeleton": 0,
+            "inverseBindMatrices": ibm,
+        }));
+    }
     if let Some(meta) = extra_metadata {
         gltf["asset"]["extras"]["generated_equipment_bridge"] = meta.clone();
     }

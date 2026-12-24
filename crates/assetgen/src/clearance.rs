@@ -117,6 +117,26 @@ impl<'a> SignedSurface<'a> {
             barycentric,
         })
     }
+
+    /// Free height above a surface point along `dir`, up to `limit`.
+    ///
+    /// Posed skin overlaps itself: a raised arm passes through the shoulder.
+    /// There the nearest surface can face away from a point that is deep
+    /// inside the arm, so `query` alone calls it free. Counting every
+    /// surface the ray leaves and enters does not have that ambiguity.
+    pub fn clear_height(&self, base: Vec3, dir: Vec3, limit: f64) -> f64 {
+        /// Skips the faces the ray starts on.
+        const SKIN: f64 = 1e-3;
+        let (mut inside, mut first) = (0, limit);
+        self.bvh
+            .crossings(add(base, mul(dir, SKIN)), dir, |t, leaving| {
+                inside += if leaving { 1 } else { -1 };
+                if !leaving {
+                    first = first.min(t + SKIN);
+                }
+            });
+        if inside > 0 { 0. } else { first }
+    }
 }
 
 /// Barycentric lattice with `n` intervals per edge, corners included.
@@ -196,6 +216,32 @@ mod tests {
             let q = s.query(add(p, mul(h.outward, 0.1))).unwrap();
             assert!(q.distance > h.distance, "{p:?}");
         }
+    }
+
+    #[test]
+    fn overlapping_solids_leave_no_height() {
+        // A tall box sunk through the top of the cube. A point just above the
+        // cube is nearer to the cube than to any face of the box around it.
+        let (mut v, topology) = cube();
+        let mut faces = topology.faces().to_vec();
+        let n = v.len() as u32;
+        v.extend(
+            v.clone()
+                .iter()
+                .map(|p| [p[0] * 3. - 10., p[1] * 3. - 10., 5. + p[2] * 4.]),
+        );
+        faces.extend(topology.faces().iter().map(|f| f.map(|i| i + n)));
+        let both = SurfaceTopology::new(faces);
+        let s = SignedSurface::new(&both, &v);
+        assert!(s.query([5.1, 4.3, 11.]).unwrap().distance > 0.);
+        assert_eq!(s.clear_height([5.1, 4.3, 10.], [0., 0., 1.], 20.), 0.);
+        // Beside it, a shelf 6 mm up bounds the height, and a limit caps it.
+        for p in &mut v[8..] {
+            p[2] += 11.;
+        }
+        let s = SignedSurface::new(&both, &v);
+        assert!((s.clear_height([5.1, 4.3, 10.], [0., 0., 1.], 20.) - 6.).abs() < 1e-9);
+        assert_eq!(s.clear_height([5.1, 4.3, 10.], [0., 0., 1.], 4.), 4.);
     }
 
     #[test]

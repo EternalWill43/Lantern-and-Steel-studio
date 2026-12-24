@@ -5,8 +5,8 @@
 //! from support points expressed in the plate's own joint frame over every
 //! supplied pose. Animation then only moves it as one solid. All lengths are
 //! in the evaluated mm frame.
-use crate::body_surface::BodySurfaceIndex;
-use crate::las66_hierarchy::LAS66_JOINTS;
+use crate::body_surface::{BodySurfaceContext, BodySurfaceIndex};
+use crate::las66_hierarchy::{EQUIPMENT_PIVOTS, LAS66_JOINTS};
 use crate::math::*;
 use crate::measurements::Measurements;
 use crate::mesh::{RenderMesh, recompute_normals};
@@ -346,6 +346,12 @@ fn hops(a: &str, b: &str) -> usize {
             .iter()
             .find(|j| j.name == out[out.len() - 1])
             .and_then(|j| j.parent)
+            .or_else(|| {
+                let pivot = EQUIPMENT_PIVOTS
+                    .iter()
+                    .find(|p| p.name == out[out.len() - 1]);
+                pivot.map(|p| p.base)
+            })
         {
             out.push(p.to_string());
         }
@@ -766,6 +772,8 @@ struct Problem<'a> {
     joint: usize,
     world: &'a FitWorld,
     frame: Frame,
+    /// On the body centre line with a symmetric arc.
+    centred: bool,
     sources: Vec<Source>,
     /// Joint matrices of every pose relative to the plate's own joint.
     relative: Vec<Vec<Rigid>>,
@@ -1095,6 +1103,15 @@ impl Problem<'_> {
             let both = [0, 1].map(|k| cut[0][k].max(cut[last][k]));
             (cut[0], cut[last]) = (both, both);
         }
+        // A plate on the centre line keeps matching sides, so a motion that
+        // raises one arm does not leave a lopsided outline.
+        if self.centred {
+            for c in 0..cut.len() / 2 {
+                let other = cut.len() - 1 - c;
+                let both = [0, 1].map(|k| cut[c][k].max(cut[other][k]));
+                (cut[c], cut[other]) = (both, both);
+            }
+        }
         // Ease each cut into its neighbours, and leave a usable strip of metal.
         let mut changed = false;
         for (c, e) in edges.iter_mut().enumerate() {
@@ -1147,6 +1164,16 @@ impl Problem<'_> {
     }
 }
 
+/// Joints a plate may follow, in palette order. Rest-only fits have no
+/// poses, so the equipment pivots are appended here.
+pub fn plate_joints(context: &BodySurfaceContext, world: &FitWorld) -> Vec<String> {
+    if !world.poses.joints.is_empty() {
+        return world.poses.joints.clone();
+    }
+    let pivots = EQUIPMENT_PIVOTS.iter().map(|p| p.name.to_string());
+    context.joint_names.iter().cloned().chain(pivots).collect()
+}
+
 /// Split a face into samples no further apart than `SAMPLE_MM`.
 fn sample_face(f: [u32; 3], p: [Vec3; 3], out: &mut Vec<Support>) {
     let longest = dist(p[0], p[1]).max(dist(p[1], p[2])).max(dist(p[2], p[0]));
@@ -1175,11 +1202,7 @@ pub fn build(
     earlier: &mut BTreeMap<String, PlateEdges>,
 ) -> Result<Fitted> {
     let context = body.context;
-    let names = if world.poses.joints.is_empty() {
-        &context.joint_names
-    } else {
-        &world.poses.joints
-    };
+    let names = &plate_joints(context, world);
     let find = |n: &str| names.iter().position(|j| j == n);
     let joint = find(joint_name).with_context(|| format!("unknown plate joint {joint_name}"))?;
     let mut frame = Frame::new(m, spec)?;
@@ -1337,6 +1360,7 @@ pub fn build(
         joint,
         world,
         frame,
+        centred: far_side.is_none() && (a + b).abs() < 1e-6,
         sources,
         relative: world
             .poses

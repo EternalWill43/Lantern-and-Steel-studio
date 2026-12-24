@@ -4,7 +4,7 @@
 //! The canonical LAS66 hierarchy is preserved unchanged. Equipment bones are
 //! namespaced (`las_equip.<chain>.s<spoke>.l<level>`) and only supplement it.
 use crate::generator::GeneratedMesh;
-use crate::las66_hierarchy::LAS66_JOINTS;
+use crate::las66_hierarchy::{EQUIPMENT_PIVOTS, LAS66_JOINTS};
 use crate::math::*;
 use crate::measurements::Measurements;
 use crate::recipe::{ComponentRecipe, ComponentRigSpec, EquipmentRigSpec, ResolvedRecipe};
@@ -588,6 +588,29 @@ pub fn build_equipment_rig(
         );
         joints.push(aj);
     }
+    let follows = |name: &str| {
+        raw_components.iter().any(|c| {
+            c.rig
+                .as_ref()
+                .and_then(|r| r.joint.as_deref())
+                .is_some_and(|j| j == name || (c.mirror.is_some() && mirror_joint_name(j) == name))
+        })
+    };
+    for p in EQUIPMENT_PIVOTS.iter().filter(|p| follows(p.name)) {
+        let rest = canonical_pos[p.driver];
+        joints.push(RigJoint {
+            name: p.name.into(),
+            parent: Some(p.base.into()),
+            source: "equipment_pivot".into(),
+            role: format!("follows:{}", p.driver),
+            rest_mm: rest,
+            rest_m: mul(rest, 0.001),
+            local_translation_m: mul(sub(rest, canonical_pos[p.base]), 0.001),
+            chain: None,
+            spoke: None,
+            level: None,
+        });
+    }
     // Resolve declared attachment sockets against canonical joints and measured
     // socket records (e.g. socket_grip.R); these are metadata for equipment
     // placement/verification and do not alter the deform skeleton.
@@ -970,7 +993,7 @@ pub fn build_equipment_rig(
                 .as_deref()
                 .or(rig_spec.driving_joint.as_deref())
             {
-                measurements.joints.get(j).copied().unwrap_or(center)
+                index_by_name.get(j).map_or(center, |&i| joints[i].rest_mm)
             } else {
                 center
             }

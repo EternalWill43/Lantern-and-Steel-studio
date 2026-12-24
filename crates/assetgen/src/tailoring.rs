@@ -257,7 +257,9 @@ fn pattern(
         let back = [seam(13), seam(12)];
         let mut prev = front;
         let center_z = (left[2] + right[2]) * 0.5;
-        let xs = [-0.5, 0.5].map(|s| sign as f64 * (width * 0.235 + s * spec.strap_width_mm));
+        // Cross near the neck. Further out the raised upper arm of the stored
+        // attack passes through bare trapezius, and through any strap there.
+        let xs = [-0.5, 0.5].map(|s| sign as f64 * (width * 0.19 + s * spec.strap_width_mm));
         let seam_y = mesh.verts[front[0]][1];
         let slices = xs.map(|x| {
             section(body, 0, x)
