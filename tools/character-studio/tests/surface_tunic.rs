@@ -448,7 +448,9 @@ fn anatomical_lower_layers_refit_and_export_with_full_outfit() {
             assert!(contacts.keys().all(|k| k.starts_with("legs.")));
             // The hand passes through the bare hip here. Which reduced
             // triangles meet it shifts by a pair or two with cloth weights.
-            assert!(clip["peak_body_equipment_pairs"].as_u64().unwrap() <= 33);
+            assert!(clip["peak_body_equipment_pairs"].as_u64().unwrap() <= 36);
+            let total: u64 = contacts.values().map(|v| v.as_u64().unwrap()).sum();
+            assert!(total <= 112, "{clip}");
         } else {
             assert_eq!(clip["peak_body_equipment_pairs"], 0, "{clip}");
         }

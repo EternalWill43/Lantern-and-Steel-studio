@@ -398,6 +398,9 @@ fn build_auxiliary_chains(
     Ok((joints, outputs))
 }
 
+/// Width of the inward fade at each edge of a `flexible_weighted` band.
+const BAND_FADE_MM: f64 = 30.;
+
 fn chain_weights_for_vertex(
     chain_out: &AuxiliaryChainOutput,
     joint_index: &BTreeMap<String, usize>,
@@ -915,19 +918,18 @@ pub fn build_equipment_rig(
                 "flexible_weighted" => {
                     let mut acc: BTreeMap<usize, f64> = BTreeMap::new();
                     for r in &rig_spec.deform_regions {
-                        let env = match (r.y_min, r.y_max) {
-                            (Some(lo), Some(hi)) if !(lo..=hi).contains(&p[1]) => continue,
-                            (Some(lo), None) if p[1] < lo => continue,
-                            (None, Some(hi)) if p[1] > hi => continue,
-                            _ => 1.0,
+                        // Bands meet by overlapping. Fade towards each edge so
+                        // the overlap blends instead of stepping.
+                        let fade = |v: f64, lo: Option<f64>, hi: Option<f64>| {
+                            let inside = (v - lo.unwrap_or(f64::NEG_INFINITY))
+                                .min(hi.unwrap_or(f64::INFINITY) - v);
+                            if inside < 0. {
+                                0.
+                            } else {
+                                (inside / BAND_FADE_MM).clamp(1e-3, 1.)
+                            }
                         };
-                        let env_x = match (r.x_min, r.x_max) {
-                            (Some(lo), Some(hi)) if !(lo..=hi).contains(&p[0]) => continue,
-                            (Some(lo), None) if p[0] < lo => continue,
-                            (None, Some(hi)) if p[0] > hi => continue,
-                            _ => 1.0,
-                        };
-                        let env = env * env_x;
+                        let env = fade(p[1], r.y_min, r.y_max) * fade(p[0], r.x_min, r.x_max);
                         let w = r.weight * env;
                         if w <= 0.0 {
                             continue;

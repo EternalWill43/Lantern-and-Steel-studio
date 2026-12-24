@@ -41,9 +41,9 @@ CS-07 clip directory. To use an existing Blender MPFB install instead, point
 
 ### Try the fitted tailoring stack in Equipment Studio
 
-1. Open `/equipment-studio` (defaults to the owner dark elf and a demonstration tunic).
-2. Apply **Tailored linen**, then **Gambeson**, **Mail** and **Articulated plate**.
-3. Apply **Boots**, then **Trousers** (or the reverse; boots refit automatically).
+1. Open `/equipment-studio` (the owner dark elf in a fitted light outfit).
+2. Click **Gambeson** and **Mail**; the cuirass and pauldrons refit over them.
+3. Edit an inner garment's JSON and apply it; the layers over it refit automatically.
 4. Use **Check all clip samples** and **Export budgeted GLB** at 7,500 triangles.
 
 The six-layer owner outfit totals 2,958 body + 768 hair + 3,774 equipment =

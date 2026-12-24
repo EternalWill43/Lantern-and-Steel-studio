@@ -802,6 +802,7 @@ pub fn generate_within(
             | GeometrySpec::RailPanel(_)
             | GeometrySpec::TailoredTorso(_)
             | GeometrySpec::TailoredLower(_)
+            | GeometrySpec::TailoredArm(_)
             | GeometrySpec::Lathe(_)
             | GeometrySpec::Extrude(_)
             | GeometrySpec::ChamferBox(_)
@@ -825,6 +826,7 @@ pub fn generate_within(
             GeometrySpec::SurfaceConformingStrip(_) => "surface_conforming_strip",
             GeometrySpec::TailoredTorso(_) => "tailored_torso",
             GeometrySpec::TailoredLower(_) => "tailored_lower",
+            GeometrySpec::TailoredArm(_) => "tailored_arm",
             GeometrySpec::Lathe(_) => "lathe",
             GeometrySpec::Extrude(_) => "extrude",
             GeometrySpec::ChamferBox(_) => "chamfer_box",
@@ -954,6 +956,22 @@ pub fn generate_within(
                     .as_ref()
                     .context("tailored_lower requires evaluated_body surface context")?;
                 let (mesh, weights, info) = crate::tailoring::build_lower(
+                    idx,
+                    measurements,
+                    spec,
+                    &comp.material,
+                    &comp.id,
+                    inner,
+                )?;
+                local_inherited.insert(mesh.name.clone(), weights);
+                body_aware = Some(info);
+                merge_meshes(&mut local_groups, &comp.material, mesh, &comp.id);
+            }
+            GeometrySpec::TailoredArm(spec) => {
+                let idx = body_index
+                    .as_ref()
+                    .context("tailored_arm requires evaluated_body surface context")?;
+                let (mesh, weights, info) = crate::tailoring::build_arm(
                     idx,
                     measurements,
                     spec,
@@ -1124,6 +1142,7 @@ pub fn generate_within(
         let tailored_clearance = match &comp.geometry {
             GeometrySpec::TailoredTorso(spec) => Some(spec.clearance_mm),
             GeometrySpec::TailoredLower(spec) => Some(spec.clearance_mm),
+            GeometrySpec::TailoredArm(spec) => Some(spec.clearance_mm),
             _ => None,
         };
         let effective_fitting: Option<FittingSpec> = if let Some(clearance) = tailored_clearance {
@@ -1188,6 +1207,24 @@ pub fn generate_within(
                             1
                         ) == (0, false),
                         "lower garments intersect at rest"
+                    );
+                }
+                if let GeometrySpec::TailoredArm(spec) = &comp.geometry
+                    && let Some(lower) = inner
+                {
+                    ensure!(
+                        spec.layer == crate::tailoring::ArmLayer::Bracer,
+                        "sleeves must be fitted directly to skin"
+                    );
+                    ensure!(
+                        crate::report::count_triangle_intersections(
+                            &lower.verts,
+                            &lower.faces,
+                            &mesh.verts,
+                            &mesh.faces,
+                            1
+                        ) == (0, false),
+                        "bracers intersect the sleeve at rest"
                     );
                 }
                 if let GeometrySpec::TailoredTorso(spec) = &comp.geometry {

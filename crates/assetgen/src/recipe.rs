@@ -781,6 +781,7 @@ pub enum GeometrySpec {
     SurfaceConformingStrip(SurfaceConformingStripSpec),
     TailoredTorso(crate::tailoring::TorsoSpec),
     TailoredLower(crate::tailoring::LowerSpec),
+    TailoredArm(crate::tailoring::ArmSpec),
     Lathe(LatheSpec),
     Extrude(ExtrudeSpec),
     ChamferBox(ChamferBoxSpec),
@@ -1070,7 +1071,9 @@ pub fn validate_recipe(recipe: &ResolvedRecipe) -> Result<()> {
             }
         } else if matches!(
             &comp.geometry,
-            GeometrySpec::TailoredTorso(_) | GeometrySpec::TailoredLower(_)
+            GeometrySpec::TailoredTorso(_)
+                | GeometrySpec::TailoredLower(_)
+                | GeometrySpec::TailoredArm(_)
         ) {
             ensure!(
                 comp.frame.is_none()
@@ -1089,6 +1092,13 @@ pub fn validate_recipe(recipe: &ResolvedRecipe) -> Result<()> {
                 ensure!(
                     mode.is_none() || mode == Some("inherited_body_weights"),
                     "tailored_lower requires inherited_body_weights"
+                );
+            }
+            if let GeometrySpec::TailoredArm(spec) = &comp.geometry {
+                spec.validate()?;
+                ensure!(
+                    mode.is_none() || mode == Some("inherited_body_weights"),
+                    "tailored_arm requires inherited_body_weights"
                 );
             }
             if let GeometrySpec::TailoredTorso(spec) = &comp.geometry {

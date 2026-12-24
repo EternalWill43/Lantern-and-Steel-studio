@@ -51,13 +51,13 @@ const LEG: usize = 16;
 const HIP: usize = 24;
 const OUTER: usize = HIP / 2;
 
-fn vertex(mesh: &mut RenderMesh, p: Vec3, u: f64, v: f64) -> usize {
+pub(super) fn vertex(mesh: &mut RenderMesh, p: Vec3, u: f64, v: f64) -> usize {
     mesh.verts.push(p);
     mesh.uvs.push([u, v]);
     mesh.verts.len() - 1
 }
 
-fn join(mesh: &mut RenderMesh, bottom: &[usize], top: &[usize], reverse: bool) {
+pub(super) fn join(mesh: &mut RenderMesh, bottom: &[usize], top: &[usize], reverse: bool) {
     for i in 0..bottom.len() {
         let j = (i + 1) % bottom.len();
         let (a, b) = if reverse { (j, i) } else { (i, j) };
@@ -76,11 +76,13 @@ fn extent(points: &[Vec3], axis: usize) -> (f64, f64) {
 // Sample the convex support in directions spaced around an ellipse so
 // long toe boxes retain samples at both ends. Intersect radial rays with
 // the supporting polygon to avoid bunching along flat panels.
-fn contour<const N: usize>(points: &[Vec3], y: f64, margin: f64, phase: f64) -> Result<[Vec3; N]> {
-    ensure!(
-        points.len() >= 6,
-        "insufficient lower body section at {y:.1} mm"
-    );
+pub(super) fn contour<const N: usize>(
+    points: &[Vec3],
+    y: f64,
+    margin: f64,
+    phase: f64,
+) -> Result<[Vec3; N]> {
+    ensure!(points.len() >= 6, "insufficient body section at {y:.1} mm");
     let (left, right) = extent(points, 0);
     let (back, front) = extent(points, 2);
     let (x, z) = ((left + right) * 0.5, (back + front) * 0.5);

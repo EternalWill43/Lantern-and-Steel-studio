@@ -10,8 +10,11 @@ use serde_json::{Value, json};
 use std::collections::BTreeMap;
 use std::f64::consts::{PI, TAU};
 
+mod arm;
 mod lower;
 mod motion;
+pub(crate) use arm::build_arm;
+pub use arm::{ArmLayer, ArmSpec, arm_covers};
 pub(crate) use lower::build_lower;
 pub use lower::{LowerLayer, LowerSpec};
 pub use motion::{MotionFitMode, MotionFitSpec};

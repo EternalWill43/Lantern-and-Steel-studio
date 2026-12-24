@@ -311,6 +311,27 @@ fn plates_refit_with_their_layers_and_edits_are_transactional() {
     );
     s.remove_piece("padding").unwrap();
     assert_eq!(verts(&s, "cuirass"), thin);
+
+    // Editing one plate refits only what is stacked from there up. Moving it
+    // above the pauldrons and back must match dressing from scratch.
+    apply(&mut s, &pack, "shoulders", FITTED[1].1).unwrap();
+    let before = verts(&s, "shoulders");
+    let mut high: Value = serde_json::from_str(cuirass).unwrap();
+    for c in high["components"].as_array_mut().unwrap() {
+        if c["geometry"]["type"] == "fitted_plate" {
+            c["geometry"]["stack"] = json!(9);
+        }
+    }
+    apply(&mut s, &pack, "cuirass", &high.to_string()).unwrap();
+    let mut fresh = owner(&pack);
+    apply(&mut fresh, &pack, "torso", TAILORED[0].1).unwrap();
+    apply(&mut fresh, &pack, "shoulders", FITTED[1].1).unwrap();
+    apply(&mut fresh, &pack, "cuirass", &high.to_string()).unwrap();
+    for slot in ["shoulders", "cuirass"] {
+        assert_eq!(verts(&s, slot), verts(&fresh, slot), "{slot}");
+    }
+    apply(&mut s, &pack, "cuirass", cuirass).unwrap();
+    assert_eq!(verts(&s, "shoulders"), before);
 }
 
 fn index(v: &Value) -> usize {

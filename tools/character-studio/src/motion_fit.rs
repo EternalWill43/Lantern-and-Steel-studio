@@ -931,6 +931,7 @@ pub fn fit_piece(
         let (spec, clearance) = match &c.geometry {
             GeometrySpec::TailoredTorso(t) if !t.layer.rigid() => (&t.motion_fit, t.clearance_mm),
             GeometrySpec::TailoredLower(t) => (&t.motion_fit, t.clearance_mm),
+            GeometrySpec::TailoredArm(t) => (&t.motion_fit, t.clearance_mm),
             _ => continue,
         };
         let spec = spec.clone().unwrap_or_default();
@@ -1056,6 +1057,9 @@ fn resting_checks(
     let hits =
         count_triangle_intersections(&inner.verts, &inner.faces, &after.verts, &after.faces, 1);
     ensure!(hits == (0, false), "resting contact with the inner garment");
+    if matches!(geometry, GeometrySpec::TailoredArm(_)) {
+        return Ok(());
+    }
     let cuff = after.bounds().context("missing boot cuff")?[4];
     ensure!(
         inner

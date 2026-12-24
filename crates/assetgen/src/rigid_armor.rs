@@ -264,7 +264,9 @@ pub fn validate_stiffness(recipe: &ResolvedRecipe, comp: &ComponentRecipe) -> Re
         ),
         None => match &comp.geometry {
             GeometrySpec::SurfaceConformingStrip(s) => s.inherit_skin_weights,
-            GeometrySpec::TailoredTorso(_) | GeometrySpec::TailoredLower(_) => true,
+            GeometrySpec::TailoredTorso(_)
+            | GeometrySpec::TailoredLower(_)
+            | GeometrySpec::TailoredArm(_) => true,
             _ => false,
         },
     };
@@ -1041,63 +1043,89 @@ impl Problem<'_> {
         }
         let limits =
             |col: usize| [0, grid.cylinder_rows].map(|row| grid.rays[grid.ids[row][col]].3);
-        let mut cut = vec![[0.0_f64; 2]; edges.len()];
-        let (mut verts, mut near) = (vec![], vec![]);
-        for joints in &self.relative {
-            for source in &self.sources {
-                source.skin(joints, &mut verts);
-                near.clear();
-                near.extend(source.faces.iter().filter(|f| {
-                    let p = f.map(|v| verts[v as usize]);
-                    (0..3)
-                        .all(|k| p.iter().any(|q| q[k] <= hi[k]) && p.iter().any(|q| q[k] >= lo[k]))
-                }));
-                if near.is_empty() {
-                    continue;
-                }
-                let mut hits = BTreeSet::new();
-                crate::report::visit_intersections(
-                    &verts,
-                    &near,
-                    &shell.verts,
-                    &shell.faces,
-                    10_000,
-                    |face, _| {
-                        hits.insert(face);
-                    },
-                );
-                for face in hits {
-                    let p = near[face].map(|v| verts[v as usize]);
-                    let n = (dist(p[0], p[1]).max(dist(p[1], p[2])).max(dist(p[2], p[0])) / 4.)
-                        .ceil()
-                        .clamp(1., 32.) as usize;
-                    for i in 0..=n {
-                        for j in 0..=n - i {
-                            let [u, v] = [i, j].map(|k| k as f64 / n as f64);
-                            let at = add(mul(p[0], 1. - u - v), add(mul(p[1], u), mul(p[2], v)));
-                            let q = self.frame.polar(at);
-                            let Some(col) = grid.column_of(q.theta) else {
-                                continue;
-                            };
-                            let Some((r, _)) = grid.strike(col, q.ray) else {
-                                continue;
-                            };
-                            if (r - q.radius).abs() > self.spec.thickness_mm + 4. {
-                                continue;
-                            }
-                            for c in [col, col + 1] {
-                                let [s0, s1] = limits(c);
-                                let deep = [q.s - s0, s1 - q.s].map(|d| d.max(0.) + 3.);
-                                let end = usize::from(fixed[0] || (!fixed[1] && deep[1] < deep[0]));
-                                if !fixed[end] && deep[end] - edges[c][end] <= self.spec.relief_mm {
-                                    cut[c][end] = cut[c][end].max(deep[end]);
+        let relieve_poses = |poses: &[Vec<Rigid>]| {
+            let mut cut = vec![[0.0_f64; 2]; edges.len()];
+            let (mut verts, mut near) = (vec![], vec![]);
+            for joints in poses {
+                for source in &self.sources {
+                    source.skin(joints, &mut verts);
+                    near.clear();
+                    near.extend(source.faces.iter().filter(|f| {
+                        let p = f.map(|v| verts[v as usize]);
+                        (0..3).all(|k| {
+                            p.iter().any(|q| q[k] <= hi[k]) && p.iter().any(|q| q[k] >= lo[k])
+                        })
+                    }));
+                    if near.is_empty() {
+                        continue;
+                    }
+                    let mut hits = BTreeSet::new();
+                    crate::report::visit_intersections(
+                        &verts,
+                        &near,
+                        &shell.verts,
+                        &shell.faces,
+                        10_000,
+                        |face, _| {
+                            hits.insert(face);
+                        },
+                    );
+                    for face in hits {
+                        let p = near[face].map(|v| verts[v as usize]);
+                        let n = (dist(p[0], p[1]).max(dist(p[1], p[2])).max(dist(p[2], p[0])) / 4.)
+                            .ceil()
+                            .clamp(1., 32.) as usize;
+                        for i in 0..=n {
+                            for j in 0..=n - i {
+                                let [u, v] = [i, j].map(|k| k as f64 / n as f64);
+                                let at =
+                                    add(mul(p[0], 1. - u - v), add(mul(p[1], u), mul(p[2], v)));
+                                let q = self.frame.polar(at);
+                                let Some(col) = grid.column_of(q.theta) else {
+                                    continue;
+                                };
+                                let Some((r, _)) = grid.strike(col, q.ray) else {
+                                    continue;
+                                };
+                                if (r - q.radius).abs() > self.spec.thickness_mm + 4. {
+                                    continue;
+                                }
+                                for c in [col, col + 1] {
+                                    let [s0, s1] = limits(c);
+                                    let deep = [q.s - s0, s1 - q.s].map(|d| d.max(0.) + 3.);
+                                    let end =
+                                        usize::from(fixed[0] || (!fixed[1] && deep[1] < deep[0]));
+                                    if !fixed[end]
+                                        && deep[end] - edges[c][end] <= self.spec.relief_mm
+                                    {
+                                        cut[c][end] = cut[c][end].max(deep[end]);
+                                    }
                                 }
                             }
                         }
                     }
                 }
             }
-        }
+            cut
+        };
+        // Cuts merge by maximum, so the split across threads does not matter.
+        let threads = std::thread::available_parallelism().map_or(1, |n| n.get());
+        let batch = self.relative.len().div_ceil(threads.min(8)).max(1);
+        let mut cut = vec![[0.0_f64; 2]; edges.len()];
+        std::thread::scope(|scope| {
+            let relieve_poses = &relieve_poses;
+            let work: Vec<_> = self
+                .relative
+                .chunks(batch)
+                .map(|poses| scope.spawn(move || relieve_poses(poses)))
+                .collect();
+            for w in work {
+                let part = w.join().expect("plate relief thread");
+                for (c, p) in cut.iter_mut().zip(part) {
+                    *c = [c[0].max(p[0]), c[1].max(p[1])];
+                }
+            }
+        });
         if grid.closed {
             let last = cut.len() - 1;
             let both = [0, 1].map(|k| cut[0][k].max(cut[last][k]));
@@ -1112,17 +1140,19 @@ impl Problem<'_> {
                 (cut[c], cut[other]) = (both, both);
             }
         }
-        // Ease each cut into its neighbours, and leave a usable strip of metal.
+        // Taper each cut along the edge so it stays a clean line, and leave a
+        // usable strip of metal.
+        const STEP_MM: f64 = 4.;
         let mut changed = false;
         for (c, e) in edges.iter_mut().enumerate() {
             let [s0, s1] = limits(c);
             let mut room = (s1 - s0 - 15.).max(0.);
             for k in 0..2 {
-                let beside = c.saturating_sub(1)..=(c + 1).min(cut.len() - 1);
-                let want = cut[beside]
+                let want = cut
                     .iter()
-                    .map(|n| n[k] * 0.5)
-                    .fold(cut[c][k], f64::max)
+                    .enumerate()
+                    .map(|(n, v)| v[k] - STEP_MM * n.abs_diff(c) as f64)
+                    .fold(0., f64::max)
                     .min(room);
                 if want > 0.5 {
                     e[k] -= want;

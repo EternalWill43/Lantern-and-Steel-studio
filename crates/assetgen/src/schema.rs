@@ -108,6 +108,7 @@ pub const GEOMETRY_TYPES: &[&str] = &[
     "surface_conforming_strip",
     "tailored_torso",
     "tailored_lower",
+    "tailored_arm",
     "lathe",
     "extrude",
     "chamfer_box",
@@ -1066,6 +1067,7 @@ fn base_recipe_schema() -> Value {
                     {"$ref": "#/$defs/surface_conforming_strip"},
                     {"$ref": "#/$defs/tailored_torso"},
                     {"$ref": "#/$defs/tailored_lower"},
+                    {"$ref": "#/$defs/tailored_arm"},
                     {"$ref": "#/$defs/fitted_plate"}
                 ]
             },
@@ -1092,6 +1094,20 @@ fn base_recipe_schema() -> Value {
                     "clearance_mm":{"type":"number","minimum":1,"maximum":10},
                     "thickness_mm":{"type":"number","minimum":0.1,"maximum":6},
                     "ease_mm":{"type":"array","minItems":3,"maxItems":3,"items":{"type":"number","minimum":0,"maximum":20},"description":"Bottom, middle and top"},
+                    "motion_fit":{"$ref":"#/$defs/motion_fit"}
+                }
+            },
+            "tailored_arm": {
+                "type":"object", "additionalProperties":false,
+                "required":["type","layer","span","clearance_mm","ease_mm","thickness_mm"],
+                "description":"One open tube per arm, fitted to skin and to any sleeve beneath a bracer",
+                "properties":{
+                    "type":{"const":"tailored_arm"},
+                    "layer":{"enum":["sleeve","bracer"]},
+                    "span":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"number","minimum":0.15,"maximum":1.97},"description":"Upper and lower opening: 0 shoulder joint, 1 elbow, 2 wrist"},
+                    "clearance_mm":{"type":"number","minimum":1,"maximum":10},
+                    "thickness_mm":{"type":"number","minimum":0.1,"maximum":8},
+                    "ease_mm":{"type":"array","minItems":3,"maxItems":3,"items":{"type":"number","minimum":0,"maximum":25},"description":"Upper opening, middle and lower opening"},
                     "motion_fit":{"$ref":"#/$defs/motion_fit"}
                 }
             },

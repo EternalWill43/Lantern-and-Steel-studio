@@ -141,7 +141,9 @@ fn stack(record: &PieceRecord) -> Result<Option<u32>> {
     for c in recipe.components.iter().filter(|c| c.enabled) {
         match &c.geometry {
             GeometrySpec::FittedPlate(spec) => order = order.max(Some(spec.stack)),
-            GeometrySpec::TailoredTorso(_) | GeometrySpec::TailoredLower(_) => tailored = true,
+            GeometrySpec::TailoredTorso(_)
+            | GeometrySpec::TailoredLower(_)
+            | GeometrySpec::TailoredArm(_) => tailored = true,
             _ => {}
         }
     }
@@ -150,6 +152,16 @@ fn stack(record: &PieceRecord) -> Result<Option<u32>> {
         "keep fitted_plate and tailored garments in separate pieces"
     );
     Ok(order)
+}
+
+/// Stacking order a compiled piece was fitted with.
+fn compiled_stack(cp: &CompiledPiece) -> Option<u32> {
+    let components = cp.raw_recipe["components"].as_array()?;
+    components
+        .iter()
+        .filter(|c| c["geometry"]["type"] == "fitted_plate" && c["enabled"] != false)
+        .map(|c| c["geometry"]["stack"].as_u64().unwrap_or(0) as u32)
+        .max()
 }
 
 pub(crate) fn is_plate(record: &PieceRecord) -> Result<bool> {
@@ -184,6 +196,7 @@ pub(crate) fn refit_plates(
     character: &CharacterData,
     records: &[PieceRecord],
     previous: &BTreeMap<String, CompiledPiece>,
+    changed: Option<&str>,
     staged: &mut BTreeMap<String, CompiledPiece>,
 ) -> Result<()> {
     let mut plates = Vec::new();
@@ -212,7 +225,32 @@ pub(crate) fn refit_plates(
             .with_context(|| format!("missing fitted piece '{}'", r.slot))?;
         occupy(cp, &mut world.layers);
     }
-    for (_, r) in plates {
+    // A plate only rests on what lies beneath it, so editing one leaves the
+    // plates stacked before both its old and its new place alone.
+    let first = changed.map_or(0, |slot| {
+        let place = |order: u32| {
+            plates
+                .iter()
+                .position(|(o, r)| (*o, r.slot.as_str()) >= (order, slot))
+                .unwrap_or(plates.len())
+        };
+        let Some(now) = plates.iter().find(|(_, r)| r.slot == slot) else {
+            return 0;
+        };
+        match previous.get(slot) {
+            Some(cp) => compiled_stack(cp).map_or(0, |old| place(old).min(place(now.0))),
+            None => place(now.0),
+        }
+    });
+    for (i, (_, r)) in plates.into_iter().enumerate() {
+        if i < first
+            && let Some(kept) = previous.get(&r.slot)
+        {
+            if r.equipped {
+                occupy(kept, &mut world.layers);
+            }
+            continue;
+        }
         let cp = compile_piece_within(character, r, None, Some(&world))
             .with_context(|| format!("fit rigid slot '{}'", r.slot))?;
         if r.equipped {
