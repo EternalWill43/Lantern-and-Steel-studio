@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "clothing.tailored_linen",
   "name": "Tailored charcoal linen",
-  "revision": 1,
+  "revision":2,
   "materials": {"linen": {"color":[0.085,0.09,0.105],"rough":0.91,"metal":0,"double_sided":true,"dye_channel":0}},
   "equipment_rig": {"schema_version":1,"contract":"las_equipment_rig_v1","base_rig":"LAS Humanoid v1"},
   "components": [{
@@ -15,7 +15,7 @@
       "clearance_mm": 3,
       "ease_mm": [7,4,4],
       "thickness_mm": 1.5,
-      "strap_width_mm": 28
+      "strap_width_mm":24
     },
     "rig": {"mode":"inherited_body_weights"}
   }]

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "notes": "Clips Equipment Studio lists, fits garments and plates against, and sweeps. Ids are the four source clips, gaits and sequences of the combat library (sequences as seq_<id>), or the look clips defined here. 'walk' is the source walk with the arm carriage applied; 'walk_source' is the same clip untouched, for comparison only. Every clip of a group with 'sweep' is checked at every sample. 'fit' poses are thinned to the most different ones per piece.",
+  "notes": "Clips Equipment Studio lists, fits garments and plates against, and sweeps. Ids are the four source clips, gaits and sequences of the combat library (sequences as seq_<id>), or the look clips defined here. 'walk' is the source walk with the arm carriage applied and 'sword_attack' the source attack with the right arm turned clear of the head; the _source clips are the same two untouched, for comparison only. Every clip of a group with 'sweep' is checked at every sample. 'fit' poses are thinned to the most different ones per piece.",
   "groups": [
     {
       "id": "basic",
@@ -59,7 +59,7 @@
     {
       "id": "source",
       "label": "Source, not swept",
-      "clips": ["walk_source"]
+      "clips": ["walk_source", "sword_attack_source"]
     }
   ],
   "looks": [
@@ -67,5 +67,18 @@
     {"id": "look_block", "label": "Block, looking to every limit", "stance": true, "block": true},
     {"id": "look_guard_walk", "label": "Guarded walk, looking to every limit", "stance": true, "move": [0, 1]},
     {"id": "look_walk", "label": "Normal walk, looking to every limit", "move": [0, 1]}
+  ],
+  "clearances": [
+    {
+      "clip": "sword_attack",
+      "joint": "mixamorig:RightArm",
+      "axis": [0, 1, 0],
+      "against": "mixamorig:Neck",
+      "skin_clearance_mm": 8,
+      "gear_clearance_mm": 6,
+      "fit_clearance_mm": 25,
+      "max_deg": 60,
+      "ease_s": 0.3
+    }
   ]
 }

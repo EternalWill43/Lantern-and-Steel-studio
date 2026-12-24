@@ -4,7 +4,7 @@
 //! The canonical LAS66 hierarchy is preserved unchanged. Equipment bones are
 //! namespaced (`las_equip.<chain>.s<spoke>.l<level>`) and only supplement it.
 use crate::generator::GeneratedMesh;
-use crate::las66_hierarchy::LAS66_JOINTS;
+use crate::las66_hierarchy::{EQUIPMENT_PIVOTS, LAS66_JOINTS};
 use crate::math::*;
 use crate::measurements::Measurements;
 use crate::recipe::{ComponentRecipe, ComponentRigSpec, EquipmentRigSpec, ResolvedRecipe};
@@ -398,6 +398,9 @@ fn build_auxiliary_chains(
     Ok((joints, outputs))
 }
 
+/// Width of the inward fade at each edge of a `flexible_weighted` band.
+const BAND_FADE_MM: f64 = 30.;
+
 fn chain_weights_for_vertex(
     chain_out: &AuxiliaryChainOutput,
     joint_index: &BTreeMap<String, usize>,
@@ -587,6 +590,29 @@ pub fn build_equipment_rig(
             aj.name
         );
         joints.push(aj);
+    }
+    let follows = |name: &str| {
+        raw_components.iter().any(|c| {
+            c.rig
+                .as_ref()
+                .and_then(|r| r.joint.as_deref())
+                .is_some_and(|j| j == name || (c.mirror.is_some() && mirror_joint_name(j) == name))
+        })
+    };
+    for p in EQUIPMENT_PIVOTS.iter().filter(|p| follows(p.name)) {
+        let rest = canonical_pos[p.driver];
+        joints.push(RigJoint {
+            name: p.name.into(),
+            parent: Some(p.base.into()),
+            source: "equipment_pivot".into(),
+            role: format!("follows:{}", p.driver),
+            rest_mm: rest,
+            rest_m: mul(rest, 0.001),
+            local_translation_m: mul(sub(rest, canonical_pos[p.base]), 0.001),
+            chain: None,
+            spoke: None,
+            level: None,
+        });
     }
     // Resolve declared attachment sockets against canonical joints and measured
     // socket records (e.g. socket_grip.R); these are metadata for equipment
@@ -892,19 +918,18 @@ pub fn build_equipment_rig(
                 "flexible_weighted" => {
                     let mut acc: BTreeMap<usize, f64> = BTreeMap::new();
                     for r in &rig_spec.deform_regions {
-                        let env = match (r.y_min, r.y_max) {
-                            (Some(lo), Some(hi)) if !(lo..=hi).contains(&p[1]) => continue,
-                            (Some(lo), None) if p[1] < lo => continue,
-                            (None, Some(hi)) if p[1] > hi => continue,
-                            _ => 1.0,
+                        // Bands meet by overlapping. Fade towards each edge so
+                        // the overlap blends instead of stepping.
+                        let fade = |v: f64, lo: Option<f64>, hi: Option<f64>| {
+                            let inside = (v - lo.unwrap_or(f64::NEG_INFINITY))
+                                .min(hi.unwrap_or(f64::INFINITY) - v);
+                            if inside < 0. {
+                                0.
+                            } else {
+                                (inside / BAND_FADE_MM).clamp(1e-3, 1.)
+                            }
                         };
-                        let env_x = match (r.x_min, r.x_max) {
-                            (Some(lo), Some(hi)) if !(lo..=hi).contains(&p[0]) => continue,
-                            (Some(lo), None) if p[0] < lo => continue,
-                            (None, Some(hi)) if p[0] > hi => continue,
-                            _ => 1.0,
-                        };
-                        let env = env * env_x;
+                        let env = fade(p[1], r.y_min, r.y_max) * fade(p[0], r.x_min, r.x_max);
                         let w = r.weight * env;
                         if w <= 0.0 {
                             continue;
@@ -970,7 +995,7 @@ pub fn build_equipment_rig(
                 .as_deref()
                 .or(rig_spec.driving_joint.as_deref())
             {
-                measurements.joints.get(j).copied().unwrap_or(center)
+                index_by_name.get(j).map_or(center, |&i| joints[i].rest_mm)
             } else {
                 center
             }

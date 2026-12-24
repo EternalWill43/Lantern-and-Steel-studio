@@ -586,12 +586,21 @@ every row. Reproduce with
 
 | Body | Walk pairs | Walk depth | Attack pairs | Attack depth | Attack `fit_depth_mm` |
 |---|---:|---:|---:|---:|---:|
-| Owner | 244 → 244 | 11.15 → 11.15 | 0 → 0 | 0 → 0 | 0 → 0 |
-| Female presets | 1348 → 1038 | 12.64 → 12.64 | 56 → 6 | 7.46 → 0.40 | 1.07 → 0.00 |
-| Male presets | 249 → 7 | 4.37 → 0.68 | 392 → 222 | 20.69 → 16.50 | 14.12 → 9.87 |
-| Heavy female | 2656 → 1884 | 14.61 → 14.61 | 120 → 40 | 11.13 → 6.98 | 1.37 → 0.41 |
-| Tall, muscular male | 253 → 0 | 6.07 → 0.00 | 264 → 216 | 18.46 → 12.12 | 18.46 → 11.46 |
-| Lean male | 14 → 3 | 1.29 → 0.25 | 418 → 212 | 17.49 → 16.01 | 10.58 → 8.13 |
+| Owner | 244 → 252 | 11.15 → 10.26 | 0 → 0 | 0 → 0 | 0 → 0 |
+| Female presets | 1348 → 1048 | 12.64 → 12.64 | 7 → 3 | 2.33 → 0.50 | 0 → 0 |
+| Male presets | 249 → 7 | 4.37 → 0.67 | 127 → 105 | 19.11 → 9.06 | 1.01 → 1.84 |
+| Heavy female | 2656 → 1885 | 14.61 → 14.61 | 25 → 3 | 6.88 → 0.61 | 1.30 → 0 |
+| Tall, muscular male | 253 → 0 | 6.07 → 0 | 182 → 168 | 18.46 → 14.59 | 0 → 0.38 |
+| Lean male | 14 → 2 | 1.29 → 0.01 | 102 → 68 | 18.25 → 9.57 | 1.53 → 0.49 |
+
+Two later changes moved these numbers. Straps now run at 0.19 of the shoulder
+width instead of 0.235 and are 24 mm wide instead of 28, which keeps them out of
+the crease of a raised arm. Before that, the fitted attack pairs were 6, 222,
+40, 216 and 212 for the five lower rows, with `fit_depth_mm` up to 11.46.
+`fit_depth_mm` also changed: it now counts ray crossings to find how much free
+room there is above the skin. The old nearest-surface test misread skin folded
+over itself, and blamed garments for up to 12 mm that no garment could avoid.
+Part of the drop in that column is therefore the metric, not the cloth.
 
 The human and dark elf presets differ only at the ears. The last three rows are
 the human presets with changed macro weight, muscle and height. The dressed
@@ -600,17 +609,55 @@ female export is 7,499 triangles by GLB index count.
 **Still open.**
 
 * Hand contacts in walk on the owner and female bodies. The source hand passes
-  through the bare hip, so the clip needs correcting. On the female body one
-  sample (0.033 s) also keeps 1.06 mm between the thighs. The heavy female body
-  is worse: 12 mm of its hand contact counts as fit.
+  through the bare hip, so the clip needs correcting.
 * `sword_attack` from 0.20 to 0.30 s on male bodies. The raised arm folds the
-  shoulder against the collarbone and the strap sits in that crease. Depth
-  falls but 8 to 12 mm remains where the metric still blames the garment.
-  A narrower strap or a denser shoulder panel is the next thing to try.
-* The owner's reduced export with hair now peaks at 33 walk pairs instead of
-  32, 108 in total instead of 106. The changed cloth weights lead QEM to a
+  shoulder onto itself and leaves 0 to 5 mm above most of the crest, so the
+  strap still touches skin there. At most 1.84 mm of it counts as fit.
+* The owner's reduced export with hair now peaks at 35 walk pairs instead of
+  32, 109 in total instead of 106. The changed cloth weights lead QEM to a
   slightly different body under the same hand contact.
 * Poses between samples, transitions and appearance have not been reviewed.
+
+## Sleeves and bracers
+
+`tailored_arm` builds one open tube per arm from sections across the limb. The
+planes turn through the elbow. `layer` is `sleeve` or `bracer`; a bracer fits
+over an equipped sleeve, and rigid vambraces and pauldrons refit over both.
+
+```json
+{"type":"tailored_arm","layer":"sleeve","span":[0.38,1.78],
+ "clearance_mm":2,"thickness_mm":1.5,"ease_mm":[2,5,1]}
+```
+
+| Field | Contract |
+|---|---|
+| `span` | Upper and lower opening. 0 is the shoulder joint, 1 the elbow, 2 the wrist. Between 0.15 and 1.97. |
+| `clearance_mm`, `thickness_mm` | 1–10 and 0.1–8. |
+| `ease_mm` | Upper opening, middle, lower opening; 0–25 each. |
+| `motion_fit` | As above. |
+
+`arm_patterns_follow_the_bending_arm` measures the two fixtures on all six
+bodies. Idle is clean and `fit_depth_mm` stays under 1.5 mm in walk and guard.
+In the attack the elbow closes fully, the skin folds onto itself and the sleeve
+folds with it: up to 5,664 cumulative pairs, 9.5 mm deep, of which at most
+6.5 mm counts as fit. A few specks of skin show inside the closed elbow on the
+male body. The clip correction found nothing to improve on the sleeve on any
+body, so the fixture turns it off. Gloves and collars have no fitted pattern yet.
+
+A recipe with none of the fitted geometry types keeps the shape it was authored
+with. Equipment Studio now lists what such a piece cuts through at rest, both
+skin and other worn pieces, as a warning on the piece and an error toast when it
+is applied. `armor_gothic`, `armor_steel`, `dress_dark_elf` and `dress_kirtle`
+have no `equipment_rig` and are refused with that reason. Equipment Studio does
+not list them; they remain Asset Generator models.
+
+## Edit latency
+
+Release build, best of three, owner build in the default outfit (seconds, HTTP
+round trip): trousers 2.1, sleeves 0.8, linen, boots and bracers 0.7, cuirass
+0.4, pauldrons 0.1. A plate edit now refits only the plates stacked from it
+upward. Trousers stay slow because their own clip correction takes about one
+second and boots and all plates follow.
 
 ## Fitted rigid plates
 
@@ -628,7 +675,8 @@ are rejected. The shape is solved once, when a piece is equipped or refitted:
 3. `overlap` measures how much of the neighbouring plate stays covered over all
    poses, and lengthens the edge (up to 60 mm) until `min_mm` holds.
 4. `relief_mm` lets an edge be cut back where motion drives it into the body or
-   a layer beneath. It defaults to 0.
+   a layer beneath. It defaults to 0. Plates on the centre line are cut the same
+   on both sides. A relieved edge steps at most 4 mm per column.
 
 ```json
 {"id":"lame","material":"steel",
@@ -656,14 +704,24 @@ reports edge change, strain and deviation from a solid for every mesh, under
 The examples are `fitted_cuirass`, `fitted_pauldrons`, `fitted_vambraces`,
 `fitted_greaves` and `fitted_helmet` in the Equipment Studio fixtures.
 
+### Shoulder pivots
+
+A plate may also name `las_equip.LeftShoulderPivot` or its right counterpart.
+Each pivot hangs from the clavicle, sits at the arm joint and takes 70% of the
+upper arm's rotation, so a shoulder cap travels between the two joints and stays
+rigid. LAS66 is unchanged. The preview adds two bones. The GLB gives capped
+meshes a second skin of 68 joints with the pivot animation baked per clip, and
+the body keeps its 66-joint skin.
+
 ### Measurements
 
 Reproduce with `cargo test -p character-studio --test rigid_armor -- --nocapture`.
 
 | | Edge change | Peak pairs in attack |
 |---|---:|---:|
-| `fighter.cuirass`, skinned (unchanged) | 40.27 mm (strain 3.34) | 246 |
-| Fitted kit, 16 plates, owner build | under 0.001 mm | 116 |
+| `fighter.cuirass`, skinned | 34.69 mm (40.27 before band fading) | 186 (246) |
+| Fitted kit, 16 plates, owner build, before shoulder caps | under 0.001 mm | 116 |
+| Fitted kit, 16 plates, owner build | under 0.001 mm | 173 |
 
 The first row is the old cuirass alone; the second is the cuirass, pauldrons,
 vambraces, greaves, gorget and helmet together over linen, trousers and boots.
@@ -671,23 +729,28 @@ The test covers six outfits: the owner build with linen alone and with gambeson
 and mail added, and each stock preset with one of those two sets. Idle and guard
 have no plate contacts in any of them. The owner walk over linen peaks at 8
 pairs. Trunk plates and greaves never touch a garment or each other in any sample. The dressed budget export has 7,500 triangles, 66
-joints and four clips. Replaying its own skinning data gives an edge change below
+canonical joints, two shoulder pivots and four clips. Replaying its own skinning data gives an edge change below
 0.001 mm.
 
 ### Still open
 
-* The stored attack raises the right arm against the head and folds the
-  shoulder into the chest. The helmet meets the arm (78 pairs over 3 samples on
-  the owner build), as do the right pauldron cap (27) and vambrace (17).
+* In the stored attack the bare right arm passes 12 to 33 mm into the bare head,
+  depending on the body. No helmet can clear that. The helmet meets the arm (78
+  pairs over 3 samples on the owner build), as does the right vambrace (17).
+* The right shoulder cap covers skin that was bare before, and the raised arm
+  folds into it: up to 82 pairs in one sample on the owner, 7 samples, 22 mm
+  deep on the worst body. At most 7.4 mm counts as fit. Relief shortens the right
+  cap, so the two caps do not match exactly. The left cap is clean.
+* The breastplate no longer meets the arm over linen alone. Over gambeson and
+  mail the owner's follow-through still touches it by 6 mm in two samples.
 * The stored walk carries the left arm close to the hip. Over gambeson and mail,
   or on the female presets, the forearm and vambrace strike the fauld and lame,
   for up to 187 pairs in one sample. Wider arm carriage in the clip is the real fix.
-* Pauldrons sit on the upper arm and leave the point of the shoulder bare. A cap
-  following the clavicle was struck by the raised arm. LAS66 has no pivot between
-  the two joints, and the exporter adds none.
 * The cuirass has side straps but no shoulder straps, buckles or hinges. The
   breast and back plates stop below the neckline and shoulders.
 * Sweeps cover the stored samples, not the frames between them or transitions.
-* `armor_gothic`, `armor_steel` and other older recipes are unchanged and still
-  stretch or fit without regard to inner layers.
+* Older `flexible_weighted` recipes still fit without regard to inner layers.
+  Their bands now fade over 30 mm. On the old linen tunic that cuts the largest
+  edge change from 55–60 to 33–36 mm and contacts by 7 to 15%; the plain tunic
+  changes by a few percent either way.
 * None of this has had visual review by the owner.

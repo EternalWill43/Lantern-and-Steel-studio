@@ -10,8 +10,11 @@ use serde_json::{Value, json};
 use std::collections::BTreeMap;
 use std::f64::consts::{PI, TAU};
 
+mod arm;
 mod lower;
 mod motion;
+pub(crate) use arm::build_arm;
+pub use arm::{ArmLayer, ArmSpec, arm_covers};
 pub(crate) use lower::build_lower;
 pub use lower::{LowerLayer, LowerSpec};
 pub use motion::{MotionFitMode, MotionFitSpec};
@@ -257,7 +260,9 @@ fn pattern(
         let back = [seam(13), seam(12)];
         let mut prev = front;
         let center_z = (left[2] + right[2]) * 0.5;
-        let xs = [-0.5, 0.5].map(|s| sign as f64 * (width * 0.235 + s * spec.strap_width_mm));
+        // Cross near the neck. Further out the raised upper arm of the stored
+        // attack passes through bare trapezius, and through any strap there.
+        let xs = [-0.5, 0.5].map(|s| sign as f64 * (width * 0.19 + s * spec.strap_width_mm));
         let seam_y = mesh.verts[front[0]][1];
         let slices = xs.map(|x| {
             section(body, 0, x)

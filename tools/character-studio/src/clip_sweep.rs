@@ -276,11 +276,18 @@ pub fn sweep(pack: &AssetPack, session: &EquipmentSession) -> Result<Value> {
             .copied()
             .collect()
     };
-    let hands = region(&|r, _| matches!(r, "hand" | "thumb" | "index" | "middle" | "ring" | "pinky"));
     let hips = region(&|r, _| matches!(r, "pelvis" | "thigh"));
     let lower = |r: &str| matches!(r, "shin" | "foot" | "toe");
     let left_leg = region(&|r, n| lower(r) && n.contains("Left"));
     let right_leg = region(&|r, n| lower(r) && n.contains("Right"));
+
+    let finger = |r: &str| {
+        let kinds = ["hand", "thumb", "index", "middle", "ring", "pinky"];
+        kinds.iter().any(|k| r.starts_with(k))
+    };
+    let arms = region(&|r, _| finger(r) || matches!(r, "upper_arm" | "forearm"));
+    let head = region(&|r, _| matches!(r, "neck" | "head"));
+    let hands = region(&|r, _| finger(r));
 
     let gear: Vec<Gear> = session
         .pieces
@@ -342,8 +349,9 @@ pub fn sweep(pack: &AssetPack, session: &EquipmentSession) -> Result<Value> {
         let ruled = || surface.get_or_init(|| ruler.pose(sample));
         let hand_hip = cross(&flesh, &hips, &flesh, &hands);
         let legs = cross(&flesh, &left_leg, &flesh, &right_leg);
+        let arm_head = cross(&flesh, &head, &flesh, &arms);
         ensure!(
-            !hand_hip.capped && !legs.capped,
+            !hand_hip.capped && !legs.capped && !arm_head.capped,
             "bare body diagnostic exceeded contact limit"
         );
         let posed: Vec<_> = gear
@@ -457,7 +465,7 @@ pub fn sweep(pack: &AssetPack, session: &EquipmentSession) -> Result<Value> {
         let weapon_pairs: u64 = struck.iter().filter_map(|c| c["pairs"].as_u64()).sum();
         Ok((
             json!({"time_s":sample.time_s,"total":total,"max_depth_mm":deepest(&contacts, "max_depth_mm"),
-            "fit_depth_mm":deepest(&contacts, "fit_depth_mm"),"hand_hip_pairs":hand_hip.pairs,"leg_pairs":legs.pairs,
+            "fit_depth_mm":deepest(&contacts, "fit_depth_mm"),"hand_hip_pairs":hand_hip.pairs,"leg_pairs":legs.pairs,"arm_head_pairs":arm_head.pairs,
             "weapon_pairs":weapon_pairs,"weapon_depth_mm":deepest(&struck, "max_depth_mm"),
             "contacts":contacts,"weapon_contacts":struck}),
             rigidity,
@@ -490,7 +498,7 @@ pub fn sweep(pack: &AssetPack, session: &EquipmentSession) -> Result<Value> {
         let (weapon_at, weapon_depth) = peak("weapon_depth_mm");
         out.push(
             json!({"id":clip.id,"label":clip.label,"group":group.id,"samples":list.len(),"peak_pairs":pairs as usize,
-            "pairs":sum("total"),"hand_hip_pairs":sum("hand_hip_pairs"),"leg_pairs":sum("leg_pairs"),
+            "pairs":sum("total"),"hand_hip_pairs":sum("hand_hip_pairs"),"leg_pairs":sum("leg_pairs"),"arm_head_pairs":sum("arm_head_pairs"),
             "peak_hand_hip_pairs":peak("hand_hip_pairs").1 as usize,
             "max_depth_mm":depth,"deepest_time_s":clip.sample_times[deepest],
             "fit_depth_mm":fit_depth,"fit_time_s":clip.sample_times[fit_at],
@@ -500,8 +508,9 @@ pub fn sweep(pack: &AssetPack, session: &EquipmentSession) -> Result<Value> {
         );
     }
     Ok(json!({"body_hash":ch.body_hash,"assembly":session.assembly_summary(),
-        "arm_carriage":dressed.report,"arm_carriage_armed":dressed.armed_report,"clips":out,
-        "scope":"Every stored sample of every swept clip in clip_set.json; full body vs gear, cross-slot and plate section pairs. Hand/fingers vs pelvis/thigh and left vs right lower leg are bare-body counts by dominant joint and are excluded from gear totals. No subframe, general self-collision or visibility guarantee.",
+        "arm_carriage":dressed.report,"arm_carriage_armed":dressed.armed_report,
+        "arm_clearances":dressed.clearances,"clips":out,
+        "scope":"Every stored sample of every swept clip in clip_set.json; full body vs gear, cross-slot and plate section pairs. Hand/fingers vs pelvis/thigh, left vs right lower leg and arms vs head and neck are bare-body counts by dominant joint and are excluded from gear totals. No subframe, general self-collision or visibility guarantee.",
         "weapons":"The sword and shield proxies are swept in guarded and combat clips. Contacts with the limb that carries them, or gear riding only on that limb, are left out; weapon pairs are never part of gear totals.",
         "depth":"max_depth_mm is the deepest sampled gear point below posed skin or an inner layer. fit_depth_mm counts only points whose resting space over the covered skin is still free in that pose, so the garment itself is at fault. The rest is the bare body folding, or another limb pressing, into the space the garment occupies."}))
 }

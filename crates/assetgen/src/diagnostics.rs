@@ -1836,6 +1836,49 @@ fn validate_geometry(
                 );
             }
         }
+        "tailored_arm" => {
+            let keys = &[
+                "type",
+                "layer",
+                "span",
+                "clearance_mm",
+                "thickness_mm",
+                "ease_mm",
+                "motion_fit",
+            ];
+            c.check_keys(obj, keys, path, component);
+            check_motion_fit(c, obj, path, component);
+            for &key in &keys[2..6] {
+                c.require_key(obj, key, path, component);
+            }
+            c.required_tag(
+                obj,
+                "layer",
+                path,
+                component,
+                "missing physical layer",
+                "unknown arm layer",
+                &["sleeve", "bracer"],
+            );
+            for (key, lo, hi) in [("clearance_mm", 1., 10.), ("thickness_mm", 0.1, 8.)] {
+                c.check_optional_number(obj, key, path, component, Some(lo), Some(hi), None, false);
+            }
+            if let Some(span) = obj.get("span") {
+                let at = format!("{path}.span");
+                c.check_numbers(span, &at, component, Some(2), None, Some(0.), None);
+            }
+            if let Some(ease) = obj.get("ease_mm") {
+                c.check_numbers(
+                    ease,
+                    &format!("{path}.ease_mm"),
+                    component,
+                    Some(3),
+                    None,
+                    Some(0.),
+                    None,
+                );
+            }
+        }
         "tailored_torso" => {
             let keys = &[
                 "type",

@@ -5,6 +5,32 @@ pub struct Las66Joint {
     pub parent: Option<&'static str>,
     pub role: &'static str,
 }
+/// A rigid pivot between two LAS66 joints, for armor over a ball joint. It
+/// hangs from `base`, sits where `driver` sits, and turns by `share` of the
+/// driver's rotation. Deriving it from posed joints keeps it a solid
+/// transform; blending skin matrices would shrink the plate instead. The
+/// LAS66 hierarchy itself is unchanged.
+pub struct EquipmentPivot {
+    pub name: &'static str,
+    pub base: &'static str,
+    pub driver: &'static str,
+    pub share: f64,
+}
+/// Joint palettes that carry equipment list these after the LAS66 joints.
+pub const EQUIPMENT_PIVOTS: [EquipmentPivot; 2] = [
+    EquipmentPivot {
+        name: "las_equip.LeftShoulderPivot",
+        base: "mixamorig:LeftShoulder",
+        driver: "mixamorig:LeftArm",
+        share: 0.7,
+    },
+    EquipmentPivot {
+        name: "las_equip.RightShoulderPivot",
+        base: "mixamorig:RightShoulder",
+        driver: "mixamorig:RightArm",
+        share: 0.7,
+    },
+];
 pub const LAS66_JOINTS: &[Las66Joint] = &[
     Las66Joint {
         name: "las_motion_root",

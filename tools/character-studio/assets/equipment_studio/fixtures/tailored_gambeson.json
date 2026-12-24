@@ -1,11 +1,11 @@
 {
-  "schema_version":1, "id":"clothing.padded_torso", "name":"Padded torso", "revision":1,
+  "schema_version":1, "id":"clothing.padded_torso", "name":"Padded torso", "revision":2,
   "materials":{"padding":{"color":[0.31,0.19,0.10],"rough":0.92,"metal":0,"double_sided":true}},
   "equipment_rig":{"schema_version":1,"contract":"las_equipment_rig_v1","base_rig":"LAS Humanoid v1"},
   "components":[{
     "id":"gambeson","material":"padding",
     "anchor":{"type":"anatomical_joint","joint":"mixamorig:Spine2","region":"torso","layer":"gambeson"},
-    "geometry":{"type":"tailored_torso","layer":"gambeson","clearance_mm":2,"ease_mm":[5,4,4],"thickness_mm":6,"strap_width_mm":28},
+    "geometry":{"type":"tailored_torso","layer":"gambeson","clearance_mm":2,"ease_mm":[5,4,4],"thickness_mm":6,"strap_width_mm":24},
     "rig":{"mode":"inherited_body_weights"}
   }]
 }

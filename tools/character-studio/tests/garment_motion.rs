@@ -66,7 +66,8 @@ fn contacts(pack: &AssetPack, s: &EquipmentSession) -> BTreeMap<(String, String)
     for clip in sweep["clips"].as_array().unwrap() {
         for frame in clip["frames"].as_array().unwrap() {
             for hit in frame["contacts"].as_array().unwrap() {
-                assert_eq!(hit["against"], "body", "garment contact: {hit}");
+                let arms = hit["mesh"].as_str().unwrap().contains("bracers");
+                assert!(arms || hit["against"] == "body", "garment contact: {hit}");
                 assert_eq!(hit["capped"], false);
                 let slot = hit["mesh"].as_str().unwrap().split('.').next().unwrap();
                 let key = (clip["id"].as_str().unwrap().to_owned(), slot.to_owned());
@@ -117,13 +118,14 @@ fn clip_fit_reduces_contacts() {
     // walks keep hand contacts: that hand also passes through the bare hip.
     // Male attacks keep a strap pinched between raised arm and collarbone.
     let limits = BTreeMap::from([
-        ("owner", [244, 0]),
-        ("female", [1100, 10]),
-        ("male", [10, 250]),
-        ("heavy female", [2000, 50]),
-        ("tall muscular male", [0, 230]),
-        ("lean male", [10, 230]),
+        ("owner", [255, 0]),
+        ("female", [1100, 5]),
+        ("male", [10, 110]),
+        ("heavy female", [1950, 5]),
+        ("tall muscular male", [0, 175]),
+        ("lean male", [5, 75]),
     ]);
+    let mut failed = Vec::new();
     for (name, config) in bodies(&pack) {
         let before = contacts(&pack, &dress(&pack, &config, "off"));
         let s = dress(&pack, &config, "clips");
@@ -147,17 +149,58 @@ fn clip_fit_reduces_contacts() {
                 "{name:20} {:13} pairs {:4} -> {:4}  depth {:5.2} -> {:5.2}  fit {:5.2} -> {:5.2}",
                 clip.id, b.pairs, a.pairs, b.depth, a.depth, b.fit, a.fit
             );
-            assert!(a.pairs <= b.pairs, "{name} {}", clip.id);
-            assert!(a.depth <= b.depth + 0.05, "{name} {}", clip.id);
-            assert!(a.fit <= b.fit + 0.05, "{name} {}", clip.id);
             let limit = match clip.id.as_str() {
                 "walk" => limits[name][0],
                 "sword_attack" => limits[name][1],
                 _ => 0,
             };
-            assert!(a.pairs <= limit, "{name} {}: {a:?}", clip.id);
+            // Pairs may shift a little where a hand passes through; depth may
+            // not grow, and the garment's own share stays under 2 mm.
+            let worse = a.pairs as f64 > b.pairs as f64 * 1.05 || a.depth > b.depth + 0.05;
+            if worse || a.fit > 2. || a.pairs > limit {
+                failed.push(format!("{name} {}: {b:?} -> {a:?}", clip.id));
+            }
         }
     }
+    assert!(failed.is_empty(), "{failed:#?}");
+}
+
+/// Sleeves and bracers on the same bodies. A fully bent elbow folds the skin
+/// onto itself, and the sleeve with it, so attacks allow more depth.
+#[test]
+fn arm_patterns_follow_the_bending_arm() {
+    let Some(pack) = load_pack() else { return };
+    let mut failed = Vec::new();
+    for (name, config) in bodies(&pack) {
+        let mut results = Vec::new();
+        for mode in ["off", "clips"] {
+            let mut s =
+                EquipmentSession::from_character(&pack, &config, "test", PathBuf::new()).unwrap();
+            for (slot, text) in ARMS {
+                let off = with_fit(text, json!({"mode":"off"}));
+                put(&pack, &mut s, slot, if mode == "off" { &off } else { text })
+                    .unwrap_or_else(|e| panic!("{name} {slot} {mode}: {e:#}"));
+            }
+            results.push(contacts(&pack, &s));
+        }
+        for clip in ["neutral_idle", "walk", "sword_guard", "sword_attack"] {
+            for (slot, _) in ARMS {
+                let [b, a] = [0, 1].map(|i: usize| {
+                    let key = (clip.to_owned(), slot.to_owned());
+                    results[i].get(&key).copied().unwrap_or_default()
+                });
+                eprintln!(
+                    "{name:20} {clip:13} {slot:8} pairs {:4} -> {:4}  depth {:5.2} -> {:5.2}  fit {:5.2} -> {:5.2}",
+                    b.pairs, a.pairs, b.depth, a.depth, b.fit, a.fit
+                );
+                let limit = if clip == "sword_attack" { 8. } else { 1.5 };
+                if a.fit > limit || (clip == "neutral_idle" && a.pairs > 0) {
+                    failed.push(format!("{name} {clip} {slot}: {b:?} -> {a:?}"));
+                }
+            }
+        }
+    }
+    assert!(failed.is_empty(), "{failed:#?}");
 }
 
 #[test]

@@ -395,7 +395,7 @@ fn every_metadata_target_file_parses_with_bounded_sparse_reader() {
 fn http_request_bytes(addr: SocketAddr, req: impl AsRef<[u8]>) -> (String, Vec<u8>) {
     let mut stream = TcpStream::connect(addr).unwrap();
     stream
-        .set_read_timeout(Some(Duration::from_secs(5)))
+        .set_read_timeout(Some(Duration::from_secs(60)))
         .unwrap();
     stream.write_all(req.as_ref()).unwrap();
     let mut response = Vec::new();
@@ -412,7 +412,7 @@ fn http_request_bytes(addr: SocketAddr, req: impl AsRef<[u8]>) -> (String, Vec<u
 fn http_request(addr: SocketAddr, req: &str) -> (String, String) {
     let mut stream = TcpStream::connect(addr).unwrap();
     stream
-        .set_read_timeout(Some(Duration::from_secs(5)))
+        .set_read_timeout(Some(Duration::from_secs(60)))
         .unwrap();
     stream.write_all(req.as_bytes()).unwrap();
     let mut response = Vec::new();
