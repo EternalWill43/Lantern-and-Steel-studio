@@ -15,6 +15,206 @@ and [LAS Humanoid v1](humanoid-rig-standard.md). This is not an implementation
 report or approval to change the production renderer, combat or movement.
 Dark and Darker inspired the discussion; its actual animation graph is unknown.
 
+## Combat layers, mouse look and the action library (2026-12-24)
+
+This is the working model for "legs do one thing, arms do another, the mouse
+turns the upper body". It lives beside the timeline workflow described in the
+rest of this document and changes none of its data. Numbers below come from the
+shipped JSON; edit that, not this page.
+
+Open `/animation-studio` and press **Enter mouse-look preview**.
+
+| Input | Does |
+|---|---|
+| Click the viewport | Captures the mouse. Esc releases it. If capture is refused, dragging turns the view. |
+| Mouse | Look: spine, neck, head and part of the arms |
+| W A S D | Move relative to the look |
+| Left click or 1 | Light swing; again during the swing chains the backhand |
+| Shift + left click or 2 | Heavy overhead |
+| 3 | Thrust; from behind the shield when blocking |
+| Right mouse or F, held | Block |
+| 4, 5, 6 | Shield bash, parry, take a hit on the shield |
+| C | Combat stance on or off |
+
+The panel shows which layer drives each body region, and lets you turn layers
+off, change weights and masks, edit the aim shares and limits, play and scrub
+the scripted sequences, preview single clips, and edit the whole model as JSON.
+A model that fails validation is not applied and the previous one keeps running.
+Edits live in the page; **Download** saves them as JSON.
+
+### Files
+
+| File | Holds |
+|---|---|
+| `tools/character-studio/assets/animations/combat_layers_v1.json` | Regions, layers, aim, gait sets, states, sequences |
+| `tools/character-studio/assets/animations/combat_action_library_v1.json` | Poses, actions, stances, gaits, joint limits |
+| `crates/pose-compose/src/layers.rs` | Runtime: state machine, gait clock, composition, aim |
+| `tools/character-studio/web/pose_compose.js` | The same runtime in the browser |
+| `tools/character-studio/src/action_library.rs` | Bakes the action recipe into clips |
+| `tools/character-studio/web/combat_layers.js` | The panel |
+
+### Layers
+
+Composed in priority order, lowest first:
+
+| Layer | Kind | Priority | Bones | Source |
+|---|---|---|---|---|
+| `locomotion` | base | 0 | whole body; sole owner of root, pelvis and legs | Gait clock and travel direction |
+| `torso` | additive | 20 | spine, neck, head | Action clip, added to the gait's own torso motion |
+| `off_hand` | override | 30 | left arm and hand | Action clip |
+| `main_hand` | override | 40 | right arm and hand | Action clip |
+| `aim` | aim | 50 | spine, neck, head, share of the upper arms | Mouse |
+
+- Regions partition all 66 joints. A layer's mask is its region weights plus
+  optional per-joint overrides.
+- Every clip declares the layers it `drives`. A state that puts a clip on a layer
+  it does not declare fails validation. The shield clips (`act_block_*`,
+  `act_shield_bash`, `act_parry`) do not drive the sword arm, so the sword arm
+  keeps its own clip while they play.
+- A state with no track on a layer leaves that layer to the gait. `relaxed` has
+  no tracks at all, so the walk's own arm swing shows.
+- `weight` scales a layer from 0 to 1; `enabled` removes it.
+
+### States and transitions
+
+A state names one clip per action layer, its duration, how fast it fades in, how
+much it slows walking (`move_scale`), how much aim it keeps (`aim_weight`) and
+whether the feet turn to the look (`face_look`). `on` lists what may interrupt it
+and from when; `next` says where it goes when its time is up.
+
+A transition crossfades from the complete pose of the previous state to the
+complete pose of the next, so arms never pass through the walk's arm pose on the
+way. Presses are buffered (`input_buffer_s`) and taken at the first moment the
+state allows. Walking is a separate clock and never restarts for an action.
+
+The block and swing example, `block_swing_recover`:
+
+| State | Length | Shield arm | Sword arm |
+|---|---|---|---|
+| `guard` | loop | `act_guard_idle` | `act_guard_idle` |
+| `block_raise` | 0.24 s | `act_block_raise` | `act_guard_idle` |
+| `block_hold` | while held | `act_block_hold` | `act_guard_idle` |
+| `open_light` | 0.18 s | `act_shield_open`: shield drops to the hip | `act_shield_open`: sword starts back |
+| `swing_light_1` | 0.70 s | stays low, starts back up | cut from right to left |
+| `guard` | loop | back up | back up |
+
+If block is still held when the swing ends, the shield goes straight back up
+(`block_swing_reblock`). Releasing block without attacking plays `block_lower`.
+Attacking in the same moment as letting go, or just after, still goes through
+`open_light`, so the shield always clears first.
+Each sequence can be played standing or while moving in any direction.
+
+### How the mouse reaches the bones
+
+1. **Pixels to look.** `look_yaw += dx * 0.12°`, `look_pitch -= dy * 0.12°`
+   (`sensitivity_deg_per_px`, `invert_pitch`). Right and up are positive. Pitch
+   is clamped to +60° / −55°. A critically damped spring (`look_rate` 30/s)
+   smooths both.
+2. **Look to feet.** Only the difference between the look and the feet goes to
+   the spine. Standing, the feet stay put until that passes 52°
+   (`turn_start_deg`), then step round until it is under 4°. While moving, or in
+   a state with `face_look`, they follow the look all the time. The difference
+   is clamped to ±75°.
+3. **Feet to bones.** Each bone takes a share, clamped by its own limit. Shares
+   add up along the chain, so the head ends on the look:
+
+   | Bone | Yaw share | Yaw limit | Pitch share | Pitch limit |
+   |---|---|---|---|---|
+   | Spine | 0.15 | 14° | 0.10 | 8° |
+   | Spine1 | 0.20 | 17° | 0.15 | 11° |
+   | Spine2 | 0.25 | 21° | 0.20 | 14° |
+   | Neck | 0.15 | 14° | 0.20 | 14° |
+   | Head | 0.25 | 22° | 0.35 | 24° |
+   | LeftArm, RightArm | 0 | – | 0.40 | 26° |
+
+   The arms hang off Spine2, which carries only 0.45 of the pitch. Their extra
+   0.40 keeps shield and sword level with the look, and it scales with the
+   activity of that arm's layer, so an arm that is just swinging with the walk is
+   left alone.
+4. **Order.** Aim runs last, in actor space: yaw about the body's vertical, then
+   pitch about its right axis. It turns the finished pose, so a swing follows the
+   view up, down and sideways. Pelvis and legs are not in the list and never
+   move. With the look centred the pose is unchanged to the bit.
+
+The state's `aim_weight` and the `aim` layer weight scale the whole effect.
+
+### Walking
+
+Two gait sets with eight directions each, plus an idle and a step on the spot for
+turning. `normal` uses the existing tracked Mixamo walk, unchanged, for straight
+forward and original clips for the rest. `guarded` is a lower, wider stance with
+shorter steps that keep the lead foot in front: about half the normal speed
+forward and 80–85% of it sideways. `stance`
+blends between them on a spring over a shared foot phase, so the change happens
+mid-stride. Neighbouring directions blend by angle.
+
+### Clip library
+
+All clips except the forward walk are original, solved from the recipe with
+two-bone IK. No mocap or game data is involved.
+
+| Group | Clips |
+|---|---|
+| Guard and block | `act_guard_idle`, `act_block_raise`, `act_block_hold`, `act_block_lower`, `act_shield_open` |
+| Shield attacks | `act_shield_bash`, `act_parry` |
+| Sword attacks | `act_swing_light_1` (right to left), `act_swing_light_2` (left to right), `act_swing_heavy` (overhead), `act_thrust` |
+| Reactions | `act_block_hit` |
+| Normal walk | `loco_idle_relaxed`, `loco_step_relaxed`, `loco_walk_{forward_right,right,back_right,back,back_left,left,forward_left}`, and `mixamo_walking__in_place` |
+| Guarded walk | `loco_guard_{idle,step,forward,forward_right,right,back_right,back,back_left,left,forward_left}` |
+
+Sequences: `block_swing_recover`, `block_swing_reblock`, `block_hit_riposte`,
+`bash_combo`, `parry_heavy`, `stance_shift`, `look_sweep`.
+
+To add an action: add its poses and keys to the library recipe with the layers it
+drives, add a state that uses it, and add an `on` entry to the states that may
+start it. Any press name works in sequences; for a key, add it to `KEYS` in
+`combat_layers.js`.
+
+For contact sweeps and export, `action_library::build_combat_clips(pack, fitted,
+apply_grip)` returns the library as full-body `FighterClip`s, the type
+`fighter::build_character_clips` returns: every gait cycle, then every sequence
+as `seq_<id>`. Together they play every action clip. Equipment Studio's sweep
+does not call it yet.
+
+### API
+
+| Route | Use |
+|---|---|
+| `GET /api/studio/layers` | Model, baked clips, declarations, skeleton, limits. Fetched once when the preview opens. |
+| `POST /api/studio/layers/validate` | Model in, `{"errors": []}` out |
+| `POST /api/studio/layers/simulate` | `{sequence_id, times_s, move?, model?}` to reference poses from Rust |
+
+Nothing is requested per frame. Composing one frame takes about 16 µs in Rust and
+25 µs in JavaScript (node) on the development PC, without skinning, and reuses its
+buffers.
+
+### Checks
+
+`cargo test -p character-studio --test combat_layers` covers masks, declarations,
+validation, determinism, joint limits, loop seams, foot contact, aim identity and
+clamps, joint speed across every transition, the block and swing order, and
+Rust/JavaScript parity (needs `node`; says so when it is missing).
+
+`art/lab/character-studio/tools/combat_layers_verify.js` drives the page in a
+headless browser with real mouse and key events and writes screenshots and pose
+sheets. It needs a running Studio, Node 22+ and `CHROME` set to a Chromium
+browser.
+
+### Known gaps
+
+- Nobody has judged how this feels to play. Poses were reviewed as stills only.
+- Capturing the mouse was not tested, because a headless browser has no window to
+  capture it in. Dragging was.
+- No clip is checked for sword, shield and body passing through each other.
+- The tracked forward walk slides its planted foot by about 0.17 m/s at its
+  nominal speed. The guarded gaits stay under 0.06 m/s.
+- In the relaxed stance the arms are the walk's own, so the sword swings with the
+  stride. There is no relaxed armed carry yet.
+- Feet are flat-ground only. There are no runs, jumps, rolls, two-handed or bow
+  actions, and no hit reaction without the shield.
+- Timings are animation lengths, not combat rules. Nothing here decides hits,
+  stamina or damage.
+
 ## Owner direction and boundaries
 
 - A dedicated, focused animation workspace rather than Blender's general-purpose

@@ -920,7 +920,460 @@
     return out;
   }
 
+  // --- Combat layer model -------------------------------------------------
+  // Mirrors `crates/pose-compose/src/layers.rs` step for step; see that file
+  // for the rules. `tests/combat_layers.rs` compares the two numerically.
+  //
+  // Poses here are flat Float64Arrays (rotations 4 per joint, translations 3)
+  // owned by a `layerWork`, so evaluating a frame does not allocate.
+
+  const SEQUENCE_DT = 1 / 120;
+  const RAD = Math.PI / 180;
+  const rem = (v, m) => { const r = v % m; return r < 0 ? r + Math.abs(m) : r; };
+  const orOne = (v) => (v == null ? 1 : v);
+  const orZero = (v) => (v == null ? 0 : v);
+
+  function layerMask(model, layer, joints) {
+    const regionOf = {};
+    for (const [region, members] of Object.entries(model.regions)) for (const name of members) regionOf[name] = region;
+    return joints.map((name) => {
+      const own = layer.bones && layer.bones[name];
+      const w = own != null ? own : orZero(layer.regions && layer.regions[regionOf[name]]);
+      return clamp(w, 0, 1);
+    });
+  }
+
+  function spring(x) { return { x, v: 0 }; }
+  function springStep(s, target, rate, dt) {
+    if (rate <= 0) { s.x = target; s.v = 0; return; }
+    const y = s.x - target, j = s.v + y * rate, e = Math.exp(-rate * dt);
+    s.x = target + (y + j * dt) * e;
+    s.v = (s.v - j * rate * dt) * e;
+  }
+
+  function layerRuntime(model) {
+    return {
+      time_s: 0,
+      history: [{ state: model.initial_state, enter_s: 0, blend_s: 0 }],
+      buffered: null,
+      phase_cycles: model.locomotion.start_phase_cycles,
+      velocity: [spring(0), spring(0)],
+      stance: spring(orZero(model.states[model.initial_state].stance)),
+      step: spring(0),
+      look_yaw: spring(0),
+      look_pitch: spring(0),
+      body_yaw: spring(0),
+      turning: false,
+      position: [0, 0],
+    };
+  }
+
+  function rotateYaw(v, yawDeg) {
+    const s = Math.sin(yawDeg * RAD), c = Math.cos(yawDeg * RAD);
+    return [v[0] * c + v[1] * s, v[1] * c - v[0] * s];
+  }
+
+  // Returns a shared object: read it before the next call.
+  const MIX = { ia: 0, wa: 1, ib: 0, wb: 0, stride: 0, speed: 0 };
+  function gaitMix(set, dirDeg) {
+    const slots = set.slots;
+    let ia = 0, off = Infinity;
+    for (let i = 0; i < slots.length; i++) {
+      const d = rem(dirDeg - slots[i].angle_deg, 360);
+      if (d < off) { ia = i; off = d; }
+    }
+    const a = slots[ia];
+    let ib = ia, span = Infinity;
+    for (let i = 0; i < slots.length; i++) {
+      const d = rem(slots[i].angle_deg - a.angle_deg, 360);
+      if (i !== ia && d > 0 && d < span) { ib = i; span = d; }
+    }
+    MIX.ia = ia;
+    if (span >= 180) {
+      MIX.wa = 1; MIX.ib = ia; MIX.wb = 0; MIX.stride = a.stride_m; MIX.speed = a.speed_m_s;
+      return MIX;
+    }
+    const b = slots[ib];
+    off *= RAD; span *= RAD;
+    const ca = Math.sin(span - off) / Math.sin(span), cb = Math.sin(off) / Math.sin(span);
+    const wa = ca / a.stride_m, wb = cb / b.stride_m, total = wa + wb;
+    MIX.wa = wa / total; MIX.ib = ib; MIX.wb = wb / total;
+    MIX.stride = 1 / total;
+    MIX.speed = 1 / (ca / a.speed_m_s + cb / b.speed_m_s);
+    return MIX;
+  }
+
+  const GAIT = { direction: 0, stride: 0, nominal: 0, weight: 0 };
+  function gaitState(model, rt) {
+    const c = Math.cos(-rt.body_yaw.x * RAD), s = Math.sin(-rt.body_yaw.x * RAD);
+    const vx = rt.velocity[0].x, vy = rt.velocity[1].x;
+    const x = vx * c + vy * s, y = vy * c - vx * s;
+    const speed = Math.hypot(x, y);
+    const direction = speed > 1e-6 ? Math.atan2(x, y) / RAD : 0;
+    const g = clamp(rt.stance.x, 0, 1);
+    const n = gaitMix(model.locomotion.normal, direction), strideN = n.stride, speedN = n.speed;
+    const m = gaitMix(model.locomotion.guarded, direction);
+    const nominal = speedN + (m.speed - speedN) * g;
+    const f = clamp(speed / nominal, 0, 1);
+    GAIT.direction = direction;
+    GAIT.stride = strideN + (m.stride - strideN) * g;
+    GAIT.nominal = nominal;
+    GAIT.weight = f * (2 - f);
+    return GAIT;
+  }
+
+  function layerCondition(when, input, buffered) {
+    switch (when) {
+      case 'always': return true;
+      case 'block_held': return !!input.block;
+      case 'block_released': return !input.block;
+      case 'stance_on': return !!input.stance;
+      case 'stance_off': return !input.stance;
+      default: return !!buffered && buffered[0] === when;
+    }
+  }
+
+  /** Step the runtime in place. Input: { move, look, block, stance, press }. */
+  function advanceLayers(model, rt, input, dtIn) {
+    const dt = Number.isFinite(dtIn) ? clamp(dtIn, 0, 0.1) : 0;
+    const move = input.move || [0, 0], look = input.look || [0, 0];
+    rt.time_s += dt;
+    if (input.press) rt.buffered = [input.press, rt.time_s];
+    if (rt.buffered && rt.time_s - rt.buffered[1] > model.input_buffer_s) rt.buffered = null;
+    for (let i = 0; i < 4; i++) {
+      const cur = rt.history[rt.history.length - 1];
+      const state = model.states[cur.state];
+      const local = rt.time_s - cur.enter_s;
+      let enter = rt.time_s;
+      let hit = (state.on || []).find((t) => local >= orZero(t.from_s) && layerCondition(t.when, input, rt.buffered));
+      if (!hit && state.duration_s != null && local >= state.duration_s) {
+        hit = (state.next || []).find((t) => layerCondition(t.when, input, rt.buffered));
+        enter = cur.enter_s + state.duration_s;
+      }
+      if (!hit) break;
+      if (rt.buffered && rt.buffered[0] === hit.when) rt.buffered = null;
+      const blend = hit.blend_s != null ? hit.blend_s : orZero(model.states[hit.to].blend_in_s);
+      rt.history.push({ state: hit.to, enter_s: enter, blend_s: Math.max(0, blend) });
+    }
+    for (let i = rt.history.length - 1; i >= 0; i--) {
+      if (rt.time_s - rt.history[i].enter_s >= rt.history[i].blend_s) { rt.history.splice(0, i); break; }
+    }
+    const state = model.states[rt.history[rt.history.length - 1].state];
+
+    const aim = model.aim;
+    springStep(rt.look_yaw, look[0], aim.look_rate, dt);
+    springStep(rt.look_pitch, clamp(look[1], -aim.max_pitch_down_deg, aim.max_pitch_up_deg), aim.look_rate, dt);
+    const g = clamp(rt.stance.x, 0, 1);
+    const len = Math.hypot(move[0], move[1]);
+    let want = [0, 0];
+    if (len > 1e-6) {
+      const dir = Math.atan2(move[0], move[1]) / RAD;
+      const vn = gaitMix(model.locomotion.normal, dir).speed, vg = gaitMix(model.locomotion.guarded, dir).speed;
+      const speed = (vn + (vg - vn) * g) * Math.min(len, 1) * orOne(state.move_scale) / len;
+      want = rotateYaw([move[0] * speed, move[1] * speed], rt.look_yaw.x);
+    }
+    for (let k = 0; k < 2; k++) {
+      springStep(rt.velocity[k], want[k], model.locomotion.velocity_rate, dt);
+      rt.position[k] += rt.velocity[k].x * dt;
+    }
+    springStep(rt.stance, orZero(state.stance), model.locomotion.stance_rate, dt);
+
+    const off = Math.abs(rt.look_yaw.x - rt.body_yaw.x);
+    if (off > aim.turn_start_deg) rt.turning = true;
+    else if (off < aim.turn_stop_deg) rt.turning = false;
+    const target = rt.turning || state.face_look || len > 1e-6
+      ? rt.look_yaw.x
+      : rt.body_yaw.x + rt.body_yaw.v / Math.max(aim.turn_rate, 1e-6);
+    springStep(rt.body_yaw, target, aim.turn_rate, dt);
+
+    const gait = gaitState(model, rt);
+    const speed = Math.hypot(rt.velocity[0].x, rt.velocity[1].x);
+    const shuffle = Math.min(Math.max(Math.abs(rt.body_yaw.v) / 60, Math.abs(rt.stance.v) * 0.5), 1);
+    springStep(rt.step, shuffle * (1 - gait.weight), 14, dt);
+    let cadence = 0;
+    if (speed > 1e-4) {
+      cadence = speed < gait.nominal
+        ? gait.nominal / gait.stride / (2 - speed / gait.nominal)
+        : speed / gait.stride;
+    }
+    const stepCadence = model.locomotion.step_cadence_hz * clamp(rt.step.x, 0, 1);
+    rt.phase_cycles = rem(rt.phase_cycles + Math.max(cadence, stepCadence) * dt, 1);
+    if (gait.weight < 1e-3 && rt.step.x < 1e-3) rt.phase_cycles = model.locomotion.start_phase_cycles;
+    return rt;
+  }
+
+  // --- Flat pose passes ---
+  const flatPose = (n) => ({ q: new Float64Array(n * 4), t: new Float64Array(n * 3) });
+
+  /** out[oi] = slerp(a[ai], b[bi], t) on flat quaternions; out may alias a. */
+  function slerpAt(out, oi, a, ai, b, bi, t) {
+    const ax = a[ai], ay = a[ai + 1], az = a[ai + 2], aw = a[ai + 3];
+    let bx = b[bi], by = b[bi + 1], bz = b[bi + 2], bw = b[bi + 3];
+    let dot = ax * bx + ay * by + az * bz + aw * bw;
+    if (dot < 0) { bx = -bx; by = -by; bz = -bz; bw = -bw; dot = -dot; }
+    let w0 = 1 - t, w1 = t;
+    if (dot <= 0.9995) {
+      const theta = Math.acos(dot), sinT = Math.sin(theta);
+      w0 = Math.sin((1 - t) * theta) / sinT;
+      w1 = Math.sin(t * theta) / sinT;
+    }
+    const x = ax * w0 + bx * w1, y = ay * w0 + by * w1, z = az * w0 + bz * w1, w = aw * w0 + bw * w1;
+    const len = Math.sqrt(x * x + y * y + z * z + w * w);
+    out[oi] = x / len; out[oi + 1] = y / len; out[oi + 2] = z / len; out[oi + 3] = w / len;
+  }
+  /** out[oi] = a[ai] * b[bi], normalized; out may alias either. */
+  function mulAt(out, oi, a, ai, b, bi) {
+    const ax = a[ai], ay = a[ai + 1], az = a[ai + 2], aw = a[ai + 3];
+    const bx = b[bi], by = b[bi + 1], bz = b[bi + 2], bw = b[bi + 3];
+    const x = aw * bx + ax * bw + ay * bz - az * by, y = aw * by - ax * bz + ay * bw + az * bx;
+    const z = aw * bz + ax * by - ay * bx + az * bw, w = aw * bw - ax * bx - ay * by - az * bz;
+    const len = Math.sqrt(x * x + y * y + z * z + w * w);
+    out[oi] = x / len; out[oi + 1] = y / len; out[oi + 2] = z / len; out[oi + 3] = w / len;
+  }
+  function conjAt(out, oi, a, ai) {
+    out[oi] = -a[ai]; out[oi + 1] = -a[ai + 1]; out[oi + 2] = -a[ai + 2]; out[oi + 3] = a[ai + 3];
+  }
+  function mixAt(t, i, other, w) {
+    t[i] += (other[i] - t[i]) * w; t[i + 1] += (other[i + 1] - t[i + 1]) * w; t[i + 2] += (other[i + 2] - t[i + 2]) * w;
+  }
+  function blendFlat(into, other, w) {
+    for (let i = 0; i < into.q.length; i += 4) slerpAt(into.q, i, into.q, i, other.q, i, w);
+    for (let i = 0; i < into.t.length; i += 3) mixAt(into.t, i, other.t, w);
+  }
+
+  /** Clip frames as contiguous arrays, built once per clip. */
+  const FLAT = new WeakMap();
+  function flatClip(clips, id) {
+    const clip = clips[id];
+    if (!clip) throw new Error(`missing clip '${id}'`);
+    let f = FLAT.get(clip);
+    if (!f) {
+      const n = clip.joint_count, m = clip.frames.length;
+      f = { n, m, duration: Math.max(clip.duration_s, clip.frames[m - 1].time), length: clip.duration_s,
+        times: new Float64Array(m), q: new Float64Array(m * n * 4), t: new Float64Array(m * n * 3), modes: clip.frames.map((x) => x.interpolation || 'linear') };
+      clip.frames.forEach((frame, i) => {
+        f.times[i] = frame.time;
+        for (let j = 0; j < n; j++) {
+          f.q.set(frame.rotations[j], (i * n + j) * 4);
+          f.t.set(frame.translations[j], (i * n + j) * 3);
+        }
+      });
+      FLAT.set(clip, f);
+    }
+    return f;
+  }
+  function sampleFlat(f, timeS, looped, out) {
+    const n4 = f.n * 4, n3 = f.n * 3, last = f.m - 1;
+    const t = looped && f.duration > 0 ? rem(timeS, f.duration) : clamp(timeS, 0, f.duration);
+    let hold = -1;
+    if (last === 0 || t <= f.times[0] + 1e-12) hold = 0;
+    else if (t >= f.times[last] - 1e-12) hold = last;
+    if (hold >= 0) {
+      for (let i = 0, o = hold * n4; i < n4; i++) out.q[i] = f.q[o + i];
+      for (let i = 0, o = hold * n3; i < n3; i++) out.t[i] = f.t[o + i];
+      return;
+    }
+    let lo = 0, hi = last;
+    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (f.times[mid] <= t + 1e-12) lo = mid; else hi = mid; }
+    const span = Math.max(1e-12, f.times[lo + 1] - f.times[lo]);
+    const alpha = interpolationAlpha(f.modes[lo], clamp((t - f.times[lo]) / span, 0, 1));
+    for (let i = 0, a = lo * n4; i < n4; i += 4) slerpAt(out.q, i, f.q, a + i, f.q, a + n4 + i, alpha);
+    for (let i = 0, a = lo * n3; i < n3; i++) out.t[i] = f.t[a + i] + (f.t[a + n3 + i] - f.t[a + i]) * alpha;
+  }
+
+  function sampleGaitSet(set, clips, rt, gait, out, sample, travel) {
+    sampleFlat(flatClip(clips, set.idle_clip_id), rt.time_s, true, out);
+    const stepW = clamp(rt.step.x, 0, 1);
+    if (stepW > 1e-6) {
+      const f = flatClip(clips, set.step_clip_id);
+      sampleFlat(f, rem(rt.phase_cycles, 1) * f.length, true, sample);
+      blendFlat(out, sample, stepW);
+    }
+    if (gait.weight > 1e-6) {
+      const { ia, ib, wb } = gaitMix(set, gait.direction);
+      const a = set.slots[ia], b = set.slots[ib], fa = flatClip(clips, a.clip_id);
+      sampleFlat(fa, rem(rt.phase_cycles + orZero(a.phase_offset_cycles), 1) * fa.length, true, travel);
+      if (wb > 1e-9) {
+        const fb = flatClip(clips, b.clip_id);
+        sampleFlat(fb, rem(rt.phase_cycles + orZero(b.phase_offset_cycles), 1) * fb.length, true, sample);
+        blendFlat(travel, sample, wb);
+      }
+      blendFlat(out, travel, gait.weight);
+    }
+  }
+
+  /** Prepared masks and buffers. `skeleton`: { joints, parents,
+   *  bind_local_rotations }. Rebuild after editing masks, layer order or aim
+   *  bones; layer weights and aim numbers are read live. */
+  function layerWork(model, skeleton) {
+    const n = skeleton.joints.length;
+    const order = [];
+    model.layers.forEach((l, layer) => {
+      if (l.kind !== 'override' && l.kind !== 'additive') return;
+      const mask = layerMask(model, l, skeleton.joints);
+      const joints = Uint16Array.from(mask.keys()).filter((j) => mask[j] > 0);
+      order.push({ layer, additive: l.kind === 'additive', joints, weights: Float64Array.from(joints, (j) => mask[j]) });
+    });
+    order.sort((a, b) => {
+      const x = model.layers[a.layer], y = model.layers[b.layer];
+      return x.priority - y.priority || (x.id < y.id ? -1 : x.id > y.id ? 1 : 0);
+    });
+    const boneOf = skeleton.joints.map((name) => model.aim.bones.findIndex((b) => b.joint === name));
+    const wanted = new Set();
+    boneOf.forEach((bone, j) => {
+      for (let at = bone < 0 ? null : j; at != null && at >= 0; at = skeleton.parents[at]) wanted.add(at);
+    });
+    const path = [...wanted].sort((a, b) => a - b);
+    const m = path.length;
+    return {
+      n, order,
+      aimPath: path.map((joint) => {
+        const bone = boneOf[joint], p = skeleton.parents[joint];
+        const scale = bone >= 0 ? model.aim.bones[bone].scale_by_layer : null;
+        return { joint, parent: p == null ? -1 : path.indexOf(p), bone, scale: scale ? model.layers.findIndex((l) => l.id === scale) : -1 };
+      }),
+      bind: Float64Array.from(skeleton.bind_local_rotations.flat()),
+      before: new Float64Array(m * 4), after: new Float64Array(m * 4), total: new Float64Array(m * 2), tmp: new Float64Array(16),
+      base: flatPose(n), target: flatPose(n), sample: flatPose(n), travel: flatPose(n),
+      // Results of the last `evaluateLayers`.
+      pose: flatPose(n),
+      claims: new Int32Array(n),
+      activity: new Float64Array(model.layers.length),
+      aim: model.aim.bones.map(() => ({ joint: 0, yaw_deg: 0, pitch_deg: 0, total_yaw_deg: 0, total_pitch_deg: 0, clamped: false })),
+      aimCount: 0,
+      frame: { aim_yaw_deg: 0, aim_pitch_deg: 0, aim_weight: 0, state_time_s: 0, travel_direction_deg: 0, stride_m: 0, stride_weight: 0 },
+    };
+  }
+
+  /** Evaluate runtime `rt` into `work`. */
+  function evaluateLayers(work, model, clips, rt) {
+    const gait = gaitState(model, rt);
+    const g = clamp(rt.stance.x, 0, 1);
+    const loco = model.locomotion;
+    if (g <= 1 - 1e-6) {
+      sampleGaitSet(loco.normal, clips, rt, gait, work.base, work.sample, work.travel);
+      if (g > 1e-6) {
+        sampleGaitSet(loco.guarded, clips, rt, gait, work.target, work.sample, work.travel);
+        blendFlat(work.base, work.target, g);
+      }
+    } else sampleGaitSet(loco.guarded, clips, rt, gait, work.base, work.sample, work.travel);
+
+    const { claims, activity } = work;
+    claims.fill(-1);
+    activity.fill(0);
+    let aimWeight = 0;
+    for (let k = 0; k < rt.history.length; k++) {
+      const entered = rt.history[k], state = model.states[entered.state];
+      const local = Math.max(0, rt.time_s - entered.enter_s);
+      const alpha = k === 0 || entered.blend_s <= 0 ? 1 : smoothstep(local / entered.blend_s);
+      const newest = k + 1 === rt.history.length;
+      const out = work.target, s = work.sample;
+      out.q.set(work.base.q); out.t.set(work.base.t);
+      for (const prepared of work.order) {
+        const layer = model.layers[prepared.layer];
+        const track = layer.enabled !== false && state.tracks ? state.tracks[layer.id] : null;
+        const w = track ? clamp(orOne(track.weight) * orOne(layer.weight), 0, 1) : 0;
+        activity[prepared.layer] += (w - activity[prepared.layer]) * alpha;
+        if (!track || w <= 1e-9) continue;
+        sampleFlat(flatClip(clips, track.clip_id), local, state.duration_s == null, s);
+        const { joints, weights } = prepared;
+        for (let i = 0; i < joints.length; i++) {
+          const j = joints[i], mw = weights[i] * w;
+          if (prepared.additive) {
+            slerpAt(work.tmp, 0, IDENTITY_Q, 0, s.q, j * 4, mw);
+            mulAt(out.q, j * 4, out.q, j * 4, work.tmp, 0);
+          } else {
+            slerpAt(out.q, j * 4, out.q, j * 4, s.q, j * 4, mw);
+            mixAt(out.t, j * 3, s.t, mw);
+          }
+          if (newest) claims[j] = prepared.layer;
+        }
+      }
+      aimWeight += (orOne(state.aim_weight) - aimWeight) * alpha;
+      if (alpha >= 1) { work.target = work.pose; work.pose = out; } else blendFlat(work.pose, out, alpha);
+    }
+
+    const limit = model.aim.max_yaw_deg;
+    const yaw = clamp(rt.look_yaw.x - rt.body_yaw.x, -limit, limit), pitch = rt.look_pitch.x;
+    for (let i = 0; i < model.layers.length; i++) {
+      const l = model.layers[i];
+      if (l.kind === 'base') activity[i] = 1;
+      else if (l.kind === 'aim') {
+        aimWeight *= l.enabled !== false ? orOne(l.weight) : 0;
+        activity[i] = aimWeight;
+      }
+    }
+    applyAim(work, model.aim, yaw * aimWeight, pitch * aimWeight);
+    const f = work.frame;
+    f.aim_yaw_deg = yaw; f.aim_pitch_deg = pitch; f.aim_weight = aimWeight;
+    f.state_time_s = rt.time_s - rt.history[rt.history.length - 1].enter_s;
+    f.travel_direction_deg = gait.direction; f.stride_m = gait.stride; f.stride_weight = gait.weight;
+    return work;
+  }
+
+  /** Spread look yaw (right) and pitch (up) over the configured bones. */
+  function applyAim(work, cfg, yawDeg, pitchDeg) {
+    work.aimCount = 0;
+    if (Math.abs(yawDeg) < 1e-9 && Math.abs(pitchDeg) < 1e-9) return;
+    const { aimPath, bind, before, after, total, tmp } = work, q = work.pose.q;
+    for (let i = 0; i < aimPath.length; i++) {
+      const { joint, parent, bone, scale } = aimPath[i];
+      const at = i * 4, up = parent * 4, jq = joint * 4;
+      mulAt(tmp, 0, bind, jq, q, jq);
+      if (parent < 0) for (let c = 0; c < 4; c++) before[at + c] = tmp[c];
+      else mulAt(before, at, before, up, tmp, 0);
+      const yaw0 = parent < 0 ? 0 : total[parent * 2], pitch0 = parent < 0 ? 0 : total[parent * 2 + 1];
+      if (bone < 0) {
+        if (parent < 0) for (let c = 0; c < 4; c++) after[at + c] = tmp[c];
+        else mulAt(after, at, after, up, tmp, 0);
+        total[i * 2] = yaw0; total[i * 2 + 1] = pitch0;
+        continue;
+      }
+      const b = cfg.bones[bone], k = scale < 0 ? 1 : work.activity[scale];
+      const rawYaw = yawDeg * b.yaw * k, rawPitch = pitchDeg * b.pitch * k;
+      const yaw = clamp(rawYaw, -b.max_yaw_deg, b.max_yaw_deg), pitch = clamp(rawPitch, -b.max_pitch_deg, b.max_pitch_deg);
+      const sumYaw = yaw0 + yaw, sumPitch = pitch0 + pitch;
+      total[i * 2] = sumYaw; total[i * 2 + 1] = sumPitch;
+      // Rz(-yaw) * Rx(pitch), written out.
+      const hy = -sumYaw * RAD * 0.5, hp = sumPitch * RAD * 0.5;
+      const sy = Math.sin(hy), cy = Math.cos(hy), sp = Math.sin(hp), cp = Math.cos(hp);
+      tmp[4] = cy * sp; tmp[5] = sy * sp; tmp[6] = sy * cp; tmp[7] = cy * cp;
+      mulAt(after, at, tmp, 4, before, at);
+      if (parent < 0) for (let c = 0; c < 4; c++) tmp[8 + c] = after[at + c];
+      else { conjAt(tmp, 12, after, up); mulAt(tmp, 8, tmp, 12, after, at); }
+      conjAt(tmp, 12, bind, jq);
+      mulAt(q, jq, tmp, 12, tmp, 8);
+      const o = work.aim[work.aimCount++];
+      o.joint = joint; o.yaw_deg = yaw; o.pitch_deg = pitch; o.total_yaw_deg = sumYaw; o.total_pitch_deg = sumPitch;
+      o.clamped = yaw !== rawYaw || pitch !== rawPitch;
+    }
+  }
+
+  function sequenceInput(seq, step, movement) {
+    const input = { move: [0, 0], look: [0, 0], block: false, stance: false, press: null };
+    for (const key of seq.keys) {
+      const at = Math.round(key.t / SEQUENCE_DT);
+      if (at > step) continue;
+      if (key.block != null) input.block = key.block;
+      if (key.stance != null) input.stance = key.stance;
+      if (key.move) input.move = key.move;
+      if (key.look) input.look = key.look;
+      if (at === step && key.press) input.press = key.press;
+    }
+    if (movement) input.move = movement;
+    return input;
+  }
+
+  /** Replay a scripted sequence from its start to `timeS`. */
+  function runSequence(model, seq, movement, timeS) {
+    const rt = layerRuntime(model);
+    const steps = Math.round(clamp(timeS, 0, seq.duration_s) / SEQUENCE_DT);
+    for (let step = 0; step < steps; step++) advanceLayers(model, rt, sequenceInput(seq, step, movement), SEQUENCE_DT);
+    return rt;
+  }
+
   return {
+    SEQUENCE_DT, layerMask, layerRuntime, advanceLayers, layerWork, evaluateLayers, applyAim, sampleFlat, flatClip, sequenceInput, runSequence,
     IDENTITY_Q, quatNormalize, quatMul, quatSlerp, smoothstep, timelineTime, sampleClip,
     compose, applyClaimAwareConstraint, quatInv, quatAxisAngle, quatRotationBetween,
     applyWorldDeltaToLocal, aimYawPitch, worldAimQuat, twoBoneIk,

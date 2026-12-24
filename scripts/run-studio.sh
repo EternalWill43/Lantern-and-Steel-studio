@@ -10,6 +10,8 @@ if [ ! -f "$ASSET_DIR/3dobjs/base.obj" ]; then
   exit 1
 fi
 LISTEN=${1:-127.0.0.1:8787}
+# The Watch clips are stored beside their imports, not in a sibling directory.
+export CHARACTER_STUDIO_AUTHORED_DIR=${CHARACTER_STUDIO_AUTHORED_DIR:-"$ROOT/art/preview/character-studio/cs07/motion"}
 cargo build --release -p character-studio --bin character-studio
 exec "$ROOT/target/release/character-studio" \
   --asset-dir "$ASSET_DIR" \

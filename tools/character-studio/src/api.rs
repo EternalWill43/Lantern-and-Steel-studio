@@ -28,6 +28,7 @@ const APP_JS: &str = include_str!("../web/app.js");
 const ANIMATION_STUDIO_HTML: &str = include_str!("../web/animation_studio.html");
 const ANIMATION_STUDIO_JS: &str = include_str!("../web/animation_studio.js");
 const STUDIO_CSS: &str = include_str!("../web/studio.css");
+const COMBAT_LAYERS_JS: &str = include_str!("../web/combat_layers.js");
 const POSE_COMPOSE_JS: &str = include_str!("../web/pose_compose.js");
 const CUSTOM_MODELS_HTML: &str = include_str!("../web/custom_models.html");
 const CUSTOM_MODELS_JS: &str = include_str!("../web/custom_models.js");
@@ -2760,6 +2761,37 @@ fn handle_api(req: &Request, app: &AppState) -> Response {
             }
             Err(e) => Response::error(500, "studio_demo_failed", format!("{e:#}")),
         },
+        ("GET", "/api/studio/layers") => match crate::action_library::layers_payload() {
+            Ok(v) => Response::json(200, &v),
+            Err(e) => Response::error(500, "layer_library_failed", format!("{e:#}")),
+        },
+        ("POST", "/api/studio/layers/validate") => {
+            if let Err(r) = require_post_checks(req) {
+                return r;
+            }
+            let model: Value = match serde_json::from_slice(&req.body) {
+                Ok(v) => v,
+                Err(e) => return Response::error(400, "invalid_json", e.to_string()),
+            };
+            match crate::action_library::validate_model(&model) {
+                Ok(errors) => Response::json(200, &json!({ "errors": errors })),
+                Err(e) => Response::error(500, "layer_library_failed", format!("{e:#}")),
+            }
+        }
+        // Reference evaluation for parity checks, never called during playback.
+        ("POST", "/api/studio/layers/simulate") => {
+            if let Err(r) = require_post_checks(req) {
+                return r;
+            }
+            let body: Value = match serde_json::from_slice(&req.body) {
+                Ok(v) => v,
+                Err(e) => return Response::error(400, "invalid_json", e.to_string()),
+            };
+            match crate::action_library::simulate(&body) {
+                Ok(v) => Response::json(200, &v),
+                Err(e) => Response::error(422, "layer_simulation_failed", format!("{e:#}")),
+            }
+        }
         ("GET", "/api/studio/authored-clips") => {
             let n = app.pack.rig.spec.joints.len();
             let (clips, warnings) =
@@ -4355,6 +4387,11 @@ fn handle_request(req: Request, app: &AppState) -> Response {
             200,
             "application/javascript; charset=utf-8",
             POSE_COMPOSE_JS,
+        ),
+        "/combat-layers.js" => Response::new(
+            200,
+            "application/javascript; charset=utf-8",
+            COMBAT_LAYERS_JS,
         ),
         "/vendor/three.min.js" => Response::new(
             200,

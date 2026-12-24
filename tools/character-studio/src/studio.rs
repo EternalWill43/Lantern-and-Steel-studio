@@ -2615,6 +2615,18 @@ fn normalized_animation_clip(
     Ok(out)
 }
 
+/// The tracked in-place walk, unchanged, for the layer model's forward gait.
+pub(crate) fn tracked_walk_clip(rig: &RigSpec) -> Result<(PoseClip, String)> {
+    let clip: AnimationClip =
+        serde_json::from_reader(GzDecoder::new(crate::animation::ANIMATION_GZ))
+            .context("invalid embedded walk")?;
+    normalized_animation_clip(rig, &clip)?
+        .into_iter()
+        .find(|(c, _)| c.clip_id == "mixamo_walking__in_place")
+        .map(|(c, s)| (c, s.label))
+        .context("tracked in-place walk clip missing")
+}
+
 fn manual_clips(rig: &RigSpec) -> Result<Vec<(PoseClip, StudioClipSummary)>> {
     let raw: RawManualFile = serde_json::from_str(MANUAL_STUDIO_CLIPS_JSON)
         .context("invalid manual studio clips JSON")?;
@@ -3769,7 +3781,11 @@ pub struct StudioExtras<'a> {
     pub actor_facing: Option<&'a ActorFacingConfig>,
 }
 
-fn rig_state_from_arrays(rig: &RigSpec, rotations: &[Quat], translations: &[Vec3]) -> RigState {
+pub(crate) fn rig_state_from_arrays(
+    rig: &RigSpec,
+    rotations: &[Quat],
+    translations: &[Vec3],
+) -> RigState {
     let mut pose = BTreeMap::new();
     for (idx, name) in rig.joints.iter().enumerate() {
         let q = rotations[idx];

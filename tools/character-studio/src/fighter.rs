@@ -685,7 +685,7 @@ fn solve_local_matrices(
 }
 
 #[allow(clippy::too_many_arguments)]
-fn make_clip(
+pub(crate) fn make_clip(
     pack: &AssetPack,
     fitted: &FittedRig,
     id: &str,
@@ -755,7 +755,7 @@ fn identity_pose_clip(clip_id: &str, joint_count: usize) -> PoseClip {
 /// to the right hand. The contract is reused verbatim from the studio's
 /// sword proxy so the procedural arming sword is held with the same grip pose
 /// in every clip instead of an open A-pose hand.
-fn apply_sword_grip_finger_pose(state: &mut RigState) {
+pub(crate) fn apply_sword_grip_finger_pose(state: &mut RigState) {
     let Some(fp) = crate::attachments::sword_contract()
         .finger_pose
         .as_ref()

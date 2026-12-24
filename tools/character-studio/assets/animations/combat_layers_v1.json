@@ -1,0 +1,526 @@
+{
+  "schema_version": 1,
+  "model_id": "las_combat_layers_v1",
+  "rig_id": "las_mixamo_female_v1",
+  "regions": {
+    "root": ["las_motion_root"],
+    "pelvis": ["mixamorig:Hips"],
+    "spine": ["mixamorig:Spine", "mixamorig:Spine1", "mixamorig:Spine2"],
+    "head": ["mixamorig:Neck", "mixamorig:Head", "mixamorig:HeadTop_End"],
+    "left_leg": [
+      "mixamorig:LeftUpLeg", "mixamorig:LeftLeg", "mixamorig:LeftFoot",
+      "mixamorig:LeftToeBase", "mixamorig:LeftToe_End"
+    ],
+    "right_leg": [
+      "mixamorig:RightUpLeg", "mixamorig:RightLeg", "mixamorig:RightFoot",
+      "mixamorig:RightToeBase", "mixamorig:RightToe_End"
+    ],
+    "left_arm": [
+      "mixamorig:LeftShoulder", "mixamorig:LeftArm", "mixamorig:LeftForeArm",
+      "mixamorig:LeftHand", "mixamorig:LeftHandThumb1", "mixamorig:LeftHandThumb2",
+      "mixamorig:LeftHandThumb3", "mixamorig:LeftHandThumb4", "mixamorig:LeftHandIndex1",
+      "mixamorig:LeftHandIndex2", "mixamorig:LeftHandIndex3", "mixamorig:LeftHandIndex4",
+      "mixamorig:LeftHandMiddle1", "mixamorig:LeftHandMiddle2", "mixamorig:LeftHandMiddle3",
+      "mixamorig:LeftHandMiddle4", "mixamorig:LeftHandRing1", "mixamorig:LeftHandRing2",
+      "mixamorig:LeftHandRing3", "mixamorig:LeftHandRing4", "mixamorig:LeftHandPinky1",
+      "mixamorig:LeftHandPinky2", "mixamorig:LeftHandPinky3", "mixamorig:LeftHandPinky4"
+    ],
+    "right_arm": [
+      "mixamorig:RightShoulder", "mixamorig:RightArm", "mixamorig:RightForeArm",
+      "mixamorig:RightHand", "mixamorig:RightHandThumb1", "mixamorig:RightHandThumb2",
+      "mixamorig:RightHandThumb3", "mixamorig:RightHandThumb4", "mixamorig:RightHandIndex1",
+      "mixamorig:RightHandIndex2", "mixamorig:RightHandIndex3", "mixamorig:RightHandIndex4",
+      "mixamorig:RightHandMiddle1", "mixamorig:RightHandMiddle2", "mixamorig:RightHandMiddle3",
+      "mixamorig:RightHandMiddle4", "mixamorig:RightHandRing1", "mixamorig:RightHandRing2",
+      "mixamorig:RightHandRing3", "mixamorig:RightHandRing4", "mixamorig:RightHandPinky1",
+      "mixamorig:RightHandPinky2", "mixamorig:RightHandPinky3", "mixamorig:RightHandPinky4"
+    ]
+  },
+  "layers": [
+    {
+      "id": "locomotion",
+      "label": "LOCOMOTION: pelvis, legs, root",
+      "kind": "base",
+      "priority": 0,
+      "regions": {
+        "root": 1.0,
+        "pelvis": 1.0,
+        "spine": 1.0,
+        "head": 1.0,
+        "left_leg": 1.0,
+        "right_leg": 1.0,
+        "left_arm": 1.0,
+        "right_arm": 1.0
+      },
+      "notes": "Always on. Owns pelvis, legs and root outright; its torso and arms show wherever no action layer covers them."
+    },
+    {
+      "id": "torso",
+      "label": "ACTION: torso",
+      "kind": "additive",
+      "priority": 20,
+      "regions": {"spine": 1.0, "head": 1.0},
+      "notes": "Adds the action lean and twist on top of the gait, so a swing keeps the walk underneath."
+    },
+    {
+      "id": "off_hand",
+      "label": "ACTION: off hand / shield",
+      "kind": "override",
+      "priority": 30,
+      "regions": {"left_arm": 1.0}
+    },
+    {
+      "id": "main_hand",
+      "label": "ACTION: main hand / sword",
+      "kind": "override",
+      "priority": 40,
+      "regions": {"right_arm": 1.0}
+    },
+    {
+      "id": "aim",
+      "label": "AIM: mouse look",
+      "kind": "aim",
+      "priority": 50,
+      "notes": "Always last. Bones and shares are listed under aim.bones."
+    }
+  ],
+  "aim": {
+    "sensitivity_deg_per_px": 0.12,
+    "invert_pitch": false,
+    "max_yaw_deg": 75.0,
+    "max_pitch_up_deg": 60.0,
+    "max_pitch_down_deg": 55.0,
+    "look_rate": 30.0,
+    "turn_start_deg": 52.0,
+    "turn_stop_deg": 4.0,
+    "turn_rate": 9.0,
+    "bones": [
+      {"joint": "mixamorig:Spine", "yaw": 0.15, "pitch": 0.1, "max_yaw_deg": 14, "max_pitch_deg": 8},
+      {"joint": "mixamorig:Spine1", "yaw": 0.2, "pitch": 0.15, "max_yaw_deg": 17, "max_pitch_deg": 11},
+      {"joint": "mixamorig:Spine2", "yaw": 0.25, "pitch": 0.2, "max_yaw_deg": 21, "max_pitch_deg": 14},
+      {"joint": "mixamorig:Neck", "yaw": 0.15, "pitch": 0.2, "max_yaw_deg": 14, "max_pitch_deg": 14},
+      {"joint": "mixamorig:Head", "yaw": 0.25, "pitch": 0.35, "max_yaw_deg": 22, "max_pitch_deg": 24},
+      {
+        "joint": "mixamorig:LeftArm",
+        "yaw": 0,
+        "pitch": 0.4,
+        "max_yaw_deg": 0,
+        "max_pitch_deg": 26,
+        "scale_by_layer": "off_hand"
+      },
+      {
+        "joint": "mixamorig:RightArm",
+        "yaw": 0,
+        "pitch": 0.4,
+        "max_yaw_deg": 0,
+        "max_pitch_deg": 26,
+        "scale_by_layer": "main_hand"
+      }
+    ]
+  },
+  "locomotion": {
+    "normal": {
+      "label": "Normal walk",
+      "idle_clip_id": "loco_idle_relaxed",
+      "step_clip_id": "loco_step_relaxed",
+      "slots": [
+        {
+          "angle_deg": 0,
+          "clip_id": "mixamo_walking__in_place",
+          "stride_m": 1.4637,
+          "speed_m_s": 1.514,
+          "phase_offset_cycles": 0.21
+        },
+        {"angle_deg": 45, "clip_id": "loco_walk_forward_right", "stride_m": 0.8, "speed_m_s": 1.0},
+        {"angle_deg": 90, "clip_id": "loco_walk_right", "stride_m": 0.44, "speed_m_s": 0.62},
+        {"angle_deg": 135, "clip_id": "loco_walk_back_right", "stride_m": 0.58, "speed_m_s": 0.763},
+        {"angle_deg": 180, "clip_id": "loco_walk_back", "stride_m": 0.7, "speed_m_s": 0.875},
+        {"angle_deg": 225, "clip_id": "loco_walk_back_left", "stride_m": 0.58, "speed_m_s": 0.763},
+        {"angle_deg": 270, "clip_id": "loco_walk_left", "stride_m": 0.44, "speed_m_s": 0.62},
+        {"angle_deg": 315, "clip_id": "loco_walk_forward_left", "stride_m": 0.8, "speed_m_s": 1.0}
+      ]
+    },
+    "guarded": {
+      "label": "Guarded stance",
+      "idle_clip_id": "loco_guard_idle",
+      "step_clip_id": "loco_guard_step",
+      "slots": [
+        {"angle_deg": 0, "clip_id": "loco_guard_forward", "stride_m": 0.56, "speed_m_s": 0.778},
+        {"angle_deg": 45, "clip_id": "loco_guard_forward_right", "stride_m": 0.46, "speed_m_s": 0.657},
+        {"angle_deg": 90, "clip_id": "loco_guard_right", "stride_m": 0.36, "speed_m_s": 0.522},
+        {"angle_deg": 135, "clip_id": "loco_guard_back_right", "stride_m": 0.42, "speed_m_s": 0.6},
+        {"angle_deg": 180, "clip_id": "loco_guard_back", "stride_m": 0.48, "speed_m_s": 0.686},
+        {"angle_deg": 225, "clip_id": "loco_guard_back_left", "stride_m": 0.42, "speed_m_s": 0.6},
+        {"angle_deg": 270, "clip_id": "loco_guard_left", "stride_m": 0.36, "speed_m_s": 0.522},
+        {"angle_deg": 315, "clip_id": "loco_guard_forward_left", "stride_m": 0.46, "speed_m_s": 0.657}
+      ]
+    },
+    "velocity_rate": 11.0,
+    "stance_rate": 9.0,
+    "step_cadence_hz": 1.7,
+    "start_phase_cycles": 0.05
+  },
+  "input_buffer_s": 0.35,
+  "initial_state": "relaxed",
+  "states": {
+    "relaxed": {
+      "label": "Relaxed (locomotion only)",
+      "tracks": {},
+      "blend_in_s": 0.35,
+      "stance": 0,
+      "move_scale": 1,
+      "aim_weight": 0.8,
+      "on": [
+        {"when": "block_held", "to": "block_raise"},
+        {"when": "attack_light", "to": "swing_light_1"},
+        {"when": "attack_heavy", "to": "swing_heavy"},
+        {"when": "attack_thrust", "to": "thrust"},
+        {"when": "shield_bash", "to": "shield_bash"},
+        {"when": "parry", "to": "parry"},
+        {"when": "stance_on", "to": "guard"}
+      ]
+    },
+    "guard": {
+      "label": "Combat stance, guard idle",
+      "tracks": {
+        "torso": {"clip_id": "act_guard_idle"},
+        "off_hand": {"clip_id": "act_guard_idle"},
+        "main_hand": {"clip_id": "act_guard_idle"}
+      },
+      "blend_in_s": 0.22,
+      "stance": 1,
+      "move_scale": 1.0,
+      "aim_weight": 1.0,
+      "on": [
+        {"when": "block_held", "to": "block_raise"},
+        {"when": "attack_light", "to": "swing_light_1"},
+        {"when": "attack_heavy", "to": "swing_heavy"},
+        {"when": "attack_thrust", "to": "thrust"},
+        {"when": "shield_bash", "to": "shield_bash"},
+        {"when": "parry", "to": "parry"},
+        {"when": "stance_off", "to": "relaxed"}
+      ]
+    },
+    "block_raise": {
+      "label": "Shield coming up",
+      "tracks": {
+        "torso": {"clip_id": "act_block_raise"},
+        "off_hand": {"clip_id": "act_block_raise"},
+        "main_hand": {"clip_id": "act_guard_idle"}
+      },
+      "duration_s": 0.24,
+      "blend_in_s": 0.08,
+      "stance": 1,
+      "move_scale": 0.85,
+      "aim_weight": 1.0,
+      "face_look": true,
+      "on": [
+        {"when": "attack_light", "to": "open_light"},
+        {"when": "attack_heavy", "to": "open_heavy"},
+        {"when": "attack_thrust", "to": "guarded_thrust"},
+        {"when": "shield_bash", "to": "shield_bash"},
+        {"when": "parry", "to": "parry"},
+        {"when": "block_hit", "to": "block_hit"},
+        {"when": "block_released", "to": "block_lower", "from_s": 0.1}
+      ],
+      "next": [{"when": "always", "to": "block_hold"}]
+    },
+    "block_hold": {
+      "label": "Holding block",
+      "tracks": {
+        "torso": {"clip_id": "act_block_hold"},
+        "off_hand": {"clip_id": "act_block_hold"},
+        "main_hand": {"clip_id": "act_guard_idle"}
+      },
+      "blend_in_s": 0.08,
+      "stance": 1,
+      "move_scale": 0.8,
+      "aim_weight": 1.0,
+      "face_look": true,
+      "on": [
+        {"when": "attack_light", "to": "open_light"},
+        {"when": "attack_heavy", "to": "open_heavy"},
+        {"when": "attack_thrust", "to": "guarded_thrust"},
+        {"when": "shield_bash", "to": "shield_bash"},
+        {"when": "parry", "to": "parry"},
+        {"when": "block_hit", "to": "block_hit"},
+        {"when": "block_released", "to": "block_lower"}
+      ]
+    },
+    "block_lower": {
+      "label": "Shield coming down",
+      "tracks": {
+        "torso": {"clip_id": "act_block_lower"},
+        "off_hand": {"clip_id": "act_block_lower"},
+        "main_hand": {"clip_id": "act_guard_idle"}
+      },
+      "duration_s": 0.28,
+      "blend_in_s": 0.08,
+      "stance": 1,
+      "move_scale": 0.9,
+      "aim_weight": 1.0,
+      "on": [
+        {"when": "block_held", "to": "block_raise"},
+        {"when": "attack_light", "to": "swing_light_1", "from_s": 0.16},
+        {"when": "attack_light", "to": "open_light"},
+        {"when": "attack_heavy", "to": "swing_heavy", "from_s": 0.16},
+        {"when": "attack_heavy", "to": "open_heavy"},
+        {"when": "attack_thrust", "to": "thrust"},
+        {"when": "shield_bash", "to": "shield_bash"},
+        {"when": "parry", "to": "parry"}
+      ],
+      "next": [{"when": "stance_off", "to": "relaxed"}, {"when": "always", "to": "guard"}]
+    },
+    "open_light": {
+      "label": "Shield down to clear the swing",
+      "tracks": {
+        "torso": {"clip_id": "act_shield_open"},
+        "off_hand": {"clip_id": "act_shield_open"},
+        "main_hand": {"clip_id": "act_shield_open"}
+      },
+      "duration_s": 0.18,
+      "blend_in_s": 0.06,
+      "stance": 1,
+      "move_scale": 0.7,
+      "aim_weight": 1.0,
+      "face_look": true,
+      "next": [{"when": "always", "to": "swing_light_1"}]
+    },
+    "open_heavy": {
+      "label": "Shield down to clear the overhead",
+      "tracks": {
+        "torso": {"clip_id": "act_shield_open"},
+        "off_hand": {"clip_id": "act_shield_open"},
+        "main_hand": {"clip_id": "act_shield_open"}
+      },
+      "duration_s": 0.18,
+      "blend_in_s": 0.06,
+      "stance": 1,
+      "move_scale": 0.6,
+      "aim_weight": 1.0,
+      "face_look": true,
+      "next": [{"when": "always", "to": "swing_heavy"}]
+    },
+    "swing_light_1": {
+      "label": "Light swing, right to left",
+      "tracks": {
+        "torso": {"clip_id": "act_swing_light_1"},
+        "off_hand": {"clip_id": "act_swing_light_1"},
+        "main_hand": {"clip_id": "act_swing_light_1"}
+      },
+      "duration_s": 0.7,
+      "blend_in_s": 0.1,
+      "stance": 1,
+      "move_scale": 0.55,
+      "aim_weight": 0.85,
+      "face_look": true,
+      "on": [{"when": "attack_light", "to": "swing_light_2", "from_s": 0.44, "blend_s": 0.12}],
+      "next": [
+        {"when": "block_held", "to": "block_raise"},
+        {"when": "stance_off", "to": "relaxed", "blend_s": 0.35},
+        {"when": "always", "to": "guard"}
+      ]
+    },
+    "swing_light_2": {
+      "label": "Light swing, left to right",
+      "tracks": {
+        "torso": {"clip_id": "act_swing_light_2"},
+        "off_hand": {"clip_id": "act_swing_light_2"},
+        "main_hand": {"clip_id": "act_swing_light_2"}
+      },
+      "duration_s": 0.72,
+      "blend_in_s": 0.1,
+      "stance": 1,
+      "move_scale": 0.55,
+      "aim_weight": 0.85,
+      "face_look": true,
+      "on": [{"when": "attack_light", "to": "swing_light_1", "from_s": 0.48, "blend_s": 0.16}],
+      "next": [
+        {"when": "block_held", "to": "block_raise"},
+        {"when": "stance_off", "to": "relaxed", "blend_s": 0.35},
+        {"when": "always", "to": "guard"}
+      ]
+    },
+    "swing_heavy": {
+      "label": "Heavy overhead",
+      "tracks": {
+        "torso": {"clip_id": "act_swing_heavy"},
+        "off_hand": {"clip_id": "act_swing_heavy"},
+        "main_hand": {"clip_id": "act_swing_heavy"}
+      },
+      "duration_s": 1.1,
+      "blend_in_s": 0.1,
+      "stance": 1,
+      "move_scale": 0.35,
+      "aim_weight": 0.85,
+      "face_look": true,
+      "next": [
+        {"when": "block_held", "to": "block_raise"},
+        {"when": "stance_off", "to": "relaxed", "blend_s": 0.35},
+        {"when": "always", "to": "guard"}
+      ]
+    },
+    "thrust": {
+      "label": "Thrust",
+      "tracks": {
+        "torso": {"clip_id": "act_thrust"},
+        "off_hand": {"clip_id": "act_thrust"},
+        "main_hand": {"clip_id": "act_thrust"}
+      },
+      "duration_s": 0.66,
+      "blend_in_s": 0.1,
+      "stance": 1,
+      "move_scale": 0.5,
+      "aim_weight": 0.85,
+      "face_look": true,
+      "next": [
+        {"when": "block_held", "to": "block_raise"},
+        {"when": "stance_off", "to": "relaxed", "blend_s": 0.35},
+        {"when": "always", "to": "guard"}
+      ]
+    },
+    "guarded_thrust": {
+      "label": "Thrust from behind the shield",
+      "tracks": {
+        "torso": {"clip_id": "act_thrust"},
+        "off_hand": {"clip_id": "act_block_hold"},
+        "main_hand": {"clip_id": "act_thrust"}
+      },
+      "duration_s": 0.66,
+      "blend_in_s": 0.1,
+      "stance": 1,
+      "move_scale": 0.4,
+      "aim_weight": 0.85,
+      "face_look": true,
+      "next": [{"when": "block_held", "to": "block_hold", "blend_s": 0.14}, {"when": "always", "to": "block_lower"}]
+    },
+    "shield_bash": {
+      "label": "Shield bash",
+      "tracks": {
+        "torso": {"clip_id": "act_shield_bash"},
+        "off_hand": {"clip_id": "act_shield_bash"},
+        "main_hand": {"clip_id": "act_guard_idle"}
+      },
+      "duration_s": 0.6,
+      "blend_in_s": 0.08,
+      "stance": 1,
+      "move_scale": 0.6,
+      "aim_weight": 0.9,
+      "face_look": true,
+      "next": [
+        {"when": "block_held", "to": "block_raise"},
+        {"when": "stance_off", "to": "relaxed", "blend_s": 0.35},
+        {"when": "always", "to": "guard"}
+      ]
+    },
+    "parry": {
+      "label": "Parry",
+      "tracks": {
+        "torso": {"clip_id": "act_parry"},
+        "off_hand": {"clip_id": "act_parry"},
+        "main_hand": {"clip_id": "act_guard_idle"}
+      },
+      "duration_s": 0.52,
+      "blend_in_s": 0.06,
+      "stance": 1,
+      "move_scale": 0.5,
+      "aim_weight": 1.0,
+      "face_look": true,
+      "next": [
+        {"when": "block_held", "to": "block_raise"},
+        {"when": "stance_off", "to": "relaxed", "blend_s": 0.35},
+        {"when": "always", "to": "guard"}
+      ]
+    },
+    "block_hit": {
+      "label": "Hit taken on the shield",
+      "tracks": {
+        "torso": {"clip_id": "act_block_hit"},
+        "off_hand": {"clip_id": "act_block_hit"},
+        "main_hand": {"clip_id": "act_guard_idle"}
+      },
+      "duration_s": 0.46,
+      "blend_in_s": 0.04,
+      "stance": 1,
+      "move_scale": 0.3,
+      "aim_weight": 0.8,
+      "face_look": true,
+      "on": [{"when": "block_hit", "to": "block_hit", "from_s": 0.16}],
+      "next": [{"when": "block_held", "to": "block_hold", "blend_s": 0.1}, {"when": "always", "to": "block_lower"}]
+    }
+  },
+  "sequences": [
+    {
+      "id": "block_swing_recover",
+      "label": "Block, lower the shield, swing, recover to guard",
+      "duration_s": 3.4,
+      "keys": [
+        {"t": 0, "stance": true},
+        {"t": 0.5, "block": true},
+        {"t": 1.4, "press": "attack_light"},
+        {"t": 1.45, "block": false}
+      ]
+    },
+    {
+      "id": "block_swing_reblock",
+      "label": "Block, swing, shield straight back up",
+      "duration_s": 3.4,
+      "keys": [{"t": 0, "stance": true}, {"t": 0.4, "block": true}, {"t": 1.2, "press": "attack_light"}]
+    },
+    {
+      "id": "block_hit_riposte",
+      "label": "Take two hits on the shield, thrust from behind it",
+      "duration_s": 3.8,
+      "keys": [
+        {"t": 0, "stance": true, "block": true},
+        {"t": 0.7, "press": "block_hit"},
+        {"t": 1.25, "press": "block_hit"},
+        {"t": 1.95, "press": "attack_thrust"},
+        {"t": 3.1, "block": false}
+      ]
+    },
+    {
+      "id": "bash_combo",
+      "label": "Shield bash, light, light, heavy",
+      "duration_s": 4.4,
+      "keys": [
+        {"t": 0, "stance": true},
+        {"t": 0.4, "press": "shield_bash"},
+        {"t": 0.95, "press": "attack_light"},
+        {"t": 1.45, "press": "attack_light"},
+        {"t": 2.25, "press": "attack_heavy"}
+      ]
+    },
+    {
+      "id": "parry_heavy",
+      "label": "Parry, then heavy overhead",
+      "duration_s": 2.8,
+      "keys": [{"t": 0, "stance": true}, {"t": 0.4, "press": "parry"}, {"t": 0.85, "press": "attack_heavy"}]
+    },
+    {
+      "id": "stance_shift",
+      "label": "Normal walk into guarded steps and back",
+      "duration_s": 6.0,
+      "keys": [
+        {"t": 0, "move": [0, 1]},
+        {"t": 1.8, "stance": true},
+        {"t": 3.0, "block": true},
+        {"t": 4.2, "block": false},
+        {"t": 4.5, "stance": false}
+      ]
+    },
+    {
+      "id": "look_sweep",
+      "label": "Look around while guarding",
+      "duration_s": 5.0,
+      "keys": [
+        {"t": 0, "stance": true, "look": [0, 0]},
+        {"t": 0.4, "look": [40, 0]},
+        {"t": 1.2, "look": [40, 35]},
+        {"t": 2.0, "look": [-40, 35]},
+        {"t": 2.9, "look": [-40, -35]},
+        {"t": 3.7, "look": [0, 0]}
+      ]
+    }
+  ]
+}

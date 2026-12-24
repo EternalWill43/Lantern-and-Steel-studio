@@ -1,3 +1,4 @@
+pub mod action_library;
 pub mod animation;
 pub mod api;
 pub mod asset_generator;
