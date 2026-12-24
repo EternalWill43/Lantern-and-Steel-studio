@@ -291,8 +291,8 @@ fn http_raw_post(addr: SocketAddr, path: &str, content_type: &str, body: &[u8]) 
     stream.flush().unwrap();
     let mut out = Vec::new();
     stream.read_to_end(&mut out).unwrap();
-    let text = String::from_utf8_lossy(&out);
-    let (head, rest) = text.split_once("\r\n\r\n").unwrap();
+    let split = out.windows(4).position(|w| w == b"\r\n\r\n").unwrap();
+    let head = String::from_utf8_lossy(&out[..split]);
     let status = head
         .lines()
         .next()
@@ -302,8 +302,7 @@ fn http_raw_post(addr: SocketAddr, path: &str, content_type: &str, body: &[u8]) 
         .unwrap()
         .parse::<u16>()
         .unwrap();
-    let body_start = out.len() - rest.len();
-    (status, out[body_start..].to_vec())
+    (status, out[split + 4..].to_vec())
 }
 
 fn http_raw_get(addr: SocketAddr, path: &str) -> (u16, Vec<u8>) {
@@ -635,7 +634,8 @@ fn environment_prop_catalog_is_data_driven_and_keeps_template_count() {
     let props = catalog["environment_props"].as_array().unwrap();
     assert_eq!(props.len(), 50);
     let collections = catalog["collections"].as_array().unwrap();
-    assert_eq!(collections.len(), 1);
+    assert_eq!(collections.len(), 2);
+    assert_eq!(collections[1]["slug"], "medieval_props");
     assert_eq!(collections[0]["collection"], "ENV-PROP-01");
     assert_eq!(collections[0]["slug"], "environment_props");
     assert_eq!(collections[0]["asset_count"], 50);
@@ -725,5 +725,34 @@ fn http_environment_props_catalog_and_recipe_endpoint() {
     let failure: Value = serde_json::from_slice(&body).unwrap();
     assert_eq!(failure["error"]["code"], "environment_prop_not_found");
 
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn http_medieval_prop_kit_generates_textured_previews_and_glbs() {
+    let Some(_pack) = load_pack_or_skip() else {
+        return;
+    };
+    let (addr, dir) = spawn_assetgen_server("medieval-props");
+    let (_, body) = http_raw_get(addr, "/api/asset-generator/catalog");
+    let catalog: Value = serde_json::from_slice(&body).unwrap();
+    let assets = catalog["collections"][1]["assets"].as_array().unwrap();
+    assert_eq!(assets.len(), 17);
+    for asset in assets {
+        let id = asset["id"].as_str().unwrap();
+        let path = format!("/api/asset-generator/collections/medieval_props/recipes/{id}");
+        let (status, recipe) = http_raw_get(addr, &path);
+        assert_eq!(status, 200, "{id}");
+        let post = |path: &str| http_raw_post(addr, path, "application/json", &recipe);
+        let (status, body) = post("/api/asset-generator/generate");
+        assert_eq!(status, 200, "{id}");
+        let preview: Value = serde_json::from_slice(&body).unwrap();
+        assert!(!preview["textures"].as_object().unwrap().is_empty(), "{id}");
+        let report = &preview["metadata"]["prop_report"];
+        assert_eq!(report["within_budget"], true, "{id}");
+        assert!(report["triangles"].as_u64().unwrap() <= 300, "{id}");
+        let (status, glb) = post("/api/asset-generator/export?format=glb");
+        assert_eq!((status, &glb[..4]), (200, &b"glTF"[..]), "{id}");
+    }
     let _ = std::fs::remove_dir_all(&dir);
 }
