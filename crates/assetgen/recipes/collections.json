@@ -415,6 +415,155 @@
       ],
       "legacy_catalog_key": "environment_props",
       "legacy_recipe_route": "environment-props"
+    },
+    {
+      "collection": "PROP-KIT-01",
+      "slug": "medieval_props",
+      "label": "Medieval prop kit (textured, low-tri)",
+      "title": "Lantern & Steel textured low-triangle prop starter kit",
+      "status": "experimental_pending_owner_review",
+      "recipe_root": "crates/assetgen/recipes/medieval_props",
+      "manifest": "crates/assetgen/recipes/collections.json",
+      "evidence_dir": null,
+      "asset_count": 17,
+      "assets": [
+        {
+          "asset_number": 1,
+          "id": "prop.crate",
+          "category_code": "C",
+          "category": "Containers",
+          "slug": "crate",
+          "recipe": "crates/assetgen/recipes/medieval_props/01_crate.json"
+        },
+        {
+          "asset_number": 2,
+          "id": "prop.barrel",
+          "category_code": "C",
+          "category": "Containers",
+          "slug": "barrel",
+          "recipe": "crates/assetgen/recipes/medieval_props/02_barrel.json"
+        },
+        {
+          "asset_number": 3,
+          "id": "prop.torch",
+          "category_code": "L",
+          "category": "Lighting",
+          "slug": "torch",
+          "recipe": "crates/assetgen/recipes/medieval_props/03_torch.json"
+        },
+        {
+          "asset_number": 4,
+          "id": "prop.lantern",
+          "category_code": "L",
+          "category": "Lighting",
+          "slug": "lantern",
+          "recipe": "crates/assetgen/recipes/medieval_props/04_lantern.json"
+        },
+        {
+          "asset_number": 5,
+          "id": "prop.chest",
+          "category_code": "C",
+          "category": "Containers",
+          "slug": "chest",
+          "recipe": "crates/assetgen/recipes/medieval_props/05_chest.json"
+        },
+        {
+          "asset_number": 6,
+          "id": "prop.table",
+          "category_code": "F",
+          "category": "Furniture",
+          "slug": "table",
+          "recipe": "crates/assetgen/recipes/medieval_props/06_table.json"
+        },
+        {
+          "asset_number": 7,
+          "id": "prop.stool",
+          "category_code": "F",
+          "category": "Furniture",
+          "slug": "stool",
+          "recipe": "crates/assetgen/recipes/medieval_props/07_stool.json"
+        },
+        {
+          "asset_number": 8,
+          "id": "prop.round_shield",
+          "category_code": "W",
+          "category": "Weapons and shields",
+          "slug": "round_shield",
+          "recipe": "crates/assetgen/recipes/medieval_props/08_round_shield.json"
+        },
+        {
+          "asset_number": 9,
+          "id": "prop.heater_shield",
+          "category_code": "W",
+          "category": "Weapons and shields",
+          "slug": "heater_shield",
+          "recipe": "crates/assetgen/recipes/medieval_props/09_heater_shield.json"
+        },
+        {
+          "asset_number": 10,
+          "id": "prop.arming_sword",
+          "category_code": "W",
+          "category": "Weapons and shields",
+          "slug": "arming_sword",
+          "recipe": "crates/assetgen/recipes/medieval_props/10_arming_sword.json"
+        },
+        {
+          "asset_number": 11,
+          "id": "prop.bearded_axe",
+          "category_code": "W",
+          "category": "Weapons and shields",
+          "slug": "bearded_axe",
+          "recipe": "crates/assetgen/recipes/medieval_props/11_bearded_axe.json"
+        },
+        {
+          "asset_number": 12,
+          "id": "prop.flanged_mace",
+          "category_code": "W",
+          "category": "Weapons and shields",
+          "slug": "flanged_mace",
+          "recipe": "crates/assetgen/recipes/medieval_props/12_flanged_mace.json"
+        },
+        {
+          "asset_number": 13,
+          "id": "prop.spear",
+          "category_code": "W",
+          "category": "Weapons and shields",
+          "slug": "spear",
+          "recipe": "crates/assetgen/recipes/medieval_props/13_spear.json"
+        },
+        {
+          "asset_number": 14,
+          "id": "prop.bucket",
+          "category_code": "C",
+          "category": "Containers",
+          "slug": "bucket",
+          "recipe": "crates/assetgen/recipes/medieval_props/14_bucket.json"
+        },
+        {
+          "asset_number": 15,
+          "id": "prop.signpost",
+          "category_code": "S",
+          "category": "Street and civic",
+          "slug": "signpost",
+          "recipe": "crates/assetgen/recipes/medieval_props/15_signpost.json"
+        },
+        {
+          "asset_number": 16,
+          "id": "prop.stone_well",
+          "category_code": "S",
+          "category": "Street and civic",
+          "slug": "stone_well",
+          "recipe": "crates/assetgen/recipes/medieval_props/16_stone_well.json"
+        },
+        {
+          "asset_number": 17,
+          "id": "prop.grain_sack",
+          "category_code": "C",
+          "category": "Containers",
+          "slug": "grain_sack",
+          "recipe": "crates/assetgen/recipes/medieval_props/17_grain_sack.json"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "id": "prop.round_shield",
+  "name": "Painted round shield",
+  "category": "prop.armament",
+  "revision": 1,
+  "description": "Shallow domed plank shield with chipped quarterly paint, iron rim and boss.",
+  "measurements": "",
+  "parameters": {
+    "size": {
+      "label": "Uniform size",
+      "type": "number",
+      "description": "Scales every part; texture density stays physical.",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.05,
+      "default": 1
+    },
+    "wear": {
+      "label": "Wear",
+      "type": "number",
+      "description": "Grime, weathering, chipping and rust amount.",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.35
+    },
+    "seed": {
+      "label": "Texture seed",
+      "type": "integer",
+      "description": "Selects another deterministic texture variation.",
+      "min": 1,
+      "max": 9999,
+      "step": 1,
+      "default": 7
+    },
+    "wood_color": {
+      "label": "Wood colour",
+      "type": "color",
+      "description": "Linear RGB of the light wood grain.",
+      "default": [0.34, 0.205, 0.105]
+    },
+    "metal_color": {
+      "label": "Iron colour",
+      "type": "color",
+      "description": "Linear RGB of the iron fittings.",
+      "default": [0.2, 0.205, 0.215]
+    },
+    "field_color": {
+      "label": "Field colour",
+      "type": "color",
+      "description": "Linear RGB paint of the shield field.",
+      "default": [0.3, 0.022, 0.018]
+    },
+    "charge_color": {
+      "label": "Charge colour",
+      "type": "color",
+      "description": "Linear RGB paint of the heraldic charge.",
+      "default": [0.72, 0.56, 0.24]
+    }
+  },
+  "parameter_values": {},
+  "budget": {
+    "max_triangles": 270,
+    "max_texture_size": 128,
+    "max_texture_bytes": 240000
+  },
+  "texture_sets": {
+    "face": {
+      "pattern": "painted_wood",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": "$field_color",
+      "accent_color": "$charge_color",
+      "motif": "quarterly",
+      "cells": 7,
+      "tile_mm": [620, 620]
+    },
+    "iron": {
+      "pattern": "forged_metal",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": "$metal_color",
+      "tile_mm": [170, 170]
+    },
+    "back": {
+      "pattern": "wood_grain",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": "$wood_color",
+      "tile_mm": [300, 120]
+    }
+  },
+  "materials": {
+    "face": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "face",
+      "double_sided": false
+    },
+    "iron": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "iron",
+      "double_sided": true
+    },
+    "back": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "back",
+      "double_sided": false
+    }
+  },
+  "components": [
+    {
+      "id": "board",
+      "material": "face",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "lathe",
+        "profile": [[0, -10], [300, -45], [297, -34], [165, -4], [0, 8]],
+        "sides": 16,
+        "rot": [90, 0, 0]
+      },
+      "uv": {
+        "projection": "fit",
+        "axis": "z"
+      }
+    },
+    {
+      "id": "rim",
+      "material": "iron",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "lathe",
+        "profile": [[290, -50], [309, -48], [309, -32], [284, -27]],
+        "sides": 16,
+        "rot": [90, 0, 0]
+      }
+    },
+    {
+      "id": "boss",
+      "material": "iron",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "lathe",
+        "profile": [[92, -1], [84, 8], [62, 38], [0, 56]],
+        "sides": 10,
+        "rot": [90, 0, 0]
+      }
+    },
+    {
+      "id": "handle",
+      "material": "back",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [36, 230, 20],
+        "pos": [0, 0, -38]
+      }
+    }
+  ],
+  "metadata": {
+    "placement": {
+      "type": "handheld",
+      "grip_origin": "handle behind the boss, face +Z"
+    },
+    "status": "experimental"
+  }
+}

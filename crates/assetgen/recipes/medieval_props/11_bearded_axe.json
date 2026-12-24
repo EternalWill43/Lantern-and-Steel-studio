@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "id": "prop.bearded_axe",
+  "name": "Bearded axe",
+  "category": "prop.armament",
+  "revision": 1,
+  "description": "Forged bearded axe head with a true sharp bit on an oval ash haft with a leather grip.",
+  "measurements": "",
+  "parameters": {
+    "size": {
+      "label": "Uniform size",
+      "type": "number",
+      "description": "Scales every part; texture density stays physical.",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.05,
+      "default": 1
+    },
+    "wear": {
+      "label": "Wear",
+      "type": "number",
+      "description": "Grime, weathering, chipping and rust amount.",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.35
+    },
+    "seed": {
+      "label": "Texture seed",
+      "type": "integer",
+      "description": "Selects another deterministic texture variation.",
+      "min": 1,
+      "max": 9999,
+      "step": 1,
+      "default": 7
+    },
+    "wood_color": {
+      "label": "Wood colour",
+      "type": "color",
+      "description": "Linear RGB of the light wood grain.",
+      "default": [0.34, 0.205, 0.105]
+    },
+    "metal_color": {
+      "label": "Iron colour",
+      "type": "color",
+      "description": "Linear RGB of the iron fittings.",
+      "default": [0.2, 0.205, 0.215]
+    }
+  },
+  "parameter_values": {},
+  "budget": {
+    "max_triangles": 130,
+    "max_texture_size": 128,
+    "max_texture_bytes": 240000
+  },
+  "texture_sets": {
+    "haft": {
+      "pattern": "wood_grain",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": "$wood_color",
+      "tile_mm": [420, 120]
+    },
+    "iron": {
+      "pattern": "forged_metal",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": "$metal_color",
+      "tile_mm": [130, 130],
+      "cells": 6
+    },
+    "grip": {
+      "pattern": "worn_leather",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": [0.11, 0.05, 0.025],
+      "tile_mm": [80, 80],
+      "cells": 12
+    }
+  },
+  "materials": {
+    "haft": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "haft",
+      "double_sided": false
+    },
+    "iron": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "iron",
+      "double_sided": false
+    },
+    "grip": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "grip",
+      "double_sided": false
+    }
+  },
+  "components": [
+    {
+      "id": "haft",
+      "material": "haft",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "lathe",
+        "profile": [[0, -150], [20, -142], [15, -60], [17, 300], [16, 560], [0, 566]],
+        "sides": 8,
+        "squash": [1, 0.72]
+      }
+    },
+    {
+      "id": "head",
+      "material": "iron",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "extrude",
+        "outline": [[-30, 470], [22, 470], [70, 452], [108, 392], [150, 360], [168, 430], [166, 505], [142, 572], [84, 536], [24, 532], [-30, 532]],
+        "depth": 40,
+        "taper": [1, 1, 0.42, 0.3, 0, 0, 0, 0, 0.36, 1, 1]
+      }
+    },
+    {
+      "id": "grip",
+      "material": "grip",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "lathe",
+        "profile": [[19, -95], [18, 95]],
+        "sides": 8,
+        "squash": [1, 0.75]
+      }
+    }
+  ],
+  "metadata": {
+    "placement": {
+      "type": "handheld",
+      "grip_origin": "y = 0, long axis +Y"
+    },
+    "status": "experimental"
+  }
+}

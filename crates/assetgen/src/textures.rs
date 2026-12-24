@@ -77,7 +77,7 @@ fn mix(a: [f64; 3], b: [f64; 3], t: f64) -> [f64; 3] {
     ]
 }
 
-fn linear_to_srgb(c: f64) -> f64 {
+pub(crate) fn linear_to_srgb(c: f64) -> f64 {
     let c = c.clamp(0.0, 1.0);
     if c <= 0.003_130_8 {
         12.92 * c
@@ -218,7 +218,7 @@ fn pattern_height(
     }
 }
 
-fn hex_sha(data: &[u8]) -> String {
+pub(crate) fn hex_sha(data: &[u8]) -> String {
     use sha2::{Digest, Sha256};
     hex::encode(Sha256::digest(data))
 }
@@ -228,6 +228,9 @@ pub fn generate_texture_set(
     set: &TextureSetDef,
     mat: &MaterialDef,
 ) -> Result<TextureSetOutput> {
+    if crate::prop_textures::is_prop_pattern(&set.pattern) {
+        return crate::prop_textures::generate(name, set, mat);
+    }
     ensure!(
         (16..=2048).contains(&set.size),
         "texture_set '{name}' size must be 16..=2048"
@@ -290,7 +293,8 @@ pub fn generate_texture_set(
             let yu = (y + 1) % n;
             let dx = (h(xr, y) - h(xl, y)) * relief;
             let dy = (h(x, yu) - h(x, yd)) * relief;
-            let normal = unit([-dx, -dy, 1.0]);
+            // Image rows run down while glTF tangent-space +Y points up.
+            let normal = unit([-dx, dy, 1.0]);
             let p = ((y * n + x) * 4) as usize;
             normal_rgba[p] = ((normal[0] * 0.5 + 0.5) * 255.0).round().clamp(0.0, 255.0) as u8;
             normal_rgba[p + 1] = ((normal[1] * 0.5 + 0.5) * 255.0).round().clamp(0.0, 255.0) as u8;
@@ -308,7 +312,11 @@ pub fn generate_texture_set(
         name: name.to_string(),
         pattern: set.pattern.clone(),
         size: n,
-        repeat: set.repeat,
+        repeat: if set.tile_mm.is_some() {
+            [1.0, 1.0]
+        } else {
+            set.repeat
+        },
         base_color,
         normal,
         metallic_roughness,

@@ -2752,6 +2752,8 @@ pub fn validate_recipe_schema_value(raw: &Value, allow_placeholders: bool) -> Ve
         }
     }
     c.errors
+        .extend(crate::prop_schema::diagnose(raw, allow_placeholders));
+    c.errors
 }
 
 fn validate_param_value(
@@ -2981,6 +2983,7 @@ fn resolve_parameters(raw: &Value) -> Result<Value, Vec<Diagnostic>> {
         ("materials", "$.materials"),
         ("components", "$.components"),
         ("metadata", "$.metadata"),
+        ("texture_sets", "$.texture_sets"),
     ] {
         if let Some(value) = resolved.get_mut(section) {
             substitute_with_path(value, &context, path, &mut errors);

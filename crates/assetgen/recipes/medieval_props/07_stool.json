@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "id": "prop.stool",
+  "name": "Three-legged stool",
+  "category": "prop.furniture",
+  "revision": 1,
+  "description": "Turned round seat on three splayed legs with rungs.",
+  "measurements": "",
+  "parameters": {
+    "size": {
+      "label": "Uniform size",
+      "type": "number",
+      "description": "Scales every part; texture density stays physical.",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.05,
+      "default": 1
+    },
+    "wear": {
+      "label": "Wear",
+      "type": "number",
+      "description": "Grime, weathering, chipping and rust amount.",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.35
+    },
+    "seed": {
+      "label": "Texture seed",
+      "type": "integer",
+      "description": "Selects another deterministic texture variation.",
+      "min": 1,
+      "max": 9999,
+      "step": 1,
+      "default": 7
+    },
+    "wood_color": {
+      "label": "Wood colour",
+      "type": "color",
+      "description": "Linear RGB of the light wood grain.",
+      "default": [0.34, 0.205, 0.105]
+    }
+  },
+  "parameter_values": {},
+  "budget": {
+    "max_triangles": 180,
+    "max_texture_size": 128,
+    "max_texture_bytes": 200000
+  },
+  "texture_sets": {
+    "seat": {
+      "pattern": "wood_grain",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": "$wood_color",
+      "tile_mm": [340, 340],
+      "cells": 9
+    },
+    "legs": {
+      "pattern": "wood_grain",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": "$wood_color",
+      "tile_mm": [380, 110]
+    }
+  },
+  "materials": {
+    "seat": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "seat",
+      "double_sided": false
+    },
+    "legs": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "legs",
+      "double_sided": false
+    }
+  },
+  "components": [
+    {
+      "id": "seat",
+      "material": "seat",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "lathe",
+        "profile": [[0, 420], [150, 420], [172, 434], [168, 458], [0, 462]],
+        "sides": 10
+      },
+      "uv": {
+        "projection": "box",
+        "axis": "x"
+      }
+    },
+    {
+      "id": "leg_1",
+      "material": "legs",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "sweep",
+        "radius": 17,
+        "sides": 6,
+        "path": [[0, 0, 172.2], [0, 430, 103.4]]
+      },
+      "crease_angle_deg": 65
+    },
+    {
+      "id": "rung_1",
+      "material": "legs",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "sweep",
+        "radius": 10,
+        "sides": 4,
+        "path": [[0, 150, 148.2], [128.34, 150, -74.1]]
+      }
+    },
+    {
+      "id": "leg_2",
+      "material": "legs",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "sweep",
+        "radius": 17,
+        "sides": 6,
+        "path": [[149.13, 0, -86.1], [89.55, 430, -51.7]]
+      },
+      "crease_angle_deg": 65
+    },
+    {
+      "id": "rung_2",
+      "material": "legs",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "sweep",
+        "radius": 10,
+        "sides": 4,
+        "path": [[126.41, 164, -72.98], [-126.41, 164, -72.98]]
+      }
+    },
+    {
+      "id": "leg_3",
+      "material": "legs",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "sweep",
+        "radius": 17,
+        "sides": 6,
+        "path": [[-149.13, 0, -86.1], [-89.55, 430, -51.7]]
+      },
+      "crease_angle_deg": 65
+    },
+    {
+      "id": "rung_3",
+      "material": "legs",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "sweep",
+        "radius": 10,
+        "sides": 4,
+        "path": [[-124.47, 178, -71.86], [0, 178, 143.72]]
+      }
+    }
+  ],
+  "metadata": {
+    "placement": {
+      "type": "floor",
+      "base_y_mm": 0
+    },
+    "status": "experimental"
+  }
+}

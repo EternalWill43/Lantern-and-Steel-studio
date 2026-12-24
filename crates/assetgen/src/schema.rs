@@ -28,6 +28,7 @@ pub const TOP_LEVEL_KEYS: &[&str] = &[
     "texture_sets",
     "components",
     "equipment_rig",
+    "budget",
     "metadata",
 ];
 pub const PARAMETER_KEYS: &[&str] = &[
@@ -65,6 +66,8 @@ pub const COMPONENT_KEYS: &[&str] = &[
     "deformations",
     "rig",
     "fitting",
+    "uv",
+    "crease_angle_deg",
     "metadata",
     "tags",
 ];
@@ -104,8 +107,19 @@ pub const GEOMETRY_TYPES: &[&str] = &[
     "surface_conforming_strip",
     "tailored_torso",
     "tailored_lower",
+    "lathe",
+    "extrude",
+    "chamfer_box",
 ];
-pub const DECORATION_TYPES: &[&str] = &["sweep", "sphere", "box", "surface_rivets"];
+pub const DECORATION_TYPES: &[&str] = &[
+    "sweep",
+    "sphere",
+    "box",
+    "surface_rivets",
+    "lathe",
+    "extrude",
+    "chamfer_box",
+];
 pub const LOFT_KEYS: &[&str] = &[
     "type",
     "sides",
@@ -375,6 +389,10 @@ pub const TEXTURE_SET_KEYS: &[&str] = &[
     "roughness",
     "metallic",
     "relief",
+    "tile_mm",
+    "cells",
+    "wear",
+    "motif",
 ];
 pub const TEXTURE_PATTERNS: &[&str] = &[
     "weave",
@@ -387,6 +405,18 @@ pub const TEXTURE_PATTERNS: &[&str] = &[
     "chainmail",
     "botanical_embroidery",
     "botanical_border",
+    "wood_grain",
+    "wood_planks",
+    "painted_wood",
+    "forged_metal",
+    "brushed_metal",
+    "rusted_metal",
+    "worn_leather",
+    "cloth_weave",
+    "rough_stone",
+    "stone_blocks",
+    "rope_twist",
+    "leaded_glass",
 ];
 pub const DEFORM_REGION_KEYS: &[&str] = &[
     "joint", "chain", "y_min", "y_max", "x_min", "x_max", "weight", "region",
@@ -872,6 +902,27 @@ fn rivets_schema() -> Value {
 }
 
 pub fn recipe_schema_json() -> Value {
+    let mut schema = base_recipe_schema();
+    let defs = &mut schema["$defs"];
+    for (name, def) in crate::prop_schema::geometry_defs() {
+        let reference = json!({"$ref": format!("#/$defs/{name}")});
+        for group in ["geometry", "decoration_geometry"] {
+            if let Some(options) = defs[group]["oneOf"].as_array_mut() {
+                options.push(reference.clone());
+            }
+        }
+        defs[name] = def;
+    }
+    for (name, def) in crate::prop_schema::texture_properties() {
+        defs["texture_set"]["properties"][name] = def;
+    }
+    defs["component"]["properties"]["uv"] = crate::prop_schema::uv_schema();
+    defs["component"]["properties"]["crease_angle_deg"] = crate::prop_schema::crease_schema();
+    schema["properties"]["budget"] = crate::prop_schema::budget_schema();
+    schema
+}
+
+fn base_recipe_schema() -> Value {
     json!({
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "$id": RECIPE_SCHEMA_ID,

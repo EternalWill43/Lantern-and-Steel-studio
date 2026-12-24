@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "id": "prop.barrel",
+  "name": "Hooped barrel",
+  "category": "prop.container",
+  "revision": 1,
+  "description": "Coopered barrel with bulged staves, recessed heads and four iron hoops.",
+  "measurements": "",
+  "parameters": {
+    "size": {
+      "label": "Uniform size",
+      "type": "number",
+      "description": "Scales every part; texture density stays physical.",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.05,
+      "default": 1
+    },
+    "wear": {
+      "label": "Wear",
+      "type": "number",
+      "description": "Grime, weathering, chipping and rust amount.",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.35
+    },
+    "seed": {
+      "label": "Texture seed",
+      "type": "integer",
+      "description": "Selects another deterministic texture variation.",
+      "min": 1,
+      "max": 9999,
+      "step": 1,
+      "default": 7
+    },
+    "wood_color": {
+      "label": "Wood colour",
+      "type": "color",
+      "description": "Linear RGB of the light wood grain.",
+      "default": [0.34, 0.205, 0.105]
+    },
+    "metal_color": {
+      "label": "Iron colour",
+      "type": "color",
+      "description": "Linear RGB of the iron fittings.",
+      "default": [0.2, 0.205, 0.215]
+    }
+  },
+  "parameter_values": {},
+  "budget": {
+    "max_triangles": 300,
+    "max_texture_size": 128,
+    "max_texture_bytes": 200000
+  },
+  "texture_sets": {
+    "staves": {
+      "pattern": "wood_planks",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": "$wood_color",
+      "tile_mm": [900, 470],
+      "cells": 4
+    },
+    "iron": {
+      "pattern": "rusted_metal",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": "$metal_color",
+      "tile_mm": [220, 220]
+    }
+  },
+  "materials": {
+    "staves": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "staves",
+      "double_sided": false
+    },
+    "iron": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "iron",
+      "double_sided": true
+    }
+  },
+  "components": [
+    {
+      "id": "staves",
+      "material": "staves",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "lathe",
+        "profile": [[0, 24], [236, 24], [250, 0], [298, 250], [298, 600], [250, 850], [236, 826], [0, 826]],
+        "sides": 14
+      }
+    },
+    {
+      "id": "hoop_bottom",
+      "material": "iron",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "lathe",
+        "profile": [[261, 30], [271, 85]],
+        "sides": 14
+      }
+    },
+    {
+      "id": "hoop_low",
+      "material": "iron",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "lathe",
+        "profile": [[294, 205], [303, 255]],
+        "sides": 14
+      }
+    },
+    {
+      "id": "hoop_high",
+      "material": "iron",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "lathe",
+        "profile": [[303, 595], [294, 645]],
+        "sides": 14
+      }
+    },
+    {
+      "id": "hoop_top",
+      "material": "iron",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "lathe",
+        "profile": [[271, 765], [261, 820]],
+        "sides": 14
+      }
+    }
+  ],
+  "metadata": {
+    "placement": {
+      "type": "floor",
+      "base_y_mm": 0
+    },
+    "status": "experimental"
+  }
+}

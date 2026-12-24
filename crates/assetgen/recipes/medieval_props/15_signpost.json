@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "id": "prop.signpost",
+  "name": "Crossroads signpost",
+  "category": "prop.street",
+  "revision": 1,
+  "description": "Weathered post in a stone footing with three notched arrow boards and a pointed cap.",
+  "measurements": "",
+  "parameters": {
+    "size": {
+      "label": "Uniform size",
+      "type": "number",
+      "description": "Scales every part; texture density stays physical.",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.05,
+      "default": 1
+    },
+    "wear": {
+      "label": "Wear",
+      "type": "number",
+      "description": "Grime, weathering, chipping and rust amount.",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.35
+    },
+    "seed": {
+      "label": "Texture seed",
+      "type": "integer",
+      "description": "Selects another deterministic texture variation.",
+      "min": 1,
+      "max": 9999,
+      "step": 1,
+      "default": 7
+    },
+    "wood_color": {
+      "label": "Wood colour",
+      "type": "color",
+      "description": "Linear RGB of the light wood grain.",
+      "default": [0.34, 0.205, 0.105]
+    }
+  },
+  "parameter_values": {},
+  "budget": {
+    "max_triangles": 140,
+    "max_texture_size": 128,
+    "max_texture_bytes": 240000
+  },
+  "texture_sets": {
+    "post": {
+      "pattern": "wood_grain",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": "$wood_color",
+      "tile_mm": [600, 200],
+      "secondary_color": [0.07, 0.042, 0.022]
+    },
+    "boards": {
+      "pattern": "wood_planks",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": "$wood_color",
+      "tile_mm": [800, 170],
+      "cells": 2
+    },
+    "stone": {
+      "pattern": "rough_stone",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": [0.3, 0.29, 0.27],
+      "tile_mm": [420, 420]
+    }
+  },
+  "materials": {
+    "post": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "post",
+      "double_sided": false
+    },
+    "boards": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "boards",
+      "double_sided": false
+    },
+    "stone": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "stone",
+      "double_sided": false
+    }
+  },
+  "components": [
+    {
+      "id": "footing",
+      "material": "stone",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "lathe",
+        "profile": [[265, 0], [235, 120], [120, 190], [0, 200]],
+        "sides": 7,
+        "start_deg": 12
+      },
+      "crease_angle_deg": 20
+    },
+    {
+      "id": "post",
+      "material": "post",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "lathe",
+        "profile": [[78, 150], [66, 2150], [82, 2158], [0, 2260]],
+        "sides": 4,
+        "start_deg": 45
+      }
+    },
+    {
+      "id": "board_1",
+      "material": "boards",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "extrude",
+        "outline": [[-387, -85], [326.8, -85], [473, 0], [326.8, 85], [-387, 85], [-352.6, 17]],
+        "depth": 34,
+        "pos": [210, 1900, 62],
+        "rot": [0, 8, 1.5]
+      },
+      "uv": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "board_2",
+      "material": "boards",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "extrude",
+        "outline": [[-342, -80], [288.8, -80], [418, 0], [288.8, 80], [-342, 80], [-311.6, 16]],
+        "depth": 34,
+        "pos": [-190, 1680, 62],
+        "rot": [0, 172, -2]
+      },
+      "uv": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "board_3",
+      "material": "boards",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "extrude",
+        "outline": [[-288, -70], [243.2, -70], [352, 0], [243.2, 70], [-288, 70], [-262.4, 14]],
+        "depth": 30,
+        "pos": [60, 1470, -62],
+        "rot": [0, 38, -1]
+      },
+      "uv": {
+        "axis": "x"
+      }
+    }
+  ],
+  "metadata": {
+    "placement": {
+      "type": "floor",
+      "base_y_mm": 0
+    },
+    "status": "experimental"
+  }
+}

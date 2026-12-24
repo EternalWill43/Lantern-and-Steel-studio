@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "id": "prop.table",
+  "name": "Tavern trestle table",
+  "category": "prop.furniture",
+  "revision": 1,
+  "description": "Heavy plank top with worn chamfered edges on splayed tapered legs.",
+  "measurements": "",
+  "parameters": {
+    "size": {
+      "label": "Uniform size",
+      "type": "number",
+      "description": "Scales every part; texture density stays physical.",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.05,
+      "default": 1
+    },
+    "wear": {
+      "label": "Wear",
+      "type": "number",
+      "description": "Grime, weathering, chipping and rust amount.",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.35
+    },
+    "seed": {
+      "label": "Texture seed",
+      "type": "integer",
+      "description": "Selects another deterministic texture variation.",
+      "min": 1,
+      "max": 9999,
+      "step": 1,
+      "default": 7
+    },
+    "wood_color": {
+      "label": "Wood colour",
+      "type": "color",
+      "description": "Linear RGB of the light wood grain.",
+      "default": [0.34, 0.205, 0.105]
+    }
+  },
+  "parameter_values": {},
+  "budget": {
+    "max_triangles": 220,
+    "max_texture_size": 128,
+    "max_texture_bytes": 200000
+  },
+  "texture_sets": {
+    "planks": {
+      "pattern": "wood_planks",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": "$wood_color",
+      "tile_mm": [1100, 547],
+      "cells": 4
+    },
+    "beam": {
+      "pattern": "wood_grain",
+      "size": 128,
+      "seed": "$seed",
+      "wear": "$wear",
+      "base_color": "$wood_color",
+      "tile_mm": [500, 180],
+      "secondary_color": [0.07, 0.04, 0.02]
+    }
+  },
+  "materials": {
+    "planks": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "planks",
+      "double_sided": false
+    },
+    "beam": {
+      "color": [0.5, 0.5, 0.5],
+      "texture_set": "beam",
+      "double_sided": false
+    }
+  },
+  "components": [
+    {
+      "id": "top",
+      "material": "planks",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "chamfer_box",
+        "size": [1700, 58, 820],
+        "chamfer": 12,
+        "pos": [0, 731, 0]
+      }
+    },
+    {
+      "id": "leg_1",
+      "material": "beam",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "lathe",
+        "profile": [[0, 0], [34, 0], [46, 690], [0, 690]],
+        "sides": 4,
+        "start_deg": 45,
+        "pos": [650, 0, 290],
+        "rot": [-5, 0, 4]
+      }
+    },
+    {
+      "id": "leg_2",
+      "material": "beam",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "lathe",
+        "profile": [[0, 0], [34, 0], [46, 690], [0, 690]],
+        "sides": 4,
+        "start_deg": 45,
+        "pos": [650, 0, -290],
+        "rot": [5, 0, 4]
+      }
+    },
+    {
+      "id": "leg_3",
+      "material": "beam",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "lathe",
+        "profile": [[0, 0], [34, 0], [46, 690], [0, 690]],
+        "sides": 4,
+        "start_deg": 45,
+        "pos": [-650, 0, 290],
+        "rot": [-5, 0, -4]
+      }
+    },
+    {
+      "id": "leg_4",
+      "material": "beam",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "lathe",
+        "profile": [[0, 0], [34, 0], [46, 690], [0, 690]],
+        "sides": 4,
+        "start_deg": 45,
+        "pos": [-650, 0, -290],
+        "rot": [5, 0, -4]
+      }
+    },
+    {
+      "id": "apron_left",
+      "material": "beam",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [60, 90, 640],
+        "pos": [-650, 657, 0]
+      }
+    },
+    {
+      "id": "apron_right",
+      "material": "beam",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [60, 90, 640],
+        "pos": [650, 657, 0]
+      }
+    },
+    {
+      "id": "stretcher",
+      "material": "beam",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [1310, 70, 46],
+        "pos": [0, 230, 0]
+      }
+    },
+    {
+      "id": "foot_rail_left",
+      "material": "beam",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [46, 66, 620],
+        "pos": [-676, 230, 0]
+      }
+    },
+    {
+      "id": "foot_rail_right",
+      "material": "beam",
+      "transform": {
+        "scale": ["$size", "$size", "$size"]
+      },
+      "geometry": {
+        "type": "box",
+        "size": [46, 66, 620],
+        "pos": [676, 230, 0]
+      }
+    }
+  ],
+  "metadata": {
+    "placement": {
+      "type": "floor",
+      "base_y_mm": 0
+    },
+    "status": "experimental"
+  }
+}

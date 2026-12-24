@@ -11,10 +11,13 @@ use crate::mesh::{
     CoonsBuildSpec, LoftBuildSpec, RailPanelBuildSpec, RenderMesh, box_mesh, mesh_coons, mesh_loft,
     mesh_rail_panel, mesh_shell, sphere, tube,
 };
+use crate::prop_geometry::{
+    Projection, Shape, chamfer_box, extrude, lathe, map_uvs, shade, texel_density,
+};
 use crate::recipe::{
     ComponentRecipe, DecorationGeometry, FittingSpec, FrameSpec, GeneratedPath, GeneratedPosition,
-    GeometrySpec, MaterialDef, PathSource, PositionSource, SectionFit, SectionSource, SweepSpec,
-    resolve_recipe_value, validate_recipe,
+    GeometrySpec, MaterialDef, PathSource, PositionSource, ResolvedRecipe, SectionFit,
+    SectionSource, SweepSpec, resolve_recipe_value, validate_recipe,
 };
 use crate::rigging::{EquipmentRig, build_equipment_rig};
 use crate::surface::{LoftSurface, ShellSurface};
@@ -521,6 +524,100 @@ fn merge_meshes(
     }
 }
 
+/// Opt-in crease shading and physical UV mapping for one built primitive.
+fn finish_primitive(
+    mut mesh: RenderMesh,
+    material: &str,
+    shape: Shape,
+    comp: &ComponentRecipe,
+    recipe: &ResolvedRecipe,
+) -> Result<RenderMesh> {
+    if let Some(deg) = comp.crease_angle_deg {
+        shade(&mut mesh, deg);
+    }
+    let set = recipe
+        .materials
+        .get(material)
+        .and_then(|m| m.texture_set.as_ref())
+        .and_then(|name| recipe.texture_sets.get(name));
+    let tile = set.and_then(|s| s.tile_mm);
+    let uv = comp.uv.clone().unwrap_or_default();
+    if tile.is_some() || uv.projection == Projection::Fit {
+        map_uvs(&mut mesh, shape, &uv, tile, comp.transform.scale, &comp.id);
+    } else {
+        ensure!(
+            comp.uv.is_none() || set.is_none(),
+            "component '{}' uv mapping needs texture_set.tile_mm on material '{material}'",
+            comp.id
+        );
+    }
+    Ok(mesh)
+}
+
+/// Enforce the recipe budget and summarise prop cost and texel density.
+/// Recipes that use no prop features report `None` and stay unchanged.
+fn prop_report(
+    recipe: &ResolvedRecipe,
+    meshes: &[GeneratedMesh],
+    textures: &BTreeMap<String, TextureSetOutput>,
+) -> Result<Option<Value>> {
+    if recipe.budget.is_none() && recipe.texture_sets.values().all(|t| t.tile_mm.is_none()) {
+        return Ok(None);
+    }
+    let budget = recipe.budget.clone().unwrap_or_default();
+    let triangles: usize = meshes.iter().map(|m| m.mesh.triangles()).sum();
+    let png_bytes = |t: &TextureSetOutput| {
+        t.base_color.png.len() + t.normal.png.len() + t.metallic_roughness.png.len()
+    };
+    let used: std::collections::BTreeSet<&str> = meshes
+        .iter()
+        .filter_map(|m| recipe.materials.get(&m.material)?.texture_set.as_deref())
+        .collect();
+    let used: Vec<&TextureSetOutput> = used.iter().filter_map(|n| textures.get(*n)).collect();
+    let texture_bytes: usize = used.iter().map(|t| png_bytes(t)).sum();
+    let largest = used.iter().map(|t| t.size).max().unwrap_or(0);
+    if let Some(max) = budget.max_triangles {
+        ensure!(
+            triangles <= max,
+            "recipe budget exceeded: {triangles} triangles > {max}"
+        );
+    }
+    if let Some(max) = budget.max_texture_size {
+        ensure!(
+            largest <= max,
+            "recipe budget exceeded: {largest}px texture > {max}px"
+        );
+    }
+    if let Some(max) = budget.max_texture_bytes {
+        ensure!(
+            texture_bytes <= max,
+            "recipe budget exceeded: {texture_bytes} texture bytes > {max}"
+        );
+    }
+    let density: BTreeMap<&str, f64> = meshes
+        .iter()
+        .filter_map(|m| {
+            let set = textures.get(recipe.materials.get(&m.material)?.texture_set.as_deref()?)?;
+            let d = texel_density(&m.mesh, set.size, set.repeat);
+            Some((m.name.as_str(), d.round()))
+        })
+        .collect();
+    Ok(Some(json!({
+        "triangles": triangles,
+        "budget": budget,
+        "within_budget": true,
+        "largest_texture_px": largest,
+        "texture_bytes": texture_bytes,
+        "textures": used.iter().map(|t| json!({
+            "name": t.name,
+            "pattern": t.pattern,
+            "size": t.size,
+            "png_bytes": png_bytes(t),
+        })).collect::<Vec<_>>(),
+        "texel_density_px_per_m": density,
+    })))
+}
+
 fn mirror_anchor(anchor: &Value) -> Value {
     let mut out = anchor.clone();
     if let Some(obj) = out.as_object_mut() {
@@ -691,6 +788,9 @@ pub fn generate_over(
             | GeometrySpec::RailPanel(_)
             | GeometrySpec::TailoredTorso(_)
             | GeometrySpec::TailoredLower(_)
+            | GeometrySpec::Lathe(_)
+            | GeometrySpec::Extrude(_)
+            | GeometrySpec::ChamferBox(_)
             | GeometrySpec::SurfaceConformingStrip(_) => {}
         }
     }
@@ -710,12 +810,17 @@ pub fn generate_over(
             GeometrySpec::SurfaceConformingStrip(_) => "surface_conforming_strip",
             GeometrySpec::TailoredTorso(_) => "tailored_torso",
             GeometrySpec::TailoredLower(_) => "tailored_lower",
+            GeometrySpec::Lathe(_) => "lathe",
+            GeometrySpec::Extrude(_) => "extrude",
+            GeometrySpec::ChamferBox(_) => "chamfer_box",
         };
         let frame = frame_matrix(comp, measurements)
             .with_context(|| format!("component '{}' frame", comp.id))?;
         let mut local_groups: Vec<(String, String, RenderMesh)> = Vec::new();
         let mut local_inherited: BTreeMap<String, Vec<Vec<(String, f64)>>> = BTreeMap::new();
         let mut body_aware: Option<Value> = None;
+        let finish =
+            |mesh, material: &str, shape| finish_primitive(mesh, material, shape, comp, &recipe);
         match &comp.geometry {
             GeometrySpec::Loft(spec) => {
                 let surf = loft(&surfaces, &comp.id)?;
@@ -729,6 +834,7 @@ pub fn generate_over(
                     rows_t: spec.rows_t.clone(),
                 };
                 let mesh = mesh_loft(surf, &build, &comp.material, &comp.id)?;
+                let mesh = finish(mesh, &comp.material, Shape::Revolved(None))?;
                 merge_meshes(&mut local_groups, &comp.material, mesh, &comp.id);
             }
             GeometrySpec::Shell(spec) => {
@@ -741,10 +847,12 @@ pub fn generate_over(
                     &comp.material,
                     &comp.id,
                 )?;
+                let mesh = finish(mesh, &comp.material, Shape::Revolved(None))?;
                 merge_meshes(&mut local_groups, &comp.material, mesh, &comp.id);
             }
             GeometrySpec::Sweep(spec) => {
                 if let Some(mesh) = make_sweep(spec, &comp.id, &comp.material, &surfaces)? {
+                    let mesh = finish(mesh, &comp.material, Shape::Path)?;
                     merge_meshes(&mut local_groups, &comp.material, mesh, &comp.id);
                 } else {
                     warnings.push(format!(
@@ -764,10 +872,30 @@ pub fn generate_over(
                     &comp.id,
                     &comp.material,
                 );
+                let mesh = finish(mesh, &comp.material, Shape::Revolved(None))?;
                 merge_meshes(&mut local_groups, &comp.material, mesh, &comp.id);
             }
             GeometrySpec::Box(spec) => {
                 let mesh = box_mesh(&comp.id, &comp.material, spec.pos, spec.size, spec.rot);
+                let mesh = finish(mesh, &comp.material, Shape::Flat)?;
+                merge_meshes(&mut local_groups, &comp.material, mesh, &comp.id);
+            }
+            GeometrySpec::Lathe(spec) => {
+                let mesh = lathe(spec, &comp.id, &comp.material)
+                    .with_context(|| format!("component '{}' lathe", comp.id))?;
+                let mesh = finish(mesh, &comp.material, Shape::Revolved(Some(spec.axis())))?;
+                merge_meshes(&mut local_groups, &comp.material, mesh, &comp.id);
+            }
+            GeometrySpec::Extrude(spec) => {
+                let mesh = extrude(spec, &comp.id, &comp.material)
+                    .with_context(|| format!("component '{}' extrude", comp.id))?;
+                let mesh = finish(mesh, &comp.material, Shape::Flat)?;
+                merge_meshes(&mut local_groups, &comp.material, mesh, &comp.id);
+            }
+            GeometrySpec::ChamferBox(spec) => {
+                let mesh = chamfer_box(spec, &comp.id, &comp.material)
+                    .with_context(|| format!("component '{}' chamfer_box", comp.id))?;
+                let mesh = finish(mesh, &comp.material, Shape::Flat)?;
                 merge_meshes(&mut local_groups, &comp.material, mesh, &comp.id);
             }
             GeometrySpec::Coons(spec) => {
@@ -785,6 +913,7 @@ pub fn generate_over(
                 };
                 let mesh = mesh_coons(&build, &comp.material, &comp.id)
                     .with_context(|| format!("component '{}' coons patch", comp.id))?;
+                let mesh = finish(mesh, &comp.material, Shape::Flat)?;
                 merge_meshes(&mut local_groups, &comp.material, mesh, &comp.id);
             }
             GeometrySpec::RailPanel(spec) => {
@@ -801,6 +930,7 @@ pub fn generate_over(
                 };
                 let mesh = mesh_rail_panel(&build, &comp.material, &comp.id)
                     .with_context(|| format!("component '{}' rail panel", comp.id))?;
+                let mesh = finish(mesh, &comp.material, Shape::Flat)?;
                 merge_meshes(&mut local_groups, &comp.material, mesh, &comp.id);
             }
             GeometrySpec::TailoredLower(spec) => {
@@ -863,6 +993,7 @@ pub fn generate_over(
                     if let Some(mesh) = make_sweep(spec, name, material, &surfaces)
                         .with_context(|| format!("decoration {name} sweep"))?
                     {
+                        let mesh = finish(mesh, material, Shape::Path)?;
                         merge_meshes(&mut local_groups, material, mesh, name);
                     } else {
                         warnings.push(format!(
@@ -874,10 +1005,30 @@ pub fn generate_over(
                     let pos = resolve_position(&spec.position, &surfaces)
                         .with_context(|| format!("decoration {name} position"))?;
                     let mesh = make_sphere(spec.radius, spec.seg, spec.rings, pos, name, material);
+                    let mesh = finish(mesh, material, Shape::Revolved(None))?;
                     merge_meshes(&mut local_groups, material, mesh, name);
                 }
                 DecorationGeometry::Box(spec) => {
                     let mesh = box_mesh(name, material, spec.pos, spec.size, spec.rot);
+                    let mesh = finish(mesh, material, Shape::Flat)?;
+                    merge_meshes(&mut local_groups, material, mesh, name);
+                }
+                DecorationGeometry::Lathe(spec) => {
+                    let mesh = lathe(spec, name, material)
+                        .with_context(|| format!("decoration {name} lathe"))?;
+                    let mesh = finish(mesh, material, Shape::Revolved(Some(spec.axis())))?;
+                    merge_meshes(&mut local_groups, material, mesh, name);
+                }
+                DecorationGeometry::Extrude(spec) => {
+                    let mesh = extrude(spec, name, material)
+                        .with_context(|| format!("decoration {name} extrude"))?;
+                    let mesh = finish(mesh, material, Shape::Flat)?;
+                    merge_meshes(&mut local_groups, material, mesh, name);
+                }
+                DecorationGeometry::ChamferBox(spec) => {
+                    let mesh = chamfer_box(spec, name, material)
+                        .with_context(|| format!("decoration {name} chamfer_box"))?;
+                    let mesh = finish(mesh, material, Shape::Flat)?;
                     merge_meshes(&mut local_groups, material, mesh, name);
                 }
                 DecorationGeometry::SurfaceRivets(spec) => {
@@ -897,6 +1048,7 @@ pub fn generate_over(
                                 &rivet_name,
                                 material,
                             );
+                            let mesh = finish(mesh, material, Shape::Revolved(None))?;
                             merge_meshes(&mut local_groups, material, mesh, name);
                         }
                     }
@@ -1154,28 +1306,44 @@ pub fn generate_over(
     if !warnings.is_empty() {
         validation.warnings.extend(warnings.iter().cloned());
     }
-    let mut texture_sets = BTreeMap::new();
-    for (name, def) in &recipe.texture_sets {
-        let mat = recipe
-            .materials
-            .values()
-            .find(|m| m.texture_set.as_deref() == Some(name.as_str()))
-            .cloned()
-            .unwrap_or(MaterialDef {
-                color: [0.5, 0.5, 0.5],
-                metal: 0.0,
-                rough: 0.6,
-                coat: None,
-                double_sided: true,
-                texture_set: None,
-                emissive: None,
-                emissive_strength: None,
-                dye_channel: None,
-            });
-        let generated = generate_texture_set(name, def, &mat)
-            .with_context(|| format!("texture_set '{name}'"))?;
-        texture_sets.insert(name.clone(), generated);
-    }
+    // Sets are independent and dominate generation time (pattern evaluation and
+    // PNG encoding), so each gets its own thread. Output does not depend on order.
+    let texture_sets = std::thread::scope(|scope| {
+        let jobs: Vec<_> = recipe
+            .texture_sets
+            .iter()
+            .map(|(name, def)| {
+                let mat = recipe
+                    .materials
+                    .values()
+                    .find(|m| m.texture_set.as_deref() == Some(name.as_str()))
+                    .cloned()
+                    .unwrap_or(MaterialDef {
+                        color: [0.5, 0.5, 0.5],
+                        metal: 0.0,
+                        rough: 0.6,
+                        coat: None,
+                        double_sided: true,
+                        texture_set: None,
+                        emissive: None,
+                        emissive_strength: None,
+                        dye_channel: None,
+                    });
+                let job = scope.spawn(move || generate_texture_set(name, def, &mat));
+                (name, job)
+            })
+            .collect();
+        jobs.into_iter()
+            .map(|(name, job)| {
+                let set = job
+                    .join()
+                    .map_err(|_| anyhow::anyhow!("texture generation panicked"))
+                    .and_then(|r| r)
+                    .with_context(|| format!("texture_set '{name}'"))?;
+                Ok((name.clone(), set))
+            })
+            .collect::<Result<BTreeMap<String, TextureSetOutput>>>()
+    })?;
     let rig = build_equipment_rig(
         &recipe,
         &recipe.components,
@@ -1200,6 +1368,7 @@ pub fn generate_over(
             )
         })
         .collect();
+    let prop_report = prop_report(&recipe, &all_meshes, &texture_sets)?;
     let rig_meta = rig.as_ref().map(|r| r.validation.clone());
     let mut metadata = json!({
         "status": GENERATED_STATUS,
@@ -1215,6 +1384,9 @@ pub fn generate_over(
         "license": "Original Lantern and Steel procedural recipe; no Prisma code or third-party assets embedded",
         "note": "Experimental procedural generation. Not masked, optimization-approved or owner-visually accepted. Optional evaluated-body context and fitting diagnostics are recorded when used."
     });
+    if let Some(report) = prop_report {
+        metadata["prop_report"] = report;
+    }
     if let Some(body) = body_context {
         if let Some(obj) = metadata.as_object_mut() {
             obj.insert("body_context".to_string(), body.metadata());
@@ -1317,6 +1489,7 @@ pub fn preview_json(output: &GenerationOutput) -> Value {
                     "metallic_roughness_sha256": t.metallic_roughness_sha256,
                     "base_color_data_url": format!("data:image/png;base64,{}", crate::textures::base64_encode(&t.base_color.png)),
                     "normal_data_url": format!("data:image/png;base64,{}", crate::textures::base64_encode(&t.normal.png)),
+                    "masks_emission": crate::prop_textures::is_prop_pattern(&t.pattern),
                     "metallic_roughness_data_url": format!("data:image/png;base64,{}", crate::textures::base64_encode(&t.metallic_roughness.png)),
                 }),
             )
