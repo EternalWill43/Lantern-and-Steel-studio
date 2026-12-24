@@ -1,0 +1,2 @@
+# Recipes and targets are hashed byte for byte; keep one line ending everywhere.
+* text=auto eol=lf
