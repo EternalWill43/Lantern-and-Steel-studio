@@ -1202,6 +1202,22 @@
     }
   }
 
+  /** Local rotation that applies one carriage turn: premultiply the joint's own.
+   *  `bind` is the joint's bind orientation in actor space. */
+  function carriageTurn(arm, bind, weight) {
+    const turn = quatAxisAngle(arm.axis, arm.out_deg * weight * RAD);
+    return quatMul(quatInv(bind), quatMul(turn, bind));
+  }
+  /** Hold the arms of flat pose `q` away from the body. */
+  function carryArms(work, model, weight, q) {
+    if (weight <= 0 || !model.arm_carriage) return;
+    model.arm_carriage.arms.forEach((arm, i) => {
+      const { joint, bind } = work.carriage[i];
+      work.tmp.set(carriageTurn(arm, bind, weight));
+      mulAt(q, joint * 4, work.tmp, 0, q, joint * 4);
+    });
+  }
+
   /** Prepared masks and buffers. `skeleton`: { joints, parents,
    *  bind_local_rotations }. Rebuild after editing masks, layer order or aim
    *  bones; layer weights and aim numbers are read live. */
@@ -1218,6 +1234,11 @@
       const x = model.layers[a.layer], y = model.layers[b.layer];
       return x.priority - y.priority || (x.id < y.id ? -1 : x.id > y.id ? 1 : 0);
     });
+    const bindWorld = (j) => {
+      let q = skeleton.bind_local_rotations[j];
+      for (let p = skeleton.parents[j]; p != null && p >= 0; p = skeleton.parents[p]) q = quatMul(skeleton.bind_local_rotations[p], q);
+      return q;
+    };
     const boneOf = skeleton.joints.map((name) => model.aim.bones.findIndex((b) => b.joint === name));
     const wanted = new Set();
     boneOf.forEach((bone, j) => {
@@ -1227,6 +1248,10 @@
     const m = path.length;
     return {
       n, order,
+      carriage: ((model.arm_carriage && model.arm_carriage.arms) || []).map((a) => {
+        const joint = skeleton.joints.indexOf(a.joint);
+        return { joint, bind: bindWorld(joint) };
+      }),
       aimPath: path.map((joint) => {
         const bone = boneOf[joint], p = skeleton.parents[joint];
         const scale = bone >= 0 ? model.aim.bones[bone].scale_by_layer : null;
@@ -1261,6 +1286,12 @@
     const { claims, activity } = work;
     claims.fill(-1);
     activity.fill(0);
+    const carried = model.layers.findIndex((l) => l.kind === 'carriage' && l.enabled !== false);
+    if (carried >= 0) {
+      const w = clamp(orOne(model.layers[carried].weight), 0, 1) * (1 - g);
+      activity[carried] = w;
+      carryArms(work, model, w, work.base.q);
+    }
     let aimWeight = 0;
     for (let k = 0; k < rt.history.length; k++) {
       const entered = rt.history[k], state = model.states[entered.state];
@@ -1373,7 +1404,7 @@
   }
 
   return {
-    SEQUENCE_DT, layerMask, layerRuntime, advanceLayers, layerWork, evaluateLayers, applyAim, sampleFlat, flatClip, sequenceInput, runSequence,
+    SEQUENCE_DT, layerMask, layerRuntime, advanceLayers, layerWork, evaluateLayers, carriageTurn, carryArms, applyAim, sampleFlat, flatClip, sequenceInput, runSequence,
     IDENTITY_Q, quatNormalize, quatMul, quatSlerp, smoothstep, timelineTime, sampleClip,
     compose, applyClaimAwareConstraint, quatInv, quatAxisAngle, quatRotationBetween,
     applyWorldDeltaToLocal, aimYawPitch, worldAimQuat, twoBoneIk,

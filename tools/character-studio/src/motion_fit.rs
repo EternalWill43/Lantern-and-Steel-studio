@@ -10,6 +10,7 @@ use crate::assets::AssetPack;
 use crate::equipment_studio::{CharacterData, CompiledPiece, pattern_mesh};
 use crate::fighter::FighterClip;
 use crate::glb::ExtraSkinnedMesh;
+use crate::motion_set::{FIT_POSES, representatives};
 use crate::rig::FittedRig;
 use anyhow::{Context, Result, ensure};
 use glam::{DMat3, DMat4, DVec3, DVec4};
@@ -173,6 +174,11 @@ impl<'a> ContactRuler<'a> {
 }
 
 impl PosedRuler<'_> {
+    /// How far a point lies below skin; zero outside it.
+    pub fn depth(&self, p: [f64; 3]) -> f64 {
+        self.surface.query(p).map_or(0., |h| (-h.distance).max(0.))
+    }
+
     /// Faces with every corner below skin.
     pub fn submerged(&self, verts: &[[f64; 3]], faces: &[[u32; 3]]) -> Vec<usize> {
         let below: Vec<bool> = verts
@@ -435,7 +441,13 @@ pub fn solve(
             .iter()
             .all(|m| m.abs_diff_eq(DMat4::IDENTITY, 1e-6))
     };
-    let mut poses: Vec<&MotionSample> = selected.into_iter().filter(|s| !is_rest(s)).collect();
+    let selected: Vec<_> = selected.into_iter().filter(|s| !is_rest(s)).collect();
+    let considered = selected.len();
+    let mut poses: Vec<&MotionSample> =
+        representatives(&selected, garment.verts, garment.weights, FIT_POSES)
+            .into_iter()
+            .map(|i| selected[i])
+            .collect();
     // Rest is always a constraint, whichever clips were chosen.
     let rest = MotionSample {
         clip: "rest".into(),
@@ -827,6 +839,7 @@ pub fn solve(
     let report = json!({
         "status": if steps == 0 {"clear"} else {"corrected"},
         "samples": poses.len(),
+        "chosen_from": considered + 1,
         "iterations": steps,
         "moved_vertices": offsets.iter().filter(|u| u.length() > 0.01).count(),
         "max_offset_mm": round3(offsets.iter().map(|u| u.length()).fold(0., f64::max)),

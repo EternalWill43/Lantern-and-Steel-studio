@@ -12,9 +12,9 @@
 //!    it. Masks, aim paths and pose buffers are prepared once per model, so a
 //!    frame does no allocation.
 //!
-//! Evaluation order: locomotion base -> action layers in ascending priority
-//! (cross-faded as complete poses, so a transition never dips through the
-//! locomotion arms) -> aim. Nothing here moves a game actor: the integrated
+//! Evaluation order: locomotion base -> arm carriage -> action layers in
+//! ascending priority (cross-faded as complete poses, so a transition never dips
+//! through the locomotion arms) -> aim. Nothing here moves a game actor: the integrated
 //! position is a preview treadmill only.
 
 use crate::{
@@ -40,6 +40,8 @@ fn one() -> f64 {
 pub enum LayerKind {
     /// Full-body gait; always evaluated first and owns pelvis, legs and root.
     Base,
+    /// Fixed turns that hold the arms of the normal gaits off the body.
+    Carriage,
     /// Masked replacement of the pose below it.
     Override,
     /// Masked rotation added on top of the pose below it.
@@ -66,6 +68,31 @@ pub struct LayerDef {
     pub bones: BTreeMap<String, f64>,
     #[serde(default)]
     pub notes: String,
+}
+
+/// A constant turn of one arm in its parent's frame. Being constant, it keeps
+/// the timing, smoothness and loop of whatever swing it is applied to.
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+pub struct CarriageArm {
+    pub joint: String,
+    /// Actor-space axis at bind; a positive turn moves the arm outward.
+    pub axis: [f64; 3],
+    pub out_deg: f64,
+}
+
+/// How far the arms are carried from the body. The shipped angles suit the
+/// reference body; `arm_carriage` in character-studio measures them for a
+/// particular character and outfit with the limits kept here.
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct CarriageConfig {
+    /// Gap wanted between hand or forearm and skin.
+    pub skin_clearance_mm: f64,
+    /// Gap wanted where either side is worn equipment.
+    pub gear_clearance_mm: f64,
+    /// Skin gap in the poses garments are fitted to, leaving room for layers.
+    pub fit_clearance_mm: f64,
+    pub max_out_deg: f64,
+    pub arms: Vec<CarriageArm>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -211,6 +238,8 @@ pub struct LayerModel {
     /// Region id -> joint names. Regions partition the skeleton.
     pub regions: BTreeMap<String, Vec<String>>,
     pub layers: Vec<LayerDef>,
+    #[serde(default)]
+    pub arm_carriage: CarriageConfig,
     pub aim: AimConfig,
     pub locomotion: LocomotionModel,
     pub input_buffer_s: f64,
@@ -322,8 +351,37 @@ impl LayerModel {
                 errors.push(format!("exactly one '{name}' layer is required"));
             }
         }
+        if self
+            .layers
+            .iter()
+            .filter(|l| l.kind == LayerKind::Carriage)
+            .count()
+            > 1
+        {
+            errors.push("at most one 'carriage' layer is allowed".into());
+        }
+        let c = &self.arm_carriage;
+        for arm in &c.arms {
+            if !known.contains(arm.joint.as_str()) {
+                errors.push(format!("arm_carriage uses unknown joint '{}'", arm.joint));
+            }
+            let len = arm.axis.iter().map(|v| v * v).sum::<f64>().sqrt();
+            if !((len - 1.0).abs() < 1e-3) {
+                errors.push(format!("arm_carriage axis of '{}' must be unit", arm.joint));
+            }
+            if !(arm.out_deg >= 0.0 && arm.out_deg <= c.max_out_deg) {
+                errors.push(format!(
+                    "arm_carriage out_deg of '{}' must be 0..max_out_deg",
+                    arm.joint
+                ));
+            }
+        }
         let a = &self.aim;
         for (name, v) in [
+            ("skin_clearance_mm", c.skin_clearance_mm),
+            ("gear_clearance_mm", c.gear_clearance_mm),
+            ("fit_clearance_mm", c.fit_clearance_mm),
+            ("max_out_deg", c.max_out_deg),
             ("sensitivity_deg_per_px", a.sensitivity_deg_per_px),
             ("max_yaw_deg", a.max_yaw_deg),
             ("max_pitch_up_deg", a.max_pitch_up_deg),
@@ -769,6 +827,13 @@ struct PreparedLayer {
     mask: Vec<(usize, f64)>,
 }
 
+/// Local rotation that applies a carriage turn: premultiply the joint's own.
+/// `bind` is the joint's bind orientation in actor space.
+pub fn carriage_turn(arm: &CarriageArm, bind: Quat, weight: f64) -> Quat {
+    let turn = quat_axis_angle(arm.axis, (arm.out_deg * weight).to_radians());
+    quat_mul(quat_inv(bind), quat_mul(turn, bind))
+}
+
 /// One joint on the way from the root to an aim bone.
 struct AimStep {
     joint: usize,
@@ -791,6 +856,8 @@ struct AimScratch {
 /// after editing masks, layer order or aim bones; weights are read live.
 pub struct LayerWork {
     order: Vec<PreparedLayer>,
+    /// Joint and actor-space bind orientation per entry of the carriage.
+    carriage: Vec<(usize, Quat)>,
     aim_path: Vec<AimStep>,
     aim_scratch: Vec<AimScratch>,
     base: SampledPose,
@@ -889,6 +956,18 @@ impl LayerWork {
             let l = &model.layers[p.layer];
             (l.priority, l.id.clone())
         });
+        let bind_world = |mut j: usize| {
+            let mut q = skeleton.bind_local_rotations[j];
+            while let Some(p) = skeleton.parents[j] {
+                q = quat_mul(skeleton.bind_local_rotations[p], q);
+                j = p;
+            }
+            q
+        };
+        let carriage = model.arm_carriage.arms.iter().filter_map(|a| {
+            let j = skeleton.joints.iter().position(|n| *n == a.joint)?;
+            Some((j, bind_world(j)))
+        });
         // Aim only has to walk its bones and their ancestors.
         let bone_of = |j: usize| {
             let name = &skeleton.joints[j];
@@ -926,6 +1005,7 @@ impl LayerWork {
             aim: Vec::with_capacity(model.aim.bones.len()),
             aim_scratch: vec![rest; aim_path.len()],
             aim_path,
+            carriage: carriage.collect(),
             order,
             base: pose.clone(),
             target: pose.clone(),
@@ -963,9 +1043,25 @@ impl LayerWork {
             sample_gait_set(&loco.guarded, clips, rt, &gait, &mut self.base, spare)?;
         }
 
-        // 2. ACTION: each entered state is a complete pose over the same base.
         self.claims.fill(-1);
         self.activity.fill(0.0);
+        // Guarded gaits hold the hands in front and need no extra room.
+        if let Some(i) = model
+            .layers
+            .iter()
+            .position(|l| l.kind == LayerKind::Carriage && l.enabled)
+        {
+            let w = model.layers[i].weight.clamp(0.0, 1.0) * (1.0 - g);
+            self.activity[i] = w;
+            carry_arms(
+                &model.arm_carriage,
+                &self.carriage,
+                w,
+                &mut self.base.rotations,
+            );
+        }
+
+        // 2. ACTION: each entered state is a complete pose over the same base.
         let mut aim_weight = 0.0;
         for (k, entered) in rt.history.iter().enumerate() {
             let state = &model.states[&entered.state];
@@ -1101,6 +1197,15 @@ impl LayerWork {
                 clamped: add != raw,
             });
         }
+    }
+}
+
+fn carry_arms(cfg: &CarriageConfig, arms: &[(usize, Quat)], weight: f64, rotations: &mut [Quat]) {
+    if weight <= 0.0 {
+        return;
+    }
+    for (arm, &(j, bind)) in cfg.arms.iter().zip(arms) {
+        rotations[j] = quat_mul(carriage_turn(arm, bind, weight), rotations[j]);
     }
 }
 

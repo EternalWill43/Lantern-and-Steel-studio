@@ -18,7 +18,6 @@ use crate::glb::{
     parse_glb,
 };
 use crate::morph::{Evaluation, evaluate};
-use crate::motion_fit::{ContactRuler, MotionSample};
 use crate::preset::CharacterState;
 use crate::rig::{FittedRig, RigSolve, RigState};
 use anyhow::{Context, Result, bail, ensure};
@@ -99,7 +98,7 @@ fn finite_vec3(v: &[f64; 3]) -> bool {
     v.iter().all(|x| x.is_finite())
 }
 
-fn join_side(role: &str, name: &str) -> String {
+pub(crate) fn join_side(role: &str, name: &str) -> String {
     if name.contains("Left") {
         format!("{role}.L")
     } else if name.contains("Right") {
@@ -337,9 +336,13 @@ pub struct CharacterData {
     pub body_surface: las_assetgen::body_surface::BodySurfaceContext,
     pub fitted: FittedRig,
     pub rig_joint_names: Vec<String>,
+    /// The four source clips, untouched. See `motion_set` for what is played.
     pub clips: Vec<FighterClip>,
-    pub swept: las_assetgen::rigid_armor::SweptPoses,
+    /// Every pose garments and plates are fitted against.
     pub motion: crate::motion_fit::Motion,
+    /// Normal gaits before the arm carriage, for sizing it.
+    pub gaits: Vec<crate::motion_fit::MotionSample>,
+    pub(crate) dressed: std::sync::Mutex<Option<std::sync::Arc<crate::motion_set::Dressed>>>,
     pub anatomy: Value,
     pub config_hash: String,
     pub body_hash: String,
@@ -434,7 +437,6 @@ pub fn build_character_data(
         .context("fit canonical LAS rig to selected character")?;
     let clips = build_character_clips(pack, &fit_state, &fitted, false)
         .context("build reusable character animation clips")?;
-    let swept = crate::rigid_armor::swept_poses(pack, &fitted, &clips)?;
     let raw_config_sha256 = sha256_hex(raw_config_text.as_bytes());
     let mut body_hasher = Sha256::new();
     body_hasher.update(b"las-equipment-body-v1\n");
@@ -486,7 +488,8 @@ pub fn build_character_data(
             }),
         );
     }
-    let motion = crate::motion_fit::Motion::sample(pack, &fitted, &clips)?;
+    let fit = crate::motion_set::fit_motion(pack, &fitted, &body_surface, &clips)
+        .context("build the poses to fit against")?;
     Ok(CharacterData {
         raw_config_text: raw_config_text.to_string(),
         raw_config_sha256,
@@ -506,8 +509,9 @@ pub fn build_character_data(
             .map(|j| j.name.clone())
             .collect(),
         clips,
-        swept,
-        motion,
+        motion: fit.motion,
+        gaits: fit.gaits,
+        dressed: Default::default(),
         anatomy,
         config_hash,
         body_hash,
@@ -596,7 +600,7 @@ fn named_torso_landmark(rows: &[TorsoRow], row: &TorsoRow, method: &str) -> Valu
     })
 }
 
-fn pose_clip_entry(clips: &[FighterClip]) -> Vec<Value> {
+pub(crate) fn pose_clip_entry(clips: &[&FighterClip]) -> Vec<Value> {
     clips
         .iter()
         .map(|c| {
@@ -2630,7 +2634,8 @@ pub fn build_preview_json(pack: &AssetPack, session: &EquipmentSession) -> Resul
         .collect();
     let mask = compute_body_mask(pack, session);
     let layers = assembly_layers_json(session);
-    let clips_json = pose_clip_entry(&session.character.clips);
+    let dressed = crate::motion_set::dressed(pack, session)?;
+    let clips_json = pose_clip_entry(&dressed.basic()?);
     let validation_summary = json!({
         "all_piece_recipes_valid": session.compiled.values().all(|c| c.validation["ok"] == true),
         "all_weights_normalized_max4": session.compiled.values().all(|c| c.rigging["all_weights_normalized_max4"] == true),
@@ -2665,6 +2670,7 @@ pub fn build_preview_json(pack: &AssetPack, session: &EquipmentSession) -> Resul
         "equipment": equipment_meshes,
         "pieces": pieces_json,
         "clips": clips_json,
+        "clip_list": dressed.listing()?,
         "attachment_sockets": pack.rig.spec.sockets,
         "validation": validation_summary,
         "diagnostics": {
@@ -3234,194 +3240,7 @@ fn pose_mesh_arrays(
 
 /// Explicit offline diagnostic, independent of interactive preview and export.
 pub fn sweep_clips(pack: &AssetPack, session: &EquipmentSession) -> Result<Value> {
-    let ch = &session.character;
-    let (_, faces) = canonical_body_mesh(pack, &ch.base_positions);
-    // Report source motion separately. An intersecting hand cannot clear
-    // a close-fitting trouser shell while it passes through the thigh.
-    let roles: Vec<_> = pack
-        .render
-        .render_to_canonical
-        .iter()
-        .map(|&v| dominant_role(pack, v as usize))
-        .collect();
-    let mut hands = vec![];
-    let mut hips = vec![];
-    for &face in &faces {
-        let groups = face.map(|i| {
-            roles[i as usize]
-                .split(['.', '_'])
-                .next()
-                .unwrap_or_default()
-        });
-        if groups
-            .iter()
-            .all(|r| matches!(*r, "hand" | "thumb" | "index" | "middle" | "ring" | "pinky"))
-        {
-            hands.push(face);
-        } else if groups.iter().all(|r| matches!(*r, "pelvis" | "thigh")) {
-            hips.push(face);
-        }
-    }
-    let pieces: Vec<_> = session
-        .pieces
-        .iter()
-        .filter(|p| p.equipped && !p.hidden)
-        .map(|p| (&p.slot, &session.compiled[&p.slot].extra_meshes))
-        .collect();
-    let meshes: Vec<(&String, &ExtraSkinnedMesh)> = pieces
-        .iter()
-        .flat_map(|&(slot, meshes)| meshes.iter().map(move |mesh| (slot, mesh)))
-        .collect();
-    let topology = crate::motion_fit::skin_topology(&ch.body_surface);
-    let ruler = ContactRuler::new(&ch.body_surface, &topology, meshes.iter().map(|m| m.1));
-    let measure = |state: &RigState,
-                   sample: &MotionSample|
-     -> Result<(Value, crate::rigid_armor::Rigidity)> {
-        let solve = pack
-            .rig
-            .solve_pose(&ch.fitted, state)
-            .map_err(|e| anyhow::anyhow!(e))?;
-        let body = pose_body_vertices(pack, &ch.fitted, &solve, &ch.base_positions);
-        let (hand_pairs, capped) = count_intersections(&body, &hips, &body, &hands);
-        ensure!(!capped, "hand/hip diagnostic exceeded contact limit");
-        let posed: Vec<_> = meshes
-            .iter()
-            .map(|(_, mesh)| pose_mesh_arrays(&ch.fitted, &solve, std::slice::from_ref(mesh)))
-            .collect();
-        let mut rigidity = crate::rigid_armor::Rigidity::default();
-        for ((_, mesh), (v, f)) in meshes.iter().zip(&posed) {
-            rigidity.record(mesh, v, f);
-        }
-        let skin = ruler.pose(sample);
-        let mut contacts = vec![];
-        let mut total = 0;
-        for (idx, ((slot, mesh), (v, f))) in meshes.iter().zip(&posed).enumerate() {
-            let hits = |ov: &[[f64; 3]], of: &[[u32; 3]]| {
-                let mut affected = BTreeSet::new();
-                let mut roles = BTreeSet::new();
-                let (pairs, capped) = las_assetgen::report::visit_intersections(
-                    ov,
-                    of,
-                    v,
-                    f,
-                    200_000,
-                    |hit, face| {
-                        roles.insert(of[hit][0]);
-                        affected.insert(face);
-                    },
-                );
-                (pairs, capped, affected, roles)
-            };
-            let mm = crate::motion_fit::canonical_to_mm(v);
-            let (pairs, capped, mut affected, touched) = hits(&body, &faces);
-            // A panel wholly below skin crosses nothing and has no pairs.
-            let submerged = skin.submerged(&mm, f);
-            affected.extend(&submerged);
-            total += pairs;
-            if !affected.is_empty() || capped {
-                let c = skin.contact(idx, &mm, affected.iter().map(|&i| f[i]));
-                let roles: BTreeSet<_> = touched
-                    .iter()
-                    .map(|&v| {
-                        dominant_role(pack, pack.render.render_to_canonical[v as usize] as usize)
-                    })
-                    .collect();
-                contacts.push(json!({"mesh":mesh.name,"against":"body","pairs":pairs,"capped":capped,
-                    "max_depth_mm":round2(c.depth_mm),"fit_depth_mm":round2(c.fit_mm),
-                    "submerged_faces":submerged.len(),"body_roles":roles,
-                    "mesh_faces":affected.iter().take(64).collect::<Vec<_>>(),"affected_faces":affected.len()}));
-            }
-            for ((other_slot, other), (ov, of)) in meshes.iter().zip(&posed).take(idx) {
-                if other_slot == slot
-                    && !(mesh.extras["plate_section"].is_string()
-                        && other.extras["plate_section"].is_string())
-                    && !(mesh.extras["component_geometry"] == "fitted_plate"
-                        && other.extras["component_geometry"] == "fitted_plate")
-                {
-                    continue;
-                }
-                let (pairs, capped, affected, _) = hits(ov, of);
-                total += pairs;
-                if pairs > 0 || capped {
-                    let depth = crate::motion_fit::depth_between(
-                        &crate::motion_fit::canonical_to_mm(ov),
-                        of,
-                        &mm,
-                        affected.iter().map(|&i| f[i]),
-                    );
-                    contacts.push(json!({"mesh":mesh.name,"against":other.name,"pairs":pairs,"capped":capped,
-                        "max_depth_mm":round2(depth),"fit_depth_mm":round2(depth),"body_roles":[],
-                        "mesh_faces":affected.iter().take(64).collect::<Vec<_>>(),"affected_faces":affected.len()}));
-                }
-            }
-        }
-        let deepest = |key: &str| {
-            contacts
-                .iter()
-                .filter_map(|c| c[key].as_f64())
-                .fold(0., f64::max)
-        };
-        Ok((
-            json!({"time_s":sample.time_s,"total":total,"max_depth_mm":deepest("max_depth_mm"),
-            "fit_depth_mm":deepest("fit_depth_mm"),"contacts":contacts,"hand_hip_pairs":hand_pairs}),
-            rigidity,
-        ))
-    };
-    for clip in &ch.clips {
-        ensure!(
-            !clip.states.is_empty() && clip.states.len() == clip.sample_times.len(),
-            "invalid clip samples"
-        );
-    }
-    let states: Vec<&RigState> = ch.clips.iter().flat_map(|c| &c.states).collect();
-    ensure!(
-        states.len() == ch.motion.samples.len(),
-        "clip samples out of date"
-    );
-    let mut frames = crate::motion_fit::parallel(
-        crate::motion_fit::workers().min(states.len()),
-        states.len(),
-        |i| measure(states[i], &ch.motion.samples[i]),
-    )
-    .into_iter();
-    let mut clips = Vec::new();
-    for clip in &ch.clips {
-        let frames = frames
-            .by_ref()
-            .take(clip.states.len())
-            .collect::<Result<Vec<_>>>()?;
-        let mut rigidity = crate::rigid_armor::Rigidity::default();
-        let frames: Vec<Value> = frames
-            .into_iter()
-            .map(|(frame, bend)| {
-                rigidity.merge(bend);
-                frame
-            })
-            .collect();
-        // First of equal peaks, as a reader scanning the clip would find it.
-        let peak = |key: &str| {
-            frames
-                .iter()
-                .map(|f| f[key].as_f64().unwrap_or_default())
-                .enumerate()
-                .fold((0, 0.), |a, b| if b.1 > a.1 { b } else { a })
-        };
-        let (worst, pairs) = peak("total");
-        let (deepest, depth) = peak("max_depth_mm");
-        let (fit_at, fit_depth) = peak("fit_depth_mm");
-        clips.push(
-            json!({"id":clip.id,"samples":frames.len(),"peak_pairs":pairs as usize,
-            "peak_hand_hip_pairs":peak("hand_hip_pairs").1 as usize,
-            "max_depth_mm":depth,"deepest_time_s":clip.sample_times[deepest],
-            "fit_depth_mm":fit_depth,"fit_time_s":clip.sample_times[fit_at],
-            "worst_sample":worst,"worst_time_s":clip.sample_times[worst],"rigidity":rigidity.report(),"frames":frames}),
-        );
-    }
-    Ok(
-        json!({"body_hash":ch.body_hash,"assembly":session.assembly_summary(),"clips":clips,
-        "scope":"Stored samples; full body vs gear, cross-slot and plate section pairs. Separate hand/fingers vs pelvis/thigh counts use dominant roles and are excluded from gear totals. No subframe, general self-collision or visibility guarantee.",
-        "depth":"max_depth_mm is the deepest sampled gear point below posed skin or an inner layer. fit_depth_mm counts only points whose resting space over the covered skin is still free in that pose, so the garment itself is at fault. The rest is the bare body folding, or another limb pressing, into the space the garment occupies."}),
-    )
+    crate::clip_sweep::sweep(pack, session)
 }
 
 fn clipping_snapshot(pack: &AssetPack, session: &EquipmentSession) -> Result<Value> {

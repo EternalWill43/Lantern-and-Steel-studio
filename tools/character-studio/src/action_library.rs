@@ -13,7 +13,9 @@
 
 use anyhow::{Context, Result, anyhow, ensure};
 use glam::{DMat3, DQuat, DVec3};
-use pose_compose::layers::{ClipDeclaration, LayerModel, LayerSkeleton};
+use pose_compose::layers::{
+    CarriageConfig, ClipDeclaration, LayerModel, LayerSkeleton, carriage_turn,
+};
 use pose_compose::{InterpolationMode, PoseClip, PoseFrame};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -1026,13 +1028,40 @@ pub fn joint_positions(lib: &ActionLibrary, pose: &pose_compose::SampledPose) ->
     at.into_iter().map(|(p, _)| p.to_array()).collect()
 }
 
+/// Actor-space bind orientation of a joint of the reference skeleton.
+fn bind_world(sk: &LayerSkeleton, joint: usize) -> DQuat {
+    let own = DQuat::from_array(sk.bind_local_rotations[joint]);
+    sk.parents[joint].map_or(own, |p| bind_world(sk, p) * own)
+}
+
+/// Joint of every arm in a carriage with its turning axis in the joint's own
+/// bind frame, where the layer model applies it.
+pub fn carriage_joints(sk: &LayerSkeleton, c: &CarriageConfig) -> Vec<(usize, DVec3)> {
+    let arms = c.arms.iter().filter_map(|a| {
+        let j = sk.joints.iter().position(|n| *n == a.joint)?;
+        Some((j, bind_world(sk, j).inverse() * DVec3::from(a.axis)))
+    });
+    arms.collect()
+}
+
+/// Rotations that apply a carriage in full: premultiply each joint's own.
+pub fn carriage_turns(sk: &LayerSkeleton, c: &CarriageConfig) -> Vec<(usize, pose_compose::Quat)> {
+    let arms = c.arms.iter().filter_map(|a| {
+        let j = sk.joints.iter().position(|n| *n == a.joint)?;
+        Some((j, carriage_turn(a, bind_world(sk, j).to_array(), 1.0)))
+    });
+    arms.collect()
+}
+
 /// The library as full-body clips on a fitted character, for contact sweeps and
 /// GLB export: every gait cycle, then every scripted sequence as composed by the
-/// layer model. Between them they exercise every action clip. Same shape as
+/// layer model. Between them they exercise every action clip. The normal gaits
+/// carry the arms as `carriage` says. Same shape as
 /// `fighter::build_character_clips`, whose output is unaffected.
 pub fn build_combat_clips(
     pack: &crate::assets::AssetPack,
     fitted: &FittedRig,
+    carriage: &CarriageConfig,
     apply_grip: bool,
 ) -> Result<Vec<FighterClip>> {
     use pose_compose::layers::{LayerRuntime, LayerWork, SEQUENCE_DT, advance, sequence_input};
@@ -1051,12 +1080,28 @@ pub fn build_combat_clips(
         s
     };
     let mut out = Vec::new();
+    let mut model = lib.model.clone();
+    model.arm_carriage = carriage.clone();
+    let turns = carriage_turns(&lib.skeleton, carriage);
+    let normal = &model.locomotion.normal;
+    let is_normal = |id: &String| {
+        *id == normal.idle_clip_id
+            || *id == normal.step_clip_id
+            || normal.slots.iter().any(|s| s.clip_id == *id)
+    };
     for d in &lib.declarations {
         if !d.drives.iter().any(|l| l == "locomotion") {
             continue;
         }
         let clip = &lib.clips[&d.clip_id];
-        let frames = &clip.frames;
+        let mut frames = clip.frames.clone();
+        if is_normal(&d.clip_id) {
+            for f in &mut frames {
+                for &(j, q) in &turns {
+                    f.rotations[j] = pose_compose::quat_mul(q, f.rotations[j]);
+                }
+            }
+        }
         out.push(make_clip(
             pack,
             fitted,
@@ -1074,19 +1119,19 @@ pub fn build_combat_clips(
                 .collect(),
         )?);
     }
-    let mut work = LayerWork::new(&lib.model, &lib.skeleton);
-    for seq in &lib.model.sequences {
-        let mut rt = LayerRuntime::new(&lib.model);
+    let mut work = LayerWork::new(&model, &lib.skeleton);
+    for seq in &model.sequences {
+        let mut rt = LayerRuntime::new(&model);
         let (mut times, mut states) = (Vec::new(), Vec::new());
         for step in 0..=(seq.duration_s / SEQUENCE_DT).round() as usize {
             if step % STEPS_PER_FRAME == 0 {
-                work.evaluate(&lib.model, &lib.skeleton, &lib.clips, &rt)
+                work.evaluate(&model, &lib.skeleton, &lib.clips, &rt)
                     .map_err(|e| anyhow!(e))?;
                 times.push(step as f64 * SEQUENCE_DT);
                 states.push(state(&work.pose.rotations, &work.pose.translations));
             }
             let input = sequence_input(seq, step, None);
-            advance(&lib.model, &mut rt, &input, SEQUENCE_DT);
+            advance(&model, &mut rt, &input, SEQUENCE_DT);
         }
         out.push(make_clip(
             pack,
@@ -1097,6 +1142,86 @@ pub fn build_combat_clips(
             *times.last().unwrap_or(&0.0),
             1.0 / (SEQUENCE_DT * STEPS_PER_FRAME as f64),
             "combat_layers_v1 sequence",
+            "in_place",
+            times,
+            states,
+        )?);
+    }
+    Ok(out)
+}
+
+/// Clips that hold a stance while the look travels round the edge of its yaw
+/// and pitch limits, through every corner. Settled looks, no spring lag.
+pub fn build_look_clips(
+    pack: &crate::assets::AssetPack,
+    fitted: &FittedRig,
+    carriage: &CarriageConfig,
+    looks: &[crate::motion_set::LookClip],
+) -> Result<Vec<FighterClip>> {
+    use pose_compose::layers::{LayerInput, LayerRuntime, LayerWork, SEQUENCE_DT, advance};
+    const FRAMES_PER_STOP: usize = 12;
+    const STEPS_PER_FRAME: usize = 8;
+    const STOPS: [[f64; 2]; 8] = [
+        [1.0, 0.0],
+        [1.0, 1.0],
+        [0.0, 1.0],
+        [-1.0, 1.0],
+        [-1.0, 0.0],
+        [-1.0, -1.0],
+        [0.0, -1.0],
+        [1.0, -1.0],
+    ];
+    let lib = action_library()?;
+    let mut model = lib.model.clone();
+    model.arm_carriage = carriage.clone();
+    let mut work = LayerWork::new(&model, &lib.skeleton);
+    let mut out = Vec::new();
+    for look in looks {
+        let input = LayerInput {
+            stance: look.stance,
+            block: look.block,
+            movement: look.movement,
+            ..Default::default()
+        };
+        let mut rt = LayerRuntime::new(&model);
+        for _ in 0..240 {
+            advance(&model, &mut rt, &input, SEQUENCE_DT);
+        }
+        let (mut times, mut states) = (Vec::new(), Vec::new());
+        for frame in 0..=STOPS.len() * FRAMES_PER_STOP {
+            let k = frame / FRAMES_PER_STOP;
+            let x = (frame % FRAMES_PER_STOP) as f64 / FRAMES_PER_STOP as f64;
+            let (a, b) = (STOPS[k % STOPS.len()], STOPS[(k + 1) % STOPS.len()]);
+            let at = [a[0] + (b[0] - a[0]) * x, a[1] + (b[1] - a[1]) * x];
+            let mut held = rt.clone();
+            held.look_yaw.x = held.body_yaw.x + at[0] * model.aim.max_yaw_deg;
+            held.look_pitch.x = at[1]
+                * if at[1] > 0.0 {
+                    model.aim.max_pitch_up_deg
+                } else {
+                    model.aim.max_pitch_down_deg
+                };
+            work.evaluate(&model, &lib.skeleton, &lib.clips, &held)
+                .map_err(|e| anyhow!(e))?;
+            times.push((frame * STEPS_PER_FRAME) as f64 * SEQUENCE_DT);
+            states.push(rig_state_from_arrays(
+                &pack.rig.spec,
+                &work.pose.rotations,
+                &work.pose.translations,
+            ));
+            for _ in 0..STEPS_PER_FRAME {
+                advance(&model, &mut rt, &input, SEQUENCE_DT);
+            }
+        }
+        out.push(make_clip(
+            pack,
+            fitted,
+            &look.id,
+            &look.label,
+            false,
+            *times.last().expect("samples"),
+            1.0 / (SEQUENCE_DT * STEPS_PER_FRAME as f64),
+            "combat_layers_v1 look limits",
             "in_place",
             times,
             states,
