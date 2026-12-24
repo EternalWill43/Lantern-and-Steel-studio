@@ -56,7 +56,8 @@ fn share(weights: &[(u16, f32)], of: &[bool]) -> f64 {
         .sum()
 }
 
-/// Smallest outward turn per arm. `gaits` are the uncorrected samples; the
+/// Smallest outward turn per arm. `held` moves with the arms like a vambrace
+/// does but never stands in their way. `gaits` are the uncorrected samples; the
 /// result is `config` with new angles, plus a report naming the deciding pose.
 pub fn measure(
     config: &CarriageConfig,
@@ -64,6 +65,7 @@ pub fn measure(
     fitted: &FittedRig,
     body: &BodySurfaceContext,
     worn: &[Worn<'_>],
+    held: &[Worn<'_>],
     gaits: &[MotionSample],
 ) -> Result<(CarriageConfig, Value)> {
     let lib = action_library()?;
@@ -124,7 +126,7 @@ pub fn measure(
             weights: vec![],
             skin: false,
         };
-        for w in worn {
+        for w in worn.iter().chain(held) {
             for f in &w.faces {
                 if !f.iter().all(|&v| moves(&w.weights[v as usize])) {
                     continue;
@@ -235,7 +237,7 @@ pub fn measure(
     Ok((
         out,
         json!({"arms": report, "skin_gap_mm": skin_gap_mm,
-            "gear_gap_mm": config.gear_clearance_mm, "worn_pieces": worn.len(), "samples": gaits.len()}),
+            "gear_gap_mm": config.gear_clearance_mm, "worn_pieces": worn.len(), "held_items": held.len(), "samples": gaits.len()}),
     ))
 }
 

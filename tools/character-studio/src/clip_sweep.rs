@@ -14,6 +14,8 @@ use crate::motion_fit::{
     workers,
 };
 use crate::motion_set::{clip_set, dressed};
+use crate::preset::CharacterState;
+use crate::rig::FittedRig;
 use crate::rigid_armor::Rigidity;
 use anyhow::{Context, Result, ensure};
 use las_assetgen::report::visit_intersections;
@@ -186,19 +188,23 @@ impl<'a> Gear<'a> {
 }
 
 /// A hand prop that rides on one joint.
-struct Weapon {
-    name: &'static str,
-    rest: Vec<P>,
-    faces: Vec<[u32; 3]>,
-    weights: Vec<Weights>,
+pub struct Weapon {
+    pub name: &'static str,
+    pub rest: Vec<P>,
+    pub faces: Vec<[u32; 3]>,
+    pub weights: Vec<Weights>,
     /// Skin of the limb that carries it is not reported.
     carried_by: Vec<bool>,
 }
 
-fn weapons(pack: &AssetPack, session: &EquipmentSession) -> Result<Vec<Weapon>> {
-    let ch = &session.character;
+/// Sword and shield as Animation Studio attaches them to this body.
+pub fn weapons(
+    pack: &AssetPack,
+    fit_state: &CharacterState,
+    fitted: &FittedRig,
+) -> Result<Vec<Weapon>> {
     let kit = [("sword_proxy", "RightHand"), ("shield_proxy", "LeftForeArm")];
-    let mut state = ch.fit_state.clone();
+    let mut state = fit_state.clone();
     for (id, _) in kit {
         state.parts.insert(id.into(), json!({"visible":true}));
     }
@@ -217,8 +223,8 @@ fn weapons(pack: &AssetPack, session: &EquipmentSession) -> Result<Vec<Weapon>> 
                 .map(|p| [p[0], p[1], p[2]].map(f64::from))
                 .collect();
             let limb = format!("mixamorig:{limb}");
-            let mut carried_by = vec![false; ch.fitted.joints.len()];
-            for (j, joint) in ch.fitted.joints.iter().enumerate() {
+            let mut carried_by = vec![false; fitted.joints.len()];
+            for (j, joint) in fitted.joints.iter().enumerate() {
                 carried_by[j] =
                     joint.name == limb || joint.parent_index.is_some_and(|p| carried_by[p]);
             }
@@ -285,7 +291,7 @@ pub fn sweep(pack: &AssetPack, session: &EquipmentSession) -> Result<Value> {
             meshes.iter().map(move |m| Gear::new(&p.slot, m))
         })
         .collect();
-    let weapons = weapons(pack, session)?;
+    let weapons = &ch.weapons;
     let weapon_skin: Vec<Vec<[u32; 3]>> = weapons
         .iter()
         .map(|w| {
@@ -494,7 +500,7 @@ pub fn sweep(pack: &AssetPack, session: &EquipmentSession) -> Result<Value> {
         );
     }
     Ok(json!({"body_hash":ch.body_hash,"assembly":session.assembly_summary(),
-        "arm_carriage":dressed.report,"clips":out,
+        "arm_carriage":dressed.report,"arm_carriage_armed":dressed.armed_report,"clips":out,
         "scope":"Every stored sample of every swept clip in clip_set.json; full body vs gear, cross-slot and plate section pairs. Hand/fingers vs pelvis/thigh and left vs right lower leg are bare-body counts by dominant joint and are excluded from gear totals. No subframe, general self-collision or visibility guarantee.",
         "weapons":"The sword and shield proxies are swept in guarded and combat clips. Contacts with the limb that carries them, or gear riding only on that limb, are left out; weapon pairs are never part of gear totals.",
         "depth":"max_depth_mm is the deepest sampled gear point below posed skin or an inner layer. fit_depth_mm counts only points whose resting space over the covered skin is still free in that pose, so the garment itself is at fault. The rest is the bare body folding, or another limb pressing, into the space the garment occupies."}))

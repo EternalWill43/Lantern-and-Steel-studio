@@ -47,8 +47,9 @@ fn main() {
                 let t = Instant::now();
                 let sweep = sweep_clips(&pack, s).unwrap();
                 let d = t.elapsed().as_secs_f64();
+                if let Some(o)=std::env::var_os("OUT"){ std::fs::write(PathBuf::from(o).join(format!("{name}_{kit}.json").replace(' ',"_")), serde_json::to_vec(&sweep).unwrap()).unwrap(); }
                 let n: u64 = sweep["clips"].as_array().unwrap().iter().map(|c| c["samples"].as_u64().unwrap()).sum();
-                eprintln!("carriage {}", sweep["arm_carriage"]["arms"]);
+                eprintln!("carriage {}\narmed {}", sweep["arm_carriage"]["arms"], sweep["arm_carriage_armed"]["arms"]);
                 eprintln!("{what}: {n} samples {d:.2}s");
                 for c in sweep["clips"].as_array().unwrap() {
                     let fr = c["frames"].as_array().unwrap();

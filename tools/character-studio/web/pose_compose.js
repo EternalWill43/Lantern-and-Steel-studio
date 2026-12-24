@@ -1361,7 +1361,7 @@
         continue;
       }
       const b = cfg.bones[bone], k = scale < 0 ? 1 : work.activity[scale];
-      const rawYaw = yawDeg * b.yaw * k, rawPitch = pitchDeg * b.pitch * k;
+      const rawYaw = yawDeg * b.yaw * k, rawPitch = pitchDeg * (pitchDeg < 0 && b.pitch_down != null ? b.pitch_down : b.pitch) * k;
       const yaw = clamp(rawYaw, -b.max_yaw_deg, b.max_yaw_deg), pitch = clamp(rawPitch, -b.max_pitch_deg, b.max_pitch_deg);
       const sumYaw = yaw0 + yaw, sumPitch = pitch0 + pitch;
       total[i * 2] = sumYaw; total[i * 2 + 1] = sumPitch;

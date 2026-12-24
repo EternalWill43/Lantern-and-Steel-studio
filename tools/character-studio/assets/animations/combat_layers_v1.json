@@ -121,6 +121,7 @@
         "joint": "mixamorig:LeftArm",
         "yaw": 0,
         "pitch": 0.4,
+        "pitch_down": -0.1,
         "max_yaw_deg": 0,
         "max_pitch_deg": 26,
         "scale_by_layer": "off_hand"
@@ -129,6 +130,7 @@
         "joint": "mixamorig:RightArm",
         "yaw": 0,
         "pitch": 0.4,
+        "pitch_down": -0.1,
         "max_yaw_deg": 0,
         "max_pitch_deg": 26,
         "scale_by_layer": "main_hand"
@@ -148,13 +150,13 @@
           "speed_m_s": 1.514,
           "phase_offset_cycles": 0.21
         },
-        {"angle_deg": 45, "clip_id": "loco_walk_forward_right", "stride_m": 0.8, "speed_m_s": 1.0},
-        {"angle_deg": 90, "clip_id": "loco_walk_right", "stride_m": 0.44, "speed_m_s": 0.62},
-        {"angle_deg": 135, "clip_id": "loco_walk_back_right", "stride_m": 0.58, "speed_m_s": 0.763},
+        {"angle_deg": 45, "clip_id": "loco_walk_forward_right", "stride_m": 0.68, "speed_m_s": 0.895},
+        {"angle_deg": 90, "clip_id": "loco_walk_right", "stride_m": 0.3, "speed_m_s": 0.517},
+        {"angle_deg": 135, "clip_id": "loco_walk_back_right", "stride_m": 0.5, "speed_m_s": 0.676},
         {"angle_deg": 180, "clip_id": "loco_walk_back", "stride_m": 0.7, "speed_m_s": 0.875},
-        {"angle_deg": 225, "clip_id": "loco_walk_back_left", "stride_m": 0.58, "speed_m_s": 0.763},
-        {"angle_deg": 270, "clip_id": "loco_walk_left", "stride_m": 0.44, "speed_m_s": 0.62},
-        {"angle_deg": 315, "clip_id": "loco_walk_forward_left", "stride_m": 0.8, "speed_m_s": 1.0}
+        {"angle_deg": 225, "clip_id": "loco_walk_back_left", "stride_m": 0.5, "speed_m_s": 0.676},
+        {"angle_deg": 270, "clip_id": "loco_walk_left", "stride_m": 0.3, "speed_m_s": 0.517},
+        {"angle_deg": 315, "clip_id": "loco_walk_forward_left", "stride_m": 0.68, "speed_m_s": 0.895}
       ]
     },
     "guarded": {

@@ -444,7 +444,7 @@ pub fn solve(
     let selected: Vec<_> = selected.into_iter().filter(|s| !is_rest(s)).collect();
     let considered = selected.len();
     let mut poses: Vec<&MotionSample> =
-        representatives(&selected, garment.verts, garment.weights, FIT_POSES)
+        representatives(&selected, garment.verts, garment.weights, std::env::var("FP").ok().and_then(|v|v.parse().ok()).unwrap_or(FIT_POSES))
             .into_iter()
             .map(|i| selected[i])
             .collect();

@@ -342,6 +342,8 @@ pub struct CharacterData {
     pub motion: crate::motion_fit::Motion,
     /// Normal gaits before the arm carriage, for sizing it.
     pub gaits: Vec<crate::motion_fit::MotionSample>,
+    /// Sword and shield that armed clips are sized and swept with.
+    pub weapons: Vec<crate::clip_sweep::Weapon>,
     pub(crate) dressed: std::sync::Mutex<Option<std::sync::Arc<crate::motion_set::Dressed>>>,
     pub anatomy: Value,
     pub config_hash: String,
@@ -488,6 +490,7 @@ pub fn build_character_data(
             }),
         );
     }
+    let weapons = crate::clip_sweep::weapons(pack, &fit_state, &fitted)?;
     let fit = crate::motion_set::fit_motion(pack, &fitted, &body_surface, &clips)
         .context("build the poses to fit against")?;
     Ok(CharacterData {
@@ -511,6 +514,7 @@ pub fn build_character_data(
         clips,
         motion: fit.motion,
         gaits: fit.gaits,
+        weapons,
         dressed: Default::default(),
         anatomy,
         config_hash,

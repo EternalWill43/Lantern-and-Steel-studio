@@ -101,6 +101,9 @@ pub struct AimBone {
     /// Share of the look yaw this bone adds to its parent chain.
     pub yaw: f64,
     pub pitch: f64,
+    /// Share of a downward look, where it differs. Negative holds back up.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pitch_down: Option<f64>,
     pub max_yaw_deg: f64,
     pub max_pitch_deg: f64,
     /// Contribution is scaled by how much this action layer is driving.
@@ -1171,7 +1174,11 @@ impl LayerWork {
                 continue;
             };
             let k = step.scale.map_or(1.0, |l| self.activity[l]);
-            let raw = [yaw_deg * bone.yaw * k, pitch_deg * bone.pitch * k];
+            let pitch = match bone.pitch_down {
+                Some(down) if pitch_deg < 0.0 => down,
+                _ => bone.pitch,
+            };
+            let raw = [yaw_deg * bone.yaw * k, pitch_deg * pitch * k];
             let add = [
                 raw[0].clamp(-bone.max_yaw_deg, bone.max_yaw_deg),
                 raw[1].clamp(-bone.max_pitch_deg, bone.max_pitch_deg),

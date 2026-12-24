@@ -9,6 +9,7 @@
 use crate::action_library::{action_library, build_combat_clips, build_look_clips, carriage_turns};
 use crate::arm_carriage::{self, Worn};
 use crate::assets::AssetPack;
+use crate::clip_sweep::Weapon;
 use crate::equipment_studio::{CharacterData, EquipmentSession};
 use crate::fighter::{FighterClip, make_clip};
 use crate::motion_fit::{Motion, MotionSample, canonical_to_mm};
@@ -92,17 +93,26 @@ impl ClipSet {
     }
 }
 
-/// Every clip of the set, in the order it lists them, with one carriage.
-/// `core` holds the four source clips.
+/// Every clip of the set, in the order it lists them. Clips of groups with
+/// weapons use the `armed` carriage. `core` holds the four source clips.
 pub fn build_clips(
     pack: &AssetPack,
     fitted: &FittedRig,
     core: &[FighterClip],
     carriage: &CarriageConfig,
+    armed: &CarriageConfig,
 ) -> Result<Vec<FighterClip>> {
     let set = clip_set()?;
-    let mut made = build_combat_clips(pack, fitted, carriage, false)?;
-    made.extend(build_look_clips(pack, fitted, carriage, &set.looks)?);
+    let mut made = Vec::new();
+    for (carriage, weapons) in [(carriage, false), (armed, true)] {
+        let mut clips = build_combat_clips(pack, fitted, carriage, false)?;
+        clips.extend(build_look_clips(pack, fitted, carriage, &set.looks)?);
+        made.extend(
+            clips
+                .into_iter()
+                .filter(|c| set.group(&c.id).is_some_and(|g| g.weapons == weapons)),
+        );
+    }
     let mut out = Vec::new();
     for id in set.groups.iter().flat_map(|g| &g.clips) {
         let clip = if id == "walk_source" {
@@ -215,9 +225,9 @@ pub fn fit_motion(
     let gaits = uncarried_gaits(pack, fitted, core)?;
     let config = &action_library()?.model.arm_carriage;
     let (carriage, _) =
-        arm_carriage::measure(config, config.fit_clearance_mm, fitted, body, &[], &gaits)?;
+        arm_carriage::measure(config, config.fit_clearance_mm, fitted, body, &[], &[], &gaits)?;
     let set = clip_set()?;
-    let clips: Vec<_> = build_clips(pack, fitted, core, &carriage)?
+    let clips: Vec<_> = build_clips(pack, fitted, core, &carriage, &carriage)?
         .into_iter()
         .filter(|c| set.group(&c.id).is_some_and(|g| g.fit))
         .collect();
@@ -233,6 +243,9 @@ pub struct Dressed {
     key: Vec<(String, String)>,
     pub carriage: CarriageConfig,
     pub report: Value,
+    /// The same with sword and shield in hand.
+    pub armed: CarriageConfig,
+    pub armed_report: Value,
     pub clips: Vec<FighterClip>,
 }
 
@@ -270,7 +283,8 @@ impl Dressed {
                     "weapons":g.weapons,"clips":clips})
             })
             .collect();
-        Ok(json!({"groups":groups,"arm_carriage":self.report}))
+        Ok(json!({"groups":groups,"arm_carriage":self.report,
+            "arm_carriage_armed":self.armed_report}))
     }
 }
 
@@ -301,6 +315,18 @@ fn worn(session: &EquipmentSession) -> Vec<Worn<'_>> {
         .collect()
 }
 
+/// Weapons as surfaces the arms carry.
+pub fn held(weapons: &[Weapon]) -> Vec<Worn<'_>> {
+    weapons
+        .iter()
+        .map(|w| Worn {
+            verts: w.rest.clone(),
+            faces: w.faces.clone(),
+            weights: &w.weights,
+        })
+        .collect()
+}
+
 /// Measure the carriage of the current outfit and build its clips. Kept until
 /// the worn pieces change.
 pub fn dressed(pack: &AssetPack, session: &EquipmentSession) -> Result<Arc<Dressed>> {
@@ -316,17 +342,25 @@ pub fn dressed(pack: &AssetPack, session: &EquipmentSession) -> Result<Arc<Dress
         return Ok(d.clone());
     }
     let config = &action_library()?.model.arm_carriage;
-    let (carriage, report) = arm_carriage::measure(
-        config,
-        config.skin_clearance_mm,
-        &ch.fitted,
-        &ch.body_surface,
-        &worn(session),
-        &ch.gaits,
-    )?;
+    let (worn, held) = (worn(session), held(&ch.weapons));
+    let size = |held: &[Worn<'_>]| {
+        arm_carriage::measure(
+            config,
+            config.skin_clearance_mm,
+            &ch.fitted,
+            &ch.body_surface,
+            &worn,
+            held,
+            &ch.gaits,
+        )
+    };
+    let (carriage, report) = size(&[])?;
+    let (armed, armed_report) = size(&held)?;
     let built = Arc::new(Dressed {
         key,
-        clips: build_clips(pack, &ch.fitted, &ch.clips, &carriage)?,
+        clips: build_clips(pack, &ch.fitted, &ch.clips, &carriage, &armed)?,
+        armed,
+        armed_report,
         carriage,
         report,
     });
@@ -440,7 +474,7 @@ pub fn plate_poses(character: &CharacterData, joints: &[String]) -> SweptPoses {
         }
     }
     let samples: Vec<_> = character.motion.samples.iter().collect();
-    let kept = representatives(&samples, &points, &weights, FIT_POSES);
+    let kept = representatives(&samples, &points, &weights, std::env::var("FP").ok().and_then(|v|v.parse().ok()).unwrap_or(FIT_POSES));
     SweptPoses {
         joints: rig.iter().map(|j| j.name.clone()).collect(),
         samples: kept
