@@ -184,19 +184,17 @@ tooling, not a complete outfit or artistic acceptance. See
 
 ## Run
 
-From the single primary repository root `/run/media/zach/Games/lantern-and-steel`
-(D51; no branches/worktrees or checkout-local `target/`):
+From the repository root (PowerShell: `scripts/run-studio.ps1`):
 
 ```sh
-scripts/cargo-cache.sh linux-x86_64-release build --release -p character-studio
-# stop any existing Studio process safely before replacing the binary
-scripts/launch-studio.sh 127.0.0.1:8787
+# stop any existing Studio process safely before rebuilding
+scripts/run-studio.sh 127.0.0.1:8787
 ```
 
 Open `http://127.0.0.1:8787/` (Character Studio), `/animation-studio`,
-`/asset-generator` or `/equipment-studio` (Equipment Studio). The cached release binary runs from the
-primary working directory against the canonical MPFB data and preserved CS07
-stores. The server binds loopback only;
+`/asset-generator` or `/equipment-studio` (Equipment Studio). Imports and saves
+go to the ignored `art/lab/character-studio/out/`; the first run copies the
+tracked CS-07 clips there. The server binds loopback only;
 non-loopback `--listen` addresses are rejected. Custom targets are found
 automatically from `art/lab/character-studio/custom_targets` when present;
 pass `--custom-targets DIR` to override. `--manifest` validates the pack,

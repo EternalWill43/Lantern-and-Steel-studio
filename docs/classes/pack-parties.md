@@ -1,6 +1,8 @@
 # Multi-character parties — group HUD concept
 
-**Status: design direction and illustrative UI concept, updated 2026-12-19.** See [D29, D35](../design-decisions.md#racial-class-catalogues-and-pack-parties). Goblins are a deep playable people; halflings are their surface-folk counterpart, initially NPC opposition under D27. Future playable halflings would share the four-body premise. This does not commit to a surface release.
+> **Game design, not Studio:** describes the Lantern and Steel game, which is not in this repository; decision ids (D27, Q22, …) refer to the game's own records.
+
+**Status: design direction and illustrative UI concept, updated 2026-12-19.** See D29, D35. Goblins are a deep playable people; halflings are their surface-folk counterpart, initially NPC opposition under D27. Future playable halflings would share the four-body premise. This does not commit to a surface release.
 
 ## One player, one, two or four bodies
 
@@ -37,12 +39,12 @@ The compact grouping is the important idea, not the mockup's fantasy ornamentati
 The owner wants goblin NPCs to operate in four-member squads as players
 eventually will. The illustrative 20-goblin encounter comprises five
 squads with frontline scrappers, ranged/support/reserve behavior and a
-friendly independent cyclops. See [tactical navigation](../tactical-navigation.md).
+friendly independent cyclops. See tactical navigation.
 NPC squad membership and encounter coordination do not establish player
 pack ownership, input switching, class composition, aggregate power or
 companion autonomy rules. These remain separate gates.
 
-**Morale follow-up:** [tactical combat AI](../tactical-combat-ai.md) proposes individual
+**Morale follow-up:** tactical combat AI proposes individual
 NPC morale influenced by perceived squad events, with retreat and
 reinforcement/rally behavior. D46 physical bodies enable real frontage
 and flank pressure. NPC morale is not a shared player-pack health pool
@@ -53,7 +55,7 @@ and autonomy remain separately gated.
 
 - Active-body indicator, target selection, healing/buff targeting, dead/missing members, status effects, keyboard shortcuts, readability at 1080p, and collapsed/expanded layout.
 - Pack-wide versus individual classes, equipment, progression, death and replacement; autonomy and action-economy balance.
-- One authenticated controller/session with multiple authoritative bodies and one active input binding is the existing pack proposal; exact human switching and companion autonomy are open. Existing [body/controller proposal](../bodies-and-control.md) assumes one owned body and therefore needs a design extension, not four separate player logins. Switching must preserve body state, actual position and perceptual disclosure. Capacity and group limits must distinguish player slots from actor counts.
+- One authenticated controller/session with multiple authoritative bodies and one active input binding is the existing pack proposal; exact human switching and companion autonomy are open. Existing body/controller proposal assumes one owned body and therefore needs a design extension, not four separate player logins. Switching must preserve body state, actual position and perceptual disclosure. Capacity and group limits must distinguish player slots from actor counts.
 - Proposed acceptance test: depict six player slots with one four-body pack, show independent health changes and active control, and confirm that UI grouping never hides individual vulnerability. Compare one specialist, a two-body partnership and a four-body pack in representative encounters; evaluate independent state, control usability and aggregate power without assuming fixed numerical multipliers. Later exercise the same scenario online; no implementation or measured performance is claimed.
 
 The original [goblin control proposal](../factions/geopolitical-blocs.md#goblin-pack--distinctive-playable-race-proposal) owns the earlier detailed concept. This document extends it to halflings, human partnerships and the group HUD without adopting the deferred three-way-war roster.

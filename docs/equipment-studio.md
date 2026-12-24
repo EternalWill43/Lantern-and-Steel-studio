@@ -31,16 +31,15 @@ not refitted to layers, and the page warns when one cuts through another piece.
 
 ## Launch and URL
 
-From the single primary checkout (`/run/media/zach/Games/lantern-and-steel`):
+From the repository root (PowerShell users: `scripts/run-studio.ps1`):
 
 ```sh
-# Save unsaved work and stop any existing cached Studio before rebuilding.
-scripts/cargo-cache.sh linux-x86_64-release build --release -p character-studio
-scripts/launch-studio.sh 127.0.0.1:8787
+# Save unsaved work and stop any running Studio before rebuilding.
+scripts/run-studio.sh 127.0.0.1:8787
 ```
 
 Then open **http://127.0.0.1:8787/equipment-studio**. The same consolidated
-Studio server serves `/`, `/animation-studio`, `/asset-generator`, `/fighter`
+Studio server serves `/`, `/animation-studio`, `/asset-generator`
 and `/equipment-studio` on loopback only. No VPS/live deployment is involved.
 
 ## Character import and evaluation

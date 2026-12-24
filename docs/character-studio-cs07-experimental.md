@@ -5,7 +5,7 @@ production artwork.** Preserved on `wip/character-studio` at tag
 `checkpoint-character-studio-cs07-experimental`. This is a salvage checkpoint
 from the unfinished CS-07 pass, not CS-07 completion. The owner does not accept
 procedural primitive-based armor construction as an established production
-artwork methodology. The [CS-06U checkpoints](todo.md) remain intact.
+artwork methodology. The CS-06U checkpoints remain intact.
 
 No goblin anatomy, Scrapper, new solver, studio feature, generation system,
 runtime integration or gameplay change is included. The procedural assets

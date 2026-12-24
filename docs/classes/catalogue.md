@@ -1,8 +1,10 @@
 # Race and class catalogue
 
-**Status: owner direction, updated 2026-12-19.** See [D28, D34–D36, D40](../design-decisions.md#racial-class-catalogues-and-pack-parties). A race should have between one and five playable classes, with a deliberately curated roster rather than default access to most classes. This replaces D18. Do not fill unused slots for the sake of reaching five.
+> **Game design, not Studio:** describes the Lantern and Steel game, which is not in this repository; decision ids (D27, Q22, …) refer to the game's own records.
 
-The initial game remains PvE from the five deep peoples' perspective ([D27](../design-decisions.md#deep-races-and-campaign-direction)). Surface class catalogues describe NPC opposition for now and possible future playable peoples, not launch commitments. Classless character creation and world-learned classes (D16) are unchanged; how non-combat professions count toward the cap remains open.
+**Status: owner direction, updated 2026-12-19.** See D28, D34–D36, D40. A race should have between one and five playable classes, with a deliberately curated roster rather than default access to most classes. This replaces D18. Do not fill unused slots for the sake of reaching five.
+
+The initial game remains PvE from the five deep peoples' perspective (D27). Surface class catalogues describe NPC opposition for now and possible future playable peoples, not launch commitments. Classless character creation and world-learned classes (D16) are unchanged; how non-combat professions count toward the cap remains open.
 
 ## Deep peoples
 
@@ -78,4 +80,4 @@ The owner proposes that gnomish tinkerers study a fascinating extinct society an
 
 Goblins and halflings are counterparts with four bodies per player; humans are intended to use two. The broader direction is one, two or four bodies per player, with individual power divided as body count increases. See [pack parties and group HUD](pack-parties.md). How players choose body count, human switching, and class eligibility per body remain open.
 
-No other classes, class slots, skill restrictions, enemy behaviors, art variants or playable surface roster have been approved. See [Q22–Q23](../open-questions.md#character-progression-and-world-authoring) for unresolved progression choices.
+No other classes, class slots, skill restrictions, enemy behaviors, art variants or playable surface roster have been approved. See Q22–Q23 for unresolved progression choices.

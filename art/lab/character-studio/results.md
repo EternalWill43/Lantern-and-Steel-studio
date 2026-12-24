@@ -246,7 +246,7 @@ viewport ~`24 fps` (software; owner hardware review required for ≥30 FPS
 interactive visual sign-off).
 
 Preview screenshots (local ignored media under
-[`art/preview/character-studio/`](../../art/preview/character-studio/)):
+[`art/preview/character-studio/`](../../preview/character-studio/)):
 `human_full.png`, `human_male_full.png`, `dark_elf_full.png`,
 `dark_elf_face_threeq.png`, `dark_elf_face_side.png`,
 `macro_tall_slender.png`, `macro_short_stocky.png`,
@@ -1889,8 +1889,8 @@ Artistic hair work remains deferred under D41/CS-07.
 
 **CS-02A clearance follow-up · `checkpoint-character-studio-f2a-clearance`.**
 [Coverage v2](../../../docs/character-studio-modular-parts.md#coverage-v2)
-lets the pointed helix project in front of hair. Compare [both ears](../../preview/character-studio/clearance/presets.jpg)
-and [limits](../../preview/character-studio/clearance/limits.jpg): the sideburn
+lets the pointed helix project in front of hair. Compare both ears
+and limits: the sideburn
 extends lower and the pointed tip no longer carves a matching notch.
 The angular shell and some bare scalp remain apparent. 372 binds per
 version, 92 matched cameras × two materials, zero detected ear crossings.
@@ -1906,7 +1906,7 @@ single authorized F2B experiment; no gameplay changes.
 one procedural cut, 768 triangles with closed return and four overlapping
 locks. 372 morph cases, 92 matched cameras × four short-hair materials,
 animated [GLB](../../preview/character-studio/f2b/animated_glb_verification.json)
-and [upper-body sequence](../../preview/character-studio/f2b/upper-body.jpg).
+and upper-body sequence.
 Workspace 213 passed, two ignored; strict Clippy, formatting and five
 zone checks passed. Character Studio 132/132 and Animation Studio 141/141
 on isolated stores. The equipped browser matched all six Rust part
@@ -1935,8 +1935,8 @@ degenerate/flipped/self-intersection with intentional/ambiguous separation)
 and `blouse.fit.v1` pre-skin rest+pose corrective. Versioned equipment
 contracts add hand-gripped sword finger closure, forearm-strapped or
 hand-gripped shield modes, configurable pivot/mode/closure, and reusable
-pouch placement. Matched before/after [views](../../preview/character-studio/f3/after_before_after.jpg)
-and [close-ups](../../preview/character-studio/f3/before_after_closeups.jpg)
+pouch placement. Matched before/after views
+and close-ups
 plus [diagnostics](../../preview/character-studio/f3/diagnostics.json).
 Rest blouse penetration 354→11 samples (5.98→2.42 mm), pouch body 12→0 and
 blouse-pouch 39→0; sword grip open-hand→curled, shield strapped normal and
@@ -1977,8 +1977,8 @@ visible 5+ root-motion/in-place actions; body max error 1.057 mm, blouse
 headers visibly report omitted live cloth/secondary/pose-driver effects.
 F6B clustering achieves 4,974/2,501/998/400 humanoid triangles (excluding
 rigid weapons/shields), normalized weights, stable morph remapping and
-Blender-valid 66-joint animated GLBs, but matched [renders](../../preview/character-studio/f6/canonical_vs_reduced.jpg)
-and [faces/hands](../../preview/character-studio/f6/detail_views.jpg) are
+Blender-valid 66-joint animated GLBs, but matched renders
+and faces/hands are
 visually unacceptable as production LOD0; QEM/reusable topology is the
 blocking next step. Post-F6 Astra handoff and blockers documented. No runtime
 LOD, gameplay, native or production artwork changes.

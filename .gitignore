@@ -5,7 +5,7 @@ __pycache__/
 *.pyc
 *.log
 # Runtime authoring stores and generated outputs
-art/lab/character-studio/out/equipment_studio/
-art/lab/character-studio/out/imported_animations/
-art/lab/character-studio/out/custom_models/
+# (out/f2 is a tracked verification fixture)
+art/lab/character-studio/out/*
+!art/lab/character-studio/out/f2/
 art/test-results/

@@ -7,7 +7,7 @@ engineering follow-up.** Baseline `wip/character-studio` F6
 Companion specifications: [modular parts](character-studio-modular-parts.md),
 [optimization](character-studio-optimization.md), [editor](character-studio-prototype.md),
 [rig](humanoid-rig-standard.md), [animation](animation-studio.md),
-[combat authoring](combat-authoring.md).
+combat authoring.
 
 ## 1. Review and boundaries
 

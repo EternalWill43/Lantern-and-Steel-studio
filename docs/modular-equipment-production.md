@@ -10,7 +10,7 @@ development priority, ahead of unrelated tracks (deferred, not deleted). The
 construction research and offline generators; MEC remains the single equipment
 architecture for fitting, binding, coverage, interoperability and validation;
 Character Studio remains assembly, customization and export. ASSET-01A
-research is recorded in the [ASSET-01A report](asset-01a-research-report.md)
+research is recorded in the ASSET-01A report
 and does not replace or weaken any MEC gate. ASSET-01B is only a proposed,
 unauthorized bounded handoff coordinated with MEC-01A/B; both use one shared
 hm08/LAS66 measurement extraction, and ASSET-01 supplies neutral shells/UVs/
@@ -25,7 +25,7 @@ review. It reuses the shared current-body hm08/LAS66 measurement extraction
 masks, layers/interoperability, animation, optimization or canonical part
 promotion. Generated recipes/assets explicitly report experimental pending
 gates. MEC-01A/B fixture scope, MEC-01C/D and MEC-02/03 gates are unchanged;
-see [D48](design-decisions.md#asset-generator-milestone-1-2026-12-22).
+see D48.
 
 **Asset Generator Milestone 2 reconciliation (2026-12-22, owner-directed):**
 [Asset Generator M2](asset-generator.md#milestone-2--advanced-geometry-pbr-textures-equipment-rigging-invokerfull-plate-experiments-and-lod-2026-12-22)
@@ -40,7 +40,7 @@ body blending, interface/layer acceptance, full character equipping,
 animation/cloth runtime, optimization or canonical part promotion. M2's
 reported overlaps/clearance are diagnostic inputs for later MEC review, not
 acceptance; MEC-01A/B, MEC-01C/D, MEC-02/03 and all MEC gates remain
-unchanged. See [D49](design-decisions.md#asset-generator-milestone-2-2026-12-22).
+unchanged. See D49.
 
 ## Purpose
 

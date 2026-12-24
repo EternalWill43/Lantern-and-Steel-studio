@@ -136,7 +136,7 @@ memory and offline processing cost; later R3D-6 measures representative
 moving crowds (including 20–40 actors and larger stress cases where
 appropriate), CPU/GPU frame and pass times, draw calls, skinning,
 overdraw, allocations, LOD switching and memory at 1080p/240 against
-[render budget](render-budget.md). No guarantee of 240 FPS from triangle
+render budget. No guarantee of 240 FPS from triangle
 counts alone.
 
 A future optimization workspace may show source/reduced views, selectable
@@ -282,14 +282,14 @@ importer-generated bone-display Icosphere) and two actions (`walk_in_place`,
 [`geometry_measurements.json`](../art/preview/character-studio/cs06r/geometry_measurements.json),
 [`geometry_browser_verification.json`](../art/preview/character-studio/cs06r/geometry_browser_verification.json),
 [`geometry_blender_verification.json`](../art/preview/character-studio/cs06r/geometry_blender_verification.json),
-[`geometry_canonical_vs_qem.jpg`](../art/preview/character-studio/cs06r/geometry_canonical_vs_qem.jpg),
-[`geometry_detail_views.jpg`](../art/preview/character-studio/cs06r/geometry_detail_views.jpg),
-[`geometry_clustering_vs_qem.jpg`](../art/preview/character-studio/cs06r/geometry_clustering_vs_qem.jpg),
-[`geometry_poses_clay.jpg`](../art/preview/character-studio/cs06r/geometry_poses_clay.jpg),
-[`geometry_poses_textured.jpg`](../art/preview/character-studio/cs06r/geometry_poses_textured.jpg),
-[`geometry_tier_comparison.jpg`](../art/preview/character-studio/cs06r/geometry_tier_comparison.jpg),
-[`geometry_editor_workflow.jpg`](../art/preview/character-studio/cs06r/geometry_editor_workflow.jpg),
-[`geometry_editor_panels.jpg`](../art/preview/character-studio/cs06r/geometry_editor_panels.jpg).
+`geometry_canonical_vs_qem.jpg`,
+`geometry_detail_views.jpg`,
+`geometry_clustering_vs_qem.jpg`,
+`geometry_poses_clay.jpg`,
+`geometry_poses_textured.jpg`,
+`geometry_tier_comparison.jpg`,
+`geometry_editor_workflow.jpg`,
+`geometry_editor_panels.jpg`.
 
 ### Limits and pending decision
 

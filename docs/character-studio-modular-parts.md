@@ -2,7 +2,7 @@
 
 > **Fallback/historical note (2026-12-19):** Character Studio remains the
 > authoring tool for the approved native real-time 3D characters (D42,
-> [native 3D runtime](native-3d-runtime.md)); its earlier renderer-choice wording
+> native 3D runtime); its earlier renderer-choice wording
 > (D31/sprite-or-3D-open) is historical. F2 awaits [owner review](#f2-review).
 > F3–F6 remain gated. Artistic hair/clothing generation remains paused.
 
@@ -13,7 +13,7 @@ Owner-approved documentation request, 2026-12-18. This is a staged prototype
 handoff, not an implementation claim or permission to change the game.
 Complete the current Phase E animation work before starting F. Read
 [Character Studio](character-studio-prototype.md), [humanoid rig](humanoid-rig-standard.md),
-[motion capture](mocap-prototype.md), AGENTS.md and the current local results.
+motion capture, AGENTS.md and the current local results.
 The user's goal is clothing and hair that behave like separate physical
 materials, not painted-on body textures, while retaining one reusable
 character and motion library. Native real-time 3D characters are now the approved primary direction (D42);
@@ -413,16 +413,16 @@ partial owner visual review; see [subsequent correction](#coverage-v2).** This c
 original F2 implementation (`40112b1`), tracked evidence (`e07ddf0`),
 donors, hm08 topology, 66-joint rig and equipment remain available.
 
-**Owner pass.** Start with [both ears](../art/preview/character-studio/f2a/presets-ears.jpg),
-[asymmetry in clay](../art/preview/character-studio/f2a/morphs-ears-clay.jpg)
-and [motion](../art/preview/character-studio/f2a/motion.jpg). Each pair
+**Owner pass.** Start with both ears,
+asymmetry in clay
+and motion. Each pair
 shows F2 on the left, F2A on the right. The [review folder](../art/preview/character-studio/f2a/)
 also contains front, anatomical left/right, rear, three-quarter, elevated
 crown and corresponding clay sheets. Framing uses body vertices 881/5266
 or 12364/5767, never hair bounds. All 92 camera transforms matched across
 builds; the same three directional lights and hemisphere light illuminate
 the actual Studio meshes. Each camera has normal material and clay renders.
-[Limit views](../art/preview/character-studio/f2a/limits-ears.jpg)
+Limit views
 and corresponding JSON isolate the right wing minimum
 (`wing-min`), an elf with a second point morph (`double-point`) and the
 male human `diamond` gap case. In the second row, the opening above the
@@ -626,9 +626,9 @@ No implementation authorization is inferred from this documentation.
 ### Coverage v2
 
 `checkpoint-character-studio-f2a-clearance` · CS-02A follow-up, visual
-review open. See [profiles](../art/preview/character-studio/clearance/presets.jpg),
-[limits](../art/preview/character-studio/clearance/limits.jpg),
-[motion](../art/preview/character-studio/clearance/motion.jpg) and
+review open. See profiles,
+limits,
+motion and
 [distributions](../art/preview/character-studio/clearance/regions.json).
 Each pair is v1 then v2. Load `clearance/opposed.json` and the preserved
 `f2a/opposed.json` for the same comparison in Studio. Explicit v1 recipes
@@ -803,9 +803,9 @@ hand/hilt and shield/forearm relation.
   bracer remains a rigid forearm fit.
 
 **Evidence and tests.** Matched before/after sheets:
-[body views](../art/preview/character-studio/f3/after_before_after.jpg),
-[grip/shield/pouch close-ups](../art/preview/character-studio/f3/before_after_closeups.jpg),
-[hand-gripped shield mode](../art/preview/character-studio/f3/hand_shield.jpg).
+body views,
+grip/shield/pouch close-ups,
+hand-gripped shield mode.
 Recipes: [`before.json`](../art/preview/character-studio/f3/before.json),
 [`after.json`](../art/preview/character-studio/f3/after.json),
 [`hand_shield.json`](../art/preview/character-studio/f3/hand_shield.json).
@@ -899,7 +899,7 @@ second solver.
 **Fixture measurements** ([measurements](../art/preview/character-studio/f4/measurements.json),
 [recipe](../art/preview/character-studio/f4/secondary_recipe.json),
 [browser verification](../art/preview/character-studio/f4/browser_verification.json),
-[matched sheet](../art/preview/character-studio/f4/dynamic_vs_static.jpg)):
+matched sheet):
 walking 1.5 s at 120 Hz (181 internal steps, 46 output frames) with both chains,
 default stiffness 0.72/damping 5/gravity 9.81/wind X 0.8 gives exact
 determinism between two runs, maximum segment length error 3.83 mm (final
@@ -976,7 +976,7 @@ is reported in F6/export metadata.
 **Fixture measurements** ([measurements](../art/preview/character-studio/f5/measurements.json),
 [recipe](../art/preview/character-studio/f5/cloak_recipe.json),
 [browser verification](../art/preview/character-studio/f5/browser_verification.json),
-[matched static/dynamic sheet](../art/preview/character-studio/f5/dynamic_vs_static.jpg)):
+matched static/dynamic sheet):
 walking 1.5 s at 120 Hz (181 steps, 46 output frames), wool profile with wind
 X 1.2, stretch stiffness 0.92, bend 0.55, damping 3.5, friction 0.55,
 thickness 0.006 m gives exact determinism between runs, maximum stretch ratio
@@ -1090,9 +1090,9 @@ and 66-joint animated GLBs imported by Blender 5.3.1; canonical source/state
 hash/positions are unchanged by reduction. **Quality verdict: the triangle
 counts achieve the provisional tier targets, but the current clustering
 simplifier is not acceptable as production geometry.** Matched
-[views](../art/preview/character-studio/f6/canonical_vs_reduced.jpg),
-[face/hand detail](../art/preview/character-studio/f6/detail_views.jpg) and
-[clay](../art/preview/character-studio/f6/clay_comparison.jpg) show that even
+views,
+face/hand detail and
+clay show that even
 the 5,000-triangle derivative blocks facial features/ears/fingers, collapses
 UV-dense garment regions and creates stretched/missing surface patches;
 1,000 and 400 tiers are unusable for gameplay closeups. Blocking regions are
@@ -1109,7 +1109,7 @@ reports under `art/preview/character-studio/f6/*_verification.json`, scripts
 
 **F6C complete equipped engineering character.** Recipe
 [`dark_elf_complete.json`](../art/preview/character-studio/f6/dark_elf_complete.json)
-and [matched capture](../art/preview/character-studio/f6/complete_character.jpg)
+and matched capture
 assemble an existing dark-elf validation character with all F3–F5 systems:
 short swept hair, corrected blouse, hand-gripped sword (closed fingers),
 forearm-strapped shield, corrected pouch, bracer, knee cloak, saved dynamics
@@ -1205,8 +1205,8 @@ with 36 residual sleeve/LBS crossings), shield×blouse 0 rest pairs and no
 body shield contact through sampled Walking frames; pouch×cloak remains
 75/83 etc. pending the cloth redesign. Legacy fallback remains labelled.
 Evidence: [`grip_equipment.json`](../art/preview/character-studio/cs06r/grip_equipment.json),
-[`grip_before_after.jpg`](../art/preview/character-studio/cs06r/grip_before_after.jpg),
-[`layering_before_after.jpg`](../art/preview/character-studio/cs06r/layering_before_after.jpg).
+`grip_before_after.jpg`,
+`layering_before_after.jpg`.
 Browser workflow regressions passed (Character Studio 132/132, Animation
 Studio 141/141; workspace tests and strict Clippy/fmt green). Owner visual
 acceptance remains pending.
@@ -1276,11 +1276,11 @@ baseline reports an explicit missing-`swept_ponytail` error.
 Evidence: [`cloth_measurements.json`](../art/preview/character-studio/cs06r/cloth_measurements.json),
 [`cloth_browser_verification.json`](../art/preview/character-studio/cs06r/cloth_browser_verification.json),
 [`secondary_browser_verification.json`](../art/preview/character-studio/cs06r/secondary_browser_verification.json),
-matched [`cloth_rest_static_vs_dynamic.jpg`](../art/preview/character-studio/cs06r/cloth_rest_static_vs_dynamic.jpg),
-[`cloth_walk_static_vs_dynamic.jpg`](../art/preview/character-studio/cs06r/cloth_walk_static_vs_dynamic.jpg),
-[`cloth_crouch_static_vs_dynamic.jpg`](../art/preview/character-studio/cs06r/cloth_crouch_static_vs_dynamic.jpg),
-short [`motion_walk_dynamic.gif`](../art/preview/character-studio/cs06r/motion_walk_dynamic.gif)
-and [`motion_walk_dynamic_strip.jpg`](../art/preview/character-studio/cs06r/motion_walk_dynamic_strip.jpg).
+matched `cloth_rest_static_vs_dynamic.jpg`,
+`cloth_walk_static_vs_dynamic.jpg`,
+`cloth_crouch_static_vs_dynamic.jpg`,
+short `motion_walk_dynamic.gif`
+and `motion_walk_dynamic_strip.jpg`.
 Workspace tests (220), strict Clippy/fmt, Grey Hall zone check, Character
 Studio 132/132 and Animation Studio 141/141 passed. Owner visual acceptance
 remains pending; QEM/editor preview and offline interchange remain next.
@@ -1342,14 +1342,14 @@ Evidence under `art/preview/character-studio/cs06r/`:
 [`geometry_measurements.json`](../art/preview/character-studio/cs06r/geometry_measurements.json),
 [`geometry_browser_verification.json`](../art/preview/character-studio/cs06r/geometry_browser_verification.json),
 [`geometry_blender_verification.json`](../art/preview/character-studio/cs06r/geometry_blender_verification.json),
-[`geometry_canonical_vs_qem.jpg`](../art/preview/character-studio/cs06r/geometry_canonical_vs_qem.jpg),
-[`geometry_detail_views.jpg`](../art/preview/character-studio/cs06r/geometry_detail_views.jpg),
-[`geometry_clustering_vs_qem.jpg`](../art/preview/character-studio/cs06r/geometry_clustering_vs_qem.jpg),
-[`geometry_poses_clay.jpg`](../art/preview/character-studio/cs06r/geometry_poses_clay.jpg),
-[`geometry_poses_textured.jpg`](../art/preview/character-studio/cs06r/geometry_poses_textured.jpg),
-[`geometry_tier_comparison.jpg`](../art/preview/character-studio/cs06r/geometry_tier_comparison.jpg),
-[`geometry_editor_workflow.jpg`](../art/preview/character-studio/cs06r/geometry_editor_workflow.jpg),
-[`geometry_editor_panels.jpg`](../art/preview/character-studio/cs06r/geometry_editor_panels.jpg).
+`geometry_canonical_vs_qem.jpg`,
+`geometry_detail_views.jpg`,
+`geometry_clustering_vs_qem.jpg`,
+`geometry_poses_clay.jpg`,
+`geometry_poses_textured.jpg`,
+`geometry_tier_comparison.jpg`,
+`geometry_editor_workflow.jpg`,
+`geometry_editor_panels.jpg`.
 QEM 5000/7500 remain owner-review candidates, not production acceptance
 (hands and blouse stripe stretching are still visibly faceted at closeup);
 reduced preview/export omits live cloth/secondary solvers; no runtime LOD.

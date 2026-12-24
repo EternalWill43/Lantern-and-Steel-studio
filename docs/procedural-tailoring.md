@@ -3,7 +3,7 @@
 Updated 2026-12-23. Experimental engineering plan and review record for Asset Generator
 and Equipment Studio. [MEC](modular-equipment-production.md) owns fitting and
 interoperability. The generator supplies construction, Studio assembles and
-tests, and the [native client](native-3d-runtime.md) consumes derived assets.
+tests, and the native client consumes derived assets.
 The owner's current working limit is **7,500 submitted triangles per dressed
 character**. Visual acceptance, production promotion and deployment are separate.
 
@@ -204,8 +204,8 @@ layer fitting.
   can hold the editing session while running. No fitting runs per game frame.
 
 ```sh
-scripts/cargo-cache.sh linux-x86_64-dev test -p character-studio --test surface_tunic -- --nocapture
-scripts/cargo-cache.sh linux-x86_64-dev run -q -p character-studio --bin assetgen -- validate tools/character-studio/assets/equipment_studio/fixtures/tailored_linen.json --preset dark_elf_female
+cargo test -p character-studio --test surface_tunic -- --nocapture
+cargo run -q -p character-studio --bin assetgen -- validate tools/character-studio/assets/equipment_studio/fixtures/tailored_linen.json --preset dark_elf_female
 ```
 
 ## Results and review gates
