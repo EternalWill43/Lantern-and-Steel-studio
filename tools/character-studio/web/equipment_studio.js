@@ -31,6 +31,8 @@
     bodyGeomBase: null,
     clips: [],
     clipTracks: new Map(),
+    clipList: null,
+    armsKey: '',
     clip: null,
     time: 0,
     playing: true,
@@ -498,30 +500,22 @@
     group.visible = !piece.hidden;
   }
 
-  function buildClipTracks(payload) {
-    const tracks = new Map();
-    for (const clip of (payload.clips || [])) {
-      const frames = (clip.joint_local_matrices || []).map((frame) => {
-        const out = [];
-        for (const arr of frame) {
-          const m = new THREE.Matrix4().fromArray(arr);
-          const p = new THREE.Vector3(), q = new THREE.Quaternion(), s = new THREE.Vector3();
-          m.decompose(p, q, s);
-          out.push({ p, q, s });
-        }
-        return out;
-      });
-      tracks.set(clip.id, frames);
-    }
-    state.clipTracks = tracks;
+  // Decomposed joint tracks of one clip, kept until the arms change.
+  function installTrack(clip) {
+    const p = () => ({ p: new THREE.Vector3(), q: new THREE.Quaternion(), s: new THREE.Vector3() });
+    const m = new THREE.Matrix4();
+    const frames = (clip.joint_local_matrices || []).map((frame) => frame.map((arr) => {
+      const out = p();
+      m.fromArray(arr).decompose(out.p, out.q, out.s);
+      return out;
+    }));
+    state.clipTracks.set(clip.id, { frames, times: clip.sample_times || [] });
   }
 
   function applyClipAt(clipId, time) {
-    const clip = state.clips.find((c) => c.id === clipId);
-    if (!clip) return;
-    const frames = state.clipTracks.get(clipId);
-    if (!frames || !frames.length) return;
-    const times = clip.sample_times || [];
+    const track = state.clipTracks.get(clipId);
+    if (!track?.frames.length) return;
+    const { frames, times } = track;
     let a = 0, b = 0, alpha = 0;
     if (frames.length === 1 || times.length < 2) { a = b = 0; }
     else if (time <= times[0]) { a = b = 0; }
@@ -1050,12 +1044,25 @@
     renderDiagnostics();
   }
 
+  // The arms depend on the body and the outfit, so tracks go stale with them.
+  function installClipList(list) {
+    const { groups, ...arms } = list;
+    const key = JSON.stringify(arms);
+    const changed = key !== state.armsKey;
+    if (changed) state.clipTracks = new Map();
+    state.armsKey = key;
+    state.clipList = list;
+    state.clips = groups.flatMap((g) => g.clips);
+    return changed;
+  }
+
   function populateClips() {
-    state.clips = state.payload.clips || [];
-    buildClipTracks(state.payload);
+    installClipList(state.payload.clip_list);
+    state.clipTracks = new Map();
+    state.payload.clips.forEach(installTrack);
     const host = $('es-clips');
     host.replaceChildren();
-    for (const clip of state.clips) {
+    for (const clip of state.payload.clips) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn small es-clip-btn';
@@ -1064,37 +1071,92 @@
       btn.addEventListener('click', () => selectClip(clip.id));
       host.appendChild(btn);
     }
-    selectClip(state.clips[0]?.id || 'neutral_idle');
+    $('es-clip-select').replaceChildren(...state.clipList.groups.map((g) => {
+      const group = document.createElement('optgroup');
+      group.label = g.label;
+      group.append(...g.clips.map((c) => new Option(c.label, c.id)));
+      return group;
+    }));
+    // An edit keeps the clip and moment being looked at.
+    const keep = state.clips.find((c) => c.id === state.clip?.id);
+    if (keep) selectClip(keep.id, { time: state.time, playing: state.playing });
+    else selectClip(state.clips[0].id);
   }
 
-  function selectClip(id) {
+  // Edits that did not reload the preview can still move the arms.
+  async function refreshClips() {
+    if (installClipList(await fetchJson('/api/equipment-studio/clips')) && state.clip) {
+      await selectClip(state.clip.id, { time: state.time, playing: state.playing });
+    }
+  }
+
+  function clipNote(clip) {
+    const list = state.clipList;
+    const group = list.groups.find((g) => g.clips.includes(clip));
+    const parts = [`${clip.source} · ${Number(clip.duration_s || 0).toFixed(2)} s.`];
+    if (!group.sweep) parts.push('Unchanged source clip, for comparison. Garments are not fitted to it.');
+    else if (clip.source.endsWith('arm carriage') || group.id === 'normal_gaits') {
+      const arms = list.arm_carriage.arms.map((a) => `${a.joint.includes('Left') ? 'left' : 'right'} ${a.out_deg.toFixed(1)}°`);
+      parts.push(`Arms held out for this body and outfit: ${arms.join(', ')}.`);
+    }
+    const cleared = list.arm_clearances.find((c) => c.clip === clip.id);
+    if (cleared) parts.push(`Right arm turned up to ${cleared.peak_deg.toFixed(1)}° clear of the head.`);
+    return parts.join(' ');
+  }
+
+  async function selectClip(id, { time = 0, playing = true } = {}) {
     const clip = state.clips.find((c) => c.id === id);
     if (!clip) return;
     state.clip = clip;
-    state.time = 0;
-    state.playing = true;
-    $('es-play-btn').textContent = 'Pause';
-    $('es-clip-note').textContent = `${clip.source} · ${Number(clip.duration_s || 0).toFixed(2)} s`;
+    state.time = clamp(time, 0, clip.duration_s || 0);
+    state.playing = playing;
+    $('es-play-btn').textContent = playing ? 'Pause' : 'Play';
+    $('es-clip-note').textContent = clipNote(clip);
+    $('es-clip-select').value = id;
     document.querySelectorAll('.es-clip-btn').forEach((b) => b.classList.toggle('active', b.dataset.clip === id));
-    applyClipAt(id, 0);
+    if (!state.clipTracks.has(id)) {
+      const arms = state.armsKey;
+      try {
+        const track = await fetchJson(`/api/equipment-studio/clip?id=${encodeURIComponent(id)}`);
+        if (arms !== state.armsKey) return;
+        installTrack(track);
+      } catch (err) {
+        if (state.clip === clip) $('es-clip-note').textContent = `Could not load this clip: ${err.message}`;
+        return;
+      }
+    }
+    if (state.clip === clip) applyClipAt(id, state.time);
   }
 
-  // One line per clip: is it clean, how deep is the worst contact and whose
-  // fault is it. Raw pair counts stay in the downloaded report.
+  // One line per clip that has something to say, then a count of the clean
+  // ones. Raw pair counts stay in the downloaded report.
   function sweepLine(clip) {
-    const row = document.createElement('div');
-    const deepest = clip.frames.flatMap((f) => f.contacts.map((c) => ({ ...c, time: f.time_s })))
+    const deepest = (list) => clip.frames.flatMap((f) => f[list].map((c) => ({ ...c, time: f.time_s })))
       .reduce((a, c) => (!a || c.max_depth_mm > a.max_depth_mm ? c : a), null);
-    let text = `${clip.id}: no contacts in ${clip.samples} samples`;
-    if (deepest) {
-      const cause = clip.fit_depth_mm > 0.05
+    const at = (c) => `${c.max_depth_mm.toFixed(1)} mm deepest, ${c.mesh} into ${c.against} at ${c.time.toFixed(2)} s`;
+    const notes = [];
+    const gear = deepest('contacts'), weapon = deepest('weapon_contacts');
+    if (gear) {
+      notes.push(`${at(gear)}; ${clip.fit_depth_mm > 0.05
         ? `${clip.fit_depth_mm.toFixed(1)} mm where the garment had room (fit)`
-        : 'the body closes the space there (pose)';
-      text = `${clip.id}: ${deepest.max_depth_mm.toFixed(1)} mm deepest, ${deepest.mesh} into ${deepest.against} at ${deepest.time.toFixed(2)} s; ${cause}`;
+        : 'the body closes the space there (pose)'}`);
     }
-    if (clip.peak_hand_hip_pairs) text += '. The bare hand also cuts the hip in this clip';
-    row.textContent = text;
+    if (weapon) notes.push(`weapon: ${at(weapon)}`);
+    if (clip.hand_hip_pairs) notes.push('the bare hand cuts the hip');
+    if (clip.leg_pairs) notes.push('the bare legs cut each other');
+    if (clip.arm_head_pairs) notes.push('the bare arm cuts the head');
+    if (!notes.length) return null;
+    const row = document.createElement('div');
+    row.textContent = `${clip.label}: ${notes.join('. Also ')}`;
     return row;
+  }
+
+  function sweepSummary(report) {
+    const lines = report.clips.map(sweepLine).filter(Boolean);
+    const clean = document.createElement('div');
+    const samples = report.clips.reduce((n, c) => n + c.samples, 0);
+    clean.textContent = `${report.clips.length - lines.length} of ${report.clips.length} clips have no contacts (${samples} samples).`;
+    return [clean, ...lines];
   }
 
   function motionFitSummary(pieces) {
@@ -1275,6 +1337,7 @@
       renderDiagnostics();
       refreshOverlays();
       toastFit(piece, `Piece '${slot}' updated independently`);
+      await refreshClips();
     } catch (err) {
       state.lastValidation = {
         ok: false,
@@ -1313,6 +1376,7 @@
       renderDiagnostics();
       refreshOverlays();
       if (successMessage) toast(successMessage);
+      await refreshClips();
     } catch (err) {
       toast(`Piece state change failed: ${err.message}`, true);
     }
@@ -1337,6 +1401,7 @@
       renderDiagnostics();
       refreshOverlays();
       toast(`Removed piece '${slot}'`);
+      await refreshClips();
     } catch (err) {
       toast(`Remove failed: ${err.message}`, true);
     }
@@ -1497,13 +1562,14 @@
         handleApplyPiece();
       };
     }
+    $('es-clip-select').onchange = (e) => selectClip(e.target.value);
     $('es-tier').onchange = renderDiagnostics;
     for (const id of ['es-budget', 'es-sweep']) {
       $(id).onclick = async () => {
         const sweep = id === 'es-sweep';
         const limit = $('es-tier').value;
         const status = $('es-analysis');
-        status.textContent = sweep ? 'Checking all stored samples…' : 'Reducing and validating export…';
+        status.textContent = sweep ? 'Checking every sample of every clip. This takes several seconds…' : 'Reducing and validating export…';
         $(id).disabled = true;
         try {
           const res = await fetch(`/api/equipment-studio/${sweep ? 'sweep' : 'export?budget=' + limit}`);
@@ -1514,7 +1580,7 @@
           const blob = await res.blob();
           if (sweep) {
             const report = JSON.parse(await blob.text());
-            status.replaceChildren(...report.clips.map(sweepLine));
+            status.replaceChildren(...sweepSummary(report));
             const bent = [...new Set(report.clips.flatMap(c => (c.rigidity || []).filter(r => r.plate && r.max_edge_change_mm > 0.1).map(r => r.mesh)))];
             if (bent.length) {
               const row = document.createElement('div');
@@ -1654,7 +1720,7 @@
     try {
       await reloadPreview();
       const q = new URLSearchParams(window.location.search);
-      if (q.get('clip') && state.clips.some((c) => c.id === q.get('clip'))) selectClip(q.get('clip'));
+      if (q.get('clip') && state.clips.some((c) => c.id === q.get('clip'))) await selectClip(q.get('clip'));
       if (q.get('time')) state.time = clamp(Number(q.get('time')) || 0, 0, state.clip?.duration_s || 1);
       if (q.get('paused') === '1') { state.playing = false; $('es-play-btn').textContent = 'Play'; }
       if (q.get('clay') === '1') $('es-clay-btn').click();

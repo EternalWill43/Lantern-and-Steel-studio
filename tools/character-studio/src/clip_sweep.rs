@@ -9,13 +9,11 @@ use crate::arm_carriage::below;
 use crate::assets::AssetPack;
 use crate::equipment_studio::EquipmentSession;
 use crate::glb::ExtraSkinnedMesh;
-use crate::morph::evaluate;
 use crate::motion_fit::{
     ContactRuler, Motion, MotionSample, canonical_to_mm, depth_between, parallel, skin_topology,
     workers,
 };
 use crate::motion_set::{clip_set, dressed};
-use crate::preset::CharacterState;
 use crate::rig::FittedRig;
 use crate::rigid_armor::Rigidity;
 use anyhow::{Context, Result, ensure};
@@ -201,40 +199,39 @@ pub struct Weapon {
 /// Sword and shield as Animation Studio attaches them to this body.
 pub fn weapons(
     pack: &AssetPack,
-    fit_state: &CharacterState,
     fitted: &FittedRig,
+    base_positions: &[f32],
 ) -> Result<Vec<Weapon>> {
-    let kit = [("sword_proxy", "RightHand"), ("shield_proxy", "LeftForeArm")];
-    let mut state = fit_state.clone();
-    for (id, _) in kit {
-        state.parts.insert(id.into(), json!({"visible":true}));
-    }
-    let evaluation = evaluate(pack, &state).map_err(|e| anyhow::anyhow!("weapon parts: {e}"))?;
-    kit.iter()
-        .map(|&(id, limb)| {
-            let part = evaluation
-                .modular_parts
-                .iter()
-                .find(|p| p.id == id)
-                .with_context(|| format!("part '{id}' missing"))?;
+    let kit = [
+        ("sword_proxy", "RightHand"),
+        ("shield_proxy", "LeftForeArm"),
+    ];
+    let parts = kit
+        .map(|(id, _)| (id.to_string(), json!({"visible":true})))
+        .into();
+    kit.into_iter()
+        .map(|(id, limb)| {
             let asset = pack.parts.get(id).context("part asset missing")?;
-            let verts: Vec<_> = part
-                .positions
+            let rest = pack
+                .parts
+                .fit_part_rest_positions(asset, &parts, base_positions, fitted, None)
+                .map_err(|e| anyhow::anyhow!("fit part '{id}': {e}"))?;
+            let rest: Vec<_> = rest
                 .chunks_exact(3)
                 .map(|p| [p[0], p[1], p[2]].map(f64::from))
                 .collect();
+            ensure!(
+                rest.len() == asset.weights.len(),
+                "part '{id}' has {} vertices but {} weights",
+                rest.len(),
+                asset.weights.len()
+            );
             let limb = format!("mixamorig:{limb}");
             let limb = fitted.joints.iter().position(|j| j.name == limb);
             let carried_by = below(fitted, limb.context("weapon joint missing")?);
-            ensure!(
-                verts.len() == asset.weights.len(),
-                "part '{id}' has {} vertices but {} weights",
-                verts.len(),
-                asset.weights.len()
-            );
             Ok(Weapon {
                 name: id.strip_suffix("_proxy").unwrap_or(id),
-                rest: canonical_to_mm(&verts),
+                rest: canonical_to_mm(&rest),
                 faces: asset.mesh.triangle_vertices.clone(),
                 weights: asset.weights.clone(),
                 carried_by,
@@ -312,12 +309,7 @@ pub fn sweep(pack: &AssetPack, session: &EquipmentSession) -> Result<Value> {
         .iter()
         .map(|w| {
             gear.iter()
-                .map(|g| {
-                    g.mesh
-                        .weights
-                        .iter()
-                        .any(|v| !w.carried_by[heaviest(v)])
-                })
+                .map(|g| g.mesh.weights.iter().any(|v| !w.carried_by[heaviest(v)]))
                 .collect()
         })
         .collect();
@@ -370,11 +362,7 @@ pub fn sweep(pack: &AssetPack, session: &EquipmentSession) -> Result<Value> {
             // A part wholly below skin crosses nothing and has no pairs. Any
             // one of its vertices gives it away.
             let mut submerged = vec![];
-            if hits.pairs > 0
-                || g.parts
-                    .iter()
-                    .any(|&v| ruled().depth(p.verts[v]) > 0.)
-            {
+            if hits.pairs > 0 || g.parts.iter().any(|&v| ruled().depth(p.verts[v]) > 0.) {
                 submerged = ruled().submerged(&p.verts, &g.faces);
                 affected.extend(&submerged);
             }
@@ -412,10 +400,11 @@ pub fn sweep(pack: &AssetPack, session: &EquipmentSession) -> Result<Value> {
                 .map(|w| Posed::new(sample.pose(&w.rest, &w.weights)))
                 .collect();
             for (i, (w, p)) in weapons.iter().zip(&held).enumerate() {
-                let mut report = |against: &str, hits: Hits, depth: f64, roles: BTreeSet<String>| {
-                    struck.push(json!({"mesh":w.name,"against":against,"pairs":hits.pairs,
+                let mut report =
+                    |against: &str, hits: Hits, depth: f64, roles: BTreeSet<String>| {
+                        struck.push(json!({"mesh":w.name,"against":against,"pairs":hits.pairs,
                         "capped":hits.capped,"max_depth_mm":round2(depth),"body_roles":roles}));
-                };
+                    };
                 let hits = cross(&flesh, &weapon_skin[i], p, &w.faces);
                 if hits.pairs > 0 {
                     let depth = hits
@@ -505,10 +494,12 @@ pub fn sweep(pack: &AssetPack, session: &EquipmentSession) -> Result<Value> {
             "worst_sample":worst,"worst_time_s":clip.sample_times[worst],"rigidity":rigidity.report(),"frames":list}),
         );
     }
-    Ok(json!({"body_hash":ch.body_hash,"assembly":session.assembly_summary(),
+    Ok(
+        json!({"body_hash":ch.body_hash,"assembly":session.assembly_summary(),
         "arm_carriage":dressed.report,"arm_carriage_armed":dressed.armed_report,
         "arm_clearances":dressed.clearances,"clips":out,
         "scope":"Every stored sample of every swept clip in clip_set.json; full body vs gear, cross-slot and plate section pairs. Hand/fingers vs pelvis/thigh, left vs right lower leg and arms vs head and neck are bare-body counts by dominant joint and are excluded from gear totals. No subframe, general self-collision or visibility guarantee.",
         "weapons":"The sword and shield proxies are swept in guarded and combat clips. Contacts with the limb that carries them, or gear riding only on that limb, are left out; weapon pairs are never part of gear totals.",
-        "depth":"max_depth_mm is the deepest sampled gear point below posed skin or an inner layer. fit_depth_mm counts only points whose resting space over the covered skin is still free in that pose, so the garment itself is at fault. The rest is the bare body folding, or another limb pressing, into the space the garment occupies."}))
+        "depth":"max_depth_mm is the deepest sampled gear point below posed skin or an inner layer. fit_depth_mm counts only points whose resting space over the covered skin is still free in that pose, so the garment itself is at fault. The rest is the bare body folding, or another limb pressing, into the space the garment occupies."}),
+    )
 }

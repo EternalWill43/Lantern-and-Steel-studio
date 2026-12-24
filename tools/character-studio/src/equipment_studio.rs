@@ -509,7 +509,7 @@ pub fn build_character_data(
             }),
         );
     }
-    let weapons = crate::clip_sweep::weapons(pack, &fit_state, &fitted)?;
+    let weapons = crate::clip_sweep::weapons(pack, &fitted, &base_positions)?;
     let fit = crate::motion_set::fit_motion(pack, &fitted, &body_surface, &clips)
         .context("build the poses to fit against")?;
     Ok(CharacterData {
@@ -3369,6 +3369,24 @@ pub fn sweep_clips(pack: &AssetPack, session: &EquipmentSession) -> Result<Value
     crate::clip_sweep::sweep(pack, session)
 }
 
+/// Clip names, groups and arm angles for the current outfit, without samples.
+pub fn clip_listing(pack: &AssetPack, session: &EquipmentSession) -> Result<Value> {
+    crate::motion_set::dressed(pack, session)?.listing()
+}
+
+/// Every sample of one clip, as the current outfit wears it.
+pub fn clip_samples(
+    pack: &AssetPack,
+    session: &EquipmentSession,
+    id: &str,
+) -> Result<Option<Value>> {
+    let dressed = crate::motion_set::dressed(pack, session)?;
+    let Some(clip) = dressed.clip(id) else {
+        return Ok(None);
+    };
+    Ok(pose_clip_entry(pack, &session.character, &[clip])?.pop())
+}
+
 fn clipping_snapshot(pack: &AssetPack, session: &EquipmentSession) -> Result<Value> {
     let character = &session.character;
     let rest_state = RigState::rest(&pack.rig.spec.rig_id);
@@ -3427,6 +3445,7 @@ fn clipping_snapshot(pack: &AssetPack, session: &EquipmentSession) -> Result<Val
         }));
     }
     let mut pose_samples = Vec::new();
+    let dressed = crate::motion_set::dressed(pack, session)?;
     let sample_specs = [
         ("neutral_idle", 0.0_f64),
         ("walk", 0.25_f64),
@@ -3434,7 +3453,7 @@ fn clipping_snapshot(pack: &AssetPack, session: &EquipmentSession) -> Result<Val
         ("sword_attack", 0.40_f64),
     ];
     for (clip_id, t) in sample_specs {
-        let Some(clip) = character.clips.iter().find(|c| c.id == clip_id) else {
+        let Some(clip) = dressed.clip(clip_id) else {
             continue;
         };
         let Some(si) = clip
@@ -3829,6 +3848,7 @@ struct ReducedMotion {
 fn reduced_motion_report(
     pack: &AssetPack,
     ch: &CharacterData,
+    clips: &[&FighterClip],
     body: &[crate::reduce::ReducedMeshData],
     equipment: &[ExtraSkinnedMesh],
 ) -> Result<ReducedMotion> {
@@ -3866,7 +3886,7 @@ fn reduced_motion_report(
             })
         })
         .collect();
-    for clip in &ch.clips {
+    for clip in clips {
         let mut peak = 0;
         let mut worst = 0;
         let mut any_capped = false;
@@ -3939,8 +3959,9 @@ fn export_outfit(
             rec.recipe_sha256.clone(),
         );
     }
-    let anims: Vec<GlbAnimation> = character
-        .clips
+    let dressed = crate::motion_set::dressed(pack, session)?;
+    let clips = dressed.basic()?;
+    let anims: Vec<GlbAnimation> = clips
         .iter()
         .map(|c| GlbAnimation {
             name: c.id.clone(),
@@ -4059,7 +4080,7 @@ fn export_outfit(
                     );
                 }
             }
-            let motion = reduced_motion_report(pack, character, &meshes, &extra_meshes)?;
+            let motion = reduced_motion_report(pack, character, &clips, &meshes, &extra_meshes)?;
             Ok((topo, meshes, motion, rest))
         };
         let mut candidate = derive(&BTreeSet::new())?;
@@ -4120,6 +4141,7 @@ fn export_outfit(
 
 pub fn build_full_report(pack: &AssetPack, session: &EquipmentSession) -> Result<Value> {
     let clipping = clipping_snapshot(pack, session)?;
+    let dressed = crate::motion_set::dressed(pack, session)?;
     let glb = export_session_glb(pack, session)?;
     let parsed = parse_glb(&glb.bytes).ok();
     let parsed_summary = parsed.map(|p| {
@@ -4168,13 +4190,15 @@ pub fn build_full_report(pack: &AssetPack, session: &EquipmentSession) -> Result
         "recipe_contract": "las_equipment_rig_v1",
         "all_piece_weights_normalized_max4": session.compiled.values().all(|c| c.rigging["all_weights_normalized_max4"] == true),
         "unsupported_auxiliary_deformation_slots": session.pieces.iter().filter(|r| session.compiled.get(&r.slot).is_some_and(|c| !c.auxiliary_remapped.is_empty())).map(|r| r.slot.clone()).collect::<Vec<_>>(),
-        "clips": session.character.clips.iter().map(|c| json!({
+        "clips": dressed.basic()?.iter().map(|c| json!({
             "id": c.id, "label": c.label, "source": c.source, "looped": c.looped,
             "duration_s": c.duration_s, "sample_count": c.states.len(),
             "finite_transforms": c.local_matrices.iter().flatten().flatten().all(|v| v.is_finite()),
         })).collect::<Vec<_>>(),
+        "arm_carriage": dressed.report,
+        "arm_clearances": dressed.clearances,
         "deformation_modes_supported": ["rigid_single_joint", "flexible_weighted", "inherited_body_weights", "rigid_weighted", "articulated_rigid / articulated as declared by recipe rig modes"],
-        "notes": "Selected character evaluated rig, existing idle/walk/guard/attack clips and las_equipment_rig_v1 skinning are reused. Auxiliary chains are not simulated; they are conservatively remapped to canonical parent joints and reported."
+        "notes": "Selected character evaluated rig, idle/guard clips, the walk and attack with their arms turned clear of the body, and las_equipment_rig_v1 skinning are reused. Auxiliary chains are not simulated; they are conservatively remapped to canonical parent joints and reported."
     });
     Ok(json!({
         "schema": "las.equipment_studio.fit_validation_report",

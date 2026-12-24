@@ -156,6 +156,28 @@
     }
     return { rotations, translations };
   }
+  // Sample a clip with the turns listed for it in config.clip_turns added.
+  // Mirrors sample_turned in crates/pose-compose.
+  function turnJoint({ joint, axis, keys }, t, weight, rotations) {
+    let i = 0;
+    while (i < keys.length && keys[i][0] <= t) i++;
+    const a = keys[i - 1], b = keys[i];
+    const deg = a && b ? a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]) : (a || b || [0, 0])[1];
+    rotations[joint] = quatMul(quatAxisAngle(axis, deg * weight * Math.PI / 180), rotations[joint]);
+  }
+  /** Turns left for after a clip's own hand targets are solved. */
+  function applySolvedTurns(config, clipId, clipTimeS, weight, rotations) {
+    for (const turn of config.clip_turns?.[clipId] || []) if (turn.after_ik) turnJoint(turn, clipTimeS, weight, rotations);
+  }
+  function sampleTurned(turns, id, clip, timeS, looped) {
+    const out = sampleClip(clip, timeS, looped);
+    const list = turns?.[id];
+    if (!list) return out;
+    const duration = Math.max(Number(clip.duration_s) || 0, clip.frames[clip.frames.length - 1]?.time || 0);
+    const t = timelineTime(timeS, duration, looped);
+    for (const turn of list) if (!turn.after_ik) turnJoint(turn, t, 1, out.rotations);
+    return out;
+  }
   function eventWindow(ev, clips) {
     const clip = clips[ev.clip_id];
     if (!clip) throw new Error(`layer '${ev.id}' references unknown clip '${ev.clip_id}'`);
@@ -429,7 +451,7 @@
     }
     return { weights, smoothedSpeed, locoWeight };
   }
-  function sampleDirectionalBase(cfg, clips, locoClockTime, timelineTime, n, claims, activeLayers, conflicts) {
+  function sampleDirectionalBase(cfg, turns, clips, locoClockTime, timelineTime, n, claims, activeLayers, conflicts) {
     const vel = directionalVelocityAt(cfg, locoClockTime);
     const speed = speed2(vel);
     const distance = directionalDistanceAt(cfg, locoClockTime);
@@ -453,7 +475,7 @@
       for (const w of weights) {
         const clip = clips[w.clip_id]; if (!clip) throw new Error(`directional clip '${w.clip_id}' missing`);
         const p = (((phase + (w.phase_offset_cycles || 0)) % 1) + 1) % 1;
-        const sample = sampleClip(clip, p * clip.duration_s, true);
+        const sample = sampleTurned(turns, w.clip_id, clip, p * clip.duration_s, true);
         if (blended) {
           cumulative += w.weight;
           const alpha = cumulative > 1e-12 ? w.weight / cumulative : 0;
@@ -479,7 +501,7 @@
       const clip = clips[ov.clip_id]; if (!clip) throw new Error(`directional upper override clip '${ov.clip_id}' missing`);
       const ts = (typeof performance !== 'undefined' ? performance.now() : Date.now());
       const localT = ((timelineTime % Math.max(1e-9, clip.duration_s)) + Math.max(1e-9, clip.duration_s)) % Math.max(1e-9, clip.duration_s);
-      const sample = sampleClip(clip, localT, true);
+      const sample = sampleTurned(turns, cfg.upper_override.clip_id, clip, localT, true);
       clipMs += (typeof performance !== 'undefined' ? performance.now() : Date.now()) - ts;
       const layerId = `family:${cfg.family_id || 'locomotion'}`;
       const ta = (typeof performance !== 'undefined' ? performance.now() : Date.now());
@@ -534,11 +556,11 @@
     const activeLayers = [];
     let pose, locoTimeOut, directionalResult = null, clipSamplingMs = 0;
     if (config.directional) {
-      const res = sampleDirectionalBase(config.directional, clips, locoClockRaw, timeS, n, claims, activeLayers, conflicts);
+      const res = sampleDirectionalBase(config.directional, config.clip_turns, clips, locoClockRaw, timeS, n, claims, activeLayers, conflicts);
       pose = res.pose; clipSamplingMs = res.clipMs; directionalResult = res.directional; locoTimeOut = locoClockRaw;
     } else {
       const tSample0 = (typeof performance !== 'undefined' ? performance.now() : Date.now());
-      pose = sampleClip(locoClip, locoTime, !!config.locomotion_looped);
+      pose = sampleTurned(config.clip_turns, config.locomotion_clip_id, locoClip, locoTime, !!config.locomotion_looped);
       clipSamplingMs = (typeof performance !== 'undefined' ? performance.now() : Date.now()) - tSample0;
       locoTimeOut = locoTime;
     }
@@ -564,7 +586,7 @@
       const localTime = (timeS - start) * speed;
       const sourceTime = ev.retiming && ev.retiming.length ? retimeToSource(ev.retiming, localTime) : localTime;
       const ts = (typeof performance !== 'undefined' ? performance.now() : Date.now());
-      const layerPose = sampleClip(clip, sourceTime, !!ev.looped);
+      const layerPose = sampleTurned(config.clip_turns, ev.clip_id, clip, sourceTime, !!ev.looped);
       clipSamplingMs += (typeof performance !== 'undefined' ? performance.now() : Date.now()) - ts;
       activeLayers.push({ id: ev.id, effective_envelope: eff, priority: ev.priority, order: ev.order || 0 });
       for (let j = 0; j < n; j++) {
@@ -1412,9 +1434,9 @@
   }
 
   return {
-    SEQUENCE_DT, layerMask, layerRuntime, advanceLayers, layerWork, evaluateLayers, carriageTurn, carryArms, applyAim, sampleFlat, flatClip, sequenceInput, runSequence,
+    SEQUENCE_DT, lookAmount, layerMask, layerRuntime, advanceLayers, layerWork, evaluateLayers, carriageTurn, carryArms, applyAim, sampleFlat, flatClip, sequenceInput, runSequence,
     IDENTITY_Q, quatNormalize, quatMul, quatSlerp, smoothstep, timelineTime, sampleClip,
-    compose, applyClaimAwareConstraint, quatInv, quatAxisAngle, quatRotationBetween,
+    compose, applySolvedTurns, applyClaimAwareConstraint, quatInv, quatAxisAngle, quatRotationBetween,
     applyWorldDeltaToLocal, aimYawPitch, worldAimQuat, twoBoneIk,
     directionalVelocityAt, directionalInputVelocityAt, directionalRawVelocityAtTime, directionalDistanceAt,
     directionalWeightsFromSlots, integrateSpeed, actorLocalToWorldXY, actorWorldToLocalXY,

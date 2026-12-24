@@ -48,7 +48,7 @@
     timelineTime: 0, playing: false, loop: true, speed: 1,
     selectedEvent: 'gesture', selectedJoint: 'mixamorig:Spine2',
     muted: new Set(), solo: null,
-    viewer: null, lastEval: null, bindToken: 0,
+    viewer: null, lastEval: null, bindToken: 0, armToken: 0, armTurns: null, armBody: '', armsClear: true,
     profile: { frames: [], current: null, fps: 0, rafHz: 0, poseHz: 0, frameCount: 0, lastFpsTime: performance.now(), lastUiUpdate: 0,
       rafTicks: 0, evaluatedPoses: 0, renderedFrames: 0, windowStart: performance.now(), windowRaf: 0, windowEval: 0, windowRender: 0 },
     lastError: null, ready: false,
@@ -259,12 +259,49 @@
     applyPartsToState();
     await refreshEquipmentAndBind();
   }
+  // How far this body needs its arms turned to miss hips and head. Measured
+  // once per body or outfit; playback only reads it.
+  async function fetchArmTurns() {
+    const st = { ...clone(studio.state), rig: null, parts: {}, materials: undefined };
+    const body = JSON.stringify(st);
+    if (body === studio.armBody) return; // clothes do not change the turns
+    studio.armBody = body;
+    const token = ++studio.armToken;
+    try {
+      const res = await fetch('/api/studio/arm-clearance', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ state: st }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
+      if (token === studio.armToken) studio.armTurns = data;
+    } catch (err) {
+      if (token === studio.armToken) { studio.armBody = ''; toast(`Arm clearance not updated: ${err.message}`, true); }
+    }
+    syncArmTurnsUi();
+  }
+  /** Turns the composer adds to walks and the attack. Stored clips never
+   *  change; editing one shows it exactly as stored. */
+  function clipTurns() {
+    const a = studio.armTurns;
+    if (!a || !studio.armsClear || studio.authoringActive) return {};
+    return a.clip_turns;
+  }
+  function syncArmTurnsUi() {
+    const a = studio.armTurns, box = $('studio-arms-clear');
+    if (!box) return;
+    box.checked = studio.armsClear;
+    if (!a) return;
+    const arms = (list) => list.map((x) => `${x.joint.includes('Left') ? 'left' : 'right'} ${x.out_deg.toFixed(1)}°`).join(', ');
+    box.parentElement.title = `Forward walk: ${arms(a.walks.find((w) => w.clip === 'locomotion_walk_fwd_v1').arms)}. `
+      + a.clearances.map((c) => `Attack: right arm up to ${c.peak_deg.toFixed(1)}° clear of the head.`).join(' ')
+      + ' Untick to play the stored clips as they are.';
+  }
   async function refreshEquipmentAndBind() {
     for (const id of studio.activeParts) { await ensurePartDetail(id); ensurePartMesh(id); }
     applyPartsToState();
     applyBodyMask();
     applyEquipmentMaterials();
-    await fetchBind();
+    await Promise.all([fetchBind(), fetchArmTurns()]);
   }
 
   // ---------- Three.js viewer ----------
@@ -629,6 +666,7 @@
       locomotion_looped: !!studio.config.locomotion_looped,
       locomotion_speed: Number(studio.config.locomotion_speed),
       directional: studio.config.directional ? clone(studio.config.directional) : null,
+      clip_turns: clipTurns(),
       events,
     };
   }
@@ -1911,6 +1949,7 @@
         leftShield = applyShieldJS(cfgSh, q, tr, ownClaims, actor, true);
         if (leftShield && leftShield.equipment_orientation_delta_xyzw) authoredShieldDelta = leftShield.equipment_orientation_delta_xyzw;
       }
+      Q.applySolvedTurns(composeCfg, activeAuthored.meta.clip_id, activeAuthored.sample_source_time_s, activeAuthored.envelope, q);
       authoredResult = {
         clip_id: activeAuthored.meta.clip_id, event_id: activeAuthored.ev.id,
         local_time_s: activeAuthored.sample_source_time_s,
@@ -3143,6 +3182,7 @@
     });
     $('studio-joint-select').addEventListener('change', (e) => { studio.selectedJoint = e.target.value; studio.poseDirty = true; requestStudioFrame(); if (studio.lastEval) updateInspector(studio.lastEval); });
     $('studio-show-skeleton').addEventListener('change', (e) => { studio.skeletonVisible = e.target.checked; if (studio.viewer) studio.viewer.skel.visible = e.target.checked; evaluateAndRender(true); });
+    $('studio-arms-clear').addEventListener('change', (e) => { studio.armsClear = e.target.checked; evaluateAndRender(true); });
     $('studio-show-shield').addEventListener('change', (e) => { studio.shieldVisible = e.target.checked; evaluateAndRender(true); });
     const showSword = $('studio-show-sword');
     if (showSword) showSword.addEventListener('change', (e) => { studio.swordVisible = e.target.checked; evaluateAndRender(true); });
@@ -6309,8 +6349,9 @@
     syncInteractiveUi();
   }
   function buildExportConfigJS() {
-    const def = studio.attackDraft; if (!def) return studio.config;
-    const config = clone(studio.config);
+    const def = studio.attackDraft;
+    const config = { ...clone(studio.config), clip_turns: clipTurns() };
+    if (!def) return config;
     // Canonical retimed attack preview composition: base locomotion (including
     // directional family/mode) + the attack layer + active constraints. Do not
     // leak transient interactive events into the reproducible export.
@@ -6655,6 +6696,8 @@
     waitForReady: () => readyPromise,
     getPayload: () => studio.payload,
     getConfig: () => clone(studio.config),
+    getArmTurns: () => clone(studio.armTurns),
+    setArmsClear: (on) => { studio.armsClear = !!on; syncArmTurnsUi(); return evaluateAndRender(true); },
     getTimeline: () => ({
       time: studio.timelineTime, duration: studio.timeline.duration_s, loop: studio.loop,
       speed: studio.speed, playing: studio.playing, loopedLocomotion: studio.config.locomotion_looped,

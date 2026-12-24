@@ -68,9 +68,15 @@
     {"id": "look_guard_walk", "label": "Guarded walk, looking to every limit", "stance": true, "move": [0, 1]},
     {"id": "look_walk", "label": "Normal walk, looking to every limit", "move": [0, 1], "rings": [1.0, 0.6]}
   ],
+  "timeline_walks": [
+    "mixamo_walking__in_place", "mixamo_walking__root_motion", "locomotion_walk_fwd_v1", "locomotion_walk_fr_v1",
+    "locomotion_walk_right_v1", "locomotion_walk_br_v1", "locomotion_walk_back_v1", "locomotion_walk_bl_v1",
+    "locomotion_walk_left_v1", "locomotion_walk_fl_v1"
+  ],
   "clearances": [
     {
       "clip": "sword_attack",
+      "timeline_clip": "authored_sword_attack_v1",
       "joint": "mixamorig:RightArm",
       "axis": [0, 1, 0],
       "against": "mixamorig:Neck",

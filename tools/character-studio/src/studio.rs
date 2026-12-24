@@ -3618,6 +3618,7 @@ pub fn build_studio_payload(
         notes: template.notes.clone(),
     };
     let config = CompositionConfig {
+        clip_turns: BTreeMap::new(),
         joint_count: n,
         locomotion_clip_id,
         locomotion_looped: raw.locomotion.looped,
@@ -5534,6 +5535,13 @@ impl StudioPoseEvaluator {
             } else {
                 None
             };
+            pose_compose::apply_solved_turns(
+                effective_config,
+                &active.meta.clip_id,
+                active.sample_source_time_s,
+                active.envelope,
+                &mut rotations,
+            );
             authored_eval = Some(AuthoredEvaluation {
                 clip_id: active.meta.clip_id.clone(),
                 event_id: active.event_id.clone(),

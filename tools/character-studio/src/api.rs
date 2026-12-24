@@ -1333,6 +1333,27 @@ fn equipment_studio_api(req: &Request, app: &AppState, path: &str) -> Option<Res
                     },
                 );
             }
+            "/api/equipment-studio/clips" | "/api/equipment-studio/clip" => {
+                let mut guard = app
+                    .equipment_studio
+                    .lock()
+                    .unwrap_or_else(|e| e.into_inner());
+                let id = req.query.get("id").map_or("", |s| s.as_str());
+                let found = guard.ensure(&app.pack).and_then(|session| {
+                    if path.ends_with("clips") {
+                        crate::equipment_studio::clip_listing(&app.pack, session).map(Some)
+                    } else {
+                        crate::equipment_studio::clip_samples(&app.pack, session, id)
+                    }
+                });
+                return Some(match found {
+                    Ok(Some(v)) => Response::json(200, &v),
+                    Ok(None) => Response::error(404, "unknown_clip", format!("no clip '{id}'")),
+                    Err(e) => {
+                        Response::error(500, "equipment_studio_clip_failed", format!("{e:#}"))
+                    }
+                });
+            }
             "/api/equipment-studio/anatomy" => {
                 let mut guard = app
                     .equipment_studio
@@ -2774,6 +2795,23 @@ fn handle_api(req: &Request, app: &AppState) -> Response {
             Ok(v) => Response::json(200, &v),
             Err(e) => Response::error(500, "layer_library_failed", format!("{e:#}")),
         },
+        // Asked once per change of body or outfit, never during playback.
+        ("POST", "/api/studio/arm-clearance") => {
+            if let Err(r) = require_post_checks(req) {
+                return r;
+            }
+            let parsed: EvaluateRequest = match serde_json::from_slice(&req.body) {
+                Ok(v) => v,
+                Err(e) => return Response::error(400, "invalid_json", e.to_string()),
+            };
+            let found = app.studio_payload().and_then(|p| {
+                crate::motion_set::timeline_turns(&app.pack, &parsed.state, &p.clips)
+            });
+            match found {
+                Ok(v) => Response::json(200, &v),
+                Err(e) => Response::error(422, "arm_clearance_failed", format!("{e:#}")),
+            }
+        }
         ("POST", "/api/studio/layers/validate") => {
             if let Err(r) = require_post_checks(req) {
                 return r;

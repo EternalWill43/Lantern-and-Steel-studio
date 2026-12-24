@@ -974,6 +974,85 @@ pub struct CompositionConfig {
     /// configs remain compatible when this is absent.
     #[serde(default)]
     pub directional: Option<DirectionalLocomotionConfig>,
+    /// Joints turned on top of a clip each time it is sampled, by clip id.
+    /// Keeps arms clear of a particular body without touching the clip.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub clip_turns: BTreeMap<String, Vec<ClipTurn>>,
+}
+
+/// An extra turn of one joint over the length of a clip.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct ClipTurn {
+    pub joint: usize,
+    /// Unit axis in the joint's own bind frame.
+    pub axis: [f64; 3],
+    /// `[clip time in seconds, degrees]`, in order; linear in between.
+    pub keys: Vec<[f64; 2]>,
+    /// The clip's own hand targets are solved first, so the evaluator adds this
+    /// turn with [`apply_solved_turns`] and [`compose`] leaves it out.
+    #[serde(default)]
+    pub after_ik: bool,
+}
+
+impl ClipTurn {
+    fn degrees(&self, t: f64) -> f64 {
+        let next = self.keys.partition_point(|k| k[0] <= t);
+        match (next.checked_sub(1).map(|i| self.keys[i]), self.keys.get(next)) {
+            (Some(a), Some(b)) => a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]),
+            (Some(k), None) => k[1],
+            (None, k) => k.map_or(0.0, |k| k[1]),
+        }
+    }
+}
+
+impl ClipTurn {
+    fn apply(&self, t: f64, weight: f64, rotations: &mut [Quat]) {
+        let q = quat_axis_angle(self.axis, (self.degrees(t) * weight).to_radians());
+        rotations[self.joint] = quat_mul(q, rotations[self.joint]);
+    }
+}
+
+type ClipTurns = BTreeMap<String, Vec<ClipTurn>>;
+
+/// [`sample_clip`] with the turns listed for that clip added.
+fn sample_turned(turns: &ClipTurns, clip: &PoseClip, time_s: f64, looped: bool) -> SampledPose {
+    let mut out = sample_clip(clip, time_s, looped);
+    let Some(turns) = turns.get(&clip.clip_id) else {
+        return out;
+    };
+    let duration = clip.duration_s.max(clip.frames.last().map_or(0.0, |f| f.time));
+    let t = timeline_time(time_s, duration, looped);
+    for turn in turns.iter().filter(|t| !t.after_ik) {
+        turn.apply(t, 1.0, &mut out.rotations);
+    }
+    out
+}
+
+/// Turns left for after a clip's own hand targets are solved. `weight` is how
+/// far the clip is blended in.
+pub fn apply_solved_turns(
+    config: &CompositionConfig,
+    clip_id: &str,
+    clip_time_s: f64,
+    weight: f64,
+    rotations: &mut [Quat],
+) {
+    let turns = config.clip_turns.get(clip_id).into_iter().flatten();
+    for turn in turns.filter(|t| t.after_ik) {
+        turn.apply(clip_time_s, weight, rotations);
+    }
+}
+
+fn validate_clip_turns(turns: &ClipTurns, n: usize) -> Result<(), String> {
+    for (id, turn) in turns.iter().flat_map(|(id, t)| t.iter().map(move |t| (id, t))) {
+        let unit = (turn.axis.iter().map(|v| v * v).sum::<f64>() - 1.0).abs() < 1e-6;
+        let ordered = turn.keys.windows(2).all(|k| k[0][0] < k[1][0]);
+        let finite = turn.keys.iter().flatten().all(|v| v.is_finite());
+        if turn.joint >= n || !unit || !ordered || !finite {
+            return Err(format!("clip_turns of '{id}' are invalid"));
+        }
+    }
+    Ok(())
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -2064,6 +2143,7 @@ fn validate_directional(
 #[allow(clippy::too_many_arguments)]
 fn sample_directional_base(
     cfg: &DirectionalLocomotionConfig,
+    turns: &ClipTurns,
     clips: &BTreeMap<String, PoseClip>,
     loco_clock_time: f64,
     timeline_time: f64,
@@ -2094,7 +2174,7 @@ fn sample_directional_base(
                 .get(&w.clip_id)
                 .ok_or_else(|| format!("directional clip '{}' missing", w.clip_id))?;
             let p = (phase + w.phase_offset_cycles).rem_euclid(1.0);
-            let sample = sample_clip(clip, p * clip.duration_s, true);
+            let sample = sample_turned(turns, clip, p * clip.duration_s, true);
             if let Some(acc) = blended.as_mut() {
                 cumulative += w.weight;
                 let alpha = if cumulative > 1e-12 {
@@ -2136,7 +2216,7 @@ fn sample_directional_base(
             .ok_or_else(|| format!("directional upper override clip '{}' missing", ov.clip_id))?;
         let t_sample = Instant::now();
         let local_t = timeline_time.rem_euclid(clip.duration_s.max(1e-9));
-        let sample = sample_clip(clip, local_t, true);
+        let sample = sample_turned(turns, clip, local_t, true);
         if let Some(tm) = timings.as_mut() {
             tm.clip_sampling_ms += t_sample.elapsed().as_secs_f64() * 1000.0;
         }
@@ -2286,6 +2366,7 @@ fn compose_impl(
     if let Some(dir) = &config.directional {
         validate_directional(dir, clips, n)?;
     }
+    validate_clip_turns(&config.clip_turns, n)?;
     // 1. Locomotion sampling, holding phase across full-body suspending overrides.
     let suspended = suspended_time_before(time_s, &config.events, clips);
     let loco_time_raw = (time_s - suspended).max(0.0);
@@ -2303,6 +2384,7 @@ fn compose_impl(
     {
         let (pose, result) = sample_directional_base(
             dir,
+            &config.clip_turns,
             clips,
             loco_time_raw,
             time_s,
@@ -2316,7 +2398,12 @@ fn compose_impl(
         (pose, loco_out, Some(result))
     } else {
         let t0 = Instant::now();
-        let p = sample_clip(loco_clip, loco_time, config.locomotion_looped);
+        let p = sample_turned(
+            &config.clip_turns,
+            loco_clip,
+            loco_time,
+            config.locomotion_looped,
+        );
         if let Some(tm) = timings.as_mut() {
             tm.clip_sampling_ms += t0.elapsed().as_secs_f64() * 1000.0;
         }
@@ -2368,7 +2455,7 @@ fn compose_impl(
             retime_to_source(&ev.retiming, local_time)
         };
         let t_sample = Instant::now();
-        let layer_pose = sample_clip(clip, source_time, ev.looped);
+        let layer_pose = sample_turned(&config.clip_turns, clip, source_time, ev.looped);
         if let Some(tm) = timings.as_mut() {
             tm.clip_sampling_ms += t_sample.elapsed().as_secs_f64() * 1000.0;
         }
@@ -2623,6 +2710,7 @@ mod tests {
         let mut mask = vec![0.0; n];
         mask[1] = 1.0;
         let cfg = CompositionConfig {
+            clip_turns: BTreeMap::new(),
             joint_count: n,
             locomotion_clip_id: "base".into(),
             locomotion_looped: false,
@@ -2651,6 +2739,7 @@ mod tests {
         let mut high = ev("high", "high", vec![0.0, 1.0]);
         high.priority = 40;
         let cfg_a = CompositionConfig {
+            clip_turns: BTreeMap::new(),
             joint_count: n,
             locomotion_clip_id: "base".into(),
             locomotion_looped: false,
@@ -2659,6 +2748,7 @@ mod tests {
             directional: None,
         };
         let cfg_b = CompositionConfig {
+            clip_turns: BTreeMap::new(),
             events: vec![high.clone(), low.clone()],
             ..cfg_a.clone()
         };
@@ -2674,6 +2764,7 @@ mod tests {
         low2.order = 5;
         high.order = 2;
         let cfg_tie = CompositionConfig {
+            clip_turns: BTreeMap::new(),
             joint_count: n,
             locomotion_clip_id: "base".into(),
             locomotion_looped: false,
@@ -2698,6 +2789,7 @@ mod tests {
         let mut e = ev("act", "act", vec![1.0]);
         e.blend_mode = BlendMode::Additive;
         let cfg = CompositionConfig {
+            clip_turns: BTreeMap::new(),
             joint_count: n,
             locomotion_clip_id: "base".into(),
             locomotion_looped: false,
@@ -2718,6 +2810,7 @@ mod tests {
             ),
         );
         let cfg2 = CompositionConfig {
+            clip_turns: BTreeMap::new(),
             joint_count: n,
             locomotion_clip_id: "base30".into(),
             locomotion_looped: false,
@@ -2758,6 +2851,7 @@ mod tests {
         b.interrupt_previous = true;
         b.interrupt_blend_s = 0.2;
         let cfg = CompositionConfig {
+            clip_turns: BTreeMap::new(),
             joint_count: n,
             locomotion_clip_id: "base".into(),
             locomotion_looped: false,
@@ -2809,6 +2903,7 @@ mod tests {
         e.suspend_locomotion = true;
         e.priority = 60;
         let cfg = CompositionConfig {
+            clip_turns: BTreeMap::new(),
             joint_count: n,
             locomotion_clip_id: "base".into(),
             locomotion_looped: false,
@@ -2856,6 +2951,7 @@ mod tests {
         e2.mask = vec![0.0, 0.0, 1.0];
         e2.allow_constraints = true;
         let cfg = CompositionConfig {
+            clip_turns: BTreeMap::new(),
             joint_count: n,
             locomotion_clip_id: "base".into(),
             locomotion_looped: false,
@@ -3017,6 +3113,7 @@ mod tests {
             slot(270.0, "d270"),
         ];
         let cfg = CompositionConfig {
+            clip_turns: BTreeMap::new(),
             joint_count: n,
             locomotion_clip_id: "base".into(),
             locomotion_looped: true,
@@ -3101,6 +3198,7 @@ mod tests {
             },
         ];
         let cfg = CompositionConfig {
+            clip_turns: BTreeMap::new(),
             joint_count: n,
             locomotion_clip_id: "base".into(),
             locomotion_looped: true,
@@ -3295,6 +3393,7 @@ mod tests {
         });
         let low_event = ev("act", "act", vec![1.0, 0.0, 0.0]);
         let cfg = CompositionConfig {
+            clip_turns: BTreeMap::new(),
             joint_count: n,
             locomotion_clip_id: "base".into(),
             locomotion_looped: true,
@@ -3450,6 +3549,7 @@ mod tests {
         event.duration_s = Some(1.0);
         event.retiming = points;
         let cfg = CompositionConfig {
+            clip_turns: BTreeMap::new(),
             joint_count: n,
             locomotion_clip_id: "base".into(),
             locomotion_looped: true,
@@ -3566,6 +3666,7 @@ mod tests {
         clips.insert("base".into(), base_clip(n));
         clips.insert("act".into(), action_clip("act", 0, 10.0, n));
         let cfg = CompositionConfig {
+            clip_turns: BTreeMap::new(),
             joint_count: n,
             locomotion_clip_id: "base".into(),
             locomotion_looped: true,
@@ -3611,6 +3712,7 @@ mod tests {
         ];
         let base = directional_config(slots, [0.0, 1.0]);
         let cfg = CompositionConfig {
+            clip_turns: BTreeMap::new(),
             joint_count: n,
             locomotion_clip_id: "base".into(),
             locomotion_looped: true,
@@ -3648,6 +3750,7 @@ mod tests {
         ];
         let base = directional_config(slots, [0.0, 1.0]);
         let cfg = CompositionConfig {
+            clip_turns: BTreeMap::new(),
             joint_count: n,
             locomotion_clip_id: "base".into(),
             locomotion_looped: true,

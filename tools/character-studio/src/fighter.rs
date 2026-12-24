@@ -873,6 +873,7 @@ pub fn build_character_clips(
         }
     }
     let config = CompositionConfig {
+        clip_turns: BTreeMap::new(),
         joint_count: n,
         locomotion_clip_id: "fighter_identity_base".into(),
         locomotion_looped: true,

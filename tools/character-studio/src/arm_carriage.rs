@@ -19,6 +19,7 @@ use las_assetgen::las66_hierarchy::EQUIPMENT_PIVOTS;
 use pose_compose::layers::CarriageConfig;
 use serde::Deserialize;
 use serde_json::{Value, json};
+use std::collections::BTreeSet;
 use std::sync::atomic::{AtomicU64, Ordering};
 
 /// A skinned surface in the assetgen millimetre bind frame.
@@ -44,6 +45,41 @@ struct Obstacle<'a> {
     weights: &'a [Weights],
     topology: SurfaceTopology,
     skin: bool,
+    /// Vertices along the edge where the patch was cut from the rest.
+    rim: Vec<bool>,
+}
+
+impl Obstacle<'_> {
+    /// Distance to a posed copy, negative inside the body. Worn pieces are open
+    /// sheets without an inside, and past the rim a skin patch has none either.
+    fn distance(&self, posed: &SignedSurface<'_>, at: DVec3) -> Option<f64> {
+        let hit = posed.query(at.to_array())?;
+        let f = self.topology.faces()[hit.face];
+        let on_rim = (0..3).all(|k| hit.barycentric[k] <= 1e-9 || self.rim[f[k] as usize]);
+        Some(if self.skin && !on_rim {
+            hit.distance
+        } else {
+            hit.distance.abs()
+        })
+    }
+}
+
+fn rim(faces: &[[u32; 3]], verts: usize) -> Vec<bool> {
+    let mut open = BTreeSet::new();
+    for f in faces {
+        for k in 0..3 {
+            let (a, b) = (f[k], f[(k + 1) % 3]);
+            if !open.remove(&(b, a)) {
+                open.insert((a, b));
+            }
+        }
+    }
+    let mut out = vec![false; verts];
+    for (a, b) in open {
+        out[a as usize] = true;
+        out[b as usize] = true;
+    }
+    out
 }
 
 struct Turning {
@@ -94,6 +130,7 @@ fn obstacles<'a>(
             .copied()
             .collect();
         (!faces.is_empty()).then(|| Obstacle {
+            rim: rim(&faces, verts.len()),
             verts,
             weights,
             topology: SurfaceTopology::new(faces),
@@ -170,7 +207,7 @@ fn least_turns(
             .iter()
             .map(|o| {
                 let posed = pose.pose(o.verts, o.weights);
-                (SignedSurface::new(&o.topology, &posed), o.skin)
+                (o, SignedSurface::new(&o.topology, &posed))
             })
             .collect();
         arms.iter()
@@ -203,17 +240,13 @@ fn least_turns(
                             let q = pivot + DQuat::from_axis_angle(axis, angle) * at;
                             let spare = surfaces
                                 .iter()
-                                .filter_map(|(s, skin)| {
-                                    let gap = if *skin && set.skin {
+                                .filter_map(|(o, s)| {
+                                    let gap = if o.skin && set.skin {
                                         gaps.skin
                                     } else {
                                         gaps.gear
                                     };
-                                    // Behind skin is inside it. Worn pieces are
-                                    // open sheets without an inside.
-                                    s.query(q.to_array()).map(|h| {
-                                        (if *skin { h.distance } else { h.distance.abs() }) - gap
-                                    })
+                                    o.distance(s, q).map(|d| d - gap)
                                 })
                                 .fold(f64::INFINITY, f64::min);
                             // Turning on by less than this cannot touch.
@@ -322,6 +355,8 @@ pub fn measure(
 #[serde(deny_unknown_fields)]
 pub struct Clearance {
     pub clip: String,
+    /// The stored clip Animation Studio plays for it.
+    pub timeline_clip: String,
     /// The arm that turns, and its actor-space axis at bind.
     pub joint: String,
     pub axis: [f64; 3],

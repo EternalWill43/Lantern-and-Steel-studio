@@ -1,8 +1,8 @@
 //! Studio side of rigid plates: stored poses, what lies beneath each plate,
 //! refitting after edits, and rigidity measurements for the clip sweep.
+use crate::assets::AssetPack;
 use crate::equipment_studio::{CharacterData, CompiledPiece, PieceRecord, compile_piece_within};
 use crate::glb::ExtraSkinnedMesh;
-use crate::assets::AssetPack;
 use crate::rig::{FittedRig, RigSolve};
 use anyhow::{Context, Result, ensure};
 use glam::DMat4;

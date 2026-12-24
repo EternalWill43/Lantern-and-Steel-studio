@@ -11,22 +11,26 @@ use crate::action_library::{
     look_path,
 };
 use crate::arm_carriage::{self, Clearance, Worn};
+use crate::asset_generator::build_body_surface_context_from_evaluation;
 use crate::assets::AssetPack;
-use crate::clip_sweep::Weapon;
+use crate::clip_sweep::{Weapon, weapons};
 use crate::equipment_studio::{CharacterData, EquipmentSession};
-use crate::fighter::{FighterClip, make_clip};
+use crate::fighter::{FighterClip, build_character_clips, make_clip};
+use crate::morph::evaluate;
 use crate::motion_fit::{Motion, MotionSample, canonical_to_mm};
+use crate::preset::CharacterState;
 use crate::rig::{FittedRig, RigState};
+use crate::studio::rig_state_from_arrays;
 use anyhow::{Context, Result, anyhow, ensure};
 use glam::DVec3;
 use las_assetgen::body_surface::BodySurfaceContext;
 use las_assetgen::las66_hierarchy::EQUIPMENT_PIVOTS;
 use las_assetgen::rigid_armor::SweptPoses;
 use pose_compose::layers::{CarriageArm, CarriageConfig, look_amount};
-use pose_compose::{IDENTITY_Q, Quat, quat_mul};
+use pose_compose::{ClipTurn, IDENTITY_Q, PoseClip, Quat, quat_mul, sample_clip};
 use serde::Deserialize;
 use serde_json::{Value, json};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::sync::{Arc, OnceLock};
 
 const CLIP_SET_JSON: &str = include_str!("../assets/equipment_studio/clip_set.json");
@@ -42,6 +46,8 @@ pub struct ClipSet {
     /// Source clips whose arm passes through the bare body, and how to turn it.
     #[serde(default)]
     pub clearances: Vec<Clearance>,
+    /// Walks on the Animation Studio timeline that carry the arms the same way.
+    pub timeline_walks: Vec<String>,
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -201,8 +207,35 @@ fn turned(
     )
 }
 
-/// Copies of the source clips named in `clearances`, each with one arm turned
-/// clear of the body and whatever is worn there.
+/// Turns for the source clips named in `clearances`, each keeping one arm clear
+/// of the body and whatever is worn there: a turn per sample, and a report.
+fn clearance_turns(
+    pack: &AssetPack,
+    fitted: &FittedRig,
+    body: &BodySurfaceContext,
+    core: &[FighterClip],
+    worn: &[Worn<'_>],
+    fitting: bool,
+) -> Result<Vec<(&'static Clearance, Vec<f64>, Value)>> {
+    let specs = clip_set()?.clearances.iter();
+    specs
+        .map(|spec| {
+            let source = source_clip(core, &spec.clip)?;
+            let samples = Motion::sample(pack, fitted, std::slice::from_ref(source))?.samples;
+            let gap = if fitting {
+                spec.fit_clearance_mm
+            } else {
+                spec.skin_clearance_mm
+            };
+            let axis = clearance_axis(spec)?.1;
+            let (turn, report) =
+                arm_carriage::clear_clip(spec, gap, axis, fitted, body, worn, &samples)?;
+            Ok((spec, turn, report))
+        })
+        .collect()
+}
+
+/// Copies of those clips with the turns applied.
 fn clear_sources(
     pack: &AssetPack,
     fitted: &FittedRig,
@@ -213,33 +246,140 @@ fn clear_sources(
 ) -> Result<(Vec<FighterClip>, Vec<Value>)> {
     let skeleton = &action_library()?.skeleton;
     let (mut clips, mut reports) = (vec![], vec![]);
-    for spec in &clip_set()?.clearances {
-        let arm = |out_deg| CarriageConfig {
-            arms: vec![CarriageArm {
-                joint: spec.joint.clone(),
-                axis: spec.axis,
-                out_deg,
-                look_out_deg: 0.0,
-            }],
-            ..Default::default()
-        };
+    for (spec, turn, report) in clearance_turns(pack, fitted, body, core, worn, fitting)? {
         let source = source_clip(core, &spec.clip)?;
-        let samples = Motion::sample(pack, fitted, std::slice::from_ref(source))?.samples;
-        let gap = if fitting {
-            spec.fit_clearance_mm
-        } else {
-            spec.skin_clearance_mm
-        };
-        let joints = carriage_joints(skeleton, &arm(0.0));
-        let axis = joints.first().context("clearance joint missing")?.1;
-        let (turn, report) =
-            arm_carriage::clear_clip(spec, gap, axis, fitted, body, worn, &samples)?;
         clips.push(turned(pack, fitted, source, "arm clearance", |i| {
-            carriage_turns(skeleton, &arm(turn[i]))
+            carriage_turns(skeleton, &clearance_turn(spec, turn[i]))
         })?);
         reports.push(report);
     }
     Ok((clips, reports))
+}
+
+/// What Animation Studio needs to keep this body's arms clear: the carriage for
+/// the mouse-look preview, which always holds sword and shield, and turns for
+/// the timeline's walks and attack, which clear the bare arms only. Sized on
+/// the bare body: the page's loose blouse and hair are not something to steer around.
+/// `clips` are the timeline's own.
+pub fn timeline_turns(
+    pack: &AssetPack,
+    state: &CharacterState,
+    clips: &BTreeMap<String, PoseClip>,
+) -> Result<Value> {
+    let mut state = state.clone();
+    state.rig = None;
+    state.parts.clear();
+    let evaluation = evaluate(pack, &state).map_err(|e| anyhow!("evaluate character: {e}"))?;
+    let base = &evaluation.positions;
+    let fitted = pack.rig.fit(base).map_err(|e| anyhow!(e))?;
+    let body = build_body_surface_context_from_evaluation(pack, &state, &evaluation, base)?;
+    let weapons = weapons(pack, &fitted, base)?;
+    let held = held(&weapons);
+    let set = clip_set()?;
+    let posed = |id: &String| -> Result<FighterClip> {
+        let clip = clips
+            .get(id)
+            .with_context(|| format!("timeline clip '{id}' missing"))?;
+        let steps = (clip.duration_s * 30.0).round().max(1.0) as usize;
+        let times: Vec<_> = (0..=steps)
+            .map(|i| clip.duration_s * i as f64 / steps as f64)
+            .collect();
+        let states = times
+            .iter()
+            .map(|&t| {
+                let p = sample_clip(clip, t, false);
+                rig_state_from_arrays(&pack.rig.spec, &p.rotations, &p.translations)
+            })
+            .collect();
+        make_clip(
+            pack,
+            &fitted,
+            id,
+            id,
+            false,
+            clip.duration_s,
+            30.0,
+            id,
+            "timeline",
+            times,
+            states,
+        )
+    };
+    let config = &action_library()?.model.arm_carriage;
+    let gap = config.skin_clearance_mm;
+    let core = build_character_clips(pack, &state, &fitted, false)?;
+    let gaits = uncarried_gaits(pack, &fitted, vec![source_clip(&core, "walk")?.clone()])?;
+    let (empty, _) = gaits.size(config, gap, &fitted, &body, &[], &[])?;
+    let (mut armed, report_armed) = gaits.size(config, gap, &fitted, &body, &[], &held)?;
+    limit_looks(&mut armed, &empty);
+
+    let skeleton = &action_library()?.skeleton;
+    let mut clip_turns = BTreeMap::new();
+    let mut walks = vec![];
+    // Each walk gets its own size: the sideways ones twist the hips into the
+    // arms and would hold them far too wide going forward.
+    for id in &set.timeline_walks {
+        let walk = Uncarried {
+            gaits: Motion::sample(pack, &fitted, &[posed(id)?])?.samples,
+            looks: vec![],
+            look_amounts: vec![],
+        };
+        let (carriage, report) = walk.size(config, gap, &fitted, &body, &[], &[])?;
+        let arms: Vec<_> = carriage_joints(skeleton, &carriage)
+            .iter()
+            .zip(&carriage.arms)
+            .map(|((joint, axis), arm)| ClipTurn {
+                joint: *joint,
+                axis: axis.normalize().to_array(),
+                keys: vec![[0.0, arm.out_deg]],
+                after_ik: false,
+            })
+            .collect();
+        clip_turns.insert(id.clone(), arms);
+        walks.push(json!({"clip":id,"arms":report["arms"]}));
+    }
+    let mut clearances = vec![];
+    for (spec, turn, report) in clearance_turns(pack, &fitted, &body, &core, &[], false)? {
+        let (joint, axis) = clearance_axis(spec)?;
+        let times = &source_clip(&core, &spec.clip)?.sample_times;
+        let turn = ClipTurn {
+            joint,
+            axis: axis.normalize().to_array(),
+            keys: times.iter().zip(turn).map(|(t, d)| [*t, d]).collect(),
+            after_ik: true,
+        };
+        clip_turns.insert(spec.timeline_clip.clone(), vec![turn]);
+        clearances.push(report);
+    }
+    Ok(json!({"arm_carriage":armed,"clip_turns":clip_turns,
+        "walks":walks,"report_armed":report_armed,"clearances":clearances}))
+}
+
+/// A sword would ask for far more than looks natural while glancing round.
+fn limit_looks(armed: &mut CarriageConfig, bare: &CarriageConfig) {
+    let max = armed.max_out_deg;
+    for (a, b) in armed.arms.iter_mut().zip(&bare.arms) {
+        a.look_out_deg = b.look_out_deg.min(max - a.out_deg);
+    }
+}
+
+/// Joint of a clearance and its axis in that joint's bind frame.
+fn clearance_axis(spec: &Clearance) -> Result<(usize, DVec3)> {
+    let config = clearance_turn(spec, 0.0);
+    let found = carriage_joints(&action_library()?.skeleton, &config);
+    found.first().copied().context("clearance joint missing")
+}
+
+fn clearance_turn(spec: &Clearance, out_deg: f64) -> CarriageConfig {
+    CarriageConfig {
+        arms: vec![CarriageArm {
+            joint: spec.joint.clone(),
+            axis: spec.axis,
+            out_deg,
+            look_out_deg: 0.0,
+        }],
+        ..Default::default()
+    }
 }
 
 fn turn_arms(pack: &AssetPack, state: &mut RigState, turns: &[(usize, Quat)]) {
@@ -263,10 +403,11 @@ pub struct Uncarried {
     pub look_amounts: Vec<f64>,
 }
 
+/// `clips` are the walks to size for besides the library's own gaits.
 pub fn uncarried_gaits(
     pack: &AssetPack,
     fitted: &FittedRig,
-    core: &[FighterClip],
+    mut clips: Vec<FighterClip>,
 ) -> Result<Uncarried> {
     let mut off = action_library()?.model.arm_carriage.clone();
     off.arms.clear();
@@ -275,7 +416,6 @@ pub fn uncarried_gaits(
         .iter()
         .find(|g| g.id == "normal_gaits")
         .context("clip_set.json needs a normal_gaits group")?;
-    let mut clips = vec![source_clip(core, "walk")?.clone()];
     clips.extend(
         build_combat_clips(pack, fitted, &off, false)?
             .into_iter()
@@ -337,10 +477,9 @@ pub fn fit_motion(
     body: &BodySurfaceContext,
     core: &[FighterClip],
 ) -> Result<FitMotion> {
-    let uncarried = uncarried_gaits(pack, fitted, core)?;
+    let uncarried = uncarried_gaits(pack, fitted, vec![source_clip(core, "walk")?.clone()])?;
     let config = &action_library()?.model.arm_carriage;
-    let (carriage, _) =
-        uncarried.size(config, config.fit_clearance_mm, fitted, body, &[], &[])?;
+    let (carriage, _) = uncarried.size(config, config.fit_clearance_mm, fitted, body, &[], &[])?;
     let (cleared, _) = clear_sources(pack, fitted, body, core, &[], true)?;
     let set = clip_set()?;
     let clips: Vec<_> = build_clips(pack, fitted, core, &carriage, &carriage, &cleared)?
@@ -467,10 +606,7 @@ pub fn dressed(pack: &AssetPack, session: &EquipmentSession) -> Result<Arc<Dress
     };
     let (carriage, report) = size(&[])?;
     let (mut armed, armed_report) = size(&held)?;
-    // A sword would ask for far more than looks natural while glancing round.
-    for (a, bare) in armed.arms.iter_mut().zip(&carriage.arms) {
-        a.look_out_deg = bare.look_out_deg.min(config.max_out_deg - a.out_deg);
-    }
+    limit_looks(&mut armed, &carriage);
     let (cleared, clearances) =
         clear_sources(pack, &ch.fitted, &ch.body_surface, &ch.clips, &worn, false)?;
     let built = Arc::new(Dressed {
@@ -606,9 +742,8 @@ pub fn plate_poses(character: &CharacterData, joints: &[String]) -> SweptPoses {
         samples: kept
             .into_iter()
             .map(|i| {
-                let rows = |m: &glam::DMat4| {
-                    std::array::from_fn(|r| std::array::from_fn(|c| m.col(c)[r]))
-                };
+                let rows =
+                    |m: &glam::DMat4| std::array::from_fn(|r| std::array::from_fn(|c| m.col(c)[r]));
                 samples[i].matrices.iter().map(rows).collect()
             })
             .collect(),
