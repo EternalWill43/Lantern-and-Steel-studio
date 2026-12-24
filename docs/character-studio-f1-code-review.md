@@ -27,7 +27,7 @@ Detailed documents already in tree:
 - Asset/provenance manifest: [`art/lab/character-studio/manifest.json`](../art/lab/character-studio/manifest.json)
 - Browser check output: [`art/lab/character-studio/browser-verification.json`](../art/lab/character-studio/browser-verification.json)
 - Phase F roadmap (F2–F6 boundaries): [`docs/character-studio-modular-parts.md`](character-studio-modular-parts.md)
-- Asset harvesting track (H0–H2): [`docs/generated-asset-harvesting.md`](generated-asset-harvesting.md)
+- Asset harvesting track (H0–H2): `docs/generated-asset-harvesting.md`
 
 ## Code map — what changed
 

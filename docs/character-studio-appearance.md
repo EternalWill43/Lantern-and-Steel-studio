@@ -143,16 +143,16 @@ from the equipped editor. For attention, mute the gesture and shield
 guard events, select head/neck and move the target. Restore events to
 inspect upper-body animation. The cut has rigid Head weights.
 
-**Matched evidence:** [human female](../art/preview/character-studio/f2b/human_female.jpg),
-[human male](../art/preview/character-studio/f2b/human_male.jpg),
-[dark elf female](../art/preview/character-studio/f2b/dark_elf_female.jpg),
-[dark elf male](../art/preview/character-studio/f2b/dark_elf_male.jpg),
-[double point](../art/preview/character-studio/f2b/double-point.jpg),
-[opposed](../art/preview/character-studio/f2b/opposed.jpg),
-[diamond](../art/preview/character-studio/f2b/diamond.jpg),
-[turn](../art/preview/character-studio/f2b/turn.jpg),
-[gaze](../art/preview/character-studio/f2b/gaze.jpg),
-[walk](../art/preview/character-studio/f2b/walk75.jpg).
+**Matched evidence:** human female,
+human male,
+dark elf female,
+dark elf male,
+double point,
+opposed,
+diamond,
+turn,
+gaze,
+walk.
 Each sheet reads left to right: corrected ponytail, diagnostic arrows,
 neutral clay, solid tint, same tint multiplied by directional albedo.
 The four short-hair passes reuse the indexed mesh, pose, camera, body,
@@ -186,7 +186,7 @@ standard PBR primitive, roughness 0.57, metallic 0, editable sRGB tint
 or special shader. One tile repeats four times around the underlayer and
 once per lock with 8-pixel gutters. The lock seam sits on its underside;
 pole fans split U, smooth normals share canonical indices. Red squares
-to gold arrows mark roots to tips in the [diagnostic](../art/preview/character-studio/f2b/flow.png).
+to gold arrows mark roots to tips in the diagnostic.
 The outer meridians flow from shifted part to hairline, the front locks
 cross toward the temple. Return surfaces are deliberately mirrored.
 Three.js uses bottom-origin UVs; GLB stores `1−V`.
@@ -331,7 +331,7 @@ reduction mechanism. These earlier figures are not budgets or measurements:
 Existing F2 cap/tail is 7,104 triangles (historical engineering evidence,
 not a production target). Better topology and materials may improve quality
 with fewer triangles; verify rather than assume. The ranges above do not
-replace [render budget](render-budget.md) or native runtime migration gates.
+replace render budget or native runtime migration gates.
 Measure actual GPU frame/pass times, draw calls/material changes, alpha
 overdraw, memory, skinning and LOD behavior with representative visible
 crowds at 1080p/240; 240 FPS implies about 4.17 ms per frame. Respect existing

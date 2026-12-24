@@ -1,6 +1,8 @@
 # Deep races and the PvE campaign
 
-**Status (2026-12-17):** The owner has chosen a PvE-first game featuring five playable deep-cave peoples. Three-way warfare is a possible later direction only after all five are playable and fun. See [D27](../design-decisions.md#deep-races-and-campaign-direction). The campaign details below record the owner's latest working vision, with unresolved details explicitly distinguished from implementation commitments.
+> **Game design, not Studio:** describes the Lantern and Steel game, which is not in this repository; decision ids (D27, Q22, …) refer to the game's own records.
+
+**Status (2026-12-17):** The owner has chosen a PvE-first game featuring five playable deep-cave peoples. Three-way warfare is a possible later direction only after all five are playable and fun. See D27. The campaign details below record the owner's latest working vision, with unresolved details explicitly distinguished from implementation commitments.
 
 ## The world and campaign
 
@@ -12,7 +14,7 @@ The [Order of the Diminished Sun](order-of-the-diminished-sun.md) remains a cand
 
 ## Intended playable roster
 
-Each people has one to five curated classes under [D28](../design-decisions.md#racial-class-catalogues-and-pack-parties); see the [class catalogue](../classes/catalogue.md). Dark elves have five selected roles (including Infiltrator, renamed from Rogue in D34); goblins and Lizardmen now each have five selected class concepts (D36, D40); grey dwarf and batfolk class lists remain WIP. The [multi-character party direction](../classes/pack-parties.md) (D35) retains four-body goblins and introduces human pairs as a surface counterpart; D40 selects single-body Lizardmen for now; initial PvE scope is unchanged.
+Each people has one to five curated classes under D28; see the [class catalogue](../classes/catalogue.md). Dark elves have five selected roles (including Infiltrator, renamed from Rogue in D34); goblins and Lizardmen now each have five selected class concepts (D36, D40); grey dwarf and batfolk class lists remain WIP. The [multi-character party direction](../classes/pack-parties.md) (D35) retains four-body goblins and introduces human pairs as a surface counterpart; D40 selects single-body Lizardmen for now; initial PvE scope is unchanged.
 
 These are five peoples, not five combat classes. Existing classless-start and world-learned profession direction remains separate. Dark elves are the proposed first playable baseline, replacing humans in the intended player-facing role; the existing human movement and animation proof remains useful and is not discarded.
 
@@ -28,7 +30,7 @@ Highly antisocial and territorial; they build walls around territory they choose
 
 ### Goblins
 
-Rapid reproduction, inexpensive/expendable individual bodies, and a tendency to live and act in groups. The owner clarified on 2026-12-19 that goblins should be shoddy, disposable, impulsive creatures, readily manipulated by intelligent malevolent figures such as mages (D36). This is characterization, not a settled mind-control mechanic. Their five selected class concepts are Scrapper, Brewmaster, Trapper, Shaman and Slinger; see [role and art direction](../classes/catalogue.md#goblin-classes-and-visual-direction). A player controls a pack of four, switching first-person control with keys 1–4; inactive bodies receive orders/leader callouts. Each is inferior to a specialist; the pack gains flexibility and coordination. Preserve the detailed [goblin pack proposal](geopolitical-blocs.md#goblin-pack--distinctive-playable-race-proposal). Replacement, individual progression, vulnerability and aggregate balance remain open. Halflings are the surface counterpart, also four bodies per player; see [pack parties and group HUD](../classes/pack-parties.md). The existing [body/controller architecture](../bodies-and-control.md) is relevant but does not implement the pack.
+Rapid reproduction, inexpensive/expendable individual bodies, and a tendency to live and act in groups. The owner clarified on 2026-12-19 that goblins should be shoddy, disposable, impulsive creatures, readily manipulated by intelligent malevolent figures such as mages (D36). This is characterization, not a settled mind-control mechanic. Their five selected class concepts are Scrapper, Brewmaster, Trapper, Shaman and Slinger; see [role and art direction](../classes/catalogue.md#goblin-classes-and-visual-direction). A player controls a pack of four, switching first-person control with keys 1–4; inactive bodies receive orders/leader callouts. Each is inferior to a specialist; the pack gains flexibility and coordination. Preserve the detailed [goblin pack proposal](geopolitical-blocs.md#goblin-pack--distinctive-playable-race-proposal). Replacement, individual progression, vulnerability and aggregate balance remain open. Halflings are the surface counterpart, also four bodies per player; see [pack parties and group HUD](../classes/pack-parties.md). The existing body/controller architecture is relevant but does not implement the pack.
 
 ### Lizardmen
 

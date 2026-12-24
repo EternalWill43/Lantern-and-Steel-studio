@@ -1,6 +1,6 @@
 # Asset Generator — Milestones 1 and 2
 
-**ENV-PROP-01 follow-up:** [Environment props](environment-props.md) documents
+**ENV-PROP-01 follow-up:** Environment props documents
 the 50-recipe procedural environment prop collection (Gothic city lighting,
 architecture, furniture, commerce/industry/agriculture and religious/scholarly
 props), its evidence under `art/preview/asset-generator/environment/`, the
@@ -32,7 +32,7 @@ canonical game content merely because their implementation is integrated.
 Historical checkpoint sections below retain their original evidence and
 validation context.
 
-Read this with [AGENTS.md](../AGENTS.md), [D48](design-decisions.md#asset-generator-milestone-1-2026-12-22),
+Read this with AGENTS.md, D48,
 [MEC](modular-equipment-production.md), [ASSET-01 R&D](procedural-equipment-rd.md),
 and the [provenance manifest](asset-generator-provenance.json).
 
@@ -160,7 +160,7 @@ Attachments) in addition to the M1 view toggles.
 ### M2 quantitative evidence (canonical hm08 fixture, deterministic)
 
 Reports: `art/preview/asset-generator/m2/reports/{invoker_high,invoker_lod45,armor_high,armor_lod40}_report.json`,
-combined in [`summary.json`](../art/preview/asset-generator/m2/reports/summary.json).
+combined in `summary.json`.
 All four outputs validate with zero warnings, zero degenerate triangles, zero
 non-manifold edges, zero winding conflicts and zero UV zero-area triangles;
 all four GLBs passed structural/binary re-import checks (weights, joint indices,
@@ -194,7 +194,7 @@ equipment counts, not a complete-character budget.
 
 ### M2 visual/Studio evidence and owner review
 
-- [`m2_overview.png`](../art/preview/asset-generator/m2/comparisons/m2_overview.png)
+- `m2_overview.png`
   — clay/textured-neutral/textured-lantern overview for both M2 assets.
 - `comparisons/{invoker,armor}_high_views_contact_sheet.png` — matched
   front/side/rear/3-quarter clay and textured-neutral views plus lantern views.
@@ -484,8 +484,8 @@ and schema validator.
   `Export JSON` `recipe_text` → wrapper re-import, syntax line 54/truncated
   1,000-character diagnostics with preview retention, and schema error cards
   with component/path/rejected/alternatives plus preview retention. New
-  screenshots: [`asset_generator_imported.png`](../art/preview/asset-generator/ui/asset_generator_imported.png),
-  [`asset_generator_diagnostics.png`](../art/preview/asset-generator/ui/asset_generator_diagnostics.png).
+  screenshots: `asset_generator_imported.png`,
+  `asset_generator_diagnostics.png`.
 
 ## Validation and evidence
 
@@ -513,8 +513,8 @@ and schema validator.
   generated outputs report `status: "experimental"` and false/pending gates.
 - **Visual parity:** 16 matched comparison triplets are in
   `art/preview/asset-generator/parity/` with
-  [`contact_sheet.png`](../art/preview/asset-generator/parity/contact_sheet.png)
-  and [`parity_metrics.json`](../art/preview/asset-generator/parity/parity_metrics.json).
+  `contact_sheet.png`
+  and `parity_metrics.json`.
   Each triplet shows the retained Prisma reference render, the retained Prisma
   reference GLB rendered in a matched Blender/Cycles setup, and the Rust
   Asset Generator GLB rendered with identical camera, lights and materials.
@@ -533,9 +533,9 @@ and schema validator.
   verification, camera/view toggles and zero console/page errors; follow-up
   import/drag-drop, lossless sizes, diagnostics, preview retention and
   export/re-import checks passed as well. Screenshots:
-  [`asset_generator.png`](../art/preview/asset-generator/ui/asset_generator.png),
-  [`asset_generator_imported.png`](../art/preview/asset-generator/ui/asset_generator_imported.png),
-  [`asset_generator_diagnostics.png`](../art/preview/asset-generator/ui/asset_generator_diagnostics.png).
+  `asset_generator.png`,
+  `asset_generator_imported.png`,
+  `asset_generator_diagnostics.png`.
 - **Repository gates (2026-12-22, worktree branch):** `cargo fmt --all --
   --check` passed; `cargo clippy --workspace --all-targets -- -D warnings`
   passed; `cargo test --workspace` passed **355 passed / 0 failed / 2 ignored**
@@ -549,6 +549,9 @@ and schema validator.
   PID 2976145, Prisma lab or untracked primary `art/lab` work was modified.
 
 ## Dark Elf Fighter demonstration (2026-12-22, integrated into `main`; owner review stop gate)
+
+> The `/fighter` page, its `/api/fighter/*` routes, the `fighter` CLI and `tests/fighter.rs` are not in this
+> repository. The recipes and `tools/character-studio/src/fighter.rs` are; Equipment Studio uses them.
 
 Owner-directed small playable demonstration originally developed on historical
 worktree `/run/media/zach/Games/lantern-and-steel-dark-elf-fighter` / branch
@@ -611,7 +614,7 @@ or old imported `watch_*` equipment were used for the outfit.
   `body_clearance.pose_samples` (walk 941, guard 641, attack 0.30/0.50/0.67 =
   959/868/801) with known-limitation notes; rendered walk/guard/attack frames
   and close-ups show no severe visible clipping. Evidence:
-  [`art/preview/dark-elf-fighter/README.md`](../art/preview/dark-elf-fighter/README.md),
+  `art/preview/dark-elf-fighter/README.md`,
   `fighter_report.json`, `measurements_dark_elf.json`, `fighter_state.json`,
   `renders/` (turnaround, close-ups, animation sheets), `studio/` (textured tall
   panel with stats, walk/guard/attack, clay, wireframe, live dye recolor,
@@ -629,7 +632,7 @@ or old imported `watch_*` equipment were used for the outfit.
   new `tools/character-studio/tests/fighter.rs` pipeline/HTTP tests); all 9
   `data/zones/*.ron` validate `ok`. Previous M1/M2 branches, tags, checkpoints
   and primary checkout untouched. Worktree/build-cache/evidence status is
-  recorded in [development hygiene](development-hygiene.md).
+  recorded in development hygiene.
 - **Stop gate:** this is one demonstration, not a finalized class, Blackguard,
   progression system or production asset; owner visual review of Studio views,
   renders, native-3D captures and report is required before any polish,
@@ -844,7 +847,7 @@ animation system, cloth system or VPS deployment was introduced.
   fit/validation/clipping/rig/GLB report, docs and manifest.
 - **Evidence/gates:** `tools/character-studio/tests/equipment_studio.rs`
   backend + HTTP tests; browser CDP smoke under `art/preview/equipment-studio/`;
-  full workspace validation recorded in [development hygiene](development-hygiene.md).
+  full workspace validation recorded in development hygiene.
   **Stop gate:** owner review of the tooling, plain demonstration, anatomical
   export/bundle usability, diagnostics and limitations; no deploy, canonical
   promotion, artistic sign-off or full outfit work authorized.
@@ -872,12 +875,12 @@ gameplay lighting.
   palette/LOD reports in `reports/`, 124 neutral/lantern/detail renders in
   `renders/`, and 16 labeled contact sheets in `sheets/` (5 categories × 2
   lighting modes, all-50 overviews, detailed and close-up sheets). See the
-  evidence [README](../art/preview/asset-generator/environment/README.md).
+  evidence README.
 - **Validation:** 50/50 schedule/GLB validation ok, deterministic re-export,
   placement conventions, and 100 parameter-edit checks (one geometry + one
   colour/glow per asset) with 0 failures; 77,070 total triangles (276–3,568);
   tiers 4 small / 22 ordinary / 21 ornate / 3 showcase (26 bed, 42 censer, 47
-  hourglass, each justified in [environment props](environment-props.md));
+  hourglass, each justified in environment props);
   GLBs total 11.5 MB. Reproducible through
   `art/tools/build_environment_evidence.py` and
   `art/tools/render_environment_evidence.py`.
@@ -896,13 +899,13 @@ gameplay lighting.
   `--only` single-asset reruns, docs table regeneration); the original
   `build_environment_evidence.py` and `render_environment_evidence.py` are
   thin wrappers preserving their flags. See
-  [collection pipeline](collection-pipeline.md).
+  collection pipeline.
 - **Status:** experimental pending owner visual acceptance; no production-zone
   placement, blockers/lighting, deploy, live-server restart or runtime
   promotion. **Stop gate:** owner review of contact sheets, catalog/metrics,
   validation/parameter reports, limitations and Studio selector/load. Full
   details, per-asset table, palette, limitations/unsuccessful experiments and
-  reproduction commands: [Environment props](environment-props.md).
+  reproduction commands: Environment props.
 
 ## Textured low-triangle props — PROP-KIT-01 (experimental, 2026-12-24)
 
@@ -995,7 +998,7 @@ animation, optimization/LOD, runtime integration and Milestone 2 equipping
 require explicit owner acceptance and separate authorization.
 
 Worktree/build-cache/evidence status is recorded in
-[development hygiene](development-hygiene.md). All historical Asset Generator
+development hygiene. All historical Asset Generator
 branches/worktrees were integrated into `main` and retired on 2026-12-22 under
 D51; their tips are preserved by verified tags and their duplicate cache
 buckets were removed. Future work occurs directly on `main` in the primary

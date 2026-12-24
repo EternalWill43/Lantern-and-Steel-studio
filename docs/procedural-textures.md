@@ -1,5 +1,7 @@
 # Procedural environment textures
 
+> **Game environment, not Studio:** describes the game's tile pipeline; the scripts and textures it names are not in this repository. For Studio textures see [asset-generator.md](asset-generator.md).
+
 A second way to make tileable environment surfaces, alongside direct
 ComfyUI-to-tile generation (`docs/environment-textures.md`). Instead of asking
 the image model to paint a whole 2 m tile, generate small reusable **components**
@@ -370,7 +372,7 @@ adapts to view steepness, and the depth scale/layer cap are configurable.
 The authored 4-12 m distance falloff and optional POM self-shadowing still
 need a custom material shader extension and are not enforced in this pass.
 
-The [sloped road](test-road-cavern.md) uses `karst` by default. Rebuild its
+The sloped road uses `karst` by default. Rebuild its
 8 m sediment, wall, roof and 4 m radial mineral mappings, normal maps and
 offline mip chains with `python3 art/tools/texture_gen.py --karst`.
 This leaves the paving and the chamber's shared PNGs alone.
@@ -445,8 +447,8 @@ files; `--only stone_01,stone_02` limits the run. Seeds are fixed per brief.
 
 ## Spore chamber: surface and volumetric growth
 
-The [organism laboratory](organism-lab.md) extends this room with an optional
-registry-generated gallery. See the [provisional catalogue](organism-catalogue.md)
+The organism laboratory extends this room with an optional
+registry-generated gallery. See the provisional catalogue
 for species, harvestable components and proposed uses.
 
 ```sh

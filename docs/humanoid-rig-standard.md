@@ -1,12 +1,12 @@
 # LAS Humanoid v1 — prototype rig contract
 
 > **Direction notice (2026-12-19):** this rig contract supports the approved
-> native real-time 3D character direction ([D42](design-decisions.md#native-real-time-3d-characters),
-> [native 3D runtime](native-3d-runtime.md)) and the retained legacy sprite
+> native real-time 3D character direction (D42,
+> native 3D runtime) and the retained legacy sprite
 > fallback. Runtime integration is staged; R3D-1 is a bounded proof only.
 
 
-Owner-approved prototype direction, 2026-12-18. [D31](design-decisions.md#offline-animation-authoring).
+Owner-approved prototype direction, 2026-12-18. D31.
 The owner approved a standardized humanoid rig, independent motion root,
 separate facial capture, hands, controls, sockets, and walking/backflip tests.
 Revision 2026-12-18 (D32): the owner selects the actual full-finger Mixamo
@@ -20,10 +20,10 @@ The actual FBX has now been inspected for Character Studio Phase D (owner
 The coordinate conventions, numeric tolerances and file layout are prototype
 defaults, not immutable release standards. Version changes explicitly. Native
 real-time 3D skeletal characters are now the owner-approved primary runtime
-direction ([D42](design-decisions.md#native-real-time-3d-characters),
-[native 3D runtime](native-3d-runtime.md)); the legacy sprite/puppet path
+direction (D42,
+native 3D runtime); the legacy sprite/puppet path
 remains fallback. R3D-1 proves one fixture only; production adoption remains
-staged. Read [execution handoff](mocap-prototype.md).
+staged. Read execution handoff.
 
 ## 1. Canonical deformation hierarchy
 
@@ -260,5 +260,5 @@ Humanoids only. No nonhuman skeleton families, runtime renderer redesign,
 combat overhaul or race-specific rigs in the initial authoring prototype.
 No mandatory facial capture, facial modeling, or hand-detail capture in the
 walk/backflip tests. No assumption that V2BM's canonical skeleton is our
-contract. The existing [2D puppet contract](puppet-rig.md) remains separate
+contract. The existing 2D puppet contract remains separate
 for the sprite path. No rig or clip has been built by this document.

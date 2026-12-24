@@ -12,7 +12,7 @@
 > `art/lab/character-studio/out` paths were archived. The current Studio
 > authoring content, saved custom models, equipment presets, canonical rig/
 > bodies, selectable parts/pigments and required validation fixtures remain;
-> see [Development hygiene](development-hygiene.md).
+> see Development hygiene.
 
 
 **Production workflow direction (2026-12-21):** [MEC](modular-equipment-production.md) uses Character Studio for reusable part assembly, fitting, customization, animation and validation rather than individual artistic generation. Initial A/B shell and mask proof only; no new studio features or broad artwork authorized.
@@ -24,7 +24,7 @@ quality reference, not a request to copy its UI, models or assets.
 First prove a female human can become a blue-grey, pointed-eared dark elf
 without regenerating the mesh, losing morphs or changing vertex identity.
 This document is an implementation handoff, not an implementation claim.
-See [D32](design-decisions.md#character-studio) and
+See D32 and
 [LAS Humanoid v1](humanoid-rig-standard.md). D31 records the earlier rig/rendering prototype direction; D32 records the
 editor and Mixamo-based rig revision. Do not infer a production renderer change from
 this editor.
@@ -36,7 +36,7 @@ reference, not the anatomical master. See the revised [rig contract](humanoid-ri
 **CS-06R progress:** Stages 1–4 engineering stages implemented: grip/equipment/
 layer, cloth/secondary playback and contact, constrained QEM reduction with
 the actual Geometry optimization panel, and offline dynamic interchange (see
-[Stage 1](character-studio-modular-parts.md#cs-06r-stage-1-anatomical-grip-and-exterior-layering-2026-12-20-local-checkpoint),
+[Stage 1](character-studio-modular-parts.md#cs-06r-stage-1--anatomical-grip-and-exterior-layering-2026-12-20-local-checkpoint),
 [Stage 2](character-studio-modular-parts.md#cs-06r-stage-2-cloth-and-secondary-playback-synchronization-and-contact-2026-12-20-local-checkpoint),
 [Stage 3](character-studio-modular-parts.md#cs-06r-stage-3-constrained-qem-reduction-and-geometry-optimization-panel-2026-12-20-local-checkpoint),
 [Stage 4](character-studio-modular-parts.md#cs-06r-stage-4-offline-dynamic-interchange-2026-12-20-local-checkpoint)).
@@ -74,7 +74,7 @@ artistic or runtime authorization.
 ## 0. Scope and ground rules
 
 Read AGENTS.md, current implementation status, decisions, roadmap, this
-document, the humanoid rig contract and [mocap handoff](mocap-prototype.md).
+document, the humanoid rig contract and mocap handoff.
 Inspect local checkout and existing Pose Studio/asset-review tooling if
 present. Preserve working files and do not reset the tree. Work in an isolated
 directly on `main` in the primary checkout (or clearly isolated tool
@@ -128,18 +128,15 @@ dependency for the viewer is acceptable if pinned and reproducibly bundled.
 Keep third-party notices. Use versioned APIs. No separate GUI toolkit or
 embedded Blender. Do not implement a second game engine.
 
-Current launch procedure from the single primary checkout (D51):
+Current launch procedure, from the repository root:
 ```sh
-cd /run/media/zach/Games/lantern-and-steel
-scripts/cargo-cache.sh linux-x86_64-release build --release -p character-studio
 # stop any existing Studio process safely before replacing it
-scripts/launch-studio.sh 127.0.0.1:8787
+scripts/run-studio.sh 127.0.0.1:8787
 ```
-This one cached release process serves Character Studio (`/`), Animation
-Studio (`/animation-studio`), Asset Generator (`/asset-generator`), Dark Elf
-Fighter (`/fighter`) and Equipment Studio (`/equipment-studio`), with the
-canonical MPFB data, preserved CS07 stores
-and `art/preview/character-studio/cs07/motion`. The server binds loopback only
+This one release process serves Character Studio (`/`), Animation
+Studio (`/animation-studio`), Asset Generator (`/asset-generator`) and
+Equipment Studio (`/equipment-studio`), with the canonical MPFB data and local
+stores under `art/lab/character-studio/out/`. The server binds loopback only
 by default, has no public exposure/firewall change, and serves HTML and API
 from the same origin. No arbitrary filesystem paths or shell commands from
 requests; allowlisted asset IDs, strict request size limits, path traversal
@@ -501,7 +498,7 @@ body first, retarget rest deltas to morphed characters when needed; preserve
 original and in-place variants, then expose named clip selection. Integrate independent
 body/hand/face tracks, preview play/pause/scrub, walk in place, backflip
 and neutral pose. Animation samples target fitted rest skeleton; do not
-simply replay incompatible local transforms. Reuse existing [mocap tests](mocap-prototype.md)
+simply replay incompatible local transforms. Reuse existing mocap tests
 rather than implementing new capture in editor. Skinned GLB with joints,
 weights, inverse binds, materials, UVs, named animations, verified
 basis and metres. Export stable evaluated geometry and JSON; keep full
@@ -625,7 +622,7 @@ acceptance still gates F4. Earlier
 acceptance notes below record their checkpoint dates.
 
 Owner direction: artistic hair/clothing generation is suspended until Character
-Studio's underlying animation functionality is complete ([D41](design-decisions.md#character-studio),
+Studio's underlying animation functionality is complete (D41,
 the local decision formerly numbered D34 before reconciliation with upstream
 D34 human class roster). Preserve both experimental hairstyles
 (`harvested_platinum_bob`, `harvested_gemini_bob`), their controlled comparison
@@ -666,7 +663,7 @@ Studio gates**. Where an unqualified E-number is ambiguous, qualify it.
 
 ### Combat Authoring gates (D37, Q39)
 
-Design-only specification: [Combat Authoring](combat-authoring.md). These gates
+Design-only specification: Combat Authoring. These gates
 are prerequisites for, not substitutes for, a separately authorized Combat
 Authoring implementation. No production combat, hit detection or gameplay
 change is authorized.
@@ -679,12 +676,12 @@ change is authorized.
 
 ### GAS and environmental-physics design proposals (D38–D39, Q40–Q41)
 
-Scope here is Studio only. The separate GA1/GA2 engineering checkpoints are recorded in the [rolling queue](todo.md).
+Scope here is Studio only. The separate GA1/GA2 engineering checkpoints are recorded in the rolling queue.
 
 | Proposal | State | Next step if separately authorized |
 |---|---|---|
-| Gameplay Ability System ([D38](design-decisions.md#gameplay-abilities-and-environmental-physics), [Q40](open-questions.md#technical-and-visual-review)) | **GA1/GA2 lab on `wip/gameplay-abilities`** | Review the first two stages of [GA1–GA4](gameplay-ability-system.md#7-proposed-acceptance-gates-separate-implementation-approval): definitions/tags/effects/costs/cooldowns/cancel, one melee and one guided-projectile fixture, surface effects, then authoring/scale review. |
-| Environmental physics ([D39](design-decisions.md#gameplay-abilities-and-environmental-physics), [Q41](open-questions.md#technical-and-visual-review)) | **Design only** | Authorize [EP1–EP4](environmental-physics.md#7-proposed-staged-gates-separate-approval-required): shared-movement ice/traction/knockdown proof, then a bounded Box3D-Rust/Rapier comparison, authoritative prop-impact bridge and optional ragdoll/recovery fixture. No dependency selected. |
+| Gameplay Ability System (D38, Q40) | **GA1/GA2 lab on `wip/gameplay-abilities`** | Review the first two stages of GA1–GA4: definitions/tags/effects/costs/cooldowns/cancel, one melee and one guided-projectile fixture, surface effects, then authoring/scale review. |
+| Environmental physics (D39, Q41) | **Design only** | Authorize EP1–EP4: shared-movement ice/traction/knockdown proof, then a bounded Box3D-Rust/Rapier comparison, authoritative prop-impact bridge and optional ragdoll/recovery fixture. No dependency selected. |
 
 ### Phase F equipment and physics (after Phase E)
 
@@ -996,7 +993,7 @@ extraction of the owner A-pose FBX existed). Implemented and validated now:
 - **Documentation reconciliation:** added
   [`docs/character-studio-modular-parts.md`](character-studio-modular-parts.md)
   and
-  [`docs/generated-asset-harvesting.md`](generated-asset-harvesting.md) from
+  `docs/generated-asset-harvesting.md` from
   `origin/main` unchanged; preserved newer local prototype/rig/results progress
   rather than replacing it with older main-branch versions. No Phase F1/F2–F6
   clothing, hair, physics, IK or secondary motion implementation was started.

@@ -3,7 +3,7 @@
 **Owner priority (2026-12-21): functional clothing and armor are the highest
 development priority, ahead of other tracks.** ASSET-01 is the authorized
 procedural construction R&D programme; **ASSET-01A is executed and reported** in
-[the ASSET-01A research report](asset-01a-research-report.md). Later ASSET-01
+the ASSET-01A research report. Later ASSET-01
 stages are not authorized by this document or checkpoint. [MEC](modular-equipment-production.md)
 remains the equipment architecture; ASSET-01 is a construction supplier to it,
 not a competing architecture.
@@ -43,7 +43,7 @@ are separate operations and remain MEC gates.
   fixtures and an undecorated Erindale graph render; measured
   topology/resource/licence findings in `art/preview/asset-01/`. This is
   research infrastructure and evidence, not game functionality or production
-  art. A supplemental analytical [Warp/Newton replacement audit](asset-01a-warp-newton-audit.md)
+  art. A supplemental analytical Warp/Newton replacement audit
   (2026-12-21) examined the restricted fork vs official Apache-2.0 Warp/Newton;
   it adds no implementation or dependency adoption.
 - **Implemented Asset Generator Milestone 1 (2026-12-22, experimental —
@@ -80,7 +80,7 @@ are separate operations and remain MEC gates.
   MEC-only independent shell fixture handoff. None is adopted beyond the
   explicit checkpoints.
 - **Visually accepted:** no ASSET-01 output is production-accepted. The owner
-  reviews [actual rendered evidence](../art/preview/asset-01/) and decides
+  reviews actual rendered evidence and decides
   whether any method proceeds.
 
 ## ASSET-01A outcome summary
@@ -92,8 +92,8 @@ are separate operations and remain MEC gates.
 | **Erindale Nodevember `08 Bejewelled.blend`** | Actual public/free `.blend` obtained without account or payment, inspected in Blender 5.3.1. Its real Geometry Nodes graph uses a 102-node `Bi-Rail Loft` (rails, resampled profile curves, Closure + Float Curve interpolation, grid sampling, Blur smoothing, UVMap). Setting all six `Decor` inputs off removes gems/filigree and leaves credible conventional blackened-steel armor silhouettes (breastplate, layered pauldrons, gorget, skirt plates, bracers): **666,198 triangles**, 1,762 components, 28 boundary loops and 128,392 self-intersection pairs. | **Retain the mathematical construction approach; independently implement a much lighter offline lofting kernel.** Do not adopt the `.blend` or copy its graph: no redistribution licence is stated, Blender 5.0 Closures are required, and raw base tessellation is ~89× the 7,500 humanoid budget. The design principle (formed multi-profile surfaces first, separate optional ornament branches) is the strongest candidate for conventional armor. |
 
 Detailed measurements, commands, licensing and visual evidence are in the
-[ASSET-01A research report](asset-01a-research-report.md); the solver-replacement
-analysis is in the [Warp/Newton audit](asset-01a-warp-newton-audit.md).
+ASSET-01A research report; the solver-replacement
+analysis is in the Warp/Newton audit.
 
 ## Viability of the prospective architecture
 

@@ -1,90 +1,94 @@
 # Lantern and Steel Studio — contributor notes
 
-This repository is the public, standalone Studio bundle for **Lantern and Steel**:
-evaluated character anatomy, LAS66 rigging and animation, a deterministic procedural
-Asset Generator, Character Studio, Animation Studio and Equipment Studio. The game
-client/server, networking, zones, gameplay simulation and deployment are deliberately
-not part of this repository.
+Private repository of the standalone Studio for **Lantern and Steel**: character anatomy, LAS66
+rigging and animation, a deterministic JSON-driven Asset Generator, and Equipment Studio. The game
+itself (client, server, zones, simulation, deployment) is not here. Docs that mention `D42`, `Q38`,
+`/run/media/zach/…`, worktrees or tags quote the game repository's history; those files do not exist here.
 
-## Quick start
+## Setup and run
+
+Needs Rust via rustup (version pinned in `rust-toolchain.toml`). Works on Windows, Linux and macOS.
 
 ```sh
-scripts/fetch-mpfb-data.sh          # fetches pinned MPFB 2.0.18 data into .vendor/mpfb/data (GPL extension; not committed)
-export CHARACTER_STUDIO_MPFB_DATA="$PWD/.vendor/mpfb/data"
-cargo build --release -p character-studio --bin character-studio
-cargo test --workspace
-scripts/run-studio.sh 127.0.0.1:8787
+scripts/fetch-mpfb-data.sh            # once; pinned MPFB data into .vendor/mpfb/data (GPL, never commit)
+scripts/run-studio.sh 127.0.0.1:8787  # release build and start, loopback only
 ```
 
-The server binds loopback only. Open `http://127.0.0.1:8787/` (Character Studio),
-`/animation-studio`, `/asset-generator` and `/equipment-studio`. The old Fighter
-demonstration page is intentionally omitted here; shared preset, rig and clip
-constructors still live in `tools/character-studio/src/fighter.rs` because Equipment
-Studio and Animation Studio use them.
+PowerShell: `powershell -ExecutionPolicy Bypass -File scripts\fetch-mpfb-data.ps1`, then `run-studio.ps1`
+the same way. Pages: `/`, `/animation-studio`, `/asset-generator`, `/equipment-studio`, `/custom-models`.
+In a second worktree, set `CHARACTER_STUDIO_MPFB_DATA` to an existing `mpfb/data` instead of fetching again.
+
+Web files, fixtures and four docs are compiled in (`include_str!`): rebuild to see changes. Do not move
+`docs/{equipment-studio,equipment-studio-anatomy-v1,asset-generator,procedural-tailoring}.md`.
+Imports and saves go to the ignored `art/lab/character-studio/out/`, never to tracked folders.
 
 ## Layout
 
-- `crates/assetgen` — schema v1 JSON recipe validation and deterministic geometry/material
-  generation, surface fitting, tailoring patterns, reporting and GLB/OBJ export.
-- `crates/pose-compose` — pose composition primitives shared with the browser.
-- `tools/character-studio` — one Rust binary serving all Studio pages:
-  - `src/api.rs`, `src/main.rs` — loopback HTTP server and embedded web assets.
-  - `src/asset_generator.rs` — Asset Generator API, templates and collections.
-  - `src/equipment_studio.rs` — Equipment Studio session, recipe refitting, outfit assembly,
-    clip sweep, body masks and budgeted GLB derivative.
-  - `src/animation.rs`, `src/studio.rs`, `web/animation_studio.*` — Animation Studio.
-  - `src/action_library.rs`, `web/combat_layers.js`, `assets/animations/combat_*_v1.json` —
-    locomotion/action/aim layers, mouse look and the combat clip library.
-  - `src/tailoring` — torso and lower-body pattern construction.
-  - `src/reduce.rs`, `src/qem.rs` — offline constrained QEM and source-vertex locking.
-  - `web/` — plain HTML/CSS/JS with bundled Three.js r160.
-  - `assets/` — standalone fixtures, rig, animations and CC0-derived parts.
-- `art/lab/character-studio` — pinned manifest, custom targets and presets.
-- `art/preview/character-studio` and `art/preview/equipment-studio` — stored clips, recipes,
-  sweeps and evidence.
-- `docs/procedural-tailoring.md` — current engineering findings, layer order, articulated
-  plate, anatomical trousers/boots, 7,500-triangle dressed export and open gates.
-- `docs/equipment-studio.md`, `docs/asset-generator.md`, `docs/equipment-studio-anatomy-v1.md` —
-  formats, APIs and workflows.
+- `crates/assetgen` — recipe schema, validation, geometry, textures, export. Knows no clips or HTTP.
+  - `src/tailoring.rs` (torso), `src/tailoring/lower.rs` (trousers, boots), `arm.rs` (sleeves, bracers),
+    `motion.rs` (`motion_fit` settings only)
+  - `src/rigid_armor.rs` — solves the `fitted_plate` shape
+  - `src/prop_geometry.rs`, `prop_schema.rs`, `prop_textures.rs` — textured low-triangle props
+  - `recipes/medieval_props/`, `recipes/environment/`, `recipes/collections.json` (registry), `templates/`
+- `crates/pose-compose` — pose sampling and layers (`src/layers.rs`), mirrored by hand in `web/pose_compose.js`;
+  parity tests compare the two, so change both.
+- `tools/character-studio` — the one server binary, plus the `assetgen` CLI.
+  - `src/api.rs`, `src/main.rs` — HTTP server and stores
+  - `src/equipment_studio.rs` — sessions, outfit assembly, refitting, budgeted GLB
+  - `src/motion_fit.rs` — cloth correction against clip samples; `src/rigid_armor.rs` — poses, layers and
+    refits for plates
+  - `src/motion_set.rs` with `assets/equipment_studio/clip_set.json` — the clips fitted against and swept;
+    `src/arm_carriage.rs` — arms held clear per body; `src/clip_sweep.rs` — contact report
+  - `src/action_library.rs`, `web/combat_layers.js`, `assets/animations/combat_*_v1.json` — combat clips and layers
+  - `src/asset_generator.rs`, `src/animation.rs`, `src/studio.rs`, `src/fighter.rs` (shared presets and clips)
+  - `src/reduce.rs`, `src/qem.rs` — offline mesh reduction
+  - `assets/equipment_studio/fixtures/` — garment and armor recipes; `web/` — plain HTML/CSS/JS, Three.js r160
+- `art/lab/character-studio` — manifest, custom targets, presets, scripts; `art/preview` — recorded evidence.
 
-## Engineering rules
+## Rules
 
-- Treat canonical hm08 anatomy, LAS66 rig/animation data and existing measurement-only
-  recipes as read-only. Fit and simplify derived garments; never mutate source assets.
-- JSON recipes are authoritative. Geometry, GLBs and reports are derived outputs.
-  Keep recipe validation and fitting outside the per-frame rendering path.
-- Preserve transactional edits: a failed validation/refit must leave the previous assembled
-  outfit intact. Hidden pieces keep their physical space; unequipped/removed pieces release it.
-- Keep the 7,500-triangle **fully dressed** budget (body, head, hair, clothing, armor and worn
-  parts), with 5,000 and 4,000 comparison tiers. Check actual GLB index counts and contact
-  sweeps, not just bounding assumptions.
-- The asset source is MPFB 2.0.18 data (fetch it; do not commit `.vendor/`). Core hm08 data
-  are CC0 MakeHuman assets; rendered/derived materials and added code are project code.
-- No runtime cloth simulation, per-frame HTTP, server authority, production promotion or
-  artistic sign-off is implied by this engineering bundle.
+- hm08 anatomy, LAS66 rig and stored animations are read-only. Fit and reduce derived garments, never the sources.
+- JSON recipes are authoritative; geometry, GLBs and reports are derived. No fitting, simulation or HTTP per frame.
+- Edits are transactional: a failed fit leaves the previous outfit intact. Hidden pieces keep their space,
+  unequipped ones release it.
+- The **fully dressed** character stays within 7,500 triangles (comparison tiers 5,000 and 4,000), counted from GLB indices.
+- Check contacts with the clip sweep, not bounding boxes. Never claim owner visual acceptance from numbers.
+- Browser checks run headless and offscreen. Never open a visible window. Use `clip_sweep_verify.js` and
+  `combat_layers_verify.js` in `art/lab/character-studio/tools/` (running Studio, Node 22+, `CHROME=<chromium or edge>`).
+  The older scripts there have fixed Linux paths, and some open windows.
+- Tracked text is LF on every platform, because files are hashed and embedded. Keep evidence small and reproducible.
 
 ## Tests
 
 ```sh
-export CHARACTER_STUDIO_MPFB_DATA="$PWD/.vendor/mpfb/data"
-cargo test --workspace
-cargo test -p character-studio --test surface_tunic -- --nocapture   # tailoring / plate / trousers / boots / budget
-cargo test -p character-studio --test equipment_studio -- --nocapture
-cargo test -p character-studio --test asset_generator -- --nocapture
+cargo test --workspace                                       # several minutes
+cargo test -p las-assetgen                                   # generation, m2, props, rigid_armor, surface_conforming, validation
+cargo test -p character-studio --test equipment_studio       # sessions, assembly, HTTP
+cargo test -p character-studio --test garment_motion -- --nocapture   # cloth against the basic clips
+cargo test -p character-studio --test rigid_armor -- --nocapture      # plates stay rigid and clear
+cargo test -p character-studio --test clip_sweep -- --nocapture       # whole clip set, seven bodies
+cargo test -p character-studio --test surface_tunic -- --nocapture    # torso, trousers, boots, budget
+cargo test -p character-studio --test combat_layers          # layers, aim, clips, JS parity
+cargo test -p character-studio --test asset_generator        # recipes and props over HTTP
+cargo test -p character-studio --test character_studio       # body, rig, parts, export
 ```
 
-Tests that need the MPFB data skip cleanly when `CHARACTER_STUDIO_MPFB_DATA` points nowhere.
+**A green run can be empty:** without MPFB data most Studio tests return early and still count as passed. The same goes
+for the JavaScript parity tests without `node`, and the FBX import tests without files in `.vendor/mixamo`. CI
+(`.github/workflows/ci.yml`) fails if data or Node is missing. Clippy runs clean of errors with one warning. The tree
+is not rustfmt-clean, so format only what you touch.
 
-## Current open engineering gates
+## Open gates
 
-See `docs/procedural-tailoring.md`, `docs/character-studio-optimization.md` and the acceptance sections in `docs/character-studio-prototype.md`. In particular:
+Details in `docs/procedural-tailoring.md` ("What is left, and why", "Still open") and `docs/animation-studio.md` ("Known gaps").
 
-1. Isolated walk hand/hip clearance on the owner build; remaining thumb-trouser contacts occur
-   where the source hand penetrates bare pelvis/thigh.
-2. Adaptive inner-thigh spacing for stock presets; flexible torso contacts also remain there.
-3. Plate fasteners, side coverage, back contour and neckline/shoulder visuals.
-4. Reduced-body deformation review (hands/face/openings) and subframe/transition validation.
-5. Native Vulkan crowd performance with the 7,500-triangle budget (not benchmarked here).
-
-Do not claim owner visual acceptance from numeric gate passes. Keep generated evidence small,
-recorded and reproducible.
+1. Sleeve and bracer contacts: closed elbow, and right sleeve into the chest layer in swings.
+2. Guard pose too narrow for fuller figures in plate: left vambrace overlaps the breastplate.
+3. Looking to the limits: side strap cuts the lame; gorget meets the neck on male bodies.
+4. Right shoulder cap in the raised-arm attack; torso strap on tall, muscular males.
+5. Inner thighs of female and heavy female bodies in the walk.
+6. Plates lack shoulder straps, buckles and hinges, and stop below the neckline. Gloves and collars have no fitted pattern.
+7. Not checked: frames between samples, transitions, reduced-body deformation, crowd performance in the game client.
+8. Animation: no relaxed armed carry, runs, jumps or two-handed actions; the stored forward walk slides its foot; mouse
+   capture untested.
+9. No owner visual review of any of the above.

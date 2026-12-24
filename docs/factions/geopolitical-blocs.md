@@ -1,6 +1,8 @@
 # Geopolitical factions and playable peoples
 
-Status: deferred exploratory proposal, 2026-12-17. [D27](../design-decisions.md#deep-races-and-campaign-direction) establishes [five deep peoples and PvE first](deep-races.md); reconsider three-way warfare only after all five are playable and fun. The earlier roster and labels below are preserved as historical alternatives, not the initial playable roster.
+> **Game design, not Studio:** describes the Lantern and Steel game, which is not in this repository; decision ids (D27, Q22, …) refer to the game's own records.
+
+Status: deferred exploratory proposal, 2026-12-17. D27 establishes [five deep peoples and PvE first](deep-races.md); reconsider three-way warfare only after all five are playable and fun. The earlier roster and labels below are preserved as historical alternatives, not the initial playable roster.
 
 ## Foundational conflict
 
@@ -32,7 +34,7 @@ Use original identities for additional subterranean peoples. Do not use illithid
 
 ## Goblin pack — distinctive playable-race proposal
 
-Updated 2026-12-18: halflings are the surface counterpart and share the four-body premise. See [D29](../design-decisions.md#racial-class-catalogues-and-pack-parties) and [pack parties](../classes/pack-parties.md) for individual HP/resource display within one group slot. The initial PvE roster remains unchanged.
+Updated 2026-12-18: halflings are the surface counterpart and share the four-body premise. See D29 and [pack parties](../classes/pack-parties.md) for individual HP/resource display within one group slot. The initial PvE roster remains unchanged.
 
 One goblin player controls a persistent group of four goblins instead of one body. Keys 1–4 switch the active first-person viewpoint and direct input to the corresponding goblin. Switching is not teleportation: each body retains its actual location, facing, state, equipment and vulnerability. The remaining goblins act under AI orders, e.g. follow, hold, regroup, defend, retreat or move to a designated position. Leader callouts are a possible in-world command mechanism.
 

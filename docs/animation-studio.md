@@ -9,7 +9,7 @@
 
 Design handoff, 2026-12-19. Owner approved documentation of a dedicated
 animation section in Character Studio after discussing layered player and NPC
-motion. See [D33](design-decisions.md#character-studio),
+motion. See D33,
 [editor Phase E](character-studio-prototype.md#5-staged-implementation-do-not-attempt-everything-at-once),
 and [LAS Humanoid v1](humanoid-rig-standard.md). This is not an implementation
 report or approval to change the production renderer, combat or movement.
@@ -314,7 +314,7 @@ browser UI, AI, networking and graphics. Both the offline baker and any future
 runtime evaluator should consume the same source definitions where practical.
 A player controller and NPC AI supply intent, not bespoke animation code.
 Do not assume all creatures are humanoid; the existing
-[puppet contract](puppet-rig.md) covers arbitrary hierarchies. Start this
+puppet contract covers arbitrary hierarchies. Start this
 experiment with the verified LAS Humanoid v1 reference, not a new rig.
 
 Suggested inputs: rig/rest pose, locomotion clip or blend weights and phase,
@@ -483,12 +483,12 @@ no tick allocation. Consider significance-based visual evaluation rates
 (near 60–120 Hz, mid 30 Hz, far 15 Hz or baked), interpolated for display;
 these are candidates, not fixed settings. Combat significance takes precedence
 over distance. No hidden visual cost should be conflated with AI or simulation
-rate. Compare against [render budget](render-budget.md) and actual measured
+rate. Compare against render budget and actual measured
 baselines before adopting.
 
 ## Open decisions
 
-See [Q38](open-questions.md#technical-and-visual-review): exact priority and
+See Q38: exact priority and
 mask semantics, authoring UI usability, focus and IK limits, civilian versus
 combat gait choices, retarget/contact quality, and export parity. Future runtime representation is staged under D42/R3D-0–R3D-7 and remains open
 under Q37/Q42; actual runtime adoption still requires a separate approved

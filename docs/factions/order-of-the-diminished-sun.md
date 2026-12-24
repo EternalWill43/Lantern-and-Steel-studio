@@ -1,5 +1,7 @@
 # Order of the Diminished Sun
 
+> **Game design, not Studio:** describes the Lantern and Steel game, which is not in this repository; decision ids (D27, Q22, …) refer to the game's own records.
+
 Status: worldbuilding proposal, 2026-12-17. Not finalized canon or an implementation requirement.
 
 ## Premise
