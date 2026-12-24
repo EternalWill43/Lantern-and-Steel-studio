@@ -6,14 +6,18 @@ VPS/deploy or canonical asset/body/rig/animation edit.
 
 ## Whole clip set, before and after
 
-`clip-sweep/` holds [before](clip-sweep/before.json) (`main` at 2768eb3, four source clips)
-and [after](clip-sweep/after.json) (34 clips) for six bodies in two outfits: pairs, depth and
+`clip-sweep/` holds [before](clip-sweep/before.json) (10099d6, with contacts split into
+body self-contact and equipment conflicts) and [after](clip-sweep/after.json) for six bodies in two outfits: pairs, depth and
 fit depth per clip, equip and sweep times, arm angles.
 [Walk](clip-sweep/walk-front.jpg) and [attack](clip-sweep/attack.jpg) show the default outfit with the
 source clip above and the corrected one below; look at the hands beside the hips and the
 raised arm beside the head. [Page](clip-sweep/equipment-studio.jpg) after **Check all clip samples**.
-Remake with the `clip_sweep_report` example and
-`art/lab/character-studio/tools/clip_sweep_verify.js`.
+Full plate in guard, walk and attack on the [owner](clip-sweep/plate-owner.jpg),
+[female](clip-sweep/plate-female.jpg), [heavy female](clip-sweep/plate-heavy-female.jpg) and
+[male](clip-sweep/plate-male.jpg) bodies. Look at the shield forearm beside the breastplate, the
+gorget under the chin and whether the two shoulder caps match.
+Remake with the `clip_sweep_report` example and `clip_sweep_verify.js` and
+`plate_fit_sheet.js` in `art/lab/character-studio/tools`.
 [Interpretation](../../../docs/procedural-tailoring.md#clips-and-the-arms). Not reviewed by the owner.
 
 ## Experimental tailoring comparison (D54)

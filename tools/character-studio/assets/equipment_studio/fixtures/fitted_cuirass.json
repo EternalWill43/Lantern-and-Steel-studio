@@ -116,6 +116,7 @@
     "columns": 4,
     "rows": 1,
     "relief_mm": 8,
+    "max_lift_mm": 22,
     "clearance_mm": 1,
     "thickness_mm": 1.5,
     "stack": 2
@@ -159,7 +160,7 @@
     "thickness_mm": 2,
     "ridge_mm": 5,
     "relief_mm": 25,
-    "max_lift_mm": 20,
+    "max_lift_mm": 30,
     "overlap": {
      "component": "lame",
      "min_mm": 8
@@ -201,7 +202,7 @@
     "rows": 4,
     "clearance_mm": 3,
     "thickness_mm": 2,
-    "max_lift_mm": 28,
+    "max_lift_mm": 32,
     "overlap": {
      "component": "lame",
      "min_mm": 8

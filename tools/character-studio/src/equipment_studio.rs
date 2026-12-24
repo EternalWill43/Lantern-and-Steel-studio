@@ -385,6 +385,8 @@ pub struct CompiledPiece {
     pub validation: Value,
     pub auxiliary_remapped: Vec<String>,
     pub warnings: Vec<String>,
+    /// What lay around a rigid plate when it was fitted.
+    pub(crate) surroundings: Option<u64>,
 }
 
 pub struct EquipmentSession {
@@ -2065,6 +2067,7 @@ pub(crate) fn compile_piece_within(
         validation,
         auxiliary_remapped,
         warnings,
+        surroundings: None,
     })
 }
 

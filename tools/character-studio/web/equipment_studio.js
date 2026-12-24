@@ -1093,11 +1093,13 @@
   function clipNote(clip) {
     const list = state.clipList;
     const group = list.groups.find((g) => g.clips.includes(clip));
+    const turns = (arms) => arms.map((a) => `${a.joint.includes('Left') ? 'left' : 'right'} ${a.out_deg.toFixed(1)}°`).join(', ');
     const parts = [`${clip.source} · ${Number(clip.duration_s || 0).toFixed(2)} s.`];
     if (!group.sweep) parts.push('Unchanged source clip, for comparison. Garments are not fitted to it.');
     else if (clip.source.endsWith('arm carriage') || group.id === 'normal_gaits') {
-      const arms = list.arm_carriage.arms.map((a) => `${a.joint.includes('Left') ? 'left' : 'right'} ${a.out_deg.toFixed(1)}°`);
-      parts.push(`Arms held out for this body and outfit: ${arms.join(', ')}.`);
+      parts.push(`Arms held out for this body and outfit: ${turns(list.arm_carriage.arms)}.`);
+    } else if (list.arm_carriage.guard.some((a) => a.out_deg + a.look_out_deg > 0.05)) {
+      parts.push(`Guard arm held clear of this body and outfit: ${turns(list.arm_carriage.guard)}.`);
     }
     const cleared = list.arm_clearances.find((c) => c.clip === clip.id);
     if (cleared) parts.push(`Right arm turned up to ${cleared.peak_deg.toFixed(1)}° clear of the head.`);
@@ -1128,26 +1130,19 @@
     if (state.clip === clip) applyClipAt(id, state.time);
   }
 
-  // One line per clip that has something to say, then a count of the clean
-  // ones. Raw pair counts stay in the downloaded report.
+  // Equipment conflicts are ours to fix; body self-contact is not. Each clip
+  // gets one line for its conflicts, and the rest are only counted. Raw pair
+  // counts stay in the downloaded report.
   function sweepLine(clip) {
-    const deepest = (list) => clip.frames.flatMap((f) => f[list].map((c) => ({ ...c, time: f.time_s })))
-      .reduce((a, c) => (!a || c.max_depth_mm > a.max_depth_mm ? c : a), null);
+    const deepest = (list, key) => clip.frames.flatMap((f) => f[list].map((c) => ({ ...c, time: f.time_s })))
+      .filter((c) => c.pairs > (c.body_self_pairs || 0))
+      .reduce((a, c) => (!a || c[key] > a[key] ? c : a), null);
     const short = (mesh) => mesh.split('.').pop();
-    const at = (c) => `${c.max_depth_mm.toFixed(1)} mm deepest, ${short(c.mesh)} into ${short(c.against)} at ${c.time.toFixed(2)} s`;
+    const at = (c, mm) => `${short(c.mesh)} into ${short(c.against)}, ${mm < 0.05 ? 'grazing' : `up to ${mm.toFixed(1)} mm`} at ${c.time.toFixed(2)} s`;
     const notes = [];
-    const gear = deepest('contacts'), weapon = deepest('weapon_contacts');
-    if (gear) {
-      // Room can only be judged against skin, not between two worn pieces.
-      const why = gear.against !== 'body' ? 'one worn piece against another'
-        : gear.fit_depth_mm > 0.05 ? `${gear.fit_depth_mm.toFixed(1)} mm where the garment had room (fit)`
-          : 'the body closes the space there (pose)';
-      notes.push(`${at(gear)}; ${why}`);
-    }
-    if (weapon) notes.push(`weapon: ${at(weapon)}`);
-    if (clip.hand_hip_pairs) notes.push('the bare hand cuts the hip');
-    if (clip.leg_pairs) notes.push('the bare legs cut each other');
-    if (clip.arm_head_pairs) notes.push('the bare arm cuts the head');
+    const gear = deepest('contacts', 'equipment_depth_mm'), weapon = deepest('weapon_contacts', 'max_depth_mm');
+    if (gear) notes.push(at(gear, gear.equipment_depth_mm));
+    if (weapon) notes.push(`weapon: ${at(weapon, weapon.max_depth_mm)}`);
     if (!notes.length) return null;
     const row = document.createElement('div');
     row.textContent = `${clip.label}: ${notes.join('. Also ')}`;
@@ -1155,11 +1150,21 @@
   }
 
   function sweepSummary(report) {
-    const lines = report.clips.map(sweepLine).filter(Boolean);
-    const clean = document.createElement('div');
-    const samples = report.clips.reduce((n, c) => n + c.samples, 0);
-    clean.textContent = `${report.clips.length - lines.length} of ${report.clips.length} clips have no contacts (${samples} samples).`;
-    return [clean, ...lines];
+    const line = (text) => { const row = document.createElement('div'); row.textContent = text; return row; };
+    const { clips } = report;
+    const samples = clips.reduce((n, c) => n + c.samples, 0);
+    const conflicts = clips.map(sweepLine).filter(Boolean);
+    const labels = (test) => clips.filter(test).map((c) => c.label).join(', ');
+    const rows = [line(conflicts.length
+      ? `Equipment conflicts in ${conflicts.length} of ${clips.length} clips (${samples} samples):`
+      : `No equipment conflicts in ${clips.length} clips (${samples} samples).`), ...conflicts];
+    const folds = labels((c) => c.body_self_pairs);
+    if (folds) rows.push(line(`Body self-contact, where nothing can fit: ${folds}.`));
+    for (const [key, what] of [['hand_hip_pairs', 'hand cuts the hip'], ['leg_pairs', 'legs cut each other'], ['arm_head_pairs', 'arm cuts the head']]) {
+      const where = labels((c) => c[key]);
+      if (where) rows.push(line(`The bare ${what}: ${where}.`));
+    }
+    return rows;
   }
 
   function motionFitSummary(pieces) {

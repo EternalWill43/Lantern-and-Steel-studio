@@ -16,7 +16,7 @@ use glam::{DQuat, DVec3};
 use las_assetgen::body_surface::BodySurfaceContext;
 use las_assetgen::clearance::{SignedSurface, SurfaceTopology, face_lattice};
 use las_assetgen::las66_hierarchy::EQUIPMENT_PIVOTS;
-use pose_compose::layers::CarriageConfig;
+use pose_compose::layers::CarriageArm;
 use serde::Deserialize;
 use serde_json::{Value, json};
 use std::collections::BTreeSet;
@@ -28,6 +28,9 @@ pub struct Worn<'a> {
     pub faces: Vec<[u32; 3]>,
     pub weights: &'a [Vec<(u16, f32)>],
 }
+
+/// Turn in radians, whether even the widest still touches, and in which pose.
+type Need = (f64, bool, usize);
 
 /// Stop closing in once a point can turn no further than this, in radians.
 const FINE: f64 = 0.0005;
@@ -52,8 +55,9 @@ struct Obstacle<'a> {
 impl Obstacle<'_> {
     /// Distance to a posed copy, negative inside the body. Worn pieces are open
     /// sheets without an inside, and past the rim a skin patch has none either.
-    fn distance(&self, posed: &SignedSurface<'_>, at: DVec3) -> Option<f64> {
-        let hit = posed.query(at.to_array())?;
+    /// Nothing within `limit` gives none.
+    fn distance(&self, posed: &SignedSurface<'_>, at: DVec3, limit: f64) -> Option<f64> {
+        let hit = posed.query_within(at.to_array(), limit)?;
         let f = self.topology.faces()[hit.face];
         let on_rim = (0..3).all(|k| hit.barycentric[k] <= 1e-9 || self.rim[f[k] as usize]);
         Some(if self.skin && !on_rim {
@@ -133,37 +137,39 @@ fn obstacles<'a>(
             rim: rim(&faces, verts.len()),
             verts,
             weights,
-            topology: SurfaceTopology::new(faces),
+            topology: SurfaceTopology::resting(faces, verts),
             skin,
         })
     })
     .collect()
 }
 
-/// Skin vertices and gear lattice points that turn with an arm as one solid.
-fn movers<'a>(
-    body: &BodySurfaceContext,
-    gear: impl Iterator<Item = &'a Worn<'a>>,
-    moves: impl Fn(&[(u16, f32)]) -> bool,
-) -> Vec<Points> {
+/// Skin vertices that turn with an arm as one solid.
+fn skin_points(body: &BodySurfaceContext, moves: impl Fn(&[(u16, f32)]) -> bool) -> Points {
     let mut used = vec![false; body.positions_mm.len()];
     for &v in body.skin_faces.iter().flatten() {
         used[v as usize] = true;
     }
-    let empty = |skin| Points {
+    let ids = (0..used.len()).filter(|&v| used[v] && moves(&body.weights[v]));
+    let ids: Vec<_> = ids.collect();
+    Points {
+        at: ids
+            .iter()
+            .map(|&v| DVec3::from_array(body.positions_mm[v]))
+            .collect(),
+        weights: ids.iter().map(|&v| body.weights[v].clone()).collect(),
+        skin: true,
+    }
+}
+
+/// Lattice points of the gear faces that turn with an arm.
+fn gear_points(gear: &[Worn<'_>], moves: impl Fn(&[(u16, f32)]) -> bool) -> Points {
+    let lattice = face_lattice(3);
+    let mut out = Points {
         at: vec![],
         weights: vec![],
-        skin,
+        skin: false,
     };
-    let mut skin = empty(true);
-    for (v, w) in body.weights.iter().enumerate() {
-        if used[v] && moves(w) {
-            skin.at.push(DVec3::from_array(body.positions_mm[v]));
-            skin.weights.push(w.clone());
-        }
-    }
-    let lattice = face_lattice(3);
-    let mut worn = empty(false);
     for w in gear {
         for f in &w.faces {
             if !f.iter().all(|&v| moves(&w.weights[v as usize])) {
@@ -171,14 +177,14 @@ fn movers<'a>(
             }
             for b in &lattice {
                 let nearest = (0..3).fold(0, |k, i| if b[i] > b[k] { i } else { k });
-                worn.at.push((0..3).fold(DVec3::ZERO, |p, k| {
+                out.at.push((0..3).fold(DVec3::ZERO, |p, k| {
                     p + DVec3::from_array(w.verts[f[k] as usize]) * b[k]
                 }));
-                worn.weights.push(w.weights[f[nearest] as usize].clone());
+                out.weights.push(w.weights[f[nearest] as usize].clone());
             }
         }
     }
-    vec![skin, worn]
+    out
 }
 
 struct Gaps {
@@ -188,15 +194,19 @@ struct Gaps {
 }
 
 /// Least turn, in radians, for every arm in every pose, and whether even the
-/// widest turn still touches. With `envelope`, a pose needing less than another
-/// may report zero: only the largest is wanted.
+/// widest turn still touches.
+///
+/// With an `envelope`, a base angle per arm and a share per pose, only the
+/// least `x` that covers every pose with `base + share * x` is wanted. A pose
+/// that needs no more than the largest `x` found so far may report less than
+/// its need, and is dismissed much sooner.
 fn least_turns(
     arms: &[Turning],
     obstacles: &[Obstacle<'_>],
     gaps: &Gaps,
     fitted: &FittedRig,
     poses: &[MotionSample],
-    envelope: bool,
+    envelope: Option<(&[f64], &[f64])>,
 ) -> Vec<Vec<(f64, bool)>> {
     // Shared so that a pose already covered by another is dismissed quickly.
     // Only ever pruned against, so the largest does not depend on timing.
@@ -212,7 +222,9 @@ fn least_turns(
             .collect();
         arms.iter()
             .zip(&least)
-            .map(|(arm, least)| {
+            .enumerate()
+            .map(|(a, (arm, least))| {
+                let share = envelope.map(|(base, shares)| (base[a], shares[i]));
                 let joint = &fitted.joints[arm.joint];
                 let parent = joint.parent_index.expect("arms have a parent");
                 let mm = |v: DVec3| DVec3::new(-v.x, v.z, v.y);
@@ -229,32 +241,46 @@ fn least_turns(
                         let radius = at.reject_from_normalized(axis).length().max(1.0);
                         let mut angle = gaps.widest;
                         loop {
-                            let floor = if envelope {
-                                f64::from_bits(least.load(Ordering::Relaxed))
-                            } else {
-                                need.0
-                            };
+                            let floor = share.map_or(need.0, |(base, share)| {
+                                base + share * f64::from_bits(least.load(Ordering::Relaxed))
+                            });
+                            let floor = floor.max(need.0);
                             if angle <= floor {
                                 break;
                             }
                             let q = pivot + DQuat::from_axis_angle(axis, angle) * at;
-                            let spare = surfaces
-                                .iter()
-                                .filter_map(|(o, s)| {
-                                    let gap = if o.skin && set.skin {
-                                        gaps.skin
-                                    } else {
-                                        gaps.gear
-                                    };
-                                    o.distance(s, q).map(|d| d - gap)
-                                })
-                                .fold(f64::INFINITY, f64::min);
+                            // With this much to spare the point is done, so
+                            // nothing farther away matters. Only the first
+                            // look may start inside skin and has to see all.
+                            let enough = (angle - floor) * radius;
+                            let mut spare = f64::INFINITY;
+                            for (o, s) in &surfaces {
+                                let gap = if o.skin && set.skin {
+                                    gaps.skin
+                                } else {
+                                    gaps.gear
+                                };
+                                let limit = if o.skin && angle == gaps.widest {
+                                    f64::INFINITY
+                                } else {
+                                    spare.clamp(0.0, enough) + gap
+                                };
+                                if let Some(d) = o.distance(s, q, limit) {
+                                    spare = spare.min(d - gap);
+                                }
+                            }
+                            if spare >= enough {
+                                break;
+                            }
                             // Turning on by less than this cannot touch.
                             let turn = spare / radius;
                             if turn < FINE {
                                 need = (angle, angle == gaps.widest && turn < 0.0);
-                                // Non-negative floats order like their bits.
-                                least.fetch_max(angle.to_bits(), Ordering::Relaxed);
+                                if let Some((base, share)) = share {
+                                    let x = ((angle - base) / share).max(0.0);
+                                    // Non-negative floats order like their bits.
+                                    least.fetch_max(x.to_bits(), Ordering::Relaxed);
+                                }
                                 break;
                             }
                             angle -= turn;
@@ -267,87 +293,141 @@ fn least_turns(
     })
 }
 
-/// Smallest outward turn per arm. `held` moves with the arms like a vambrace
-/// does but never stands in their way. `gaits` are the uncorrected samples; the
-/// `looks` the uncorrected normal walk at look limits, each with its look
-/// amount, which decide what is added there. The result is `config` with new
-/// angles, plus a report naming the deciding poses.
-#[allow(clippy::too_many_arguments)]
+/// One set of poses to size arms on: the uncorrected samples, and the same
+/// stances at look limits, each with its look amount.
+pub struct Sizing<'a> {
+    pub poses: &'a [MotionSample],
+    pub looks: &'a [MotionSample],
+    pub look_amounts: &'a [f64],
+}
+
+/// Everything that decides how wide an arm is held.
+pub struct Dress<'a> {
+    pub fitted: &'a FittedRig,
+    pub body: &'a BodySurfaceContext,
+    pub worn: &'a [Worn<'a>],
+    /// Moves with the arms like a vambrace does but never stands in their way.
+    pub held: &'a [Worn<'a>],
+}
+
+/// Arms with their new angles, and one report per arm naming the deciding pose.
+#[derive(Clone)]
+pub struct Sized {
+    pub arms: Vec<CarriageArm>,
+    pub report: Vec<Value>,
+}
+
+/// Smallest turn per arm. The `poses` decide the steady angle, the `looks`
+/// what is added there. The second result also carries what is held: it turns
+/// the arms at least as far, but adds no more for a look than empty hands do,
+/// for a sword would ask for far more than looks natural while glancing round.
 pub fn measure(
-    config: &CarriageConfig,
-    skin_gap_mm: f64,
-    fitted: &FittedRig,
-    body: &BodySurfaceContext,
-    worn: &[Worn<'_>],
-    held: &[Worn<'_>],
-    gaits: &[MotionSample],
-    looks: (&[MotionSample], &[f64]),
-) -> Result<(CarriageConfig, Value)> {
+    arms: &[CarriageArm],
+    max_deg: f64,
+    [skin, gear]: [f64; 2],
+    dress: &Dress<'_>,
+    sizing: &Sizing<'_>,
+) -> Result<[Sized; 2]> {
+    let &Dress {
+        fitted,
+        body,
+        worn,
+        held,
+    } = dress;
     let lib = action_library()?;
-    let joints = carriage_joints(&lib.skeleton, config);
-    let trees: Vec<_> = joints.iter().map(|a| below(fitted, a.0)).collect();
+    let joints = carriage_joints(&lib.skeleton, arms);
     // What the arms must miss is everything neither arm moves.
+    let trees: Vec<_> = joints.iter().map(|a| below(fitted, a.0)).collect();
     let still = obstacles(body, worn, |w| trees.iter().all(|t| share(w, t) < 1e-3));
-    let arms = joints
-        .iter()
-        .zip(&trees)
-        .map(|(&(joint, axis), tree)| {
-            let fore = fitted
-                .joints
-                .iter()
-                .position(|j| j.parent_index == Some(joint) && j.name.ends_with("ForeArm"))
-                .context("arm has no forearm")?;
-            let fore = below(fitted, fore);
-            let moves = |w: &[(u16, f32)]| share(w, tree) > 0.999 && share(w, &fore) >= 0.5;
-            Ok(Turning {
-                joint,
-                axis,
-                points: movers(body, worn.iter().chain(held), moves),
-            })
-        })
-        .collect::<Result<Vec<_>>>()?;
+    let (mut empty, mut full) = (vec![], vec![]);
+    for (&(joint, axis), tree) in joints.iter().zip(&trees) {
+        let fore = fitted
+            .joints
+            .iter()
+            .position(|j| j.parent_index == Some(joint) && j.name.ends_with("ForeArm"))
+            .context("arm has no forearm")?;
+        let fore = below(fitted, fore);
+        let moves = |w: &[(u16, f32)]| share(w, tree) > 0.999 && share(w, &fore) >= 0.5;
+        let turning = |points| Turning {
+            joint,
+            axis,
+            points,
+        };
+        empty.push(turning(vec![
+            skin_points(body, moves),
+            gear_points(worn, moves),
+        ]));
+        full.push(turning(vec![gear_points(held, moves)]));
+    }
     let gaps = Gaps {
-        skin: skin_gap_mm,
-        gear: config.gear_clearance_mm,
-        widest: config.max_out_deg.to_radians(),
+        skin,
+        gear,
+        widest: max_deg.to_radians(),
     };
-    let found = least_turns(&arms, &still, &gaps, fitted, gaits, true);
-    let looked = least_turns(&arms, &still, &gaps, fitted, looks.0, false);
-    let mut out = config.clone();
-    let mut report = Vec::new();
-    for (a, arm) in arms.iter().enumerate() {
-        let mut worst = (0f64, false, 0);
-        for (i, need) in found.iter().enumerate() {
-            if need[a].0 > worst.0 {
-                worst = (need[a].0, need[a].1, i);
+    // Round up so a stored number never gives clearance away.
+    let up = |deg: f64, max: f64| ((deg * 100.0).ceil() / 100.0).min(max);
+    let steady = |turning: &[Turning], from: &[Need]| -> Vec<Need> {
+        let base: Vec<_> = from.iter().map(|n| n.0).collect();
+        let ones = vec![1.0; sizing.poses.len()];
+        let envelope = Some((&base[..], &ones[..]));
+        let found = least_turns(turning, &still, &gaps, fitted, sizing.poses, envelope);
+        let mut worst = from.to_vec();
+        for (i, needs) in found.iter().enumerate() {
+            for (w, n) in worst.iter_mut().zip(needs) {
+                if n.0 > w.0 {
+                    *w = (n.0, n.1, i);
+                }
             }
         }
-        // Round up so the stored number never gives clearance away.
-        let deg = ((worst.0.to_degrees() * 100.0).ceil() / 100.0).min(config.max_out_deg);
-        // Every look has to be covered by its own share of the addition.
-        let more = looked
-            .iter()
-            .zip(looks.1)
-            .map(|(need, amount)| ((need[a].0.to_degrees() - deg) / amount.max(0.05)).max(0.0))
-            .fold(0f64, f64::max);
-        let more = ((more * 100.0).ceil() / 100.0).min(config.max_out_deg - deg);
-        out.arms[a].out_deg = deg;
-        out.arms[a].look_out_deg = more;
-        report.push(json!({
-            "joint": fitted.joints[arm.joint].name,
-            "out_deg": deg,
-            "look_out_deg": more,
-            "decided_by": gaits.get(worst.2).filter(|_| worst.0 > 0.0)
-                .map(|g| json!({"clip": g.clip, "time_s": g.time_s})),
-            // Even the widest carriage touches: the body leaves no room.
-            "blocked": worst.1 || looked.iter().any(|n| n[a].1),
-        }));
-    }
-    Ok((
-        out,
-        json!({"arms": report, "skin_gap_mm": skin_gap_mm, "gear_gap_mm": config.gear_clearance_mm,
-            "worn_pieces": worn.len(), "held_items": held.len(), "samples": gaits.len()}),
-    ))
+        worst
+    };
+    let bare = steady(&empty, &vec![(0.0, false, 0); empty.len()]);
+    let loaded = if held.is_empty() {
+        bare.clone()
+    } else {
+        steady(&full, &bare)
+    };
+
+    let base: Vec<_> = bare
+        .iter()
+        .map(|n| up(n.0.to_degrees(), max_deg).to_radians())
+        .collect();
+    let shares: Vec<_> = sizing.look_amounts.iter().map(|a| a.max(0.05)).collect();
+    let added = Some((&base[..], &shares[..]));
+    let looked = least_turns(&empty, &still, &gaps, fitted, sizing.looks, added);
+    let looks: Vec<(f64, bool)> = (0..empty.len())
+        .map(|a| {
+            // Every look has to be covered by its own share of the addition.
+            let more = looked
+                .iter()
+                .zip(&shares)
+                .map(|(n, s)| (n[a].0 - base[a]) / s);
+            let more = more.fold(0f64, f64::max).to_degrees();
+            let deg = base[a].to_degrees();
+            (up(more, max_deg - deg), looked.iter().any(|n| n[a].1))
+        })
+        .collect();
+    Ok([bare, loaded].map(|steady| {
+        let mut out = Sized {
+            arms: arms.to_vec(),
+            report: vec![],
+        };
+        for (a, &(turn, blocked, pose)) in steady.iter().enumerate() {
+            let deg = up(turn.to_degrees(), max_deg);
+            let more = looks[a].0.min(max_deg - deg);
+            (out.arms[a].out_deg, out.arms[a].look_out_deg) = (deg, more);
+            out.report.push(json!({
+                "joint": fitted.joints[joints[a].0].name,
+                "out_deg": deg,
+                "look_out_deg": more,
+                "decided_by": sizing.poses.get(pose).filter(|_| turn > 0.0)
+                    .map(|g| json!({"clip": g.clip, "time_s": g.time_s})),
+                // Even the widest carriage touches: the body leaves no room.
+                "blocked": blocked || looks[a].1,
+            }));
+        }
+        out
+    }))
 }
 
 /// Turn one arm of one clip away from part of the body, only while it is near.
@@ -395,7 +475,10 @@ pub fn clear_clip(
     let turning = Turning {
         joint,
         axis,
-        points: movers(body, worn.iter(), |w| share(w, &arm) > 0.999),
+        points: vec![
+            skin_points(body, |w| share(w, &arm) > 0.999),
+            gear_points(worn, |w| share(w, &arm) > 0.999),
+        ],
     };
     let found = least_turns(
         &[turning],
@@ -403,7 +486,7 @@ pub fn clear_clip(
         &gaps,
         fitted,
         clip,
-        false,
+        None,
     );
     let need: Vec<f64> = found.iter().map(|n| n[0].0.to_degrees()).collect();
     let times: Vec<f64> = clip.iter().map(|s| s.time_s).collect();

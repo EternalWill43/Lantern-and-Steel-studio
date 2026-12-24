@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::cmp::Ordering;
 use std::collections::{BTreeMap, BinaryHeap};
+use std::sync::Arc;
 
 pub const BODY_SURFACE_SCHEMA_VERSION: u32 = 1;
 
@@ -138,47 +139,24 @@ impl BodySurfaceContext {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Copy)]
 struct Tri {
-    v: [u32; 3],
-    p: [Vec3; 3],
     min: Vec3,
     max: Vec3,
     centroid: Vec3,
 }
 
 impl Tri {
-    fn new(v: [u32; 3], positions: &[Vec3]) -> Self {
-        let p = [
-            positions[v[0] as usize],
-            positions[v[1] as usize],
-            positions[v[2] as usize],
-        ];
-        let min = [
-            p[0][0].min(p[1][0]).min(p[2][0]),
-            p[0][1].min(p[1][1]).min(p[2][1]),
-            p[0][2].min(p[1][2]).min(p[2][2]),
-        ];
-        let max = [
-            p[0][0].max(p[1][0]).max(p[2][0]),
-            p[0][1].max(p[1][1]).max(p[2][1]),
-            p[0][2].max(p[1][2]).max(p[2][2]),
-        ];
-        let centroid = [
-            (p[0][0] + p[1][0] + p[2][0]) / 3.0,
-            (p[0][1] + p[1][1] + p[2][1]) / 3.0,
-            (p[0][2] + p[1][2] + p[2][2]) / 3.0,
-        ];
+    fn new(p: [Vec3; 3]) -> Self {
         Self {
-            v,
-            p,
-            min,
-            max,
-            centroid,
+            min: std::array::from_fn(|k| p[0][k].min(p[1][k]).min(p[2][k])),
+            max: std::array::from_fn(|k| p[0][k].max(p[1][k]).max(p[2][k])),
+            centroid: std::array::from_fn(|k| (p[0][k] + p[1][k] + p[2][k]) / 3.),
         }
     }
 }
 
+#[derive(Clone, Copy)]
 struct BvhNode {
     min: Vec3,
     max: Vec3,
@@ -189,34 +167,83 @@ struct BvhNode {
 }
 
 pub(crate) struct SurfaceBvh {
-    tris: Vec<Tri>,
-    order: Vec<usize>,
+    faces: Arc<[[u32; 3]]>,
+    /// Face at each leaf slot.
+    order: Arc<[usize]>,
+    /// Corners in the same order, so a leaf reads consecutive memory.
+    corners: Vec<[Vec3; 3]>,
+    /// Parents come before their children.
     nodes: Vec<BvhNode>,
+}
+
+fn corners(faces: &[[u32; 3]], order: &[usize], positions: &[Vec3]) -> Vec<[Vec3; 3]> {
+    let corner = |&f: &usize| faces[f].map(|v| positions[v as usize]);
+    order.iter().map(corner).collect()
 }
 
 impl SurfaceBvh {
     pub(crate) fn build(faces: &[[u32; 3]], positions: &[Vec3]) -> Self {
-        let tris: Vec<Tri> = faces.iter().map(|&f| Tri::new(f, positions)).collect();
-        let order: Vec<usize> = (0..tris.len()).collect();
-        let mut bvh = Self {
-            tris,
-            order,
-            nodes: Vec::new(),
-        };
-        if !bvh.tris.is_empty() {
-            let n = bvh.tris.len();
-            bvh.build_node(0, n);
+        let tris: Vec<Tri> = faces
+            .iter()
+            .map(|f| Tri::new(f.map(|v| positions[v as usize])))
+            .collect();
+        let mut order: Vec<usize> = (0..tris.len()).collect();
+        let mut nodes = Vec::new();
+        if !tris.is_empty() {
+            Self::build_node(&tris, &mut order, &mut nodes, 0);
         }
-        bvh
+        Self {
+            corners: corners(faces, &order, positions),
+            faces: faces.into(),
+            order: order.into(),
+            nodes,
+        }
     }
 
-    fn build_node(&mut self, start: usize, end: usize) -> usize {
+    /// The same tree around moved vertices. Far cheaper than a new one, and as
+    /// good while neighbouring faces stay neighbours.
+    pub(crate) fn refit(&self, positions: &[Vec3]) -> Self {
+        let corners = corners(&self.faces, &self.order, positions);
+        let mut nodes = self.nodes.clone();
+        for i in (0..nodes.len()).rev() {
+            let n = nodes[i];
+            let (mut min, mut max) = ([f64::INFINITY; 3], [f64::NEG_INFINITY; 3]);
+            let mut grow = |lo: &Vec3, hi: &Vec3| {
+                for k in 0..3 {
+                    min[k] = min[k].min(lo[k]);
+                    max[k] = max[k].max(hi[k]);
+                }
+            };
+            if let (Some(l), Some(r)) = (n.left, n.right) {
+                grow(&nodes[l].min, &nodes[l].max);
+                grow(&nodes[r].min, &nodes[r].max);
+            } else {
+                for p in corners[n.start..n.end].iter().flatten() {
+                    grow(p, p);
+                }
+            }
+            (nodes[i].min, nodes[i].max) = (min, max);
+        }
+        Self {
+            faces: self.faces.clone(),
+            order: self.order.clone(),
+            corners,
+            nodes,
+        }
+    }
+
+    fn build_node(
+        tris: &[Tri],
+        order: &mut [usize],
+        nodes: &mut Vec<BvhNode>,
+        start: usize,
+    ) -> usize {
         let mut min = [f64::INFINITY; 3];
         let mut max = [f64::NEG_INFINITY; 3];
         let mut cmin = [f64::INFINITY; 3];
         let mut cmax = [f64::NEG_INFINITY; 3];
-        for &ti in &self.order[start..end] {
-            let t = &self.tris[ti];
+        for &ti in order.iter() {
+            let t = &tris[ti];
             for k in 0..3 {
                 min[k] = min[k].min(t.min[k]);
                 max[k] = max[k].max(t.max[k]);
@@ -224,16 +251,16 @@ impl SurfaceBvh {
                 cmax[k] = cmax[k].max(t.centroid[k]);
             }
         }
-        let idx = self.nodes.len();
-        self.nodes.push(BvhNode {
+        let idx = nodes.len();
+        nodes.push(BvhNode {
             min,
             max,
             left: None,
             right: None,
             start,
-            end,
+            end: start + order.len(),
         });
-        if end - start <= 8 {
+        if order.len() <= 8 {
             return idx;
         }
         let spans = [cmax[0] - cmin[0], cmax[1] - cmin[1], cmax[2] - cmin[2]];
@@ -244,18 +271,18 @@ impl SurfaceBvh {
         } else {
             2
         };
-        let mid = start + (end - start) / 2;
-        let tris = &self.tris;
-        self.order[start..end].select_nth_unstable_by(mid - start, |&a, &b| {
+        let mid = order.len() / 2;
+        order.select_nth_unstable_by(mid, |&a, &b| {
             tris[a].centroid[axis]
                 .partial_cmp(&tris[b].centroid[axis])
                 .unwrap_or(Ordering::Equal)
                 .then(a.cmp(&b))
         });
-        let left = self.build_node(start, mid);
-        let right = self.build_node(mid, end);
-        self.nodes[idx].left = Some(left);
-        self.nodes[idx].right = Some(right);
+        let (below, above) = order.split_at_mut(mid);
+        let left = Self::build_node(tris, below, nodes, start);
+        let right = Self::build_node(tris, above, nodes, start + mid);
+        nodes[idx].left = Some(left);
+        nodes[idx].right = Some(right);
         idx
     }
 
@@ -272,35 +299,48 @@ impl SurfaceBvh {
     }
 
     pub(crate) fn nearest(&self, p: Vec3) -> Option<(usize, Vec3, [f64; 3], f64)> {
+        self.nearest_within(p, f64::INFINITY)
+    }
+
+    /// The nearest triangle, unless all lie farther than the square root of
+    /// `limit2`.
+    pub(crate) fn nearest_within(
+        &self,
+        p: Vec3,
+        limit2: f64,
+    ) -> Option<(usize, Vec3, [f64; 3], f64)> {
         if self.nodes.is_empty() {
             return None;
         }
         let mut best: Option<(usize, Vec3, [f64; 3], f64)> = None;
-        let mut stack = vec![0usize];
-        while let Some(ni) = stack.pop() {
-            let node = &self.nodes[ni];
-            if let Some((_, _, _, best_d2)) = best {
-                if Self::bbox_dist2(p, node.min, node.max) > best_d2 {
-                    continue;
-                }
+        // Nodes split at the median, so 64 pending ones cover any mesh.
+        let mut stack = [(0usize, 0.); 64];
+        stack[0].1 = Self::bbox_dist2(p, self.nodes[0].min, self.nodes[0].max);
+        let mut top = 1;
+        while top > 0 {
+            top -= 1;
+            let (ni, d2) = stack[top];
+            if d2 > best.map_or(limit2, |b| b.3) {
+                continue;
             }
+            let node = &self.nodes[ni];
             if let (Some(l), Some(r)) = (node.left, node.right) {
                 let dl = Self::bbox_dist2(p, self.nodes[l].min, self.nodes[l].max);
                 let dr = Self::bbox_dist2(p, self.nodes[r].min, self.nodes[r].max);
-                if dl <= dr {
-                    stack.push(r);
-                    stack.push(l);
+                let pair = if dl <= dr {
+                    [(r, dr), (l, dl)]
                 } else {
-                    stack.push(l);
-                    stack.push(r);
-                }
+                    [(l, dl), (r, dr)]
+                };
+                stack[top..top + 2].copy_from_slice(&pair);
+                top += 2;
             } else {
-                for &ti in &self.order[node.start..node.end] {
-                    let tri = &self.tris[ti];
-                    let (q, bary) = closest_point_on_triangle(p, tri.p[0], tri.p[1], tri.p[2]);
+                for i in node.start..node.end {
+                    let [a, b, c] = self.corners[i];
+                    let (q, bary) = closest_point_on_triangle(p, a, b, c);
                     let d2 = dot(sub(p, q), sub(p, q));
-                    if best.as_ref().is_none_or(|(_, _, _, bd)| d2 < *bd) {
-                        best = Some((ti, q, bary, d2));
+                    if best.map_or(d2 <= limit2, |b| d2 < b.3) {
+                        best = Some((self.order[i], q, bary, d2));
                     }
                 }
             }
@@ -336,8 +376,7 @@ impl SurfaceBvh {
                 stack.extend([l, r]);
                 continue;
             }
-            for &ti in &self.order[node.start..node.end] {
-                let [a, b, c] = self.tris[ti].p;
+            for &[a, b, c] in &self.corners[node.start..node.end] {
                 let (e, f) = (sub(b, a), sub(c, a));
                 let h = cross(d, f);
                 let det = dot(e, h);
@@ -513,10 +552,10 @@ impl<'a> BodySurfaceIndex<'a> {
     /// As `nearest_hit`, restricted to a subset of this body's skin.
     pub(crate) fn hit_in(&self, bvh: &SurfaceBvh, p: Vec3) -> Option<SurfaceHit> {
         let (ti, point, bary, d2) = bvh.nearest(p)?;
-        let tri = &bvh.tris[ti];
+        let face_vertices = bvh.faces[ti];
         let mut n = [0.0_f64; 3];
         for k in 0..3 {
-            let cv = tri.v[k] as usize;
+            let cv = face_vertices[k] as usize;
             let vn = self
                 .context
                 .normals_mm
@@ -528,7 +567,8 @@ impl<'a> BodySurfaceIndex<'a> {
         let mut normal = if len(n) > 1e-9 {
             unit(n)
         } else {
-            let fnrm = cross(sub(tri.p[1], tri.p[0]), sub(tri.p[2], tri.p[0]));
+            let p = face_vertices.map(|v| self.context.positions_mm[v as usize]);
+            let fnrm = cross(sub(p[1], p[0]), sub(p[2], p[0]));
             unit(fnrm)
         };
         // Orient the normal consistently with the stored body vertex normals.
@@ -540,7 +580,7 @@ impl<'a> BodySurfaceIndex<'a> {
             normal,
             triangle: ti,
             barycentric: bary,
-            face_vertices: tri.v,
+            face_vertices,
             distance: d2.sqrt(),
         })
     }

@@ -278,7 +278,7 @@ pub fn validate_stiffness(recipe: &ResolvedRecipe, comp: &ComponentRecipe) -> Re
     Ok(())
 }
 
-fn swap_side(name: &str) -> String {
+pub fn swap_side(name: &str) -> String {
     if name.contains("Left") {
         name.replace("Left", "Right")
     } else {
@@ -958,7 +958,7 @@ impl Problem<'_> {
         // The swept envelope: every support in every pose, seen from the
         // joint carrying the plate.
         let threads = std::thread::available_parallelism().map_or(1, |n| n.get());
-        let batch = self.relative.len().div_ceil(threads.min(8)).max(1);
+        let batch = self.relative.len().div_ceil(threads.min(16)).max(1);
         let mut swept = Targets::new();
         std::thread::scope(|scope| {
             let grid = &grid;
@@ -1110,7 +1110,7 @@ impl Problem<'_> {
         };
         // Cuts merge by maximum, so the split across threads does not matter.
         let threads = std::thread::available_parallelism().map_or(1, |n| n.get());
-        let batch = self.relative.len().div_ceil(threads.min(8)).max(1);
+        let batch = self.relative.len().div_ceil(threads.min(16)).max(1);
         let mut cut = vec![[0.0_f64; 2]; edges.len()];
         std::thread::scope(|scope| {
             let relieve_poses = &relieve_poses;
@@ -1144,16 +1144,22 @@ impl Problem<'_> {
         // usable strip of metal.
         const STEP_MM: f64 = 4.;
         let mut changed = false;
+        // How far each column would end up cut back, counting earlier rounds.
+        let total: Vec<[f64; 2]> = cut
+            .iter()
+            .zip(edges.iter())
+            .map(|(c, e)| [0, 1].map(|k| if c[k] > 0. { c[k] - e[k] } else { 0. }))
+            .collect();
         for (c, e) in edges.iter_mut().enumerate() {
             let [s0, s1] = limits(c);
             let mut room = (s1 - s0 - 15.).max(0.);
             for k in 0..2 {
-                let want = cut
+                let want = total
                     .iter()
                     .enumerate()
                     .map(|(n, v)| v[k] - STEP_MM * n.abs_diff(c) as f64)
-                    .fold(0., f64::max)
-                    .min(room);
+                    .fold(0., f64::max);
+                let want = (want + e[k]).min(room);
                 if want > 0.5 {
                     e[k] -= want;
                     room -= want;
@@ -1192,6 +1198,59 @@ impl Problem<'_> {
         ensure!(least.is_finite(), "overlapping plates share no arc");
         Ok(least)
     }
+}
+
+/// Fingerprint of everything in `layers` that can shape or touch plates riding
+/// on `plates`. Equal fingerprints fit the same plates to the same result.
+/// `near` bounds the plates at rest, where any contact is reported.
+pub fn surroundings(
+    plates: &[String],
+    joints: &[String],
+    layers: &[OccupiedLayer],
+    near: Option<[f64; 6]>,
+) -> u64 {
+    use std::hash::{DefaultHasher, Hash, Hasher};
+    let used: BTreeSet<u16> = layers
+        .iter()
+        .flat_map(|l| l.weights.iter().flatten().map(|w| w.0))
+        .collect();
+    let carries: Vec<bool> = (0..joints.len())
+        .map(|j| used.contains(&(j as u16)) && plates.iter().any(|p| bears(p, &joints[j], 3)))
+        .collect();
+    let mut hash = DefaultHasher::new();
+    for layer in layers {
+        (&layer.name, layer.solid).hash(&mut hash);
+        let mut wanted = vec![false; layer.verts.len()];
+        for f in &layer.faces {
+            let p = f.map(|v| layer.verts[v as usize]);
+            let beneath = f.iter().all(|&v| {
+                let ws = &layer.weights[v as usize];
+                ws.iter().any(|w| carries[w.0 as usize])
+            });
+            let beside = near.is_some_and(|b| {
+                (0..3).all(|k| p.iter().any(|q| q[k] >= b[k]) && p.iter().any(|q| q[k] <= b[k + 3]))
+            });
+            if beneath || beside {
+                f.hash(&mut hash);
+                f.iter().for_each(|&v| wanted[v as usize] = true);
+            }
+        }
+        for v in (0..wanted.len()).filter(|&v| wanted[v]) {
+            layer.verts[v].map(f64::to_bits).hash(&mut hash);
+            for (j, w) in &layer.weights[v] {
+                (j, w.to_bits()).hash(&mut hash);
+            }
+        }
+    }
+    hash.finish()
+}
+
+/// Whether what moves with `joint` can hold up a plate on `plate`: it is at
+/// most `reach` joints away and not on the other side of the body.
+fn bears(plate: &str, joint: &str, reach: usize) -> bool {
+    let other = ["Left", "Right"].into_iter().find(|s| plate.contains(s));
+    let other = other.map(swap_side);
+    hops(plate, joint) <= reach && other.is_none_or(|s| !joint.contains(&s))
 }
 
 /// Joints a plate may follow, in palette order. Rest-only fits have no
@@ -1301,19 +1360,9 @@ pub fn build(
     }
     // Only nearby anatomy can hold up a plate. A swinging arm in front of a
     // breastplate is a contact for the sweep to report, not a shape to fit.
-    let far_side = ["Left", "Right"]
-        .into_iter()
-        .find(|s| joint_name.contains(s))
-        .map(swap_side);
-    let within = |reach: usize| -> Vec<bool> {
-        names
-            .iter()
-            .map(|n| {
-                hops(joint_name, n) <= reach
-                    && far_side.as_ref().is_none_or(|s| !n.contains(s.as_str()))
-            })
-            .collect()
-    };
+    let central = !["Left", "Right"].iter().any(|s| joint_name.contains(s));
+    let within =
+        |reach: usize| -> Vec<bool> { names.iter().map(|n| bears(joint_name, n, reach)).collect() };
     let local = within(2);
     // A pauldron on the arm still has to ride over a breastplate.
     let stacked = within(3);
@@ -1390,7 +1439,7 @@ pub fn build(
         joint,
         world,
         frame,
-        centred: far_side.is_none() && (a + b).abs() < 1e-6,
+        centred: central && (a + b).abs() < 1e-6,
         sources,
         relative: world
             .poses

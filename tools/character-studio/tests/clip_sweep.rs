@@ -14,7 +14,7 @@ use character_studio::studio::build_studio_payload;
 use las_assetgen::report::count_triangle_intersections;
 use pose_compose::{CompositionConfig, apply_solved_turns, compose};
 use serde_json::{Value, json};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
@@ -84,8 +84,10 @@ fn assert_clear(name: &str, sweep: &Value) {
         }
     }
     for key in ["arm_carriage", "arm_carriage_armed"] {
-        for arm in sweep[key]["arms"].as_array().unwrap() {
-            assert_eq!(arm["blocked"], false, "{name} {key} {arm}");
+        for set in ["arms", "guard"] {
+            for arm in sweep[key][set].as_array().unwrap() {
+                assert_eq!(arm["blocked"], false, "{name} {key} {set} {arm}");
+            }
         }
     }
     for c in sweep["arm_clearances"].as_array().unwrap() {
@@ -165,6 +167,119 @@ fn heavier_and_armoured_outfits_hold_the_arms_wider() {
         assert!(plate.iter().all(|d| *d < 20.), "arms held out: {plate:?}");
     }
     assert!(both(angles[1][0]) > both(angles[0][0]) + 1.);
+}
+
+/// Full plate on six bodies: what equipment still cuts, and how deeply. Body
+/// self-contact, where nothing can fit, is counted apart by the sweep.
+#[test]
+fn full_plate_clears_guard_and_look_limits() {
+    let Some(pack) = load_pack() else { return };
+    let mut all = bodies(&pack);
+    all.retain(|(name, _)| !name.starts_with("dark_elf"));
+    all.push(("lean male", {
+        let mut state = preset_state(&pack, "human_male").unwrap();
+        state.macro_profile.weight = 0.3;
+        serde_json::to_string(&state).unwrap()
+    }));
+    // Most pairs over the look clips, and over everything.
+    let limits = BTreeMap::from([
+        ("owner", [200, 7400]),
+        ("human_female", [1100, 10200]),
+        ("heavy female", [1200, 7800]),
+        ("human_male", [2600, 10100]),
+        ("tall muscular male", [1550, 12100]),
+        ("lean male", [1700, 8300]),
+    ]);
+    let mut failed = vec![];
+    for (name, config) in all {
+        let mut s = session(&pack, &config);
+        let worn = TAILORED[..1].iter().chain(&LOWER).chain(&ARMS).copied();
+        for (slot, text) in worn.chain(FITTED) {
+            put(&pack, &mut s, slot, text);
+        }
+        let report = sweep(&pack, &s).unwrap();
+        assert_clear(name, &report);
+        let mut worst = BTreeMap::<(String, String), (u64, f64)>::new();
+        let (mut look, mut total, mut own) = (0, 0, 0);
+        for clip in report["clips"].as_array().unwrap() {
+            let id = clip["id"].as_str().unwrap();
+            let count = |v: &Value, k: &str| v[k].as_u64().unwrap();
+            let gear = count(clip, "equipment_pairs");
+            assert_eq!(gear + count(clip, "body_self_pairs"), count(clip, "pairs"));
+            total += gear;
+            own += count(clip, "body_self_pairs");
+            if id.starts_with("look_") {
+                look += gear;
+            }
+            for hit in clip["frames"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .flat_map(|f| f["contacts"].as_array().unwrap())
+            {
+                let short = |k: &str| {
+                    hit[k]
+                        .as_str()
+                        .unwrap()
+                        .rsplit('.')
+                        .next()
+                        .unwrap()
+                        .to_owned()
+                };
+                let (mesh, against) = (short("mesh"), short("against"));
+                let pairs = count(hit, "pairs") - count(hit, "body_self_pairs");
+                // Standing or walking on guard, the arms stay off the metal.
+                if id.starts_with("loco_guard")
+                    && [&mesh, &against]
+                        .iter()
+                        .any(|m| m.starts_with("vambrace") || *m == "breast")
+                    && pairs > 0
+                {
+                    failed.push(format!("{name} {id}: {hit}"));
+                }
+                if id.starts_with("look_") {
+                    let e = worst.entry((mesh, against)).or_default();
+                    e.0 += pairs;
+                    e.1 = e.1.max(hit["equipment_depth_mm"].as_f64().unwrap());
+                }
+            }
+        }
+        let at = |a: &str, b: &str| {
+            worst
+                .get(&(a.into(), b.into()))
+                .copied()
+                .unwrap_or_default()
+        };
+        let guard = [0, 1].map(|i| {
+            report["arm_carriage"]["guard"][i]["out_deg"]
+                .as_f64()
+                .unwrap()
+        });
+        let (neck, strap, breast) = (
+            at("gorget", "body"),
+            at("side_strap_L", "lame"),
+            at("breast", "lame"),
+        );
+        eprintln!(
+            "{name:20} guard {guard:.1?} deg; look pairs {look}, gorget/neck {neck:?} strap/lame {strap:?} breast/lame {breast:?}; all clips {total} equipment, {own} body"
+        );
+        if neck.0 > 620
+            || neck.1 > 12.5
+            || strap.0 > 110
+            || strap.1 > 4.
+            || breast.0 > 140
+            || breast.1 > 5.
+        {
+            failed.push(format!(
+                "{name}: gorget {neck:?} strap {strap:?} breast {breast:?}"
+            ));
+        }
+        if look > limits[name][0] || total > limits[name][1] {
+            failed.push(format!("{name}: {look} look pairs, {total} in all"));
+        }
+        assert!(guard.iter().all(|d| *d < 10.), "{name} guard {guard:?}");
+    }
+    assert!(failed.is_empty(), "{failed:#?}");
 }
 
 fn pose_at(clip: &FighterClip, i: usize, joint: &str) -> RigPoseEntry {

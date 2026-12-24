@@ -133,9 +133,9 @@ fn clip_fit_reduces_contacts() {
     let limits = BTreeMap::from([
         ("owner", [0, 0]),
         ("female", [40, 0]),
-        ("male", [5, 65]),
-        ("heavy female", [370, 0]),
-        ("tall muscular male", [0, 190]),
+        ("male", [5, 5]),
+        ("heavy female", [280, 4]),
+        ("tall muscular male", [0, 185]),
         ("lean male", [4, 0]),
     ]);
     let mut failed = Vec::new();

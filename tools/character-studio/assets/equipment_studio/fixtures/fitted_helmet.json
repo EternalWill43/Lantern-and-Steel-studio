@@ -41,13 +41,23 @@
      "from": "mixamorig:Neck",
      "to": "mixamorig:Head"
     },
-    "span": [0.25, 0.8],
+    "span": [0.05, 0.66],
     "columns": 10,
     "rows": 1,
+    "trim": [
+     [-180, 0.05, 0.66],
+     [-75, -0.05, 0.55],
+     [-35, -0.25, 0.25],
+     [0, -0.35, 0.15],
+     [35, -0.25, 0.25],
+     [75, -0.05, 0.55],
+     [180, 0.05, 0.66]
+    ],
+    "max_lift_mm": 12,
     "clearance_mm": 3,
     "thickness_mm": 2,
     "flare_mm": [6, 0],
-    "relief_mm": 25,
+    "relief_mm": 40,
     "stack": 5
    },
    "rig": {

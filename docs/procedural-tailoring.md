@@ -640,8 +640,8 @@ bodies. Idle is clean and `fit_depth_mm` stays under 1.5 mm in walk and guard.
 In the attack the elbow closes fully, the skin folds onto itself and the sleeve
 folds with it: up to 5,664 cumulative pairs, 9.5 mm deep, of which at most
 6.5 mm counts as fit. A few specks of skin show inside the closed elbow on the
-male body. The clip correction found nothing to improve on the sleeve on any
-body, so the fixture turns it off. Gloves and collars have no fitted pattern yet.
+male body. The sleeve fixture now allows the clip correction 8 mm, which clears the heavy
+female body's sleeves of the linen and changes the owner build little. Gloves and collars have no fitted pattern yet.
 
 A recipe with none of the fitted geometry types keeps the shape it was authored
 with. Equipment Studio now lists what such a piece cuts through at rest, both
@@ -692,62 +692,92 @@ summed over the clip, depth is the maximum in millimetres:
 | Tall muscular male | 0 → 0 | 0.0 → 0.0 | 168 → 180 | 14.6 → 17.5 | 18 of 30 | 1.7, `look_walk` |
 | Lean male | 2 → 2 | 0.0 → 0.0 | 68 → 0 | 9.6 → 0.0 | 22 of 30 | 3.8, `seq_block_swing_recover` |
 
-Linen, trousers, boots, sleeves, bracers and the fitted plate kit:
+The two kinds of contact in the sweep:
 
-| Body | Walk pairs | Walk depth | Attack pairs | Attack depth | New clips without contact | Deepest in new clips |
+* `body_self_pairs`: the bare skin under the gear has less free space there than the
+  material alone needs. The body touches itself and nothing can fit. Where the skin a
+  garment covers folds onto itself, as inside a closed elbow, two layers of material count.
+* `equipment_pairs`: everything else, which a better fit or another motion could resolve.
+  `equipment_depth_mm` is the deepest of these.
+
+A point past an open rim, such as an armhole, is beside the garment, not inside it, and
+no longer counts as depth. Before that, a sleeve passing the linen's armhole read as 25 to
+34 mm deep on the owner build.
+
+Linen, trousers, boots, sleeves, bracers and the fitted plate kit, equipment pairs and
+deepest equipment contact in millimetres, over all 34 clips. "Before" is the same clips at
+10099d6 with the split added:
+
+| Body | Guarded gaits | Look limits | Attack | Sequences | All equipment pairs | All pairs, both kinds |
 |---|---:|---:|---:|---:|---:|---:|
-| Owner | 319 → 0 | 12.6 → 0.0 | 5048 → 4069 | 25.2 → 24.8 | 19 of 30 | 34.1, `seq_bash_combo` |
-| Female | 1754 → 36 | 56.8 → 1.3 | 3429 → 2942 | 24.4 → 16.3 | 8 of 30 | 53.8, `look_guard_walk` |
-| Male | 172 → 21 | 17.2 → 4.7 | 6978 → 5182 | 29.6 → 25.3 | 9 of 30 | 37.7, `seq_bash_combo` |
-| Heavy female | 3769 → 328 | 58.4 → 5.0 | 3504 → 3085 | 25.9 → 24.1 | 7 of 30 | 79.9, `look_guard_walk` |
-| Tall muscular male | 66 → 5 | 29.7 → 0.6 | 5471 → 4543 | 32.6 → 31.7 | 15 of 30 | 28.2, `seq_block_swing_recover` |
-| Lean male | 137 → 21 | 19.2 → 3.6 | 6699 → 4861 | 37.7 → 22.4 | 19 of 30 | 34.2, `seq_block_swing_recover` |
+| Owner | 0 → 0 | 835 → 186, 23.5 → 5.6 | 2282 → 2255, 24.8 → 22.0 | 6662 → 4630, 34.1 → 8.5 | 9779 → 7071 | 16975 → 15965 |
+| Female | 1887 → 0, 3.1 → 0 | 2132 → 914, 53.8 → 1.9 | 1610 → 1369, 5.2 → 5.0 | 12790 → 7256, 24.4 → 22.0 | 18583 → 9697 | 25688 → 19999 |
+| Male | 1185 → 0, 0.4 → 0 | 16907 → 2480, 15.5 → 11.9 | 2904 → 2115, 17.6 → 16.8 | 18795 → 4963, 29.4 → 16.8 | 39885 → 9602 | 58680 → 29246 |
+| Heavy female | 5107 → 7, 23.1 → 0.8 | 9277 → 1120, 79.9 → 3.6 | 1696 → 1102, 12.8 → 6.7 | 25592 → 4586, 34.2 → 25.0 | 42573 → 7422 | 53743 → 20061 |
+| Tall muscular male | 30 → 30, 0 → 0 | 14410 → 1335, 24.4 → 8.3 | 2499 → 2358, 26.1 → 24.3 | 13886 → 7765, 20.3 → 20.4 | 30842 → 11505 | 42560 → 29420 |
+| Lean male | 0 → 0 | 15268 → 1576, 13.0 → 11.1 | 2661 → 1999, 16.9 → 15.0 | 16185 → 4258, 29.3 → 18.6 | 34187 → 7882 | 48459 → 22856 |
 
-The source and corrected clips are different motions, so the two sides of an arrow compare
-what the character does by default, not the garment alone.
+Part of the drop in equipment pairs is the two-layer rule moving elbow folds to the other
+column, and part of the drop in depth is the rim rule. The last column counts both kinds
+and does not depend on either. Without plate, equipment pairs went from 3349 to 1968 on the
+heavy female, 1230 to 590 on the male and 513 to 464 on the female body; the others are
+unchanged or within 13 pairs. The heavy female gained 3 pairs, 0.7 mm, in the attack.
+
+**What changed.**
+
+* *Guard arms.* The outward turn of the arms on guard, blocking and looking is measured
+  from the worn outfit as it already was for the walk. It is 0° on the owner and male
+  bodies and up to 3.3° and 6.8° for the shield arm on the female and heavy female in plate.
+* *Look limits.* Side straps, breast and back plate may lift further (`max_lift_mm`), and the
+  gorget is lower in front (`trim`), so the chin has room when the head dips and turns.
+* *Mirrored plates* meet every chosen pose left for right too, so both sides are cut alike:
+  the shoulder caps lose 12 mm on both sides where only the right one did.
+  Overlapping cuts from successive rounds no longer add up past `relief_mm`.
 
 **What is left, and why.**
 
-* *Sleeves and bracers at the bent elbow.* Most plate-kit pairs. With the elbow fully
-  closed the bare forearm already cuts the bare upper arm (up to 87 pairs in a sample on the
-  owner), so there is no room for a sleeve between them. The sleeve fixture has
-  `motion_fit` off because it found nothing to improve.
-* *Right sleeve against the chest.* The deepest contacts on the owner (25 mm in the attack,
-  34 mm in the bash combo) are a few triangles of sleeve entering the linen as the swing
-  crosses the body. The bare arm clears the bare torso there, so this is not the body's
-  doing: the two garments need more room than the swing leaves. Not fixed.
-* *Shield arm on fuller figures.* In guard the left forearm rests against the chest. With
-  plate on both, vambrace and breastplate overlap by 3 mm on the female body and 23 mm on
-  the heavy one, and up to 80 mm on the heavy body when it also looks hard to the side.
-  The guard comes from the clip library and is the same for every body. A wider
-  one for these bodies is the likely fix. Not done.
-* *Looking to the limits.* The spine twists by up to 52° between lame and breastplate, so the
-  left side strap cuts the lame (9 to 28 mm on the owner). On male bodies the gorget meets the neck.
-* *Inner thighs* on female and heavy female bodies still touch in the walk (1.3 and 5.0 mm).
-  The arms have nothing to do with that.
-* *Tall, muscular male attack.* The strap contact is a little worse (14.6 to 17.5 mm). The body
-  folds there; none of it counts as fit.
+* *Sleeves and bracers at the bent elbow.* Still most plate-kit pairs. The source attack
+  bends the right elbow to 149°, where the skin itself passes through itself. Opening the
+  sleeve there would show, and limiting the elbow would change the swing. Not done.
+* *Right arm across the breastplate* on the follow-through of a swing, about four samples in
+  each of three sequences: sleeve and upper arm enter the breastplate corner by up to 25 mm
+  on the heavy female and 16 mm on the male body. The sword arm would have to swing wider.
+* *Vambrace against sleeve and forearm* in the attack, 22 mm on the owner, for the same
+  149° elbow. Starting the vambrace lower cut the depth to 14 mm but left a thin wristband.
+* *Gorget and jaw* on male bodies at the look limits, up to 12 mm. The neck joint is only
+  42 mm long there against 68 mm on the owner.
+* *Shoulder caps* keep a slightly uneven edge and cut into the plate below by up to 2 mm.
+  More lift clears that but makes the caps stand off the shoulder.
+* *Inner thighs* on female and heavy female bodies still touch in the walk.
+* *Tall, muscular male attack.* Arm and strap contacts of up to 24 mm. The body folds there.
 
-**Cost** (release build, development PC while in use). A character import takes about 0.8 to 1.3 s
-instead of 0.12 s, because the clip set is built and measured then. The slowest single edit,
-trousers, went from 1.1 to about 0.5 s on the owner, from 2.0 to 1.0–1.5 s on the female and from 2.4 to 1.7–1.8 s
-on the heavy female body, which is still over a second. It is unchanged to slightly slower on
-the male bodies, around 1.1 s. The full sweep takes 10 to 25 s and only runs when asked for.
+**Cost** (release build, best of four, all five garments and the plate kit worn; the PC was
+in use and its speed varied by about half during the day). Times are the fast and slow
+readings where both were taken:
+
+| | Before | After |
+|---|---:|---:|
+| Import a character, seconds | 1.2–1.4 | 0.6–1.0 |
+| Trousers, heavy female | 1.7 | 1.0–1.4 |
+| Sleeves, heavy female | 1.8 | 0.8–1.3 |
+| Linen, heavy female | 1.2 | 0.65–0.9 |
+| Cuirass, heavy female | 0.85 | 0.5–0.7 |
+| Full sweep, 1,884 samples | 43–57 | 3–5 |
+
+"Before" was read in the fast state. In the slow state trousers and sleeves are over a second on every body.
+Surfaces posed many times share one search tree, queries stop at the distance
+that matters, and a plate whose surroundings did not change is not refitted.
 
 Reproduce with `cargo run --release -p character-studio --example clip_sweep_report -- out.json`.
 [Before](../art/preview/equipment-studio/clip-sweep/before.json),
 [after, per clip and body](../art/preview/equipment-studio/clip-sweep/after.json),
 [walk](../art/preview/equipment-studio/clip-sweep/walk-front.jpg) and
-[attack](../art/preview/equipment-studio/clip-sweep/attack.jpg), source above and corrected below.
+[attack](../art/preview/equipment-studio/clip-sweep/attack.jpg), source above and corrected below, and plate on the
+[owner](../art/preview/equipment-studio/clip-sweep/plate-owner.jpg),
+[female](../art/preview/equipment-studio/clip-sweep/plate-female.jpg),
+[heavy female](../art/preview/equipment-studio/clip-sweep/plate-heavy-female.jpg) and
+[male](../art/preview/equipment-studio/clip-sweep/plate-male.jpg) bodies.
 Not reviewed by the owner. Poses between samples and transitions are not swept.
-
-## Edit latency
-
-Release build, best of three, owner build in the default outfit (seconds, HTTP
-round trip): trousers 2.1, sleeves 0.8, linen, boots and bracers 0.7, cuirass
-0.4, pauldrons 0.1. A plate edit now refits only the plates stacked from it
-upward. Trousers stay slow because their own clip correction takes about one
-second and boots and all plates follow.
 
 ## Fitted rigid plates
 
@@ -766,7 +796,7 @@ are rejected. The shape is solved once, when a piece is equipped or refitted:
    poses, and lengthens the edge (up to 60 mm) until `min_mm` holds.
 4. `relief_mm` lets an edge be cut back where motion drives it into the body or
    a layer beneath. It defaults to 0. Plates on the centre line are cut the same
-   on both sides. A relieved edge steps at most 4 mm per column.
+   on both sides, and so is a mirrored pair. A relieved edge steps at most 4 mm per column.
 
 ```json
 {"id":"lame","material":"steel",
@@ -781,8 +811,8 @@ are rejected. The shape is solved once, when a piece is equipped or refitted:
 
 `span` runs between the two axis joints, and `trim` replaces it with an outline
 of `[degrees, start, end]` points. `stack` orders pieces from inner to outer.
-`mirror` fits the other side separately, because the clips are not symmetric.
-Any change to a layer refits every plate; a plate that cannot clear its support
+`mirror` fits the other side over its own support, with the poses of both sides.
+A change to a layer refits the plates that rest on or touch it; a plate that cannot clear its support
 at rest rejects the whole edit and keeps the previous outfit.
 
 Materials accept `"stiffness": "rigid"` or `"flexible"`. A rigid material on a
@@ -827,10 +857,9 @@ canonical joints, two shoulder pivots and four clips. Replaying its own skinning
   corrected attack played by default clears it; the source clip still does it.
 * The right shoulder cap covers skin that was bare before, and the raised arm
   folds into it: up to 58 pairs in one sample, 22 mm deep on the worst body, of
-  which at most 2 mm counts as fit. It also dips up to 10 mm into the plate below it. Relief shortens the right
-  cap, so the two caps do not match exactly. The left cap is clean.
+  which at most 2 mm counts as fit. It also dips up to 10 mm into the plate below it.
 * The owner's follow-through touches the breastplate in two samples, by 7 mm over
-  linen and 11 mm over gambeson and mail.
+  linen and 12 mm over gambeson and mail.
 * The cuirass has side straps but no shoulder straps, buckles or hinges. The
   breast and back plates stop below the neckline and shoulders.
 * Sweeps cover the stored samples, not the frames between them or transitions.

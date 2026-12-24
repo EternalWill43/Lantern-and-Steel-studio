@@ -10,13 +10,15 @@ use crate::assets::AssetPack;
 use crate::equipment_studio::EquipmentSession;
 use crate::glb::ExtraSkinnedMesh;
 use crate::motion_fit::{
-    ContactRuler, Motion, MotionSample, canonical_to_mm, depth_between, parallel, skin_topology,
-    workers,
+    ContactRuler, Motion, MotionSample, canonical_to_mm, crossing, depth_between, parallel,
+    skin_topology, workers,
 };
 use crate::motion_set::{clip_set, dressed};
 use crate::rig::FittedRig;
 use crate::rigid_armor::Rigidity;
 use anyhow::{Context, Result, ensure};
+use las_assetgen::clearance::{SignedSurface, SurfaceTopology};
+use las_assetgen::generator::ComponentInfo;
 use las_assetgen::report::visit_intersections;
 use serde_json::{Value, json};
 use std::cell::OnceCell;
@@ -49,19 +51,12 @@ impl Bounds {
         b
     }
 
-    fn overlap(&self, o: &Bounds) -> Option<Bounds> {
-        let b = Bounds {
-            lo: std::array::from_fn(|k| self.lo[k].max(o.lo[k])),
-            hi: std::array::from_fn(|k| self.hi[k].min(o.hi[k])),
-        };
-        (0..3).all(|k| b.lo[k] <= b.hi[k]).then_some(b)
+    fn overlaps(&self, o: &Bounds) -> bool {
+        (0..3).all(|k| self.lo[k] <= o.hi[k] && o.lo[k] <= self.hi[k])
     }
 
-    fn touches(&self, f: [P; 3]) -> bool {
-        (0..3).all(|k| {
-            f[0][k].min(f[1][k]).min(f[2][k]) <= self.hi[k]
-                && f[0][k].max(f[1][k]).max(f[2][k]) >= self.lo[k]
-        })
+    fn holds(&self, p: P) -> bool {
+        (0..3).all(|k| (self.lo[k]..=self.hi[k]).contains(&p[k]))
     }
 }
 
@@ -86,6 +81,7 @@ struct Hits {
     /// Faces of the first and second surface that touch.
     a: BTreeSet<usize>,
     b: BTreeSet<usize>,
+    list: Vec<[usize; 2]>,
 }
 
 fn cross(a: &Posed, fa: &[[u32; 3]], b: &Posed, fb: &[[u32; 3]]) -> Hits {
@@ -94,32 +90,17 @@ fn cross(a: &Posed, fa: &[[u32; 3]], b: &Posed, fb: &[[u32; 3]]) -> Hits {
         capped: false,
         a: BTreeSet::new(),
         b: BTreeSet::new(),
+        list: vec![],
     };
-    let Some(shared) = a.bounds.overlap(&b.bounds) else {
-        return hits;
-    };
-    let near = |s: &Posed, faces: &[[u32; 3]]| -> Vec<usize> {
-        (0..faces.len())
-            .filter(|&i| shared.touches(faces[i].map(|v| s.verts[v as usize])))
-            .collect()
-    };
-    let (ia, ib) = (near(a, fa), near(b, fb));
-    if ia.is_empty() || ib.is_empty() {
+    if !a.bounds.overlaps(&b.bounds) {
         return hits;
     }
-    let pick = |ids: &[usize], f: &[[u32; 3]]| ids.iter().map(|&i| f[i]).collect::<Vec<_>>();
-    let (found_a, found_b) = (&mut hits.a, &mut hits.b);
-    let (pairs, capped) = visit_intersections(
-        &a.verts,
-        &pick(&ia, fa),
-        &b.verts,
-        &pick(&ib, fb),
-        CAP,
-        |x, y| {
-            found_a.insert(ia[x]);
-            found_b.insert(ib[y]);
-        },
-    );
+    let (found_a, found_b, list) = (&mut hits.a, &mut hits.b, &mut hits.list);
+    let (pairs, capped) = visit_intersections(&a.verts, fa, &b.verts, fb, CAP, |x, y| {
+        found_a.insert(x);
+        found_b.insert(y);
+        list.push([x, y]);
+    });
     (hits.pairs, hits.capped) = (pairs, capped);
     hits
 }
@@ -133,10 +114,15 @@ struct Gear<'a> {
     parts: Vec<usize>,
     fitted: bool,
     section: bool,
+    /// How much solid material has to pass where this lies.
+    material_mm: f64,
+    /// Per skin vertex: lies inside this garment at rest. Where such skin
+    /// folds onto itself, two layers of the garment meet.
+    covers: Vec<bool>,
 }
 
 impl<'a> Gear<'a> {
-    fn new(slot: &'a str, mesh: &'a ExtraSkinnedMesh) -> Self {
+    fn new(slot: &'a str, mesh: &'a ExtraSkinnedMesh, material_mm: f64, skin: &[P]) -> Self {
         let verts: Vec<_> = mesh
             .positions_canonical_m
             .iter()
@@ -169,14 +155,18 @@ impl<'a> Gear<'a> {
             .into_iter()
             .filter(|&v| find(&mut root, v) == v)
             .collect();
+        let rest = canonical_to_mm(&verts);
+        let covers = covered(&rest, &faces, skin);
         Self {
             slot,
             mesh,
-            rest: canonical_to_mm(&verts),
+            rest,
             faces,
+            covers,
             parts,
             fitted: mesh.extras["component_geometry"] == "fitted_plate",
             section: mesh.extras["plate_section"].is_string(),
+            material_mm,
         }
     }
 
@@ -184,6 +174,25 @@ impl<'a> Gear<'a> {
     fn may_touch(&self, o: &Gear) -> bool {
         self.slot == o.slot && !(self.section && o.section) && !(self.fitted && o.fitted)
     }
+}
+
+/// Skin points close beneath a resting garment, away from its open edges.
+fn covered(verts: &[P], faces: &[[u32; 3]], skin: &[P]) -> Vec<bool> {
+    const NEAR_MM: f64 = 40.;
+    let topology = SurfaceTopology::new(faces.to_vec());
+    let surface = SignedSurface::new(&topology, verts);
+    let mut near = Bounds::of(verts.iter().copied());
+    for k in 0..3 {
+        near.lo[k] -= NEAR_MM;
+        near.hi[k] += NEAR_MM;
+    }
+    let below = |p: &P| {
+        near.holds(*p)
+            && surface
+                .query(*p)
+                .is_some_and(|h| !h.rim && (-NEAR_MM..0.).contains(&h.distance))
+    };
+    skin.iter().map(below).collect()
 }
 
 /// A hand prop that rides on one joint.
@@ -299,8 +308,14 @@ pub fn sweep_only(
         .iter()
         .filter(|p| p.equipped && !p.hidden)
         .flat_map(|p| {
-            let meshes = &session.compiled[&p.slot].extra_meshes;
-            meshes.iter().map(move |m| Gear::new(&p.slot, m))
+            let cp = &session.compiled[&p.slot];
+            cp.extra_meshes.iter().map(move |m| {
+                let own = |c: &&ComponentInfo| m.extras["component_id"] == c.id.as_str();
+                let info = cp.output.components.iter().find(own);
+                let info = info.and_then(|c| c.body_aware.as_ref());
+                let material = info.and_then(|i| i["thickness_mm"].as_f64());
+                Gear::new(&p.slot, m, material.unwrap_or(1.), &body.positions_mm)
+            })
         })
         .collect();
     let weapons = &ch.weapons;
@@ -365,7 +380,7 @@ pub fn sweep_only(
             rigidity.record(g.mesh, &metres, &g.faces);
         }
         let mut contacts = vec![];
-        let mut total = 0;
+        let (mut total, mut no_space) = (0, 0);
         for (idx, (g, p)) in gear.iter().zip(&posed).enumerate() {
             let hits = cross(&flesh, skin, p, &g.faces);
             total += hits.pairs;
@@ -378,28 +393,59 @@ pub fn sweep_only(
                 affected.extend(&submerged);
             }
             if !affected.is_empty() || hits.capped {
-                let c = ruled().contact(idx, &p.verts, affected.iter().map(|&i| g.faces[i]));
+                let faces = affected.iter().map(|&i| g.faces[i]);
+                let c = ruled().contact(idx, &p.verts, faces, g.material_mm);
+                let own = hits.list.iter().filter(|[s, f]| {
+                    let at = crossing(
+                        skin[*s].map(|v| flesh.verts[v as usize]),
+                        g.faces[*f].map(|v| p.verts[v as usize]),
+                    );
+                    // Both walls of a fold wear the garment.
+                    let layers = if skin[*s].iter().all(|&v| g.covers[v as usize]) {
+                        2.
+                    } else {
+                        1.
+                    };
+                    !ruled().has_space_at(idx, &p.verts, g.faces[*f], at, layers * g.material_mm)
+                });
+                let own = own.count();
+                no_space += own;
                 let roles: BTreeSet<_> = hits.a.iter().map(|&f| role(&skin[f][0])).collect();
                 contacts.push(json!({"mesh":g.mesh.name,"against":"body","pairs":hits.pairs,"capped":hits.capped,
+                    "body_self_pairs":own,"equipment_depth_mm":round2(c.gear_mm),
                     "max_depth_mm":round2(c.depth_mm),"fit_depth_mm":round2(c.fit_mm),
                     "submerged_faces":submerged.len(),"body_roles":roles,
                     "mesh_faces":affected.iter().take(64).collect::<Vec<_>>(),"affected_faces":affected.len()}));
             }
-            for (o, q) in gear.iter().zip(&posed).take(idx) {
+            for (under, (o, q)) in gear.iter().zip(&posed).enumerate().take(idx) {
                 if g.may_touch(o) {
                     continue;
                 }
                 let hits = cross(q, &o.faces, p, &g.faces);
                 total += hits.pairs;
                 if hits.pairs > 0 || hits.capped {
-                    let depth = depth_between(
+                    let material = g.material_mm + o.material_mm;
+                    let own = hits.list.iter().filter(|[a, b]| {
+                        let (fa, fb) = (o.faces[*a], g.faces[*b]);
+                        let at = crossing(
+                            fa.map(|v| q.verts[v as usize]),
+                            fb.map(|v| p.verts[v as usize]),
+                        );
+                        !ruled().has_space_at(idx, &p.verts, fb, at, material)
+                            || !ruled().has_space_at(under, &q.verts, fa, at, material)
+                    });
+                    let own = own.count();
+                    no_space += own;
+                    let [depth, real] = depth_between(
                         &q.verts,
                         &o.faces,
                         &p.verts,
                         hits.b.iter().map(|&i| g.faces[i]),
+                        |f, b| own < hits.pairs && ruled().has_space(idx, f, b, material),
                     );
                     contacts.push(json!({"mesh":g.mesh.name,"against":o.mesh.name,"pairs":hits.pairs,"capped":hits.capped,
-                        "max_depth_mm":round2(depth),"fit_depth_mm":round2(depth),"body_roles":[],
+                        "body_self_pairs":own,"equipment_depth_mm":round2(real),
+                        "max_depth_mm":round2(depth),"fit_depth_mm":round2(real),"body_roles":[],
                         "mesh_faces":hits.b.iter().take(64).collect::<Vec<_>>(),"affected_faces":hits.b.len()}));
                 }
             }
@@ -441,7 +487,8 @@ pub fn sweep_only(
                     let hits = cross(q, &g.faces, p, &w.faces);
                     if hits.pairs > 0 {
                         let faces = hits.b.iter().map(|&f| w.faces[f]);
-                        let depth = depth_between(&q.verts, &g.faces, &p.verts, faces);
+                        let [depth, _] =
+                            depth_between(&q.verts, &g.faces, &p.verts, faces, |_, _| false);
                         report(&g.mesh.name, hits, depth, BTreeSet::new());
                     }
                 }
@@ -449,7 +496,8 @@ pub fn sweep_only(
                     let hits = cross(q, &o.faces, p, &w.faces);
                     if hits.pairs > 0 {
                         let faces = hits.b.iter().map(|&f| w.faces[f]);
-                        let depth = depth_between(&q.verts, &o.faces, &p.verts, faces);
+                        let [depth, _] =
+                            depth_between(&q.verts, &o.faces, &p.verts, faces, |_, _| false);
                         report(o.name, hits, depth, BTreeSet::new());
                     }
                 }
@@ -462,7 +510,8 @@ pub fn sweep_only(
         };
         let weapon_pairs: u64 = struck.iter().filter_map(|c| c["pairs"].as_u64()).sum();
         Ok((
-            json!({"time_s":sample.time_s,"total":total,"max_depth_mm":deepest(&contacts, "max_depth_mm"),
+            json!({"time_s":sample.time_s,"total":total,"body_self_pairs":no_space,"equipment_pairs":total-no_space,
+            "max_depth_mm":deepest(&contacts, "max_depth_mm"),"equipment_depth_mm":deepest(&contacts, "equipment_depth_mm"),
             "fit_depth_mm":deepest(&contacts, "fit_depth_mm"),"hand_hip_pairs":hand_hip.pairs,"leg_pairs":legs.pairs,"arm_head_pairs":arm_head.pairs,
             "weapon_pairs":weapon_pairs,"weapon_depth_mm":deepest(&struck, "max_depth_mm"),
             "contacts":contacts,"weapon_contacts":struck}),
@@ -493,10 +542,12 @@ pub fn sweep_only(
         let (worst, pairs) = peak("total");
         let (deepest, depth) = peak("max_depth_mm");
         let (fit_at, fit_depth) = peak("fit_depth_mm");
+        let (gear_at, gear_depth) = peak("equipment_depth_mm");
         let (weapon_at, weapon_depth) = peak("weapon_depth_mm");
         out.push(
             json!({"id":clip.id,"label":clip.label,"group":group.id,"samples":list.len(),"peak_pairs":pairs as usize,
-            "pairs":sum("total"),"hand_hip_pairs":sum("hand_hip_pairs"),"leg_pairs":sum("leg_pairs"),"arm_head_pairs":sum("arm_head_pairs"),
+            "pairs":sum("total"),"body_self_pairs":sum("body_self_pairs"),"equipment_pairs":sum("equipment_pairs"),
+            "equipment_depth_mm":gear_depth,"equipment_time_s":clip.sample_times[gear_at],"hand_hip_pairs":sum("hand_hip_pairs"),"leg_pairs":sum("leg_pairs"),"arm_head_pairs":sum("arm_head_pairs"),
             "peak_hand_hip_pairs":peak("hand_hip_pairs").1 as usize,
             "max_depth_mm":depth,"deepest_time_s":clip.sample_times[deepest],
             "fit_depth_mm":fit_depth,"fit_time_s":clip.sample_times[fit_at],
@@ -511,6 +562,7 @@ pub fn sweep_only(
         "arm_clearances":dressed.clearances,"clips":out,
         "scope":"Every stored sample of every swept clip in clip_set.json; full body vs gear, cross-slot and plate section pairs. Hand/fingers vs pelvis/thigh, left vs right lower leg and arms vs head and neck are bare-body counts by dominant joint and are excluded from gear totals. No subframe, general self-collision or visibility guarantee.",
         "weapons":"The sword and shield proxies are swept in guarded and combat clips. Contacts with the limb that carries them, or gear riding only on that limb, are left out; weapon pairs are never part of gear totals.",
+        "pairs":"Each gear pair is one of two kinds. body_self_pairs cross where the bare skin under the gear has less free space than the material alone needs: the body touches itself there and nothing can fit. Where skin a garment covers folds onto itself, two layers of material count. equipment_pairs are the rest, conflicts a better fit or a different motion could resolve.",
         "depth":"max_depth_mm is the deepest sampled gear point below posed skin or an inner layer. fit_depth_mm counts only points whose resting space over the covered skin is still free in that pose, so the garment itself is at fault. The rest is the bare body folding, or another limb pressing, into the space the garment occupies."}),
     )
 }

@@ -540,13 +540,18 @@ fn javascript_mirror_matches_rust() {
         return;
     }
     let l = lib();
+    // The shipped library carries the guard by nothing; a worn outfit does.
+    let mut model = l.model.clone();
+    for (arm, out) in model.arm_carriage.guard.iter_mut().zip([9., 4.]) {
+        (arm.out_deg, arm.look_out_deg) = (out, 3.);
+    }
     let mut cases = Vec::new();
-    for seq in &l.model.sequences {
+    for seq in &model.sequences {
         for movement in [json!(null), json!([-1.0, 1.0])] {
             let times: Vec<f64> = (0..32)
                 .map(|i| seq.duration_s * f64::from(i) / 31.0)
                 .collect();
-            let mut req = json!({ "sequence_id": seq.id, "times_s": times });
+            let mut req = json!({ "sequence_id": seq.id, "times_s": times, "model": model });
             if !movement.is_null() {
                 req["move"] = movement.clone();
             }
@@ -557,7 +562,7 @@ fn javascript_mirror_matches_rust() {
     std::fs::create_dir_all(&dir).unwrap();
     let data = dir.join("cases.json");
     let body = json!({
-        "model": l.model, "clips": l.clips, "skeleton": l.skeleton, "cases": cases,
+        "model": model, "clips": l.clips, "skeleton": l.skeleton, "cases": cases,
     });
     std::fs::write(&data, serde_json::to_vec(&body).unwrap()).unwrap();
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));

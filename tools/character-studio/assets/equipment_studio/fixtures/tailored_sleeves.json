@@ -16,7 +16,7 @@
       "clearance_mm": 2,
       "ease_mm": [2,5,1],
       "thickness_mm": 1.5,
-      "motion_fit": {"mode": "off"}
+      "motion_fit": {"max_offset_mm": 8}
     },
     "rig": {"mode":"inherited_body_weights"}
   }]
