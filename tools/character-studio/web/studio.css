@@ -6,7 +6,7 @@
 .studio-speed input { width: 90px; }
 .studio-workspace { flex: 1; min-height: 0; display: grid; grid-template-columns: 430px 1fr; gap: 10px; padding: 10px; }
 .studio-left { min-height: 0; display: flex; flex-direction: column; border: 1px solid #2b3644; border-radius: 8px; background: #151a21; }
-.studio-left .panel-scroll { overflow-y: auto; padding: 8px 12px 24px; }
+.studio-left .panel-scroll { overflow: hidden auto; padding: 8px 12px 24px; }
 .studio-left h3 { font-size: 13px; margin: 14px 0 8px; color: #dbe7f4; }
 .studio-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .studio-grid-2 input[type=number] { width: 100%; }
@@ -136,3 +136,46 @@
 .studio-body.interactive-preview .studio-viewport { box-shadow: inset 0 0 0 3px #ffd28a; }
 .studio-body.interactive-preview #studio-live-badge { color: #ffe066; }
 .studio-body.interactive-preview #interactive-toggle-btn { background: #4a3b1c; border-color: #ffd28a; color: #ffe6ac; font-weight: 700; }
+
+/* Combat layers and mouse look */
+.cl-top { display: grid; grid-template-columns: 74px 1fr; gap: 10px; align-items: center; }
+.cl-top svg { width: 74px; height: 100px; }
+.cl-top svg g { fill: #3a4a5b; }
+.cl-pre { white-space: pre-line; }
+.cl-chip { display: inline-block; margin: 2px 4px 0 0; padding: 0 6px; border-radius: 8px; border: 1px solid var(--chip); color: #dbe7f4; font-size: 10px; line-height: 15px; }
+.cl-layer { border: 1px solid #2c3948; border-left: 4px solid var(--chip); border-radius: 5px; padding: 6px 8px; margin-top: 6px; background: #1a222c; font-size: 12px; }
+.cl-layer-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.cl-kind { margin-left: auto; font-size: 10px; color: #93a5b8; }
+.cl-layer-row, .cl-mask-row { display: flex; align-items: center; gap: 8px; }
+.cl-layer-row input, .cl-mask-row input { flex: 1; min-width: 0; }
+.cl-live { font-size: 10px; color: #b8c5d4; }
+.cl-num { width: 40px; font-size: 11px; color: #93b5d2; }
+.cl-mask-row { font-size: 11px; line-height: 18px; }
+.cl-mask-row > span:first-child { width: 110px; }
+.cl-seq { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.cl-strip { position: relative; display: flex; height: 20px; border: 1px solid #273342; border-radius: 4px; overflow: hidden; background: #10151b; }
+.cl-strip span { min-width: 0; overflow: hidden; white-space: nowrap; font-size: 10px; line-height: 19px; box-shadow: inset 1px 0 #10151b; background: #2e607e; color: #e7f2fc; text-indent: 4px; }
+.cl-strip span:nth-of-type(even) { background: #274d63; }
+.cl-strip i { position: absolute; top: 0; bottom: 0; width: 2px; background: #ffd46a; }
+#cl-scrub { width: 100%; }
+.cl-field span { display: block; font-size: 11px; color: #aab6c5; }
+.cl-field input { width: 100%; }
+.cl-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.cl-table th { text-align: left; font-weight: 500; color: #93a5b8; padding: 2px; }
+.cl-table td { padding: 2px; color: #cbd7e4; }
+.cl-table input { width: 54px; padding: 2px 4px; }
+.cl-state { border: 1px solid #2c3948; border-radius: 5px; padding: 4px 8px; margin-top: 4px; font-size: 11px; }
+.cl-state.on { border-color: #ffd46a; background: #2a2618; }
+.cl-state summary { cursor: pointer; }
+.cl-clip { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px solid #232e3a; font-size: 12px; }
+#cl-json { width: 100%; font-size: 11px; }
+.studio-body.combat-layers .gizmo-label-layer { display: none; }
+.studio-body.combat-layers .studio-viewport { box-shadow: inset 0 0 0 2px #b98be0; }
+.studio-body.combat-follow .studio-viewport::after { content: ''; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; border: 1px solid #fff; pointer-events: none; }
+.cl-only { display: none; }
+.studio-body.combat-layers .cl-only { display: block; }
+.studio-body.combat-layers .studio-viewport-hint:not(.cl-only), .studio-body.combat-layers .studio-timeline-panel,
+/* The timeline transport does nothing while the layer preview drives the pose. */
+.studio-body.combat-layers .top-actions > button, .studio-body.combat-layers .top-actions > .inline-check,
+.studio-body.combat-layers .top-actions > .studio-speed, .studio-body.combat-layers .top-actions > .divider { display: none; }
+.studio-body.combat-layers .studio-stage { grid-template-rows: auto minmax(180px, 1fr) auto; }

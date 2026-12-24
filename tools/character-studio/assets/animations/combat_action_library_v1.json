@@ -1,0 +1,844 @@
+{
+  "schema_version": 1,
+  "library_id": "las_combat_action_library_v1",
+  "rig_id": "las_mixamo_female_v1",
+  "provenance": "Original poses and timings authored for Lantern and Steel in this file and solved by tools/character-studio/src/action_library.rs. No motion capture, game asset or third-party animation is used.",
+  "conventions": "Actor frame +X right, +Y forward, +Z up, metres and degrees. Wrists are measured from the neutral point midway between the shoulder joints. chest and head are [yaw right, lean forward, roll right].",
+  "joint_limits_deg": {
+    "Hips": 35,
+    "Spine": 35,
+    "Spine1": 35,
+    "Spine2": 35,
+    "Neck": 35,
+    "Head": 45,
+    "Shoulder": 32,
+    "Arm": 150,
+    "ForeArm": 150,
+    "Hand": 75,
+    "Finger": 95,
+    "UpLeg": 80,
+    "Leg": 100,
+    "Foot": 60,
+    "ToeBase": 45
+  },
+  "poses": {
+    "relaxed": {
+      "chest": [0, 2, 0],
+      "right": {
+        "wrist": [0.215, 0.07, -0.405],
+        "blade": [0.05, 0.9, -0.42],
+        "edge": [0, -0.42, -0.9],
+        "elbow": [0.25, -1, -0.1]
+      },
+      "left": {"wrist": [-0.215, 0.07, -0.405], "normal": [-0.9, 0.3, -0.3], "elbow": [-0.25, -1, -0.1]}
+    },
+    "guard": {
+      "chest": [-4, 7, 0],
+      "right": {
+        "wrist": [0.25, 0.21, -0.2],
+        "blade": [-0.15, 0.58, 0.8],
+        "edge": [0, 0.8, -0.58],
+        "elbow": [0.6, -0.5, -0.7]
+      },
+      "left": {"wrist": [-0.11, 0.29, -0.13], "normal": [-0.15, 0.97, 0.15], "elbow": [-0.45, 0, -1]}
+    },
+    "guard_high": {
+      "chest": [-4, 8, 0],
+      "right": {
+        "wrist": [0.255, 0.205, -0.205],
+        "blade": [-0.15, 0.56, 0.81],
+        "edge": [0, 0.81, -0.56],
+        "elbow": [0.6, -0.5, -0.7]
+      },
+      "left": {"wrist": [-0.11, 0.295, -0.12], "normal": [-0.15, 0.97, 0.15], "elbow": [-0.45, 0, -1]}
+    },
+    "block": {
+      "chest": [10, 10, 0],
+      "right": {
+        "wrist": [0.27, 0.12, -0.22],
+        "blade": [-0.05, 0.6, 0.8],
+        "edge": [0, 0.8, -0.6],
+        "elbow": [0.6, -0.6, -0.6]
+      },
+      "left": {"wrist": [-0.03, 0.41, 0.02], "normal": [0.05, 1, 0.05], "elbow": [-0.5, 0.1, -1]}
+    },
+    "block_overshoot": {
+      "chest": [12, 8, 0],
+      "right": {
+        "wrist": [0.27, 0.12, -0.22],
+        "blade": [-0.05, 0.6, 0.8],
+        "edge": [0, 0.8, -0.6],
+        "elbow": [0.6, -0.6, -0.6]
+      },
+      "left": {"wrist": [-0.03, 0.41, 0.05], "normal": [0.05, 1, 0.1], "elbow": [-0.5, 0.1, -1]}
+    },
+    "open": {
+      "chest": [14, 8, 0],
+      "right": {
+        "wrist": [0.29, 0.1, -0.05],
+        "blade": [0.1, 0.1, 0.99],
+        "edge": [0, 1, -0.1],
+        "elbow": [0.7, -0.5, -0.5]
+      },
+      "left": {"wrist": [-0.26, 0.17, -0.25], "normal": [-0.75, 0.6, -0.1], "elbow": [-0.6, -0.4, -0.8]}
+    },
+    "l1_wind": {
+      "chest": [26, 3, 2],
+      "right": {
+        "wrist": [0.31, -0.03, 0.15],
+        "blade": [0.3, -0.55, 0.78],
+        "edge": [0.15, 0.8, 0.52],
+        "elbow": [0.8, -0.5, -0.35]
+      },
+      "left": {"wrist": [-0.26, 0.17, -0.25], "normal": [-0.75, 0.6, -0.1], "elbow": [-0.6, -0.4, -0.8]}
+    },
+    "l1_hit": {
+      "chest": [-10, 12, -2],
+      "right": {
+        "wrist": [0.07, 0.42, -0.03],
+        "blade": [0, 0.97, 0.2],
+        "edge": [-0.8, 0.1, -0.6],
+        "elbow": [0.5, -0.2, -0.8]
+      },
+      "left": {"wrist": [-0.27, 0.08, -0.26], "normal": [-0.9, 0.3, -0.1], "elbow": [-0.5, -0.7, -0.5]}
+    },
+    "l1_follow": {
+      "chest": [-28, 14, -3],
+      "right": {
+        "wrist": [-0.13, 0.3, -0.19],
+        "blade": [-0.85, 0.35, -0.38],
+        "edge": [-0.42, -0.86, 0.15],
+        "elbow": [0.7, 0.2, -0.7]
+      },
+      "left": {"wrist": [-0.28, 0.02, -0.27], "normal": [-0.95, 0.2, -0.1], "elbow": [-0.4, -0.9, -0.3]}
+    },
+    "l1_recover": {
+      "chest": [-16, 10, -1],
+      "right": {
+        "wrist": [0.06, 0.29, -0.2],
+        "blade": [-0.5, 0.75, 0.45],
+        "edge": [-0.45, 0.3, -1],
+        "elbow": [0.6, -0.2, -0.8]
+      },
+      "left": {"wrist": [-0.2, 0.2, -0.22], "normal": [-0.6, 0.75, 0], "elbow": [-0.5, -0.4, -0.8]}
+    },
+    "l2_wind": {
+      "chest": [-26, 6, -2],
+      "right": {
+        "wrist": [-0.12, 0.24, 0.02],
+        "blade": [-0.62, -0.35, 0.7],
+        "edge": [-0.7, 0.65, -0.3],
+        "elbow": [0.7, 0.45, -0.5]
+      },
+      "left": {"wrist": [-0.26, 0.17, -0.25], "normal": [-0.75, 0.6, -0.1], "elbow": [-0.6, -0.4, -0.8]}
+    },
+    "l2_hit": {
+      "chest": [4, 12, 1],
+      "right": {
+        "wrist": [0.22, 0.37, -0.09],
+        "blade": [0.05, 0.97, 0.22],
+        "edge": [0.93, 0.0, -0.35],
+        "elbow": [0.1, -0.3, -1]
+      },
+      "left": {"wrist": [-0.27, 0.06, -0.26], "normal": [-0.9, 0.3, -0.1], "elbow": [-0.5, -0.7, -0.5]}
+    },
+    "l2_follow": {
+      "chest": [24, 8, 3],
+      "right": {
+        "wrist": [0.41, 0.15, -0.1],
+        "blade": [0.9, -0.05, 0.38],
+        "edge": [0.38, -0.1, -0.9],
+        "elbow": [0.4, -0.7, -0.6]
+      },
+      "left": {"wrist": [-0.25, 0.14, -0.25], "normal": [-0.8, 0.5, -0.1], "elbow": [-0.5, -0.5, -0.7]}
+    },
+    "l2_recover": {
+      "chest": [12, 8, 1],
+      "right": {
+        "wrist": [0.34, 0.2, -0.16],
+        "blade": [0.45, 0.45, 0.77],
+        "edge": [0.45, 0.6, -0.62],
+        "elbow": [0.6, -0.5, -0.6]
+      },
+      "left": {"wrist": [-0.18, 0.23, -0.19], "normal": [-0.45, 0.88, 0.05], "elbow": [-0.5, -0.3, -0.8]}
+    },
+    "hv_wind": {
+      "chest": [16, -9, 3],
+      "head": [0, -4, 0],
+      "right": {
+        "wrist": [0.17, 0.04, 0.37],
+        "blade": [-0.05, -0.72, 0.69],
+        "edge": [0, 0.69, 0.72],
+        "elbow": [0.75, 0.45, 0.2]
+      },
+      "left": {"wrist": [-0.17, 0.3, -0.02], "normal": [-0.25, 0.95, 0.2], "elbow": [-0.6, -0.1, -0.8]}
+    },
+    "hv_apex": {
+      "chest": [10, -3, 2],
+      "right": {
+        "wrist": [0.14, 0.22, 0.35],
+        "blade": [-0.03, -0.15, 0.98],
+        "edge": [0, 0.98, 0.15],
+        "elbow": [0.8, 0.3, -0.1]
+      },
+      "left": {"wrist": [-0.2, 0.25, -0.1], "normal": [-0.4, 0.9, 0.1], "elbow": [-0.6, -0.2, -0.8]}
+    },
+    "hv_hit": {
+      "chest": [-6, 18, -1],
+      "right": {
+        "wrist": [0.08, 0.41, -0.02],
+        "blade": [-0.03, 0.93, 0.36],
+        "edge": [0, 0.36, -0.93],
+        "elbow": [0.6, -0.1, -0.8]
+      },
+      "left": {"wrist": [-0.26, 0.08, -0.24], "normal": [-0.9, 0.3, -0.1], "elbow": [-0.5, -0.7, -0.5]}
+    },
+    "hv_follow": {
+      "chest": [-12, 27, -2],
+      "right": {
+        "wrist": [0.03, 0.34, -0.24],
+        "blade": [-0.15, 0.8, -0.58],
+        "edge": [-0.05, -0.6, -0.8],
+        "elbow": [0.7, -0.2, -0.6]
+      },
+      "left": {"wrist": [-0.28, 0.02, -0.24], "normal": [-0.95, 0.2, -0.1], "elbow": [-0.4, -0.9, -0.3]}
+    },
+    "hv_recover": {
+      "chest": [-6, 15, 0],
+      "right": {
+        "wrist": [0.16, 0.27, -0.24],
+        "blade": [-0.15, 0.88, 0.45],
+        "edge": [0, 0.45, -0.88],
+        "elbow": [0.6, -0.4, -0.7]
+      },
+      "left": {"wrist": [-0.18, 0.22, -0.2], "normal": [-0.5, 0.85, 0], "elbow": [-0.5, -0.4, -0.8]}
+    },
+    "th_wind": {
+      "chest": [26, 4, 0],
+      "right": {
+        "wrist": [0.27, -0.04, -0.13],
+        "blade": [-0.12, 0.97, 0.2],
+        "edge": [0, 0.2, -0.97],
+        "elbow": [0.7, -0.7, 0.35]
+      },
+      "left": {"wrist": [-0.1, 0.3, -0.1], "normal": [-0.1, 1, 0.1], "elbow": [-0.5, 0, -1]}
+    },
+    "th_hit": {
+      "chest": [-20, 17, 0],
+      "right": {
+        "wrist": [0.06, 0.4, -0.13],
+        "blade": [-0.02, 0.98, 0.18],
+        "edge": [0, 0.18, -0.98],
+        "elbow": [1, 0, 0.45]
+      },
+      "left": {"wrist": [-0.24, 0.12, -0.2], "normal": [-0.7, 0.65, 0], "elbow": [-0.5, -0.5, -0.7]}
+    },
+    "bash_wind": {
+      "chest": [-14, 3, 0],
+      "right": {
+        "wrist": [0.27, 0.12, -0.22],
+        "blade": [-0.05, 0.6, 0.8],
+        "edge": [0, 0.8, -0.6],
+        "elbow": [0.6, -0.6, -0.6]
+      },
+      "left": {"wrist": [-0.16, 0.2, -0.03], "normal": [-0.1, 1, 0.1], "elbow": [-0.6, -0.1, -0.8]}
+    },
+    "bash_hit": {
+      "chest": [30, 18, 0],
+      "right": {
+        "wrist": [0.3, 0.02, -0.22],
+        "blade": [0.05, 0.55, 0.83],
+        "edge": [0, 0.83, -0.55],
+        "elbow": [0.5, -0.8, -0.4]
+      },
+      "left": {"wrist": [0.05, 0.46, 0.02], "normal": [0.05, 1, 0], "elbow": [-0.7, 0.2, -0.7]}
+    },
+    "parry_wind": {
+      "chest": [12, 6, 0],
+      "right": {
+        "wrist": [0.27, 0.12, -0.22],
+        "blade": [-0.05, 0.6, 0.8],
+        "edge": [0, 0.8, -0.6],
+        "elbow": [0.6, -0.6, -0.6]
+      },
+      "left": {"wrist": [0.02, 0.27, -0.06], "normal": [0.35, 0.9, 0.05], "elbow": [-0.5, 0.1, -0.9]}
+    },
+    "parry_hit": {
+      "chest": [-20, 8, -3],
+      "right": {
+        "wrist": [0.27, 0.12, -0.22],
+        "blade": [-0.05, 0.6, 0.8],
+        "edge": [0, 0.8, -0.6],
+        "elbow": [0.6, -0.6, -0.6]
+      },
+      "left": {"wrist": [-0.27, 0.29, 0.1], "normal": [-0.55, 0.8, 0.15], "elbow": [-0.6, -0.2, -0.8]}
+    },
+    "recoil": {
+      "chest": [1, -3, -2],
+      "head": [0, 5, 0],
+      "right": {
+        "wrist": [0.27, 0.12, -0.22],
+        "blade": [-0.05, 0.6, 0.8],
+        "edge": [0, 0.8, -0.6],
+        "elbow": [0.6, -0.6, -0.6]
+      },
+      "left": {"wrist": [-0.05, 0.3, 0.0], "normal": [0, 1, 0.2], "elbow": [-0.6, -0.1, -0.9]}
+    },
+    "stance_upper": {
+      "chest": [8, 9, 0],
+      "right": {
+        "wrist": [0.25, 0.21, -0.2],
+        "blade": [-0.15, 0.58, 0.8],
+        "edge": [0, 0.8, -0.58],
+        "elbow": [0.6, -0.5, -0.7]
+      },
+      "left": {"wrist": [-0.11, 0.29, -0.13], "normal": [-0.15, 0.97, 0.15], "elbow": [-0.45, 0, -1]}
+    }
+  },
+  "actions": [
+    {
+      "id": "act_guard_idle",
+      "label": "Guard idle",
+      "category": "Guard and block",
+      "drives": ["torso", "off_hand", "main_hand"],
+      "looped": true,
+      "fps": 15,
+      "keys": [
+        {"t": 0, "pose": "guard", "stop": true},
+        {"t": 1.3, "pose": "guard_high", "stop": true},
+        {"t": 2.6, "pose": "guard", "stop": true}
+      ],
+      "breathe": [0.8, 0.003],
+      "notes": "Sword up and forward, shield covering the lead side."
+    },
+    {
+      "id": "act_block_raise",
+      "label": "Raise block",
+      "category": "Guard and block",
+      "drives": ["torso", "off_hand"],
+      "fps": 60,
+      "keys": [{"t": 0, "pose": "guard"}, {"t": 0.17, "pose": "block_overshoot"}, {"t": 0.24, "pose": "block"}],
+      "notes": "Shield up to chest and chin height, body turning in behind it."
+    },
+    {
+      "id": "act_block_hold",
+      "label": "Hold block",
+      "category": "Guard and block",
+      "drives": ["torso", "off_hand"],
+      "looped": true,
+      "fps": 15,
+      "keys": [{"t": 0, "pose": "block"}, {"t": 2.4, "pose": "block"}],
+      "breathe": [0.7, 0.003],
+      "notes": "Braced loop."
+    },
+    {
+      "id": "act_block_lower",
+      "label": "Lower block",
+      "category": "Guard and block",
+      "drives": ["torso", "off_hand"],
+      "fps": 60,
+      "keys": [{"t": 0, "pose": "block"}, {"t": 0.28, "pose": "guard"}],
+      "notes": ""
+    },
+    {
+      "id": "act_shield_open",
+      "label": "Shield down to clear the swing",
+      "category": "Guard and block",
+      "drives": ["torso", "off_hand", "main_hand"],
+      "fps": 60,
+      "keys": [{"t": 0, "pose": "block"}, {"t": 0.18, "pose": "open"}],
+      "notes": "Drops the shield to the hip while the sword starts back. Bridges block to an attack."
+    },
+    {
+      "id": "act_shield_bash",
+      "label": "Shield bash",
+      "category": "Shield attacks",
+      "drives": ["torso", "off_hand"],
+      "fps": 60,
+      "keys": [
+        {"t": 0, "pose": "guard"},
+        {"t": 0.15, "pose": "bash_wind", "stop": true},
+        {"t": 0.27, "pose": "bash_hit", "stop": true},
+        {"t": 0.34, "pose": "bash_hit", "stop": true},
+        {"t": 0.6, "pose": "guard"}
+      ],
+      "notes": "Lead shoulder and hip drive the shield; the elbow stays bent."
+    },
+    {
+      "id": "act_parry",
+      "label": "Parry",
+      "category": "Shield attacks",
+      "drives": ["torso", "off_hand"],
+      "fps": 60,
+      "keys": [
+        {"t": 0, "pose": "guard"},
+        {"t": 0.1, "pose": "parry_wind", "stop": true},
+        {"t": 0.22, "pose": "parry_hit", "stop": true},
+        {"t": 0.3, "pose": "parry_hit", "stop": true},
+        {"t": 0.52, "pose": "guard"}
+      ],
+      "notes": "Shield sweeps outward across the body."
+    },
+    {
+      "id": "act_block_hit",
+      "label": "Hit while blocking",
+      "category": "Reactions",
+      "drives": ["torso", "off_hand"],
+      "fps": 60,
+      "keys": [{"t": 0, "pose": "block"}, {"t": 0.07, "pose": "recoil", "stop": true}, {"t": 0.46, "pose": "block"}],
+      "notes": "Shield is driven back towards the chest, then braces again."
+    },
+    {
+      "id": "act_swing_light_1",
+      "label": "Light swing, right to left",
+      "category": "Sword attacks",
+      "drives": ["torso", "off_hand", "main_hand"],
+      "fps": 60,
+      "keys": [
+        {"t": 0, "pose": "guard"},
+        {"t": 0.22, "pose": "l1_wind", "stop": true},
+        {"t": 0.34, "pose": "l1_hit"},
+        {"t": 0.44, "pose": "l1_follow", "stop": true},
+        {"t": 0.56, "pose": "l1_recover"},
+        {"t": 0.7, "pose": "guard"}
+      ],
+      "notes": "Descending diagonal. Contact around 0.34 s."
+    },
+    {
+      "id": "act_swing_light_2",
+      "label": "Light swing, left to right",
+      "category": "Sword attacks",
+      "drives": ["torso", "off_hand", "main_hand"],
+      "fps": 60,
+      "keys": [
+        {"t": 0, "pose": "guard"},
+        {"t": 0.22, "pose": "l2_wind", "stop": true},
+        {"t": 0.34, "pose": "l2_hit"},
+        {"t": 0.45, "pose": "l2_follow", "stop": true},
+        {"t": 0.58, "pose": "l2_recover"},
+        {"t": 0.72, "pose": "guard"}
+      ],
+      "notes": "Backhand return cut; chains from the first swing. Contact around 0.34 s."
+    },
+    {
+      "id": "act_swing_heavy",
+      "label": "Heavy overhead",
+      "category": "Sword attacks",
+      "drives": ["torso", "off_hand", "main_hand"],
+      "fps": 60,
+      "keys": [
+        {"t": 0, "pose": "guard"},
+        {"t": 0.38, "pose": "hv_wind", "stop": true},
+        {"t": 0.48, "pose": "hv_apex"},
+        {"t": 0.6, "pose": "hv_hit"},
+        {"t": 0.7, "pose": "hv_follow", "stop": true},
+        {"t": 0.9, "pose": "hv_recover"},
+        {"t": 1.1, "pose": "guard"}
+      ],
+      "notes": "Long wind-up with the shield forward, then a vertical chop. Contact around 0.60 s."
+    },
+    {
+      "id": "act_thrust",
+      "label": "Thrust",
+      "category": "Sword attacks",
+      "drives": ["torso", "off_hand", "main_hand"],
+      "fps": 60,
+      "keys": [
+        {"t": 0, "pose": "guard"},
+        {"t": 0.2, "pose": "th_wind", "stop": true},
+        {"t": 0.33, "pose": "th_hit", "stop": true},
+        {"t": 0.39, "pose": "th_hit", "stop": true},
+        {"t": 0.66, "pose": "guard"}
+      ],
+      "notes": "Straight lunge from the hip. Also used from behind a raised shield. Contact around 0.33 s."
+    }
+  ],
+  "stances": {
+    "relaxed": {
+      "drop_m": 0.012,
+      "pelvis_m": [0, 0],
+      "pelvis_deg": [0, 0, 0],
+      "left": {"ball": [-0.125, 0.15], "toe_out_deg": 8},
+      "right": {"ball": [0.125, 0.15], "toe_out_deg": 8},
+      "upper": "relaxed"
+    },
+    "relaxed_step": {
+      "drop_m": 0.035,
+      "pelvis_m": [0, 0],
+      "pelvis_deg": [0, 1, 0],
+      "left": {"ball": [-0.125, 0.15], "toe_out_deg": 6},
+      "right": {"ball": [0.125, 0.15], "toe_out_deg": 6},
+      "upper": "relaxed"
+    },
+    "guarded": {
+      "drop_m": 0.085,
+      "pelvis_m": [0, -0.005],
+      "pelvis_deg": [18, 4, 0],
+      "left": {"ball": [-0.165, 0.255], "toe_out_deg": 4},
+      "right": {"ball": [0.17, 0.025], "toe_out_deg": 32},
+      "upper": "stance_upper"
+    }
+  },
+  "gaits": [
+    {
+      "id": "loco_idle_relaxed",
+      "label": "Relaxed idle",
+      "category": "Locomotion, normal",
+      "stance": "relaxed",
+      "fps": 15,
+      "cycle_s": 3.2,
+      "breathe": [1.0, 0.002],
+      "notes": ""
+    },
+    {
+      "id": "loco_step_relaxed",
+      "label": "Relaxed turn step",
+      "category": "Locomotion, normal",
+      "stance": "relaxed",
+      "fps": 30,
+      "cycle_s": 0.7,
+      "step": {
+        "angle_deg": 0,
+        "stride_m": 0.0,
+        "duty": 0.64,
+        "lift_m": 0.05,
+        "heel_deg": 18,
+        "bob_m": 0.004,
+        "sway_m": 0.02,
+        "pelvis_yaw_deg": 0,
+        "arm_swing_m": 0
+      },
+      "notes": "Steps on the spot while the body turns to catch up with the look."
+    },
+    {
+      "id": "loco_walk_forward_left",
+      "label": "Walk forward left",
+      "category": "Locomotion, normal",
+      "stance": "relaxed_step",
+      "fps": 30,
+      "cycle_s": 0.8,
+      "step": {
+        "angle_deg": 315,
+        "stride_m": 0.8,
+        "duty": 0.62,
+        "lift_m": 0.06,
+        "heel_deg": 22,
+        "bob_m": 0.01,
+        "sway_m": 0.018,
+        "pelvis_yaw_deg": 4,
+        "arm_swing_m": 0.06
+      },
+      "notes": ""
+    },
+    {
+      "id": "loco_walk_forward_right",
+      "label": "Walk forward right",
+      "category": "Locomotion, normal",
+      "stance": "relaxed_step",
+      "fps": 30,
+      "cycle_s": 0.8,
+      "step": {
+        "angle_deg": 45,
+        "stride_m": 0.8,
+        "duty": 0.62,
+        "lift_m": 0.06,
+        "heel_deg": 22,
+        "bob_m": 0.01,
+        "sway_m": 0.018,
+        "pelvis_yaw_deg": 4,
+        "arm_swing_m": 0.06
+      },
+      "notes": ""
+    },
+    {
+      "id": "loco_walk_back",
+      "label": "Walk back",
+      "category": "Locomotion, normal",
+      "stance": "relaxed_step",
+      "fps": 30,
+      "cycle_s": 0.8,
+      "step": {
+        "angle_deg": 180,
+        "stride_m": 0.7,
+        "duty": 0.62,
+        "lift_m": 0.055,
+        "heel_deg": 22,
+        "bob_m": 0.01,
+        "sway_m": 0.018,
+        "pelvis_yaw_deg": 5,
+        "arm_swing_m": 0.05
+      },
+      "notes": ""
+    },
+    {
+      "id": "loco_walk_back_left",
+      "label": "Walk back left",
+      "category": "Locomotion, normal",
+      "stance": "relaxed_step",
+      "fps": 30,
+      "cycle_s": 0.76,
+      "step": {
+        "angle_deg": 225,
+        "stride_m": 0.58,
+        "duty": 0.62,
+        "lift_m": 0.055,
+        "heel_deg": 18,
+        "bob_m": 0.01,
+        "sway_m": 0.018,
+        "pelvis_yaw_deg": 3,
+        "arm_swing_m": 0.03
+      },
+      "notes": ""
+    },
+    {
+      "id": "loco_walk_back_right",
+      "label": "Walk back right",
+      "category": "Locomotion, normal",
+      "stance": "relaxed_step",
+      "fps": 30,
+      "cycle_s": 0.76,
+      "step": {
+        "angle_deg": 135,
+        "stride_m": 0.58,
+        "duty": 0.62,
+        "lift_m": 0.055,
+        "heel_deg": 18,
+        "bob_m": 0.01,
+        "sway_m": 0.018,
+        "pelvis_yaw_deg": 3,
+        "arm_swing_m": 0.03
+      },
+      "notes": ""
+    },
+    {
+      "id": "loco_walk_right",
+      "label": "Walk right",
+      "category": "Locomotion, normal",
+      "stance": "relaxed_step",
+      "fps": 30,
+      "cycle_s": 0.71,
+      "step": {
+        "angle_deg": 90,
+        "stride_m": 0.44,
+        "duty": 0.62,
+        "lift_m": 0.055,
+        "heel_deg": 16,
+        "bob_m": 0.008,
+        "sway_m": 0.018,
+        "pelvis_yaw_deg": 0,
+        "arm_swing_m": 0.0
+      },
+      "notes": ""
+    },
+    {
+      "id": "loco_walk_left",
+      "label": "Walk left",
+      "category": "Locomotion, normal",
+      "stance": "relaxed_step",
+      "fps": 30,
+      "cycle_s": 0.71,
+      "step": {
+        "angle_deg": 270,
+        "stride_m": 0.44,
+        "duty": 0.62,
+        "lift_m": 0.055,
+        "heel_deg": 16,
+        "bob_m": 0.008,
+        "sway_m": 0.018,
+        "pelvis_yaw_deg": 0,
+        "arm_swing_m": 0.0
+      },
+      "notes": ""
+    },
+    {
+      "id": "loco_guard_idle",
+      "label": "Guarded stance idle",
+      "category": "Locomotion, guarded",
+      "stance": "guarded",
+      "fps": 15,
+      "cycle_s": 2.6,
+      "breathe": [0.8, 0.003],
+      "notes": "Pelvis low and bladed, feet wide, shield foot leading."
+    },
+    {
+      "id": "loco_guard_step",
+      "label": "Guarded turn step",
+      "category": "Locomotion, guarded",
+      "stance": "guarded",
+      "fps": 30,
+      "cycle_s": 0.62,
+      "step": {
+        "angle_deg": 0,
+        "stride_m": 0.0,
+        "duty": 0.66,
+        "lift_m": 0.035,
+        "heel_deg": 10,
+        "bob_m": 0.003,
+        "sway_m": 0.02,
+        "pelvis_yaw_deg": 0,
+        "arm_swing_m": 0
+      },
+      "notes": ""
+    },
+    {
+      "id": "loco_guard_forward",
+      "label": "Guarded step forward",
+      "category": "Locomotion, guarded",
+      "stance": "guarded",
+      "fps": 30,
+      "cycle_s": 0.72,
+      "step": {
+        "angle_deg": 0,
+        "stride_m": 0.56,
+        "duty": 0.64,
+        "lift_m": 0.045,
+        "heel_deg": 18,
+        "bob_m": 0.006,
+        "sway_m": 0.02,
+        "pelvis_yaw_deg": 3,
+        "arm_swing_m": 0
+      },
+      "notes": "Short steps; the shield foot always leads, so the stance never crosses."
+    },
+    {
+      "id": "loco_guard_forward_left",
+      "label": "Guarded step forward left",
+      "category": "Locomotion, guarded",
+      "stance": "guarded",
+      "fps": 30,
+      "cycle_s": 0.7,
+      "step": {
+        "angle_deg": 315,
+        "stride_m": 0.46,
+        "duty": 0.64,
+        "lift_m": 0.045,
+        "heel_deg": 14,
+        "bob_m": 0.006,
+        "sway_m": 0.02,
+        "pelvis_yaw_deg": 2,
+        "arm_swing_m": 0
+      },
+      "notes": ""
+    },
+    {
+      "id": "loco_guard_forward_right",
+      "label": "Guarded step forward right",
+      "category": "Locomotion, guarded",
+      "stance": "guarded",
+      "fps": 30,
+      "cycle_s": 0.7,
+      "step": {
+        "angle_deg": 45,
+        "stride_m": 0.46,
+        "duty": 0.64,
+        "lift_m": 0.045,
+        "heel_deg": 14,
+        "bob_m": 0.006,
+        "sway_m": 0.02,
+        "pelvis_yaw_deg": 2,
+        "arm_swing_m": 0
+      },
+      "notes": ""
+    },
+    {
+      "id": "loco_guard_back",
+      "label": "Guarded step back",
+      "category": "Locomotion, guarded",
+      "stance": "guarded",
+      "fps": 30,
+      "cycle_s": 0.7,
+      "step": {
+        "angle_deg": 180,
+        "stride_m": 0.48,
+        "duty": 0.64,
+        "lift_m": 0.045,
+        "heel_deg": 14,
+        "bob_m": 0.006,
+        "sway_m": 0.02,
+        "pelvis_yaw_deg": 3,
+        "arm_swing_m": 0
+      },
+      "notes": ""
+    },
+    {
+      "id": "loco_guard_back_left",
+      "label": "Guarded step back left",
+      "category": "Locomotion, guarded",
+      "stance": "guarded",
+      "fps": 30,
+      "cycle_s": 0.7,
+      "step": {
+        "angle_deg": 225,
+        "stride_m": 0.42,
+        "duty": 0.64,
+        "lift_m": 0.045,
+        "heel_deg": 12,
+        "bob_m": 0.006,
+        "sway_m": 0.02,
+        "pelvis_yaw_deg": 2,
+        "arm_swing_m": 0
+      },
+      "notes": ""
+    },
+    {
+      "id": "loco_guard_back_right",
+      "label": "Guarded step back right",
+      "category": "Locomotion, guarded",
+      "stance": "guarded",
+      "fps": 30,
+      "cycle_s": 0.7,
+      "step": {
+        "angle_deg": 135,
+        "stride_m": 0.42,
+        "duty": 0.64,
+        "lift_m": 0.045,
+        "heel_deg": 12,
+        "bob_m": 0.006,
+        "sway_m": 0.02,
+        "pelvis_yaw_deg": 2,
+        "arm_swing_m": 0
+      },
+      "notes": ""
+    },
+    {
+      "id": "loco_guard_right",
+      "label": "Guarded step right",
+      "category": "Locomotion, guarded",
+      "stance": "guarded",
+      "fps": 30,
+      "cycle_s": 0.69,
+      "step": {
+        "angle_deg": 90,
+        "stride_m": 0.36,
+        "duty": 0.64,
+        "lift_m": 0.04,
+        "heel_deg": 10,
+        "bob_m": 0.005,
+        "sway_m": 0.018,
+        "pelvis_yaw_deg": 0,
+        "arm_swing_m": 0
+      },
+      "notes": ""
+    },
+    {
+      "id": "loco_guard_left",
+      "label": "Guarded step left",
+      "category": "Locomotion, guarded",
+      "stance": "guarded",
+      "fps": 30,
+      "cycle_s": 0.69,
+      "step": {
+        "angle_deg": 270,
+        "stride_m": 0.36,
+        "duty": 0.64,
+        "lift_m": 0.04,
+        "heel_deg": 10,
+        "bob_m": 0.005,
+        "sway_m": 0.018,
+        "pelvis_yaw_deg": 0,
+        "arm_swing_m": 0
+      },
+      "notes": ""
+    }
+  ]
+}

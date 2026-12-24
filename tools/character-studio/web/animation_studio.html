@@ -46,6 +46,74 @@
           </div>
         </div>
         <div class="panel-scroll">
+          <section class="panel-section" id="combat-layers-section">
+            <h3>Combat layers and mouse look</h3>
+            <p class="hint">Legs and arms are separate layers: <strong>locomotion</strong> walks, <strong>actions</strong> drive the torso, shield arm and sword arm on top, and <strong>aim</strong> turns the spine, neck and head toward the mouse last.</p>
+            <button class="btn small primary" type="button" id="cl-toggle">Enter mouse-look preview</button>
+            <div class="cl-top rig-gap-6">
+              <svg id="cl-figure" viewBox="0 0 100 136" role="img" aria-label="Body regions coloured by the layer driving them, seen from behind"></svg>
+              <p class="hint mono cl-pre" id="cl-status">Preview is off.</p>
+            </div>
+            <p class="hint">Click the viewport to capture the mouse, or drag if capture is blocked. The keys are listed under the viewport.</p>
+            <div class="session-buttons rig-gap-6">
+              <button class="btn tiny" type="button" data-cl-needs-active data-cl-press="attack_light">Light</button>
+              <button class="btn tiny" type="button" data-cl-needs-active data-cl-press="attack_heavy">Heavy</button>
+              <button class="btn tiny" type="button" data-cl-needs-active data-cl-press="attack_thrust">Thrust</button>
+              <button class="btn tiny" type="button" data-cl-needs-active id="cl-block">Block</button>
+              <button class="btn tiny" type="button" data-cl-needs-active data-cl-press="shield_bash">Bash</button>
+              <button class="btn tiny" type="button" data-cl-needs-active data-cl-press="parry">Parry</button>
+              <button class="btn tiny" type="button" data-cl-needs-active data-cl-press="block_hit">Take hit</button>
+              <label class="inline-check tight"><input id="cl-stance" type="checkbox" checked> Combat stance</label>
+            </div>
+            <div class="studio-grid-2 rig-gap-6">
+              <div><label class="field-label" for="cl-camera">Camera</label><select id="cl-camera" class="text-input"><option value="follow">Behind, follows the look</option><option value="front">In front of the look</option><option value="orbit">Free orbit (drag)</option></select></div>
+              <div><label class="field-label" for="cl-speed">Playback speed <span id="cl-speed-label">1.00×</span></label><input id="cl-speed" type="range" min="0.1" max="1.5" step="0.05" value="1"></div>
+            </div>
+
+            <div class="field-label rig-gap-7">Scripted sequence</div>
+            <select id="cl-sequence" class="text-input" aria-label="Scripted sequence"></select>
+            <div class="cl-seq rig-gap-6">
+              <select id="cl-seq-move" class="text-input" aria-label="Movement under the sequence">
+                <option value="null">Movement as scripted</option><option value="[0,1]">Over walking forward</option><option value="[0,-1]">Over walking back</option><option value="[1,0]">Over strafing right</option><option value="[-1,1]">Over forward-left</option>
+              </select>
+              <button class="btn small" type="button" id="cl-seq-play">Play</button>
+            </div>
+            <div id="cl-strip" class="cl-strip rig-gap-6" aria-hidden="true"></div>
+            <input id="cl-scrub" type="range" min="0" max="3" step="0.01" value="0" aria-label="Sequence time">
+
+            <div class="field-label rig-gap-7">Layers, highest priority first</div>
+            <div id="cl-layers"></div>
+            <details class="studio-details">
+              <summary>Bone masks per layer</summary>
+              <select id="cl-mask-layer" class="text-input" aria-label="Layer to edit"></select>
+              <div class="field-label rig-gap-6">Regions</div>
+              <div id="cl-mask-regions"></div>
+              <div class="field-label rig-gap-6">Bones (* overrides its region) <button class="btn tiny" type="button" id="cl-mask-clear">Clear overrides</button></div>
+              <input id="cl-mask-filter" class="text-input" type="search" placeholder="Filter bones (type to include fingers)">
+              <div id="cl-mask-bones" class="studio-mask-rows rig-gap-6"></div>
+            </details>
+            <details class="studio-details">
+              <summary>Mouse aim: how the look spreads over the bones</summary>
+              <div id="cl-aim-fields" class="studio-grid-2"></div>
+              <table class="cl-table rig-gap-6" id="cl-aim-bones"></table>
+              <p class="hint" id="cl-aim-sum"></p>
+              <p class="hint">† only while that arm is acting. "Now" is the yaw/pitch being added, in degrees.</p>
+            </details>
+            <details class="studio-details"><summary>Locomotion sets</summary><table class="cl-table" id="cl-gaits"></table></details>
+            <details class="studio-details"><summary>Action states and transitions</summary><div id="cl-states"></div></details>
+            <details class="studio-details"><summary>Clip library and the layers each clip drives</summary><div id="cl-clips"></div></details>
+            <details class="studio-details">
+              <summary>Layer model JSON</summary>
+              <textarea id="cl-json" class="text-input mono" rows="14" spellcheck="false" aria-label="Layer model JSON"></textarea>
+              <div class="session-buttons rig-gap-6">
+                <button class="btn small" type="button" id="cl-json-apply">Validate and apply</button>
+                <button class="btn small" type="button" id="cl-json-reset">Reset to shipped</button>
+                <button class="btn small" type="button" id="cl-json-download">Download</button>
+              </div>
+              <p class="hint cl-pre" id="cl-json-status"></p>
+            </details>
+          </section>
+
           <section class="panel-section" id="studio-locomotion-section">
             <h3>1 · Full-body directional locomotion</h3>
             <label class="field-label" for="loco-family">Locomotion family</label>
@@ -710,6 +778,8 @@
         </div>
         <div class="studio-viewport-hint">Left-drag orbit · Right/Shift-drag pan · Wheel zoom · <strong>Solid labels = interactive gizmos you can drag</strong> · <em>Dashed labels = informational markers</em> · Timeline scrubbing is deterministic</div>
         <div id="studio-webgl-error" class="webgl-error" hidden></div>
+        <div class="studio-viewport-hint cl-only">Mouse look: click to capture, Esc to release · WASD move · Left click light · Shift+click heavy · Right click or F block · 3 thrust · 4 bash · 5 parry · 6 take a hit · C stance</div>
+
         <div class="studio-timeline-panel">
           <div class="studio-timeline-head">
             <div><strong>Timeline</strong> <span id="studio-time-label" class="mono">0.000 / 4.000 s</span></div>
@@ -731,5 +801,6 @@
   <script src="/pose-compose.js"></script>
   <script src="/pigment.js"></script>
   <script src="/animation-studio.js"></script>
+  <script src="/combat-layers.js"></script>
 </body>
 </html>

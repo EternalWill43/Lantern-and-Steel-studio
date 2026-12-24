@@ -33,6 +33,8 @@ Studio and Animation Studio use them.
   - `src/equipment_studio.rs` — Equipment Studio session, recipe refitting, outfit assembly,
     clip sweep, body masks and budgeted GLB derivative.
   - `src/animation.rs`, `src/studio.rs`, `web/animation_studio.*` — Animation Studio.
+  - `src/action_library.rs`, `web/combat_layers.js`, `assets/animations/combat_*_v1.json` —
+    locomotion/action/aim layers, mouse look and the combat clip library.
   - `src/tailoring` — torso and lower-body pattern construction.
   - `src/reduce.rs`, `src/qem.rs` — offline constrained QEM and source-vertex locking.
   - `web/` — plain HTML/CSS/JS with bundled Three.js r160.

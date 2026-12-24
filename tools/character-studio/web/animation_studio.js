@@ -394,7 +394,7 @@
       shieldTargetGizmo: shieldTargetGroup, wristGizmo, jointMarker, skel, skelGeo,
       actorFacingArrow, movementArrow, gazeRay, gazeRayGeo, actorFacingAnchor, movementAnchor, gazeDirectionAnchor,
       collisionShapesGroup, collisionTargetGroup, collisionGhostGroup, collisionPathGroup, collisionContactGroup,
-      collisionMeshCache: new Map(), collisionResultRef: null, keyLight: key,
+      collisionMeshCache: new Map(), collisionResultRef: null, keyLight: key, grid,
       partMeshes: new Map(), cam: { yaw: 0.42, pitch: 0.14, dist: 3.25, target: new THREE.Vector3(0, 0.94, 0) },
       width: 1, height: 1,
     };
@@ -1816,14 +1816,16 @@
     const looped = studio.loop;
     const wrapped = Q.timelineTime(timeS, dur, looped);
     const actorCfg = extras?.actorFacing !== undefined ? extras.actorFacing : (studio.actorFacing || studio.payload.actor_facing || null);
-    const actor = actorCfg ? evaluateActorFacingJS(actorCfg, cfg, studio.payload.clips, wrapped) : actorIdentityJS();
+    // combat_layers.js supplies its own composed pose and actor yaw.
+    const layered = extras?.layered || null;
+    const actor = layered ? layered.actor : actorCfg ? evaluateActorFacingJS(actorCfg, cfg, studio.payload.clips, wrapped) : actorIdentityJS();
     const composeCfg = actorCfg ? Object.assign({}, cfg, {
       directional: cfg.directional ? Object.assign({}, cfg.directional, {
         actor_yaw_deg: actor.yaw_deg,
         movement_frame: (actorCfg.enabled !== false && actor.mode === 'travel_facing') ? 'world' : (cfg.directional.movement_frame || 'actor_local'),
       }) : cfg.directional,
     }) : cfg;
-    const comp = Q.compose(composeCfg, studio.payload.clips, wrapped);
+    const comp = layered ? layered.comp : Q.compose(composeCfg, studio.payload.clips, wrapped);
     const composeTimings = comp._timings || { clip_sampling_ms: 0, pose_composition_ms: 0 };
     const bind = studio.bind, wd = studio.weights;
     const nJ = bind.joints.length;
@@ -2659,8 +2661,11 @@
     if (!studio.bind || !studio.payload) return null;
     const tEvalStart = performance.now();
     prepareInteractiveActorTurnJS();
-    const result = solveLocal(studio.timelineTime);
-    if (result?.actor_facing) {
+    const layers = studio.layers?.active ? studio.layers.frame() : null;
+    const result = layers
+      ? solveLocal(studio.timelineTime, null, layers.attention, layers.ik, layers.shield, layers.extras)
+      : solveLocal(studio.timelineTime);
+    if (result?.actor_facing && !layers) {
       studio._lastActorYaw = result.actor_facing.yaw_deg;
       if (studio.interactive?.active) studio.interactive.lastActorYaw = result.actor_facing.yaw_deg;
     }
@@ -2677,6 +2682,7 @@
     if (studio.profile.frames.length > 90) studio.profile.frames.shift();
     const tUploadStart = performance.now();
     applyGeometryToViewer(result);
+    if (layers) studio.layers.afterFrame();
     studio.perfCounters.geometryUploads++;
     const tUploadEnd = performance.now();
     studio._lastSolveMs = tSolveEnd - tEvalStart;
@@ -3178,6 +3184,7 @@
       const newW = Q.timelineTime(studio.timelineTime, studio.timeline.duration_s, studio.loop);
       interactiveSyncEventsAtTime(prevW, newW, timelineAdvanceS);
     }
+    if (studio.layers?.active && studio.bind) studio.layers.tick(dt);
     let evalMs = 0, overlayMs = 0, renderMs = 0, rendered = false, evaluated = false;
     if (studio.poseDirty && studio.bind && studio.payload) {
       if (studio.interactive?.active) studio.interactive._pendingTurnDt = timelineAdvanceS;
@@ -3221,10 +3228,8 @@
     }
     studio.inAnimate = false;
     const keepRunning = !studio.disposed && (studio.playing || studio.frameRequested || studio.poseDirty || studio.cameraDirty || studio.overlayDirty || studio.sceneDirty);
-    if (keepRunning) {
-      studio.rafPending = true;
-      studio.rafId = requestAnimationFrame(animate);
-    }
+    // Something inside this frame may have asked for the next one already.
+    if (keepRunning) requestStudioFrame();
   }
 
   // ---------- CA2 offline collision shape evaluation (mirrors collision.rs) ----------
@@ -6638,6 +6643,12 @@
     studio.ready = true;
     studio._readyResolve();
   }
+
+  // Narrow seam for combat_layers.js, which adds its own pose source.
+  window.animationStudioHost = {
+    studio, waitForReady: () => readyPromise, selectPart, refreshEquipmentAndBind, evaluateAndRender,
+    requestStudioFrame, updateCamera, actorIdentityJS, defaultEquipmentConfig,
+  };
 
   window.animationStudio = {
     isReady: () => studio.ready,

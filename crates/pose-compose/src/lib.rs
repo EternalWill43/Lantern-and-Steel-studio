@@ -21,6 +21,8 @@ use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::time::Instant;
 
+pub mod layers;
+
 pub type Quat = [f64; 4]; // xyzw
 pub type Vec3 = [f64; 3];
 pub const IDENTITY_Q: Quat = [0.0, 0.0, 0.0, 1.0];
@@ -1476,54 +1478,46 @@ pub fn timeline_time(time_s: f64, duration_s: f64, looped: bool) -> f64 {
 }
 
 pub fn sample_clip(clip: &PoseClip, time_s: f64, looped: bool) -> SampledPose {
+    let mut out = SampledPose::identity(clip.joint_count);
+    sample_clip_into(clip, time_s, looped, &mut out);
+    out
+}
+
+/// [`sample_clip`] into an existing pose of the same joint count.
+pub fn sample_clip_into(clip: &PoseClip, time_s: f64, looped: bool, out: &mut SampledPose) {
     let frames = &clip.frames;
-    if frames.is_empty() {
-        return SampledPose::identity(clip.joint_count);
-    }
-    let duration = clip
-        .duration_s
-        .max(frames.last().map(|f| f.time).unwrap_or(0.0));
+    let Some(last) = frames.last() else {
+        out.rotations.fill(IDENTITY_Q);
+        out.translations.fill(ZERO_T);
+        return;
+    };
+    let duration = clip.duration_s.max(last.time);
     let t = if looped && duration > 0.0 {
         time_s.rem_euclid(duration)
     } else {
         time_s.clamp(0.0, duration)
     };
-    if frames.len() == 1 || t <= frames[0].time + 1e-12 {
-        return SampledPose {
-            rotations: frames[0].rotations.clone(),
-            translations: frames[0].translations.clone(),
-        };
-    }
-    let last = frames.last().unwrap();
-    if t >= last.time - 1e-12 {
-        return SampledPose {
-            rotations: last.rotations.clone(),
-            translations: last.translations.clone(),
-        };
-    }
-    let mut idx = 0usize;
-    while idx + 1 < frames.len() && frames[idx + 1].time <= t + 1e-12 {
-        idx += 1;
-    }
-    let a = &frames[idx];
-    let b = if idx + 1 < frames.len() {
-        &frames[idx + 1]
+    let hold = if frames.len() == 1 || t <= frames[0].time + 1e-12 {
+        Some(&frames[0])
+    } else if t >= last.time - 1e-12 {
+        Some(last)
     } else {
-        a
+        None
     };
+    if let Some(f) = hold {
+        out.rotations.copy_from_slice(&f.rotations);
+        out.translations.copy_from_slice(&f.translations);
+        return;
+    }
+    let next = frames.partition_point(|f| f.time <= t + 1e-12);
+    let (a, b) = (&frames[next - 1], &frames[next]);
     let span = (b.time - a.time).max(1e-12);
     let alpha = a
         .interpolation
         .sample_alpha(((t - a.time) / span).clamp(0.0, 1.0));
-    let mut rotations = Vec::with_capacity(clip.joint_count);
-    let mut translations = Vec::with_capacity(clip.joint_count);
     for j in 0..clip.joint_count {
-        rotations.push(quat_slerp(a.rotations[j], b.rotations[j], alpha));
-        translations.push(lerp3(a.translations[j], b.translations[j], alpha));
-    }
-    SampledPose {
-        rotations,
-        translations,
+        out.rotations[j] = quat_slerp(a.rotations[j], b.rotations[j], alpha);
+        out.translations[j] = lerp3(a.translations[j], b.translations[j], alpha);
     }
 }
 
