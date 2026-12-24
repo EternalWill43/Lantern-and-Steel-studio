@@ -17,6 +17,7 @@ use crate::recipe::{
     resolve_recipe_value, validate_recipe,
 };
 use crate::rigging::{EquipmentRig, build_equipment_rig};
+use crate::rigid_armor::{FitWorld, OccupiedLayer};
 use crate::surface::{LoftSurface, ShellSurface};
 use crate::textures::{TextureSetOutput, generate_texture_set};
 use crate::validate::{ValidationReport, validate_generated};
@@ -613,6 +614,17 @@ pub fn generate_over(
     body_context: Option<&BodySurfaceContext>,
     inner: Option<&RenderMesh>,
 ) -> Result<GenerationOutput> {
+    generate_within(raw_recipe, measurements, body_context, inner, None)
+}
+
+/// As `generate_over`, fitting rigid plates to stored poses and worn layers.
+pub fn generate_within(
+    raw_recipe: &Value,
+    measurements: &Measurements,
+    body_context: Option<&BodySurfaceContext>,
+    inner: Option<&RenderMesh>,
+    world: Option<&FitWorld>,
+) -> Result<GenerationOutput> {
     measurements.validate()?;
     let (recipe, resolved_value) = resolve_recipe_value(raw_recipe)?;
     validate_recipe(&recipe)?;
@@ -638,6 +650,8 @@ pub fn generate_over(
         None => None,
     };
     let mut inherited_weights: BTreeMap<String, Vec<Vec<(String, f64)>>> = BTreeMap::new();
+    let mut fit_world = world.cloned().unwrap_or_default();
+    let mut plate_edges = BTreeMap::new();
 
     // Pass 1: resolve primary surfaces for all enabled loft/shell components so
     // decorations and trim components can reference parent or neighbouring surfaces.
@@ -691,6 +705,7 @@ pub fn generate_over(
             | GeometrySpec::RailPanel(_)
             | GeometrySpec::TailoredTorso(_)
             | GeometrySpec::TailoredLower(_)
+            | GeometrySpec::FittedPlate(_)
             | GeometrySpec::SurfaceConformingStrip(_) => {}
         }
     }
@@ -710,6 +725,7 @@ pub fn generate_over(
             GeometrySpec::SurfaceConformingStrip(_) => "surface_conforming_strip",
             GeometrySpec::TailoredTorso(_) => "tailored_torso",
             GeometrySpec::TailoredLower(_) => "tailored_lower",
+            GeometrySpec::FittedPlate(_) => "fitted_plate",
         };
         let frame = frame_matrix(comp, measurements)
             .with_context(|| format!("component '{}' frame", comp.id))?;
@@ -836,6 +852,46 @@ pub fn generate_over(
                 }
                 body_aware = Some(info);
                 merge_meshes(&mut local_groups, &comp.material, mesh, &comp.id);
+            }
+            GeometrySpec::FittedPlate(spec) => {
+                let idx = body_index
+                    .as_ref()
+                    .context("fitted_plate requires evaluated_body surface context")?;
+                let joint = comp
+                    .rig
+                    .as_ref()
+                    .and_then(|r| r.joint.as_deref())
+                    .context("fitted_plate requires rig.joint")?;
+                let fitted = crate::rigid_armor::build(
+                    idx,
+                    measurements,
+                    spec,
+                    joint,
+                    &comp.material,
+                    &comp.id,
+                    &fit_world,
+                    &mut plate_edges,
+                )
+                .with_context(|| format!("component '{}' fitted_plate", comp.id))?;
+                // Later plates in this recipe stack over this one.
+                let names = if fit_world.poses.joints.is_empty() {
+                    &idx.context.joint_names
+                } else {
+                    &fit_world.poses.joints
+                };
+                let carrier = names
+                    .iter()
+                    .position(|n| n == joint)
+                    .context("unknown plate joint")? as u16;
+                fit_world.layers.push(OccupiedLayer {
+                    name: comp.id.clone(),
+                    verts: fitted.mesh.verts.clone(),
+                    faces: fitted.mesh.faces.clone(),
+                    weights: vec![vec![(carrier, 1.0)]; fitted.mesh.verts.len()],
+                    solid: true,
+                });
+                body_aware = Some(fitted.info);
+                merge_meshes(&mut local_groups, &comp.material, fitted.mesh, &comp.id);
             }
             GeometrySpec::SurfaceConformingStrip(spec) => {
                 let idx = body_index.as_ref().with_context(|| {
@@ -1171,6 +1227,7 @@ pub fn generate_over(
                 emissive: None,
                 emissive_strength: None,
                 dye_channel: None,
+                stiffness: None,
             });
         let generated = generate_texture_set(name, def, &mat)
             .with_context(|| format!("texture_set '{name}'"))?;

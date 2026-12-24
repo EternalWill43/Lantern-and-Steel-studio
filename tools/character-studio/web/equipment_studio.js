@@ -905,6 +905,13 @@
         lines.push(`${ba.layer}${ba.plate_section ? ' / ' + ba.plate_section : ''} over ${ba.underlying_mesh || 'body'} · ease ${ba.ease_mm.join('/')} mm · clearance ${ba.clearance_mm} mm · thickness ${ba.thickness_mm} mm`);
         continue;
       }
+      if (ba.operation === 'fitted_plate') {
+        const mm = (x) => Number(x).toFixed(1);
+        const short = ba.fit.motion_shortfall_mm > 0 ? ` · ${mm(ba.fit.motion_shortfall_mm)} mm short in motion` : '';
+        const overlap = ba.overlap ? ` · overlaps ${ba.overlap.component} by at least ${mm(ba.overlap.least_mm)} mm` : '';
+        lines.push(`rigid plate ${c.id} on ${ba.joint} · ${ba.rest_skin_distance_mm.map(mm).join('–')} mm from skin at rest${short}${overlap}`);
+        continue;
+      }
       lines.push(`surface strip ${c.id}: landmarks [${(ba.landmarks || []).join(' → ')}] · width ${ba.width_mm} mm · clearance ${ba.clearance_mm} mm · thickness ${ba.thickness_mm} mm · body ${String(ba.body_hash || '').slice(0, 12)}…`);
     }
     if (p.warnings?.length) lines.push(`warnings: ${p.warnings.join('; ')}`);
@@ -1250,7 +1257,7 @@
   }
 
   function isTailored(piece) {
-    return piece?.component_reports?.some(c => ['tailored_torso', 'tailored_lower'].includes(c.geometry_type));
+    return piece?.component_reports?.some(c => ['tailored_torso', 'tailored_lower', 'fitted_plate'].includes(c.geometry_type));
   }
 
   async function handlePieceState(patch, successMessage) {
@@ -1473,6 +1480,8 @@
             const report = JSON.parse(await blob.text());
             status.textContent = 'Peak raw pairs: ' + report.clips.map(c => `${c.id}: ${c.peak_pairs} at ${c.worst_time_s.toFixed(3)} s (${c.samples} samples)`).join(' · ');
             const overlaps = report.clips.filter(c => c.peak_hand_hip_pairs);
+            const bent = [...new Set(report.clips.flatMap(c => c.rigidity.filter(r => r.plate && r.max_edge_change_mm > 0.1).map(r => r.mesh)))];
+            if (bent.length) status.textContent += ` · Plates that stretch: ${bent.join(', ')}`;
             if (overlaps.length) status.textContent += ' · Bare hand/hip peaks (separate): ' + overlaps.map(c => `${c.id}: ${c.peak_hand_hip_pairs}`).join(', ');
           } else {
             const header = new DataView(await blob.slice(0, 20).arrayBuffer());

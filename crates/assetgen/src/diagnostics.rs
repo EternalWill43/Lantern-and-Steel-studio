@@ -6,7 +6,7 @@
 //! diagnostics. The pipeline never accepts a recipe by weakening the native
 //! executor or schema checks.
 use crate::body_surface::{BodySurfaceContext, BodySurfaceIndex};
-use crate::generator::{GenerationOutput, generate_over, preview_json};
+use crate::generator::{GenerationOutput, generate_within, preview_json};
 use crate::measurements::Measurements;
 use crate::recipe::{RECIPE_SCHEMA_VERSION, validate_slug};
 use crate::schema::*;
@@ -823,6 +823,17 @@ fn validate_materials(c: &mut Checker, raw: &Value) {
             None,
             false,
         );
+        if mat.contains_key("stiffness") {
+            c.required_tag(
+                mat,
+                "stiffness",
+                &path,
+                None,
+                "missing stiffness",
+                "unknown stiffness",
+                &["rigid", "flexible"],
+            );
+        }
         if let Some(dye) = mat.get("dye_channel") {
             if !dye.is_null() && !c.skip(dye) && !dye.as_u64().is_some_and(|v| v <= 2) {
                 c.error(
@@ -1229,6 +1240,88 @@ fn validate_sweep_fields(
             }
         } else {
             validate_generated_path(c, path_val, &p, component);
+        }
+    }
+}
+
+fn check_fitted_plate(
+    c: &mut Checker,
+    obj: &Map<String, Value>,
+    path: &str,
+    component: Option<&str>,
+) {
+    let numbers = [
+        ("clearance_mm", 1., 20., false),
+        ("thickness_mm", 0.5, 10., false),
+        ("ridge_mm", 0., 30., false),
+        ("dome_deg", 0., 90., false),
+        ("max_lift_mm", 0., 40., false),
+        ("relief_mm", 0., 80., false),
+        ("columns", 3., 48., true),
+        ("rows", 1., 24., true),
+        ("stack", 0., 9., true),
+    ];
+    let pairs = ["span", "arc_deg", "ease_mm", "flare_mm"];
+    let mut keys = vec!["type", "axis", "trim", "overlap"];
+    keys.extend(numbers.iter().map(|n| n.0));
+    keys.extend(pairs);
+    c.check_keys(obj, &keys, path, component);
+    for key in [
+        "axis",
+        "span",
+        "columns",
+        "rows",
+        "clearance_mm",
+        "thickness_mm",
+    ] {
+        c.require_key(obj, key, path, component);
+    }
+    for (key, lo, hi, whole) in numbers {
+        c.check_optional_number(obj, key, path, component, Some(lo), Some(hi), None, whole);
+    }
+    for key in pairs {
+        if let Some(v) = obj.get(key) {
+            let at = member_path(path, key);
+            c.check_numbers(v, &at, component, Some(2), None, None, None);
+        }
+    }
+    if let Some(trim) = obj.get("trim") {
+        let at = member_path(path, "trim");
+        for (i, row) in c
+            .check_array(trim, &at, component)
+            .into_iter()
+            .flatten()
+            .enumerate()
+        {
+            c.check_numbers(
+                row,
+                &format!("{at}[{i}]"),
+                component,
+                Some(3),
+                None,
+                None,
+                None,
+            );
+        }
+    }
+    if let Some(axis) = obj.get("axis") {
+        let at = member_path(path, "axis");
+        if let Some(axis) = c.check_object(axis, &at, component) {
+            c.check_keys(axis, &["from", "to", "reference"], &at, component);
+            c.require_key(axis, "from", &at, component);
+            c.require_key(axis, "to", &at, component);
+        }
+    }
+    if let Some(overlap) = obj.get("overlap") {
+        let at = member_path(path, "overlap");
+        if let Some(overlap) = c.check_object(overlap, &at, component) {
+            c.check_keys(overlap, &["component", "min_mm"], &at, component);
+            c.require_key(overlap, "component", &at, component);
+            c.require_key(overlap, "min_mm", &at, component);
+            let range = (Some(0.), Some(40.));
+            c.check_optional_number(
+                overlap, "min_mm", &at, component, range.0, range.1, None, false,
+            );
         }
     }
 }
@@ -1647,6 +1740,7 @@ fn validate_geometry(
                 false,
             );
         }
+        "fitted_plate" => check_fitted_plate(c, obj, path, component),
         "tailored_lower" => {
             let keys = &["type", "layer", "clearance_mm", "thickness_mm", "ease_mm"];
             c.check_keys(obj, keys, path, component);
@@ -3422,6 +3516,27 @@ pub fn validate_over(
     include_preview: bool,
     inner: Option<&crate::mesh::RenderMesh>,
 ) -> (ValidationResult, Option<GenerationOutput>) {
+    validate_within(
+        raw,
+        measurements,
+        body,
+        source_text,
+        include_preview,
+        inner,
+        None,
+    )
+}
+
+/// As `validate_over`, with the poses and layers rigid plates must clear.
+pub fn validate_within(
+    raw: &Value,
+    measurements: &Measurements,
+    body: Option<&BodySurfaceContext>,
+    source_text: Option<&str>,
+    include_preview: bool,
+    inner: Option<&crate::mesh::RenderMesh>,
+    world: Option<&crate::rigid_armor::FitWorld>,
+) -> (ValidationResult, Option<GenerationOutput>) {
     let (bytes, hash) = match source_text {
         Some(text) => (text.len(), sha256_hex(text.as_bytes())),
         None => {
@@ -3449,7 +3564,7 @@ pub fn validate_over(
     if !anatomical.is_empty() {
         return (failed_result(result, anatomical), None);
     }
-    let output = match generate_over(raw, measurements, body, inner) {
+    let output = match generate_within(raw, measurements, body, inner, world) {
         Ok(o) => o,
         Err(e) => {
             return (

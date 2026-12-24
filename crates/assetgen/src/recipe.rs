@@ -53,6 +53,16 @@ pub struct MaterialDef {
     /// material base colour; neutral pattern textures multiply that colour.
     #[serde(default)]
     pub dye_channel: Option<u8>,
+    /// Physical behaviour, independent of looks: mail is metal yet flexible.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub stiffness: Option<Stiffness>,
+}
+
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum Stiffness {
+    Rigid,
+    Flexible,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -759,6 +769,7 @@ pub enum GeometrySpec {
     SurfaceConformingStrip(SurfaceConformingStripSpec),
     TailoredTorso(crate::tailoring::TorsoSpec),
     TailoredLower(crate::tailoring::LowerSpec),
+    FittedPlate(crate::rigid_armor::PlateSpec),
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -925,6 +936,7 @@ pub fn validate_recipe(recipe: &ResolvedRecipe) -> Result<()> {
             comp.id,
             comp.material
         );
+        crate::rigid_armor::validate_stiffness(recipe, comp)?;
         if let Some(mirror) = &comp.mirror {
             ensure!(
                 mirror.axis == "x",
@@ -1074,6 +1086,8 @@ pub fn validate_recipe(recipe: &ResolvedRecipe) -> Result<()> {
                     );
                 }
             }
+        } else if let GeometrySpec::FittedPlate(spec) = &comp.geometry {
+            crate::rigid_armor::validate_component(comp, spec)?;
         } else if let Some(rig) = &comp.rig {
             ensure!(
                 rig.mode != "inherited_body_weights",
@@ -1215,8 +1229,9 @@ pub fn resolve_recipe_value(raw: &Value) -> Result<(ResolvedRecipe, Value)> {
             substitute(value, &context)?;
         }
     }
-    let recipe: ResolvedRecipe =
+    let mut recipe: ResolvedRecipe =
         serde_json::from_value(resolved.clone()).context("parse resolved recipe")?;
+    crate::rigid_armor::expand_mirrors(&mut recipe);
     validate_recipe(&recipe)?;
     Ok((recipe, resolved))
 }

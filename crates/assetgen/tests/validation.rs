@@ -126,7 +126,7 @@ fn machine_readable_schema_and_templates_are_validated() {
             .as_array()
             .unwrap()
             .len(),
-        10
+        11
     );
     assert_eq!(
         schema["$defs"]["tailored_lower"]["properties"]["layer"]["enum"],

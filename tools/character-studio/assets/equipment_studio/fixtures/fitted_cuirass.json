@@ -1,0 +1,214 @@
+{
+ "schema_version": 1,
+ "id": "armor.fitted_cuirass",
+ "name": "Fitted cuirass with abdominal lame and fauld",
+ "category": "armor",
+ "revision": 1,
+ "materials": {
+  "steel": {
+   "color": [0.33, 0.36, 0.41],
+   "rough": 0.36,
+   "metal": 0.88,
+   "double_sided": true,
+   "stiffness": "rigid"
+  },
+  "dark": {
+   "color": [0.12, 0.14, 0.18],
+   "rough": 0.4,
+   "metal": 0.85,
+   "double_sided": true,
+   "stiffness": "rigid"
+  },
+  "leather": {
+   "color": [0.13, 0.065, 0.032],
+   "rough": 0.7,
+   "metal": 0,
+   "double_sided": true
+  }
+ },
+ "equipment_rig": {
+  "schema_version": 1,
+  "contract": "las_equipment_rig_v1",
+  "base_rig": "LAS Humanoid v1"
+ },
+ "components": [
+  {
+   "id": "fauld",
+   "material": "dark",
+   "anchor": {
+    "type": "anatomical_joint",
+    "joint": "mixamorig:Hips",
+    "region": "waist",
+    "layer": "plate"
+   },
+   "geometry": {
+    "type": "fitted_plate",
+    "axis": {
+     "from": "mixamorig:Hips",
+     "to": "mixamorig:Spine1"
+    },
+    "span": [-0.05, 0.55],
+    "columns": 16,
+    "rows": 2,
+    "clearance_mm": 3,
+    "thickness_mm": 2,
+    "flare_mm": [3, 0],
+    "stack": 2
+   },
+   "rig": {
+    "mode": "articulated_rigid",
+    "joint": "mixamorig:Hips"
+   }
+  },
+  {
+   "id": "lame",
+   "material": "steel",
+   "anchor": {
+    "type": "anatomical_joint",
+    "joint": "mixamorig:Spine",
+    "region": "abdomen",
+    "layer": "plate"
+   },
+   "geometry": {
+    "type": "fitted_plate",
+    "axis": {
+     "from": "mixamorig:Hips",
+     "to": "mixamorig:Spine1"
+    },
+    "span": [0.48, 0.95],
+    "columns": 16,
+    "rows": 2,
+    "clearance_mm": 3,
+    "thickness_mm": 2,
+    "max_lift_mm": 20,
+    "overlap": {
+     "component": "fauld",
+     "min_mm": 6
+    },
+    "stack": 2
+   },
+   "rig": {
+    "mode": "articulated_rigid",
+    "joint": "mixamorig:Spine"
+   }
+  },
+  {
+   "id": "side_strap_L",
+   "material": "leather",
+   "anchor": {
+    "type": "anatomical_joint",
+    "joint": "mixamorig:Spine1",
+    "region": "flank",
+    "layer": "plate"
+   },
+   "mirror": {
+    "axis": "x",
+    "as_id": "side_strap_R"
+   },
+   "geometry": {
+    "type": "fitted_plate",
+    "axis": {
+     "from": "mixamorig:Spine",
+     "to": "mixamorig:Neck"
+    },
+    "span": [0.3, 0.38],
+    "arc_deg": [45, 135],
+    "columns": 4,
+    "rows": 1,
+    "relief_mm": 8,
+    "clearance_mm": 1,
+    "thickness_mm": 1.5,
+    "stack": 2
+   },
+   "rig": {
+    "mode": "articulated_rigid",
+    "joint": "mixamorig:Spine1"
+   }
+  },
+  {
+   "id": "breast",
+   "material": "steel",
+   "anchor": {
+    "type": "anatomical_joint",
+    "joint": "mixamorig:Spine1",
+    "region": "chest",
+    "layer": "plate"
+   },
+   "geometry": {
+    "type": "fitted_plate",
+    "axis": {
+     "from": "mixamorig:Spine",
+     "to": "mixamorig:Neck"
+    },
+    "span": [0.22, 0.7],
+    "trim": [
+     [-58, 0.22, 0.46],
+     [-46, 0.22, 0.56],
+     [-30, 0.22, 0.68],
+     [0, 0.22, 0.64],
+     [30, 0.22, 0.68],
+     [46, 0.22, 0.56],
+     [58, 0.22, 0.46]
+    ],
+    "arc_deg": [-58, 58],
+    "columns": 10,
+    "rows": 4,
+    "clearance_mm": 3,
+    "thickness_mm": 2,
+    "ridge_mm": 5,
+    "max_lift_mm": 20,
+    "overlap": {
+     "component": "lame",
+     "min_mm": 8
+    },
+    "stack": 2
+   },
+   "rig": {
+    "mode": "articulated_rigid",
+    "joint": "mixamorig:Spine1"
+   }
+  },
+  {
+   "id": "back",
+   "material": "steel",
+   "anchor": {
+    "type": "anatomical_joint",
+    "joint": "mixamorig:Spine1",
+    "region": "back",
+    "layer": "plate"
+   },
+   "geometry": {
+    "type": "fitted_plate",
+    "axis": {
+     "from": "mixamorig:Spine",
+     "to": "mixamorig:Neck",
+     "reference": "back"
+    },
+    "span": [0.22, 0.7],
+    "trim": [
+     [-42, 0.22, 0.46],
+     [-30, 0.22, 0.54],
+     [-16, 0.22, 0.6],
+     [16, 0.22, 0.6],
+     [30, 0.22, 0.54],
+     [42, 0.22, 0.46]
+    ],
+    "arc_deg": [-42, 42],
+    "columns": 8,
+    "rows": 4,
+    "clearance_mm": 3,
+    "thickness_mm": 2,
+    "max_lift_mm": 28,
+    "overlap": {
+     "component": "lame",
+     "min_mm": 8
+    },
+    "stack": 2
+   },
+   "rig": {
+    "mode": "articulated_rigid",
+    "joint": "mixamorig:Spine1"
+   }
+  }
+ ]
+}

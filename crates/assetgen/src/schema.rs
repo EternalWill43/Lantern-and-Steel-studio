@@ -51,6 +51,7 @@ pub const MATERIAL_KEYS: &[&str] = &[
     "emissive",
     "emissive_strength",
     "dye_channel",
+    "stiffness",
 ];
 pub const COMPONENT_KEYS: &[&str] = &[
     "id",
@@ -104,6 +105,7 @@ pub const GEOMETRY_TYPES: &[&str] = &[
     "surface_conforming_strip",
     "tailored_torso",
     "tailored_lower",
+    "fitted_plate",
 ];
 pub const DECORATION_TYPES: &[&str] = &["sweep", "sphere", "box", "surface_rivets"];
 pub const LOFT_KEYS: &[&str] = &[
@@ -468,7 +470,8 @@ fn material_schema() -> Value {
             "texture_set": nullable(string()),
             "emissive": nullable(vec3()),
             "emissive_strength": nullable(num()),
-            "dye_channel": nullable(json!({"type": "integer", "minimum": 0, "maximum": 2}))
+            "dye_channel": nullable(json!({"type": "integer", "minimum": 0, "maximum": 2})),
+            "stiffness": {"enum": ["rigid", "flexible"], "description": "A rigid material may only follow one joint. Declare metal mail flexible."}
         }
     })
 }
@@ -1011,7 +1014,8 @@ pub fn recipe_schema_json() -> Value {
                     {"$ref": "#/$defs/rail_panel"},
                     {"$ref": "#/$defs/surface_conforming_strip"},
                     {"$ref": "#/$defs/tailored_torso"},
-                    {"$ref": "#/$defs/tailored_lower"}
+                    {"$ref": "#/$defs/tailored_lower"},
+                    {"$ref": "#/$defs/fitted_plate"}
                 ]
             },
             "decoration_geometry": {
@@ -1027,6 +1031,7 @@ pub fn recipe_schema_json() -> Value {
             "coons": coons_schema(),
             "rail_panel": rail_panel_schema(),
             "surface_conforming_strip": surface_conforming_strip_schema(),
+            "fitted_plate": fitted_plate_schema(),
             "tailored_lower": {
                 "type":"object", "additionalProperties":false,
                 "required":["type","layer","clearance_mm","ease_mm","thickness_mm"],
@@ -1129,6 +1134,38 @@ pub fn recipe_schema_json() -> Value {
                     }
                 ]
             }
+        }
+    })
+}
+
+fn fitted_plate_schema() -> Value {
+    let range = |lo: f64, hi: f64| json!({"type":"number","minimum":lo,"maximum":hi});
+    let pair = |lo: f64, hi: f64, note: &str| json!({"type":"array","minItems":2,"maxItems":2,"items":{"type":"number","minimum":lo,"maximum":hi},"description":note});
+    json!({
+        "type":"object", "additionalProperties":false,
+        "description":"Rigid plate. Requires rigid_single_joint or articulated_rigid with one rig.joint. Fits the body and worn layers over all stored poses, seen from that joint.",
+        "required":["type","axis","span","columns","rows","clearance_mm","thickness_mm"],
+        "properties":{
+            "type":{"const":"fitted_plate"},
+            "axis":{"type":"object","additionalProperties":false,"required":["from","to"],
+                "properties":{"from":string(),"to":string(),"reference":{"enum":["front","back","up"],"description":"Body direction at arc angle 0"}}},
+            "span":pair(-1., 2., "Start and end along the axis; joints lie at 0 and 1"),
+            "arc_deg":pair(-180., 180., "Angular coverage; default is the full circle"),
+            "trim":{"type":"array","items":{"type":"array","minItems":3,"maxItems":3,"items":num()},"description":"Outline as ascending [degrees, start, end], replacing span"},
+            "columns":{"type":"integer","minimum":3,"maximum":48},
+            "rows":{"type":"integer","minimum":1,"maximum":24},
+            "clearance_mm":range(1., 20.),
+            "thickness_mm":range(0.5, 10.),
+            "ease_mm":pair(0., 40., "Extra room at start and end"),
+            "flare_mm":pair(0., 40., "Outward flare at start and end"),
+            "ridge_mm":range(0., 30.),
+            "dome_deg":range(0., 90.),
+            "max_lift_mm":range(0., 40.),
+            "relief_mm":{"type":"number","minimum":0,"maximum":80,"description":"How far edges may be cut back where stored motion drives them into the body or a layer beneath; default 0"},
+            "stack":{"type":"integer","minimum":0,"maximum":9,"description":"Equipment Studio fits higher pieces over lower ones; ties use slot names"},
+            "overlap":{"type":"object","additionalProperties":false,"required":["component","min_mm"],
+                "properties":{"component":string(),"min_mm":range(0., 40.)},
+                "description":"Earlier plate that must stay covered in every stored pose"}
         }
     })
 }

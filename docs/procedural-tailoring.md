@@ -527,3 +527,83 @@ applied six recipes, exported the GLB and completed the sweep with no browser
 errors. A second capture took longer than the harness's ten-second browser
 shutdown deadline after saving results; the temporary processes exited.
 The release Studio stayed running. Managed build cache: approximately 31 GiB.
+
+## Fitted rigid plates
+
+`fitted_plate` geometry covers breast and back plates, lames, pauldrons,
+vambraces, greaves, gorget and helmet. A plate follows exactly one LAS66 joint,
+so animation can move it but cannot bend it. Recipes that bind it any other way
+are rejected. The shape is solved once, when a piece is equipped or refitted:
+
+1. A convex contour is taken over the evaluated body and everything worn
+   beneath, then raised until it clears that support by `clearance_mm` plus
+   `thickness_mm`.
+2. All 65 stored poses are expressed in the plate joint's frame. The plate is
+   raised over that swept surface by at most `max_lift_mm`. Demands beyond twice
+   that limit are treated as limbs passing in front and ignored.
+3. `overlap` measures how much of the neighbouring plate stays covered over all
+   poses, and lengthens the edge (up to 60 mm) until `min_mm` holds.
+4. `relief_mm` lets an edge be cut back where motion drives it into the body or
+   a layer beneath. It defaults to 0.
+
+```json
+{"id":"lame","material":"steel",
+ "anchor":{"type":"anatomical_joint","joint":"mixamorig:Spine"},
+ "geometry":{"type":"fitted_plate",
+  "axis":{"from":"mixamorig:Hips","to":"mixamorig:Spine1","reference":"front"},
+  "span":[0.48,0.95],"arc_deg":[-180,180],"columns":16,"rows":2,
+  "clearance_mm":3,"thickness_mm":2,"max_lift_mm":20,
+  "overlap":{"component":"fauld","min_mm":6},"stack":2},
+ "rig":{"mode":"articulated_rigid","joint":"mixamorig:Spine"}}
+```
+
+`span` runs between the two axis joints, and `trim` replaces it with an outline
+of `[degrees, start, end]` points. `stack` orders pieces from inner to outer.
+`mirror` fits the other side separately, because the clips are not symmetric.
+Any change to a layer refits every plate; a plate that cannot clear its support
+at rest rejects the whole edit and keeps the previous outfit.
+
+Materials accept `"stiffness": "rigid"` or `"flexible"`. A rigid material on a
+component that would deform is an error. Metal without the field that is bound
+`flexible_weighted` gets a warning, except mail. `/api/equipment-studio/sweep`
+reports edge change, strain and deviation from a solid for every mesh, under
+`rigidity` in each clip.
+
+The examples are `fitted_cuirass`, `fitted_pauldrons`, `fitted_vambraces`,
+`fitted_greaves` and `fitted_helmet` in the Equipment Studio fixtures.
+
+### Measurements
+
+Reproduce with `cargo test -p character-studio --test rigid_armor -- --nocapture`.
+
+| | Edge change | Peak pairs in attack |
+|---|---:|---:|
+| `fighter.cuirass`, skinned (unchanged) | 40.27 mm (strain 3.34) | 246 |
+| Fitted kit, 16 plates, owner build | under 0.001 mm | 116 |
+
+The first row is the old cuirass alone; the second is the cuirass, pauldrons,
+vambraces, greaves, gorget and helmet together over linen, trousers and boots.
+The test covers six outfits: the owner build with linen alone and with gambeson
+and mail added, and each stock preset with one of those two sets. Idle and guard
+have no plate contacts in any of them. The owner walk over linen peaks at 8
+pairs. Trunk plates and greaves never touch a garment or each other in any sample. The dressed budget export has 7,500 triangles, 66
+joints and four clips. Replaying its own skinning data gives an edge change below
+0.001 mm.
+
+### Still open
+
+* The stored attack raises the right arm against the head and folds the
+  shoulder into the chest. The helmet meets the arm (78 pairs over 3 samples on
+  the owner build), as do the right pauldron cap (27) and vambrace (17).
+* The stored walk carries the left arm close to the hip. Over gambeson and mail,
+  or on the female presets, the forearm and vambrace strike the fauld and lame,
+  for up to 187 pairs in one sample. Wider arm carriage in the clip is the real fix.
+* Pauldrons sit on the upper arm and leave the point of the shoulder bare. A cap
+  following the clavicle was struck by the raised arm. LAS66 has no pivot between
+  the two joints, and the exporter adds none.
+* The cuirass has side straps but no shoulder straps, buckles or hinges. The
+  breast and back plates stop below the neckline and shoulders.
+* Sweeps cover the stored samples, not the frames between them or transitions.
+* `armor_gothic`, `armor_steel` and other older recipes are unchanged and still
+  stretch or fit without regard to inner layers.
+* None of this has had visual review by the owner.

@@ -187,6 +187,10 @@ weights to the nearest canonical LAS66 parent and report
 `auxiliary_deformation_unsupported` / `unsupported_auxiliary_deformation_slots`
 rather than claiming full auxiliary-chain simulation.
 
+Rigid armor uses `fitted_plate` components, each bound to one joint and refitted
+over the layers beneath it. See
+[Fitted rigid plates](procedural-tailoring.md#fitted-rigid-plates).
+
 ## Viewer and diagnostics
 
 - Full-body orbit, wheel zoom and right-drag/Shift-drag pan.
