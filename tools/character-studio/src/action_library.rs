@@ -14,7 +14,8 @@
 use anyhow::{Context, Result, anyhow, ensure};
 use glam::{DMat3, DQuat, DVec3};
 use pose_compose::layers::{
-    AimConfig, CarriageArm, CarriageConfig, ClipDeclaration, LayerModel, LayerSkeleton, carriage_turn,
+    AimConfig, CarriageArm, CarriageConfig, ClipDeclaration, LayerModel, LayerSkeleton,
+    carriage_turn,
 };
 use pose_compose::{InterpolationMode, PoseClip, PoseFrame};
 use serde::{Deserialize, Serialize};

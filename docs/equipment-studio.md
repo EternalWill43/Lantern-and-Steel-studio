@@ -147,6 +147,8 @@ Failed application, character import and load keep the previous good session.
 **Articulated plate** loads the chest and abdomen into one `plate` slot.
 Both follow their own LAS66 joints and refit together over the inner clothing.
 **Check all clip samples** includes collisions between these two components.
+It lists each clip with an equipment conflict, then names the clips where only the
+body touches itself and nothing can fit.
 **Single plate** loads the earlier rigid shell into the same slot for comparison.
 
 ### Slots vs geometry components vs layers
@@ -272,7 +274,7 @@ edited recipe/assembly JSON for validation/regeneration in Equipment Studio.
 | `GET /api/equipment-studio/preview` | Full viewer payload: body, skeleton, materials, pieces, clips, mask, diagnostics |
 | `GET /api/equipment-studio/clips` | Clip names, groups and arm angles for the current outfit, without samples |
 | `GET /api/equipment-studio/clip?id=<clip>` | Samples of one clip, fetched when it is first chosen; 404 `unknown_clip` |
-| `GET /api/equipment-studio/sweep` | Every sample of every swept clip; body, cross-slot and weapon pairs, affected faces, penetration depth and worst frames |
+| `GET /api/equipment-studio/sweep` | Every sample of every swept clip; body, cross-slot and weapon pairs, split into `equipment_pairs` and `body_self_pairs`, affected faces, penetration depth and worst frames |
 | `GET /api/equipment-studio/export?budget=7500` | Experimental dressed GLB with reduced body; 5000 and 4000 comparison tiers; HTTP 422 on rejection |
 | `POST /api/equipment-studio/character/import` | Atomic character config import/evaluation (raw config JSON body) |
 | `GET /api/equipment-studio/anatomy` | Versioned anatomical export v1 (`?download=1`) |

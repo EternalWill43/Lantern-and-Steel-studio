@@ -353,7 +353,10 @@ pub fn measure(
             axis,
             points,
         };
-        empty.push(turning(vec![skin_points(body, moves), gear_points(worn, moves)]));
+        empty.push(turning(vec![
+            skin_points(body, moves),
+            gear_points(worn, moves),
+        ]));
         full.push(turning(vec![gear_points(held, moves)]));
     }
     let gaps = Gaps {
@@ -395,7 +398,10 @@ pub fn measure(
     let looks: Vec<(f64, bool)> = (0..empty.len())
         .map(|a| {
             // Every look has to be covered by its own share of the addition.
-            let more = looked.iter().zip(&shares).map(|(n, s)| (n[a].0 - base[a]) / s);
+            let more = looked
+                .iter()
+                .zip(&shares)
+                .map(|(n, s)| (n[a].0 - base[a]) / s);
             let more = more.fold(0f64, f64::max).to_degrees();
             let deg = base[a].to_degrees();
             (up(more, max_deg - deg), looked.iter().any(|n| n[a].1))

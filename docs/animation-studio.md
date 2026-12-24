@@ -160,7 +160,11 @@ the clip. The stored files are never changed.
   `skin_clearance_mm` between arm and body and `gear_clearance_mm` between worn
   pieces, in every sample of every normal gait. Looking far to the side twists the
   chest into the arms, so `look_out_deg` adds a little more as the look nears its
-  limit. Guarded gaits hold the arms up already and do not use it.
+  limit.
+* **Guard carriage** (guard, block and guarded gaits). `arm_carriage.guard` turns the
+  raised arms away from the body the same way, about its own axis, up to `max_guard_deg`.
+  It is zero unless the body or outfit is bulky enough to need it. A state's track opts in
+  with `guard_carry`; a swing leaves the sword arm alone.
 * **Arm clearance** (attack). The right upper arm turns away from the head only
   around the moments it needs to, easing over 0.2 s.
 
@@ -173,7 +177,10 @@ shoulders do not hunch and feet do not slide.
 | Female presets | 5.3°, 6.8° | 5.9° (human), 9.7° (dark elf) |
 | Male presets | 1.0°, 5.2° | 26.1° (human), 27.4° (dark elf) |
 | Heavy female | 6.0°, 7.5° | 5.9° |
-| Heavy female in plate | 11.8°, 10.0° | 11.0° |
+| Heavy female in plate | 11.6°, 8.6° | 11.0° |
+
+The shield arm in guard turns by 0° on the owner and male bodies in plate, up to 3.3° on
+the female and 6.8° on the heavy female body, including the part added by looking.
 
 **In Animation Studio** this is on by default. The timeline adds the turns when it
 samples a walk or `authored_sword_attack_v1`. Untick **Arms clear of body** to play

@@ -997,7 +997,10 @@ pub struct ClipTurn {
 impl ClipTurn {
     fn degrees(&self, t: f64) -> f64 {
         let next = self.keys.partition_point(|k| k[0] <= t);
-        match (next.checked_sub(1).map(|i| self.keys[i]), self.keys.get(next)) {
+        match (
+            next.checked_sub(1).map(|i| self.keys[i]),
+            self.keys.get(next),
+        ) {
             (Some(a), Some(b)) => a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]),
             (Some(k), None) => k[1],
             (None, k) => k.map_or(0.0, |k| k[1]),
@@ -1020,7 +1023,9 @@ fn sample_turned(turns: &ClipTurns, clip: &PoseClip, time_s: f64, looped: bool) 
     let Some(turns) = turns.get(&clip.clip_id) else {
         return out;
     };
-    let duration = clip.duration_s.max(clip.frames.last().map_or(0.0, |f| f.time));
+    let duration = clip
+        .duration_s
+        .max(clip.frames.last().map_or(0.0, |f| f.time));
     let t = timeline_time(time_s, duration, looped);
     for turn in turns.iter().filter(|t| !t.after_ik) {
         turn.apply(t, 1.0, &mut out.rotations);
@@ -1044,7 +1049,10 @@ pub fn apply_solved_turns(
 }
 
 fn validate_clip_turns(turns: &ClipTurns, n: usize) -> Result<(), String> {
-    for (id, turn) in turns.iter().flat_map(|(id, t)| t.iter().map(move |t| (id, t))) {
+    for (id, turn) in turns
+        .iter()
+        .flat_map(|(id, t)| t.iter().map(move |t| (id, t)))
+    {
         let unit = (turn.axis.iter().map(|v| v * v).sum::<f64>() - 1.0).abs() < 1e-6;
         let ordered = turn.keys.windows(2).all(|k| k[0][0] < k[1][0]);
         let finite = turn.keys.iter().flatten().all(|v| v.is_finite());

@@ -384,7 +384,7 @@ impl LayerModel {
                 errors.push(format!("arm_carriage uses unknown joint '{}'", arm.joint));
             }
             let len = arm.axis.iter().map(|v| v * v).sum::<f64>().sqrt();
-            if !((len - 1.0).abs() < 1e-3) {
+            if len.is_nan() || (len - 1.0).abs() >= 1e-3 {
                 errors.push(format!("arm_carriage axis of '{}' must be unit", arm.joint));
             }
             let widest = arm.out_deg + arm.look_out_deg;

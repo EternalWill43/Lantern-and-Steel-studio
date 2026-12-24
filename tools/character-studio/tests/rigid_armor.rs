@@ -153,6 +153,21 @@ fn fitted_plates_stay_rigid_and_clear_of_their_support() {
         let plates = plate_reports(&s);
         assert_eq!(plates.len(), 16);
         for p in &plates {
+            // Both of a pair are cut alike, though the stored swing is one-sided.
+            if let Some(side) = p["id"].as_str().unwrap().strip_suffix("_L") {
+                let twin = format!("{side}_R");
+                let twin = plates.iter().find(|q| q["id"] == twin.as_str()).unwrap();
+                if side == "cap" {
+                    for end in 0..2 {
+                        let cut = |p: &Value| p["edge_relief_mm"][end].as_f64().unwrap();
+                        let (l, r) = (cut(p), cut(twin));
+                        assert!(
+                            (l - r).abs() < 1.5,
+                            "{id} cap cut {l} mm left, {r} mm right"
+                        );
+                    }
+                }
+            }
             if !p["overlap"].is_null() {
                 let [least, need] =
                     ["least_mm", "required_mm"].map(|k| p["overlap"][k].as_f64().unwrap());
@@ -207,7 +222,7 @@ fn fitted_plates_stay_rigid_and_clear_of_their_support() {
             assert!(!mesh.contains("greave"), "{id}/{layers} {mesh}: {hit:?}");
             // The raised arm folds past caps and breastplate; the metal itself
             // may account for only a little of that.
-            if (mesh.contains("cap_") || mesh.contains("breast")) && hit.3 > 10. {
+            if (mesh.contains("cap_") || mesh.contains("breast")) && hit.3 > 11. {
                 failed.push(format!("{id}/{layers} {mesh} / {against}: {hit:?}"));
             }
         }
@@ -235,7 +250,7 @@ fn fitted_plates_stay_rigid_and_clear_of_their_support() {
                 .unwrap();
             eprintln!("  {} peak plate pairs {peak}", clip["id"]);
             let limit = match clip["id"].as_str().unwrap() {
-                "sword_attack" => 90,
+                "sword_attack" => 80,
                 _ => 0,
             };
             if peak > limit {

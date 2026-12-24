@@ -282,6 +282,49 @@ mod tests {
     }
 
     #[test]
+    fn a_refitted_tree_answers_like_a_fresh_one() {
+        let (rest, topology) = cube();
+        let faces = topology.faces().to_vec();
+        let shared = SurfaceTopology::resting(faces, &rest);
+        let bent: Vec<Vec3> = rest
+            .iter()
+            .map(|p| [p[0] + 0.3 * p[2], p[1] - 0.2 * p[0], 1.5 * p[2]])
+            .collect();
+        let (a, b) = (
+            SignedSurface::new(&topology, &bent),
+            SignedSurface::new(&shared, &bent),
+        );
+        for i in 0..200 {
+            let at = |k: i32| f64::from((i * k) % 31) - 10.;
+            let p = [at(7), at(11), at(13)];
+            let (x, y) = (a.query(p).unwrap(), b.query(p).unwrap());
+            assert!((x.distance - y.distance).abs() < 1e-9, "{p:?}");
+            let near = b.query_within(p, 4.);
+            assert_eq!(near.is_some(), y.distance.abs() <= 4., "{p:?}");
+        }
+    }
+
+    #[test]
+    fn only_open_edges_count_as_a_rim() {
+        let (v, topology) = cube();
+        let lidless: Vec<_> = topology.faces()[..2]
+            .iter()
+            .chain(&topology.faces()[4..])
+            .copied()
+            .collect();
+        let open = SurfaceTopology::new(lidless);
+        let (closed, open) = (
+            SignedSurface::new(&topology, &v),
+            SignedSurface::new(&open, &v),
+        );
+        // Past the edge shared with the missing lid, and level with a side.
+        let past = [5., -3., 13.];
+        assert!(!closed.query(past).unwrap().rim);
+        assert!(open.query(past).unwrap().rim);
+        assert!(!open.query([-3., 5., 5.]).unwrap().rim);
+    }
+
+    #[test]
     fn overlapping_solids_leave_no_height() {
         // A tall box sunk through the top of the cube. A point just above the
         // cube is nearer to the cube than to any face of the box around it.

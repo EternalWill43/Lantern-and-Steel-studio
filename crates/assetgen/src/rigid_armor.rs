@@ -278,7 +278,7 @@ pub fn validate_stiffness(recipe: &ResolvedRecipe, comp: &ComponentRecipe) -> Re
     Ok(())
 }
 
-fn swap_side(name: &str) -> String {
+pub fn swap_side(name: &str) -> String {
     if name.contains("Left") {
         name.replace("Left", "Right")
     } else {
@@ -958,7 +958,7 @@ impl Problem<'_> {
         // The swept envelope: every support in every pose, seen from the
         // joint carrying the plate.
         let threads = std::thread::available_parallelism().map_or(1, |n| n.get());
-        let batch = self.relative.len().div_ceil(threads.min(8)).max(1);
+        let batch = self.relative.len().div_ceil(threads.min(16)).max(1);
         let mut swept = Targets::new();
         std::thread::scope(|scope| {
             let grid = &grid;
@@ -1110,7 +1110,7 @@ impl Problem<'_> {
         };
         // Cuts merge by maximum, so the split across threads does not matter.
         let threads = std::thread::available_parallelism().map_or(1, |n| n.get());
-        let batch = self.relative.len().div_ceil(threads.min(8)).max(1);
+        let batch = self.relative.len().div_ceil(threads.min(16)).max(1);
         let mut cut = vec![[0.0_f64; 2]; edges.len()];
         std::thread::scope(|scope| {
             let relieve_poses = &relieve_poses;
@@ -1144,16 +1144,22 @@ impl Problem<'_> {
         // usable strip of metal.
         const STEP_MM: f64 = 4.;
         let mut changed = false;
+        // How far each column would end up cut back, counting earlier rounds.
+        let total: Vec<[f64; 2]> = cut
+            .iter()
+            .zip(edges.iter())
+            .map(|(c, e)| [0, 1].map(|k| if c[k] > 0. { c[k] - e[k] } else { 0. }))
+            .collect();
         for (c, e) in edges.iter_mut().enumerate() {
             let [s0, s1] = limits(c);
             let mut room = (s1 - s0 - 15.).max(0.);
             for k in 0..2 {
-                let want = cut
+                let want = total
                     .iter()
                     .enumerate()
                     .map(|(n, v)| v[k] - STEP_MM * n.abs_diff(c) as f64)
-                    .fold(0., f64::max)
-                    .min(room);
+                    .fold(0., f64::max);
+                let want = (want + e[k]).min(room);
                 if want > 0.5 {
                     e[k] -= want;
                     room -= want;

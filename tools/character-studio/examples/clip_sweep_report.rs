@@ -124,14 +124,24 @@ fn main() -> anyhow::Result<()> {
                     .as_array()
                     .into_iter()
                     .flatten()
-                    .chain(sweep["arm_carriage_armed"]["arms"].as_array().into_iter().flatten())
-                    .map(|a| format!("{} {}+{} {} |", short(&a["joint"]), a["out_deg"], a["look_out_deg"], a["blocked"]))
+                    .chain(
+                        sweep["arm_carriage_armed"]["arms"]
+                            .as_array()
+                            .into_iter()
+                            .flatten()
+                    )
+                    .map(|a| format!(
+                        "{} {}+{} {} |",
+                        short(&a["joint"]),
+                        a["out_deg"],
+                        a["look_out_deg"],
+                        a["blocked"]
+                    ))
                     .collect::<String>()
             );
-            for c in clips
-                .iter()
-                .filter(|c| c["equipment_pairs"] != 0 || c["body_self_pairs"] != 0 || c["weapon_pairs"] != 0)
-            {
+            for c in clips.iter().filter(|c| {
+                c["equipment_pairs"] != 0 || c["body_self_pairs"] != 0 || c["weapon_pairs"] != 0
+            }) {
                 eprintln!(
                     "  {:26} self {:>5} gear {:>5} depth {:>5} gear {:>5} fit {:>5}  {}",
                     c["id"].as_str().unwrap_or(""),
@@ -145,6 +155,7 @@ fn main() -> anyhow::Result<()> {
             }
             runs.push(json!({"body":body,"kit":kit,"character_build_s":build_s,"equip_s":equip,"rejected":rejected,"sweep_s":sweep_s,
                 "arm_carriage":sweep["arm_carriage"]["arms"],"arm_carriage_armed":sweep["arm_carriage_armed"]["arms"],
+                "guard_carriage":sweep["arm_carriage"]["guard"],"guard_carriage_armed":sweep["arm_carriage_armed"]["guard"],
                 "arm_clearances":sweep["arm_clearances"],"clips":clips}));
         }
     }

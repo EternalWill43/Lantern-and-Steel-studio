@@ -475,11 +475,7 @@ pub fn solve(
     let near: Vec<bool> = body
         .positions_mm
         .iter()
-        .map(|&p| {
-            rest_surface
-                .query_within(p, COVERED_MM)
-                .is_some()
-        })
+        .map(|&p| rest_surface.query_within(p, COVERED_MM).is_some())
         .collect();
     let mut obstacles = vec![Obstacle::new(
         &body.positions_mm,

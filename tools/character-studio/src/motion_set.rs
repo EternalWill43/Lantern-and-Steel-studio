@@ -25,7 +25,7 @@ use anyhow::{Context, Result, anyhow, ensure};
 use glam::DVec3;
 use las_assetgen::body_surface::BodySurfaceContext;
 use las_assetgen::las66_hierarchy::EQUIPMENT_PIVOTS;
-use las_assetgen::rigid_armor::SweptPoses;
+use las_assetgen::rigid_armor::{Rigid, SweptPoses, swap_side};
 use pose_compose::layers::{CarriageArm, CarriageConfig, look_amount};
 use pose_compose::{ClipTurn, IDENTITY_Q, PoseClip, Quat, quat_mul, sample_clip};
 use serde::Deserialize;
@@ -427,7 +427,10 @@ pub fn uncarried_gaits(
         let clips = build_look_clips(pack, fitted, &off, &looks)?;
         let paths = looks.iter().flat_map(|l| look_path(aim, l));
         let amounts = paths.map(|[yaw, pitch]| look_amount(aim, yaw, pitch));
-        Ok((Motion::sample(pack, fitted, &clips)?.samples, amounts.collect()))
+        Ok((
+            Motion::sample(pack, fitted, &clips)?.samples,
+            amounts.collect(),
+        ))
     };
     let (guard_looks, guard_look_amounts) = looks(true)?;
     let (looks, look_amounts) = looks(false)?;
@@ -505,7 +508,8 @@ pub fn fit_motion(
 ) -> Result<FitMotion> {
     let uncarried = uncarried_gaits(pack, fitted, vec![source_clip(core, "walk")?.clone()])?;
     let config = &action_library()?.model.arm_carriage;
-    let [(carriage, _), _] = uncarried.size(config, config.fit_clearance_mm, fitted, body, &[], &[])?;
+    let [(carriage, _), _] =
+        uncarried.size(config, config.fit_clearance_mm, fitted, body, &[], &[])?;
     let (cleared, _) = clear_sources(pack, fitted, body, core, &[], true)?;
     let set = clip_set()?;
     let clips: Vec<_> = build_clips(pack, fitted, core, &carriage, &carriage, &cleared)?
@@ -723,7 +727,8 @@ pub fn representatives(
 
 /// Poses for plates riding on `joints`: chosen by how the skin around those
 /// joints moves. `basic` adds every sample of the basic clips: a plate cannot
-/// give way between two chosen poses as cloth can.
+/// give way between two chosen poses as cloth can. A pair of plates also meets
+/// each pose left for right, so both sides are cut and lifted alike.
 pub fn plate_poses(
     character: &CharacterData,
     joints: &[String],
@@ -731,6 +736,9 @@ pub fn plate_poses(
     basic: bool,
 ) -> SweptPoses {
     let rig = &character.fitted.joints;
+    let paired = joints
+        .iter()
+        .any(|j| j.contains("Left") && joints.contains(&swap_side(j)));
     // A plate on an equipment pivot follows the joint that drives it.
     let joints: Vec<_> = joints
         .iter()
@@ -776,11 +784,37 @@ pub fn plate_poses(
     // a plate has to be cut clear of it as well.
     let rest = vec![glam::DMat4::IDENTITY; character.rig_joint_names.len()];
     let kept = kept.iter().map(|&i| &samples[i].matrices);
+    let mut poses: Vec<Vec<Rigid>> = std::iter::once(&rest)
+        .chain(kept)
+        .map(|joints| joints.iter().map(rows).collect())
+        .collect();
+    let names = &character.rig_joint_names;
+    if paired {
+        let twin: Vec<usize> = names
+            .iter()
+            .enumerate()
+            .map(|(i, n)| {
+                let other = swap_side(n);
+                names.iter().position(|n| *n == other).unwrap_or(i)
+            })
+            .collect();
+        // Across the x = 0 plane: whatever has one x index changes sign.
+        let flip = |m: Rigid| -> Rigid {
+            std::array::from_fn(|r| {
+                std::array::from_fn(|c| {
+                    if (r == 0) != (c == 0) {
+                        -m[r][c]
+                    } else {
+                        m[r][c]
+                    }
+                })
+            })
+        };
+        let flipped = |pose: &Vec<Rigid>| twin.iter().map(|&t| flip(pose[t])).collect();
+        poses.extend(poses[1..].iter().map(flipped).collect::<Vec<_>>());
+    }
     SweptPoses {
-        joints: character.rig_joint_names.clone(),
-        samples: std::iter::once(&rest)
-            .chain(kept)
-            .map(|joints| joints.iter().map(rows).collect())
-            .collect(),
+        joints: names.clone(),
+        samples: poses,
     }
 }

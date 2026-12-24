@@ -10,7 +10,7 @@ use las_assetgen::generator::GenerationOutput;
 use las_assetgen::las66_hierarchy::EQUIPMENT_PIVOTS;
 use las_assetgen::recipe::GeometrySpec;
 use las_assetgen::rigid_armor::{
-    FitWorld, OccupiedLayer, SweptPoses, edge_strain, rigid_deviation, surroundings,
+    FitWorld, OccupiedLayer, SweptPoses, edge_strain, rigid_deviation, surroundings, swap_side,
 };
 use serde_json::{Value, json};
 use std::collections::{BTreeMap, BTreeSet};
@@ -110,17 +110,20 @@ fn stack(record: &PieceRecord) -> Result<Option<u32>> {
     Ok(order)
 }
 
-/// Joints the plates of a piece ride on.
+/// Joints the plates of a piece ride on, on both sides of a mirrored plate.
 fn plate_joints(record: &PieceRecord) -> Result<Vec<String>> {
     let raw: Value = serde_json::from_str(&record.recipe_text)?;
-    let joint = |c: &Value| Some(c["rig"]["joint"].as_str()?.to_owned());
-    let mut joints: Vec<_> = raw["components"]
-        .as_array()
-        .into_iter()
-        .flatten()
-        .filter(|c| c["geometry"]["type"] == "fitted_plate")
-        .filter_map(joint)
-        .collect();
+    let mut joints = vec![];
+    for c in raw["components"].as_array().into_iter().flatten() {
+        if c["geometry"]["type"] == "fitted_plate"
+            && let Some(joint) = c["rig"]["joint"].as_str()
+        {
+            joints.push(joint.to_owned());
+            if !c["mirror"].is_null() {
+                joints.push(swap_side(joint));
+            }
+        }
+    }
     joints.sort();
     joints.dedup();
     Ok(joints)

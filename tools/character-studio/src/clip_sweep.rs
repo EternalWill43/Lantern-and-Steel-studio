@@ -10,8 +10,8 @@ use crate::assets::AssetPack;
 use crate::equipment_studio::EquipmentSession;
 use crate::glb::ExtraSkinnedMesh;
 use crate::motion_fit::{
-    ContactRuler, Motion, MotionSample, canonical_to_mm, crossing, depth_between, parallel, skin_topology,
-    workers,
+    ContactRuler, Motion, MotionSample, canonical_to_mm, crossing, depth_between, parallel,
+    skin_topology, workers,
 };
 use crate::motion_set::{clip_set, dressed};
 use crate::rig::FittedRig;
@@ -487,7 +487,8 @@ pub fn sweep_only(
                     let hits = cross(q, &g.faces, p, &w.faces);
                     if hits.pairs > 0 {
                         let faces = hits.b.iter().map(|&f| w.faces[f]);
-                        let [depth, _] = depth_between(&q.verts, &g.faces, &p.verts, faces, |_, _| false);
+                        let [depth, _] =
+                            depth_between(&q.verts, &g.faces, &p.verts, faces, |_, _| false);
                         report(&g.mesh.name, hits, depth, BTreeSet::new());
                     }
                 }
@@ -495,7 +496,8 @@ pub fn sweep_only(
                     let hits = cross(q, &o.faces, p, &w.faces);
                     if hits.pairs > 0 {
                         let faces = hits.b.iter().map(|&f| w.faces[f]);
-                        let [depth, _] = depth_between(&q.verts, &o.faces, &p.verts, faces, |_, _| false);
+                        let [depth, _] =
+                            depth_between(&q.verts, &o.faces, &p.verts, faces, |_, _| false);
                         report(o.name, hits, depth, BTreeSet::new());
                     }
                 }
@@ -560,7 +562,7 @@ pub fn sweep_only(
         "arm_clearances":dressed.clearances,"clips":out,
         "scope":"Every stored sample of every swept clip in clip_set.json; full body vs gear, cross-slot and plate section pairs. Hand/fingers vs pelvis/thigh, left vs right lower leg and arms vs head and neck are bare-body counts by dominant joint and are excluded from gear totals. No subframe, general self-collision or visibility guarantee.",
         "weapons":"The sword and shield proxies are swept in guarded and combat clips. Contacts with the limb that carries them, or gear riding only on that limb, are left out; weapon pairs are never part of gear totals.",
-        "pairs":"Each gear pair is one of two kinds. body_self_pairs cross where the bare skin under the gear has less free space than the material alone needs: the body touches itself there and nothing can fit. equipment_pairs are the rest, conflicts a better fit or a different motion could resolve.",
+        "pairs":"Each gear pair is one of two kinds. body_self_pairs cross where the bare skin under the gear has less free space than the material alone needs: the body touches itself there and nothing can fit. Where skin a garment covers folds onto itself, two layers of material count. equipment_pairs are the rest, conflicts a better fit or a different motion could resolve.",
         "depth":"max_depth_mm is the deepest sampled gear point below posed skin or an inner layer. fit_depth_mm counts only points whose resting space over the covered skin is still free in that pose, so the garment itself is at fault. The rest is the bare body folding, or another limb pressing, into the space the garment occupies."}),
     )
 }
