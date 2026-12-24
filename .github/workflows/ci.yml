@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CHARACTER_STUDIO_MPFB_DATA: ${{ github.workspace }}/.vendor/mpfb/data
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install the toolchain pinned in rust-toolchain.toml
+        run: |
+          rustup toolchain install
+          rustup component add clippy
+          cargo --version
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Cache MPFB data
+        uses: actions/cache@v6
+        with:
+          path: .vendor/mpfb/data
+          # The archive's SHA-256, pinned in scripts/fetch-mpfb-data.*
+          key: mpfb-${{ runner.os }}-c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad
+
+      # Also verifies a restored cache against the tracked manifest.
+      - name: Fetch MPFB data
+        if: runner.os != 'Windows'
+        run: scripts/fetch-mpfb-data.sh
+
+      - name: Fetch MPFB data (PowerShell)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: scripts\fetch-mpfb-data.ps1
+
+      # Tests return early, and count as passed, without the data or Node.
+      - name: Require what the tests would otherwise skip
+        run: |
+          test -f "$CHARACTER_STUDIO_MPFB_DATA/3dobjs/base.obj" || {
+            echo "::error::MPFB data is missing at $CHARACTER_STUDIO_MPFB_DATA; most tests would silently skip"
+            exit 1
+          }
+          node --version
+
+      # 'cargo fmt --check' is not run: the tree is not rustfmt-clean yet.
+      - name: Clippy
+        if: runner.os == 'Linux'
+        run: cargo clippy --workspace --all-targets --locked
+
+      - name: Build
+        run: cargo build --workspace --all-targets --locked
+
+      - name: Test
+        run: cargo test --workspace --locked
