@@ -453,7 +453,8 @@ joint at all three vertices. `peak_hand_hip_pairs` summarizes each clip.
 These pairs are separate from equipment totals. They help identify a
 source animation problem without suppressing any clothing contacts.
 The sweep still excludes general self-collisions, including folds within
-one trouser mesh, and samples only the stored poses.
+one trouser mesh, and samples only the stored poses. With the corrected walk
+the hand/hip count is now zero, and so are the owner's trouser contacts below.
 
 **Measurements.** [Studio views](../art/preview/equipment-studio/anatomical_lower.jpg)
 and [sweeps, fixture hashes and GLB results](../art/preview/equipment-studio/anatomical_lower_smoke.json).
@@ -578,7 +579,9 @@ still free in that pose, so the garment is at fault. The remainder is the body
 folding, or another limb closing that space. `submerged_faces` counts panels
 wholly below skin, which intersect nothing and so have no pairs.
 
-**Measurements.** Linen, gambeson, mail, trousers and boots with `motion_fit`
+**Measurements.** These predate the wider clip set and corrected arms, and are kept for
+the comparison; [Clips and the arms](#clips-and-the-arms) has the current ones.
+Linen, gambeson, mail, trousers and boots with `motion_fit`
 off and on. Pairs are summed over the clip; depth is the maximum in
 millimetres. Idle, guard, rest and garment-to-garment contacts are zero in
 every row. Reproduce with
@@ -608,14 +611,10 @@ female export is 7,499 triangles by GLB index count.
 
 **Still open.**
 
-* Hand contacts in walk on the owner and female bodies. The source hand passes
-  through the bare hip, so the clip needs correcting.
 * `sword_attack` from 0.20 to 0.30 s on male bodies. The raised arm folds the
   shoulder onto itself and leaves 0 to 5 mm above most of the crest, so the
   strap still touches skin there. At most 1.84 mm of it counts as fit.
-* The owner's reduced export with hair now peaks at 35 walk pairs instead of
-  32, 109 in total instead of 106. The changed cloth weights lead QEM to a
-  slightly different body under the same hand contact.
+* Inner thighs of fuller figures in the walk.
 * Poses between samples, transitions and appearance have not been reviewed.
 
 ## Sleeves and bracers
@@ -651,6 +650,97 @@ is applied. `armor_gothic`, `armor_steel`, `dress_dark_elf` and `dress_kirtle`
 have no `equipment_rig` and are refused with that reason. Equipment Studio does
 not list them; they remain Asset Generator models.
 
+## Clips and the arms
+
+Garments, plates, the sweep and the reduced export use the clips a character will
+actually play. `assets/equipment_studio/clip_set.json` lists them in groups: the four
+basic clips, normal and guarded gaits in eight directions, the combat sequences, and
+stances held while the look travels round its limits. That is 34 clips and 1,884
+samples instead of 4 and 65. Add an id to a group to have it listed, fitted and swept.
+
+`walk` and `sword_attack` are derived: the source clip with the upper arms turned clear
+of this body and this outfit. [How the turns work](animation-studio.md#arms-clear-of-the-body).
+`walk_source` and `sword_attack_source` are the same two untouched, for comparison.
+Heavier bodies and bulkier outfits hold the arms wider, so the clips are rebuilt when
+the outfit changes.
+
+**Fitting.** Cloth is fitted to the 40 most different poses for that piece, out of all
+1,884, plus rest. Plates also take every sample of the basic clips. Using 400 poses gave
+nearly the same contacts at five times the cost. A plate that these poses would cut back
+until it touches the resting body is fitted to fewer; `swept_samples` says how many.
+
+**Sweeping.** `clip_sweep.rs` checks every sample on all cores. Guarded and combat clips
+also carry a sword and shield, reported as `weapon_contacts` and never added to the gear
+totals. The report also counts bare hands against hips, legs against each other, and arms
+against the head.
+
+**Result.** On all seven bodies tested, and in both outfits below on six of them,
+hand/hip, leg, arm/head, sword and shield contacts are **zero in every clip**. Before, the
+source walk had 252 hand/hip pairs on the owner, 463 on the female and 717 on the heavy female.
+Two library poses were changed to get the sword clear: the wind-up of the thrust and
+the end of the first light swing. Plates stay rigid (edge change under 0.001 mm).
+
+Linen, gambeson, mail, trousers and boots, before (`main` at 2768eb3) and after. Pairs are
+summed over the clip, depth is the maximum in millimetres:
+
+| Body | Walk pairs | Walk depth | Attack pairs | Attack depth | New clips without contact | Deepest in new clips |
+|---|---:|---:|---:|---:|---:|---:|
+| Owner | 252 → 0 | 10.3 → 0.0 | 0 → 0 | 0.0 → 0.0 | 26 of 30 | 4.7, `seq_block_swing_recover` |
+| Female | 1048 → 36 | 12.6 → 1.3 | 3 → 0 | 0.5 → 0.0 | 24 of 30 | 7.0, `seq_block_swing_recover` |
+| Male | 7 → 3 | 0.7 → 0.2 | 105 → 60 | 9.1 → 0.9 | 21 of 30 | 7.7, `seq_block_swing_recover` |
+| Heavy female | 1885 → 350 | 14.6 → 5.0 | 3 → 0 | 0.6 → 0.0 | 23 of 30 | 9.9, `seq_block_swing_recover` |
+| Tall muscular male | 0 → 0 | 0.0 → 0.0 | 168 → 180 | 14.6 → 17.5 | 18 of 30 | 1.7, `look_walk` |
+| Lean male | 2 → 2 | 0.0 → 0.0 | 68 → 0 | 9.6 → 0.0 | 22 of 30 | 3.8, `seq_block_swing_recover` |
+
+Linen, trousers, boots, sleeves, bracers and the fitted plate kit:
+
+| Body | Walk pairs | Walk depth | Attack pairs | Attack depth | New clips without contact | Deepest in new clips |
+|---|---:|---:|---:|---:|---:|---:|
+| Owner | 319 → 0 | 12.6 → 0.0 | 5048 → 4069 | 25.2 → 24.8 | 19 of 30 | 34.1, `seq_bash_combo` |
+| Female | 1754 → 36 | 56.8 → 1.3 | 3429 → 2942 | 24.4 → 16.3 | 8 of 30 | 53.8, `look_guard_walk` |
+| Male | 172 → 21 | 17.2 → 4.7 | 6978 → 5182 | 29.6 → 25.3 | 9 of 30 | 37.7, `seq_bash_combo` |
+| Heavy female | 3769 → 328 | 58.4 → 5.0 | 3504 → 3085 | 25.9 → 24.1 | 7 of 30 | 79.9, `look_guard_walk` |
+| Tall muscular male | 66 → 5 | 29.7 → 0.6 | 5471 → 4543 | 32.6 → 31.7 | 15 of 30 | 28.2, `seq_block_swing_recover` |
+| Lean male | 137 → 21 | 19.2 → 3.6 | 6699 → 4861 | 37.7 → 22.4 | 19 of 30 | 34.2, `seq_block_swing_recover` |
+
+The source and corrected clips are different motions, so the two sides of an arrow compare
+what the character does by default, not the garment alone.
+
+**What is left, and why.**
+
+* *Sleeves and bracers at the bent elbow.* Most plate-kit pairs. With the elbow fully
+  closed the bare forearm already cuts the bare upper arm (up to 87 pairs in a sample on the
+  owner), so there is no room for a sleeve between them. The sleeve fixture has
+  `motion_fit` off because it found nothing to improve.
+* *Right sleeve against the chest.* The deepest contacts on the owner (25 mm in the attack,
+  34 mm in the bash combo) are a few triangles of sleeve entering the linen as the swing
+  crosses the body. The bare arm clears the bare torso there, so this is not the body's
+  doing: the two garments need more room than the swing leaves. Not fixed.
+* *Shield arm on fuller figures.* In guard the left forearm rests against the chest. With
+  plate on both, vambrace and breastplate overlap by 3 mm on the female body and 23 mm on
+  the heavy one, and up to 80 mm on the heavy body when it also looks hard to the side.
+  The guard comes from the clip library and is the same for every body. A wider
+  one for these bodies is the likely fix. Not done.
+* *Looking to the limits.* The spine twists by up to 52° between lame and breastplate, so the
+  left side strap cuts the lame (9 to 28 mm on the owner). On male bodies the gorget meets the neck.
+* *Inner thighs* on female and heavy female bodies still touch in the walk (1.3 and 5.0 mm).
+  The arms have nothing to do with that.
+* *Tall, muscular male attack.* The strap contact is a little worse (14.6 to 17.5 mm). The body
+  folds there; none of it counts as fit.
+
+**Cost** (release build, development PC while in use). A character import takes about 0.8 to 1.3 s
+instead of 0.12 s, because the clip set is built and measured then. The slowest single edit,
+trousers, went from 1.1 to about 0.5 s on the owner, from 2.0 to 1.0–1.5 s on the female and from 2.4 to 1.7–1.8 s
+on the heavy female body, which is still over a second. It is unchanged to slightly slower on
+the male bodies, around 1.1 s. The full sweep takes 10 to 25 s and only runs when asked for.
+
+Reproduce with `cargo run --release -p character-studio --example clip_sweep_report -- out.json`.
+[Before](../art/preview/equipment-studio/clip-sweep/before.json),
+[after, per clip and body](../art/preview/equipment-studio/clip-sweep/after.json),
+[walk](../art/preview/equipment-studio/clip-sweep/walk-front.jpg) and
+[attack](../art/preview/equipment-studio/clip-sweep/attack.jpg), source above and corrected below.
+Not reviewed by the owner. Poses between samples and transitions are not swept.
+
 ## Edit latency
 
 Release build, best of three, owner build in the default outfit (seconds, HTTP
@@ -669,7 +759,7 @@ are rejected. The shape is solved once, when a piece is equipped or refitted:
 1. A convex contour is taken over the evaluated body and everything worn
    beneath, then raised until it clears that support by `clearance_mm` plus
    `thickness_mm`.
-2. All 65 stored poses are expressed in the plate joint's frame. The plate is
+2. The chosen poses ([Clips and the arms](#clips-and-the-arms)) are expressed in the plate joint's frame. The plate is
    raised over that swept surface by at most `max_lift_mm`. Demands beyond twice
    that limit are treated as limbs passing in front and ignored.
 3. `overlap` measures how much of the neighbouring plate stays covered over all
@@ -726,26 +816,21 @@ Reproduce with `cargo test -p character-studio --test rigid_armor -- --nocapture
 The first row is the old cuirass alone; the second is the cuirass, pauldrons,
 vambraces, greaves, gorget and helmet together over linen, trousers and boots.
 The test covers six outfits: the owner build with linen alone and with gambeson
-and mail added, and each stock preset with one of those two sets. Idle and guard
-have no plate contacts in any of them. The owner walk over linen peaks at 8
-pairs. Trunk plates and greaves never touch a garment or each other in any sample. The dressed budget export has 7,500 triangles, 66
+and mail added, and each stock preset with one of those two sets. Idle, walk and guard
+have no plate contacts in any of them, and the attack peaks at 80 pairs. Trunk plates and greaves never touch a garment or each other in any sample. The dressed budget export has 7,500 triangles, 66
 canonical joints, two shoulder pivots and four clips. Replaying its own skinning data gives an edge change below
 0.001 mm.
 
 ### Still open
 
-* In the stored attack the bare right arm passes 12 to 33 mm into the bare head,
-  depending on the body. No helmet can clear that. The helmet meets the arm (78
-  pairs over 3 samples on the owner build), as does the right vambrace (17).
+* The stored attack puts the bare right arm 12 to 33 mm into the bare head. The
+  corrected attack played by default clears it; the source clip still does it.
 * The right shoulder cap covers skin that was bare before, and the raised arm
-  folds into it: up to 82 pairs in one sample on the owner, 7 samples, 22 mm
-  deep on the worst body. At most 7.4 mm counts as fit. Relief shortens the right
+  folds into it: up to 58 pairs in one sample, 22 mm deep on the worst body, of
+  which at most 2 mm counts as fit. It also dips up to 10 mm into the plate below it. Relief shortens the right
   cap, so the two caps do not match exactly. The left cap is clean.
-* The breastplate no longer meets the arm over linen alone. Over gambeson and
-  mail the owner's follow-through still touches it by 6 mm in two samples.
-* The stored walk carries the left arm close to the hip. Over gambeson and mail,
-  or on the female presets, the forearm and vambrace strike the fauld and lame,
-  for up to 187 pairs in one sample. Wider arm carriage in the clip is the real fix.
+* The owner's follow-through touches the breastplate in two samples, by 7 mm over
+  linen and 11 mm over gambeson and mail.
 * The cuirass has side straps but no shoulder straps, buckles or hinges. The
   breast and back plates stop below the neckline and shoulders.
 * Sweeps cover the stored samples, not the frames between them or transitions.

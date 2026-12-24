@@ -1133,13 +1133,16 @@
   function sweepLine(clip) {
     const deepest = (list) => clip.frames.flatMap((f) => f[list].map((c) => ({ ...c, time: f.time_s })))
       .reduce((a, c) => (!a || c.max_depth_mm > a.max_depth_mm ? c : a), null);
-    const at = (c) => `${c.max_depth_mm.toFixed(1)} mm deepest, ${c.mesh} into ${c.against} at ${c.time.toFixed(2)} s`;
+    const short = (mesh) => mesh.split('.').pop();
+    const at = (c) => `${c.max_depth_mm.toFixed(1)} mm deepest, ${short(c.mesh)} into ${short(c.against)} at ${c.time.toFixed(2)} s`;
     const notes = [];
     const gear = deepest('contacts'), weapon = deepest('weapon_contacts');
     if (gear) {
-      notes.push(`${at(gear)}; ${clip.fit_depth_mm > 0.05
-        ? `${clip.fit_depth_mm.toFixed(1)} mm where the garment had room (fit)`
-        : 'the body closes the space there (pose)'}`);
+      // Room can only be judged against skin, not between two worn pieces.
+      const why = gear.against !== 'body' ? 'one worn piece against another'
+        : gear.fit_depth_mm > 0.05 ? `${gear.fit_depth_mm.toFixed(1)} mm where the garment had room (fit)`
+          : 'the body closes the space there (pose)';
+      notes.push(`${at(gear)}; ${why}`);
     }
     if (weapon) notes.push(`weapon: ${at(weapon)}`);
     if (clip.hand_hip_pairs) notes.push('the bare hand cuts the hip');

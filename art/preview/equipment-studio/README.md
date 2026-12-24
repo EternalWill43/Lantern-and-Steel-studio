@@ -4,6 +4,18 @@ Developed directly on `main` in the single primary checkout under D51; no
 branch/worktree/duplicate checkout, new Studio, separate source checkout,
 VPS/deploy or canonical asset/body/rig/animation edit.
 
+## Whole clip set, before and after
+
+`clip-sweep/` holds [before](clip-sweep/before.json) (`main` at 2768eb3, four source clips)
+and [after](clip-sweep/after.json) (34 clips) for six bodies in two outfits: pairs, depth and
+fit depth per clip, equip and sweep times, arm angles.
+[Walk](clip-sweep/walk-front.jpg) and [attack](clip-sweep/attack.jpg) show the default outfit with the
+source clip above and the corrected one below; look at the hands beside the hips and the
+raised arm beside the head. [Page](clip-sweep/equipment-studio.jpg) after **Check all clip samples**.
+Remake with the `clip_sweep_report` example and
+`art/lab/character-studio/tools/clip_sweep_verify.js`.
+[Interpretation](../../../docs/procedural-tailoring.md#clips-and-the-arms). Not reviewed by the owner.
+
 ## Experimental tailoring comparison (D54)
 
 [Anatomical trousers and boots](anatomical_lower.jpg) shows the owner
