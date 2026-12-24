@@ -86,11 +86,11 @@ fn bbox_overlap(a_min: Vec3, a_max: Vec3, b_min: Vec3, b_max: Vec3) -> bool {
 
 impl MeshBvh {
     fn build(mesh: &RenderMesh) -> Self {
-        let tris: Vec<Tri> = mesh
-            .faces
-            .iter()
-            .map(|f| Tri::from_face(mesh, *f))
-            .collect();
+        let tris = mesh.faces.iter().map(|f| Tri::from_face(mesh, *f));
+        Self::over(tris.collect())
+    }
+
+    fn over(tris: Vec<Tri>) -> Self {
         let order: Vec<usize> = (0..tris.len()).collect();
         let mut bvh = Self {
             tris,
@@ -1042,24 +1042,35 @@ pub fn visit_intersections(
     if faces_a.is_empty() || faces_b.is_empty() || cap == 0 {
         return (0, false);
     }
-    let mesh_a = RenderMesh {
-        name: "a".into(),
-        material: "a".into(),
-        verts: verts_a.to_vec(),
-        normals: Vec::new(),
-        uvs: Vec::new(),
-        faces: faces_a.to_vec(),
+    // Two surfaces usually meet in a small part of either. Search only faces
+    // within the box both reach into.
+    let bounds = |verts: &[Vec3], faces: &[[u32; 3]]| {
+        let (mut min, mut max) = ([f64::INFINITY; 3], [f64::NEG_INFINITY; 3]);
+        for &v in faces.iter().flatten() {
+            let p = verts[v as usize];
+            for k in 0..3 {
+                min[k] = min[k].min(p[k]);
+                max[k] = max[k].max(p[k]);
+            }
+        }
+        (min, max)
     };
-    let mesh_b = RenderMesh {
-        name: "b".into(),
-        material: "b".into(),
-        verts: verts_b.to_vec(),
-        normals: Vec::new(),
-        uvs: Vec::new(),
-        faces: faces_b.to_vec(),
+    let (a, b) = (bounds(verts_a, faces_a), bounds(verts_b, faces_b));
+    let min: Vec3 = std::array::from_fn(|k| a.0[k].max(b.0[k]));
+    let max: Vec3 = std::array::from_fn(|k| a.1[k].min(b.1[k]));
+    let near = |verts: &[Vec3], faces: &[[u32; 3]]| -> (Vec<usize>, Vec<Tri>) {
+        let tri = |f: &[u32; 3]| {
+            let [a, b, c] = f.map(|v| verts[v as usize]);
+            Tri::new(a, b, c)
+        };
+        (faces.iter().map(tri).enumerate())
+            .filter(|(_, t)| bbox_overlap(t.min, t.max, min, max))
+            .unzip()
     };
-    let a = MeshBvh::build(&mesh_a);
-    let b = MeshBvh::build(&mesh_b);
+    let (ids_a, a) = near(verts_a, faces_a);
+    let (ids_b, b) = near(verts_b, faces_b);
+    let (a, b) = (MeshBvh::over(a), MeshBvh::over(b));
+    let mut visit = |x: usize, y: usize| visit(ids_a[x], ids_b[y]);
     match (a.root(), b.root()) {
         (Some(ra), Some(rb)) => count_bvh_intersections(&a, ra, &b, rb, cap, &mut visit),
         _ => (0, false),

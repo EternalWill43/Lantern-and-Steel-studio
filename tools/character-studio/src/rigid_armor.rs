@@ -10,7 +10,7 @@ use las_assetgen::generator::GenerationOutput;
 use las_assetgen::las66_hierarchy::EQUIPMENT_PIVOTS;
 use las_assetgen::recipe::GeometrySpec;
 use las_assetgen::rigid_armor::{
-    FitWorld, OccupiedLayer, SweptPoses, edge_strain, rigid_deviation,
+    FitWorld, OccupiedLayer, SweptPoses, edge_strain, rigid_deviation, surroundings,
 };
 use serde_json::{Value, json};
 use std::collections::{BTreeMap, BTreeSet};
@@ -126,16 +126,6 @@ fn plate_joints(record: &PieceRecord) -> Result<Vec<String>> {
     Ok(joints)
 }
 
-/// Stacking order a compiled piece was fitted with.
-fn compiled_stack(cp: &CompiledPiece) -> Option<u32> {
-    let components = cp.raw_recipe["components"].as_array()?;
-    components
-        .iter()
-        .filter(|c| c["geometry"]["type"] == "fitted_plate" && c["enabled"] != false)
-        .map(|c| c["geometry"]["stack"].as_u64().unwrap_or(0) as u32)
-        .max()
-}
-
 pub(crate) fn is_plate(record: &PieceRecord) -> Result<bool> {
     Ok(stack(record)?.is_some())
 }
@@ -197,48 +187,38 @@ pub(crate) fn refit_plates(
             .with_context(|| format!("missing fitted piece '{}'", r.slot))?;
         occupy(cp, &mut world.layers);
     }
-    // A plate only rests on what lies beneath it, so editing one leaves the
-    // plates stacked before both its old and its new place alone.
-    let first = changed.map_or(0, |slot| {
-        let place = |order: u32| {
-            plates
-                .iter()
-                .position(|(o, r)| (*o, r.slot.as_str()) >= (order, slot))
-                .unwrap_or(plates.len())
+    let joints = &character.rig_joint_names;
+    for (_, r) in plates {
+        let carriers = plate_joints(r)?;
+        let around = |cp: &CompiledPiece, world: &FitWorld| {
+            surroundings(&carriers, joints, &world.layers, cp.bounds_mm)
         };
-        let Some(now) = plates.iter().find(|(_, r)| r.slot == slot) else {
-            return 0;
-        };
-        match previous.get(slot) {
-            Some(cp) => compiled_stack(cp).map_or(0, |old| place(old).min(place(now.0))),
-            None => place(now.0),
-        }
-    });
-    for (i, (_, r)) in plates.into_iter().enumerate() {
-        if i < first
+        // A plate that finds everything around it as it was still fits.
+        if changed.is_some_and(|slot| slot != r.slot)
             && let Some(kept) = previous.get(&r.slot)
+            && kept.surroundings == Some(around(kept, &world))
         {
             if r.equipped {
                 occupy(kept, &mut world.layers);
             }
             continue;
         }
-        let joints = plate_joints(r)?;
         let mut fit = |count, basic| {
-            world.poses = crate::motion_set::plate_poses(character, &joints, count, basic);
+            world.poses = crate::motion_set::plate_poses(character, &carriers, count, basic);
             compile_piece_within(character, r, None, Some(&world))
         };
         // Cutting an edge clear of every pose can stop it just where the body
         // touches it at rest, which rejects the plate. Fewer poses ask for less;
         // `swept_samples` in the report tells how many were used.
         let most = crate::motion_set::FIT_POSES;
-        let cp = fit(most, true)
+        let mut cp = fit(most, true)
             .or_else(|e| {
                 fit(most / 2, false)
                     .or_else(|_| fit(most / 4, false))
                     .map_err(|_| e)
             })
             .with_context(|| format!("fit rigid slot '{}'", r.slot))?;
+        cp.surroundings = Some(around(&cp, &world));
         if r.equipped {
             occupy(&cp, &mut world.layers);
         }

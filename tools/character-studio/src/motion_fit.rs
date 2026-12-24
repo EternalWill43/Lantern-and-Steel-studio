@@ -114,7 +114,8 @@ pub fn depth_between(
     let mut out = [0.; 2];
     for f in faces {
         for &b in &lattice {
-            let hit = surface.query(mix(verts, f, b));
+            // Beside an open edge there is no inside to be deep in.
+            let hit = surface.query(mix(verts, f, b)).filter(|h| !h.rim);
             let depth = hit.map_or(0., |h| -h.distance);
             out[0] = depth.max(out[0]);
             if depth > out[1] && free(f, b) {
@@ -188,7 +189,7 @@ fn barycentric(t: [[f64; 3]; 3], p: [f64; 3]) -> [f64; 3] {
 }
 
 pub fn skin_topology(body: &BodySurfaceContext) -> SurfaceTopology {
-    SurfaceTopology::new(body.skin_faces.clone())
+    SurfaceTopology::resting(body.skin_faces.clone(), &body.positions_mm)
 }
 
 impl<'a> ContactRuler<'a> {
@@ -398,7 +399,7 @@ impl<'a> Obstacle<'a> {
     ) -> Self {
         Self {
             foreign,
-            topology: SurfaceTopology::new(faces.to_vec()),
+            topology: SurfaceTopology::resting(faces.to_vec(), points),
             points,
             weights,
             gap,
@@ -476,8 +477,8 @@ pub fn solve(
         .iter()
         .map(|&p| {
             rest_surface
-                .query(p)
-                .is_some_and(|h| h.distance.abs() < COVERED_MM)
+                .query_within(p, COVERED_MM)
+                .is_some()
         })
         .collect();
     let mut obstacles = vec![Obstacle::new(
@@ -607,10 +608,10 @@ pub fn solve(
         .collect();
     let evaluate = |offsets: &[DVec3], conceded: &[Vec<bool>], press: bool| -> Vec<PoseResult> {
         let verts: Vec<_> = base.iter().zip(offsets).map(|(b, u)| *b + *u).collect();
-        // A later pass touches a few hundred faces in all, less work than
-        // starting threads. Size the crew to the faces still in play.
+        // A later pass can touch so few faces that starting threads costs
+        // more. Size the crew to the faces still in play.
         let live: usize = states.iter().map(|s| s.lock().expect("idle").live).sum();
-        parallel(threads.min(live / 400 + 1), poses.len(), |pose| {
+        parallel(threads.min(live / 300 + 1), poses.len(), |pose| {
             let mut out = PoseResult {
                 longest: vec![DVec3::ZERO; n],
                 mean: vec![(DVec3::ZERO, 0.); n],
@@ -639,10 +640,16 @@ pub fn solve(
             };
             state.live = 0;
             for (o, surface) in surfaces[pose].iter().enumerate() {
+                // Only rest keeps the larger room at openings.
+                let widest = if pose == 0 {
+                    largest_gap[o]
+                } else {
+                    obstacles[o].gap[1]
+                };
                 for (fi, f) in garment.faces.iter().enumerate() {
                     let reach = &mut state.reach[o * faces + fi];
                     *reach -= f.iter().map(|&v| moved[v as usize]).fold(0., f64::max);
-                    if *reach > largest_gap[o] {
+                    if *reach > widest {
                         continue;
                     }
                     state.live += 1;
@@ -651,7 +658,9 @@ pub fn solve(
                     let normal = (corner[1] - corner[0]).cross(corner[2] - corner[0]);
                     for (li, b) in lattice.iter().enumerate() {
                         let p = corner[0] * b[0] + corner[1] * b[1] + corner[2] * b[2];
-                        let Some(h) = surface.query(p.to_array()) else {
+                        // Farther than this, outside or in, changes nothing.
+                        let Some(h) = surface.query_within(p.to_array(), NEAR_MM) else {
+                            *reach = reach.min(NEAR_MM);
                             continue;
                         };
                         *reach = reach.min(h.distance);
@@ -769,7 +778,9 @@ pub fn solve(
                 .filter(|&id| {
                     let f = &garment.faces[id / per_face];
                     let p = sample(&base, 0, f, &lattice[id % per_face]);
-                    let need = rest_gap[0][id] + spec.clearance_mm;
+                    // Loose cloth can still be drawn in to a snug fit, so
+                    // only room for less than that is a lost cause.
+                    let need = rest_gap[0][id].min(spec.clearance_mm) + spec.clearance_mm;
                     Anchor::new(&rest_skin, body, p.to_array())
                         .is_some_and(|a| a.room(&surfaces[pose][0], &posed, need) < need)
                 })

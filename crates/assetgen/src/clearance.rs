@@ -13,6 +13,13 @@ pub struct SurfaceTopology {
     faces: Vec<[u32; 3]>,
     /// Face across edge `(k, k + 1)`, or `u32::MAX` at a boundary.
     across: Vec<[u32; 3]>,
+    /// Vertices on an open edge.
+    open: Vec<bool>,
+    /// Corners `[face, k]` meeting at vertex `v`, from `first[v]` on.
+    first: Vec<u32>,
+    corners: Vec<[u32; 2]>,
+    /// Tree of the resting surface, fitted again to every pose.
+    rest: Option<SurfaceBvh>,
 }
 
 impl SurfaceTopology {
@@ -30,7 +37,42 @@ impl SurfaceTopology {
                 }
             }
         }
-        Self { faces, across }
+        let count = faces.iter().flatten().max().map_or(0, |&v| v as usize + 1);
+        let mut rim = vec![false; count];
+        for (a, b) in open.into_keys() {
+            (rim[a as usize], rim[b as usize]) = (true, true);
+        }
+        let mut first = vec![0u32; count + 1];
+        for &v in faces.iter().flatten() {
+            first[v as usize + 1] += 1;
+        }
+        for v in 0..count {
+            first[v + 1] += first[v];
+        }
+        let mut corners = vec![[0; 2]; 3 * faces.len()];
+        let mut next = first.clone();
+        for (i, f) in faces.iter().enumerate() {
+            for (k, &v) in f.iter().enumerate() {
+                corners[next[v as usize] as usize] = [i as u32, k as u32];
+                next[v as usize] += 1;
+            }
+        }
+        Self {
+            faces,
+            across,
+            open: rim,
+            first,
+            corners,
+            rest: None,
+        }
+    }
+
+    /// For a surface queried in many poses: its poses share one search tree
+    /// built around `rest`.
+    pub fn resting(faces: Vec<[u32; 3]>, rest: &[Vec3]) -> Self {
+        let mut topology = Self::new(faces);
+        topology.rest = Some(SurfaceBvh::build(&topology.faces, rest));
+        topology
     }
 
     pub fn faces(&self) -> &[[u32; 3]] {
@@ -46,60 +88,80 @@ pub struct SignedHit {
     pub outward: Vec3,
     pub face: usize,
     pub barycentric: [f64; 3],
+    /// The nearest point lies on an open edge, so the sign says little.
+    pub rim: bool,
 }
 
 pub struct SignedSurface<'a> {
     topology: &'a SurfaceTopology,
     bvh: SurfaceBvh,
-    face_normals: Vec<Vec3>,
-    vertex_normals: Vec<Vec3>,
+    positions: Vec<Vec3>,
 }
 
 impl<'a> SignedSurface<'a> {
     pub fn new(topology: &'a SurfaceTopology, positions: &[Vec3]) -> Self {
-        let mut vertex_normals = vec![[0.; 3]; positions.len()];
-        let mut face_normals = Vec::with_capacity(topology.faces.len());
-        for f in &topology.faces {
-            let p = f.map(|i| positions[i as usize]);
-            let c = cross(sub(p[1], p[0]), sub(p[2], p[0]));
-            let n = if len(c) > 1e-12 { unit(c) } else { [0.; 3] };
-            for k in 0..3 {
-                let u = unit(sub(p[(k + 1) % 3], p[k]));
-                let v = unit(sub(p[(k + 2) % 3], p[k]));
-                let angle = dot(u, v).clamp(-1., 1.).acos();
-                let slot = &mut vertex_normals[f[k] as usize];
-                *slot = add(*slot, mul(n, angle));
-            }
-            face_normals.push(n);
-        }
+        let faces = &topology.faces;
         Self {
-            bvh: SurfaceBvh::build(&topology.faces, positions),
+            bvh: match &topology.rest {
+                Some(tree) => tree.refit(positions),
+                None => SurfaceBvh::build(faces, positions),
+            },
             topology,
-            face_normals,
-            vertex_normals,
+            positions: positions.to_vec(),
         }
     }
 
+    fn corners(&self, face: usize) -> [Vec3; 3] {
+        self.topology.faces[face].map(|i| self.positions[i as usize])
+    }
+
+    fn face_normal(&self, face: usize) -> Vec3 {
+        let p = self.corners(face);
+        let c = cross(sub(p[1], p[0]), sub(p[2], p[0]));
+        if len(c) > 1e-12 { unit(c) } else { [0.; 3] }
+    }
+
+    fn vertex_normal(&self, v: u32) -> Vec3 {
+        let first = &self.topology.first[v as usize..];
+        let mut sum = [0.; 3];
+        for &[face, k] in &self.topology.corners[first[0] as usize..first[1] as usize] {
+            let (p, k) = (self.corners(face as usize), k as usize);
+            let u = unit(sub(p[(k + 1) % 3], p[k]));
+            let w = unit(sub(p[(k + 2) % 3], p[k]));
+            let angle = dot(u, w).clamp(-1., 1.).acos();
+            sum = add(sum, mul(self.face_normal(face as usize), angle));
+        }
+        sum
+    }
+
     pub fn query(&self, p: Vec3) -> Option<SignedHit> {
-        let (face, point, barycentric, d2) = self.bvh.nearest(p)?;
+        self.query_within(p, f64::INFINITY)
+    }
+
+    /// The same, or nothing if the surface is farther than `limit` away.
+    pub fn query_within(&self, p: Vec3, limit: f64) -> Option<SignedHit> {
+        let (face, point, barycentric, d2) = self.bvh.nearest_within(p, limit * limit)?;
         let f = self.topology.faces[face];
         let zero = barycentric.map(|b| b <= 1e-9);
+        let mut rim = false;
         let pseudo = match zero.iter().filter(|&&z| z).count() {
-            0 => self.face_normals[face],
+            0 => self.face_normal(face),
             1 => {
                 // The opposite edge starts one corner after the zero weight.
                 let k = (zero.iter().position(|&z| z).unwrap_or(0) + 1) % 3;
                 let other = self.topology.across[face][k];
-                let n = self.face_normals[face];
+                let n = self.face_normal(face);
                 if other == u32::MAX {
+                    rim = true;
                     n
                 } else {
-                    add(n, self.face_normals[other as usize])
+                    add(n, self.face_normal(other as usize))
                 }
             }
             _ => {
                 let k = zero.iter().position(|&z| !z).unwrap_or(0);
-                self.vertex_normals[f[k] as usize]
+                rim = self.topology.open[f[k] as usize];
+                self.vertex_normal(f[k])
             }
         };
         let rel = sub(p, point);
@@ -115,6 +177,7 @@ impl<'a> SignedSurface<'a> {
             outward,
             face,
             barycentric,
+            rim,
         })
     }
 

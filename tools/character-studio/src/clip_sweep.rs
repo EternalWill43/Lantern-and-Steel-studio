@@ -17,6 +17,7 @@ use crate::motion_set::{clip_set, dressed};
 use crate::rig::FittedRig;
 use crate::rigid_armor::Rigidity;
 use anyhow::{Context, Result, ensure};
+use las_assetgen::clearance::{SignedSurface, SurfaceTopology};
 use las_assetgen::generator::ComponentInfo;
 use las_assetgen::report::visit_intersections;
 use serde_json::{Value, json};
@@ -50,19 +51,12 @@ impl Bounds {
         b
     }
 
-    fn overlap(&self, o: &Bounds) -> Option<Bounds> {
-        let b = Bounds {
-            lo: std::array::from_fn(|k| self.lo[k].max(o.lo[k])),
-            hi: std::array::from_fn(|k| self.hi[k].min(o.hi[k])),
-        };
-        (0..3).all(|k| b.lo[k] <= b.hi[k]).then_some(b)
+    fn overlaps(&self, o: &Bounds) -> bool {
+        (0..3).all(|k| self.lo[k] <= o.hi[k] && o.lo[k] <= self.hi[k])
     }
 
-    fn touches(&self, f: [P; 3]) -> bool {
-        (0..3).all(|k| {
-            f[0][k].min(f[1][k]).min(f[2][k]) <= self.hi[k]
-                && f[0][k].max(f[1][k]).max(f[2][k]) >= self.lo[k]
-        })
+    fn holds(&self, p: P) -> bool {
+        (0..3).all(|k| (self.lo[k]..=self.hi[k]).contains(&p[k]))
     }
 }
 
@@ -98,32 +92,15 @@ fn cross(a: &Posed, fa: &[[u32; 3]], b: &Posed, fb: &[[u32; 3]]) -> Hits {
         b: BTreeSet::new(),
         list: vec![],
     };
-    let Some(shared) = a.bounds.overlap(&b.bounds) else {
-        return hits;
-    };
-    let near = |s: &Posed, faces: &[[u32; 3]]| -> Vec<usize> {
-        (0..faces.len())
-            .filter(|&i| shared.touches(faces[i].map(|v| s.verts[v as usize])))
-            .collect()
-    };
-    let (ia, ib) = (near(a, fa), near(b, fb));
-    if ia.is_empty() || ib.is_empty() {
+    if !a.bounds.overlaps(&b.bounds) {
         return hits;
     }
-    let pick = |ids: &[usize], f: &[[u32; 3]]| ids.iter().map(|&i| f[i]).collect::<Vec<_>>();
     let (found_a, found_b, list) = (&mut hits.a, &mut hits.b, &mut hits.list);
-    let (pairs, capped) = visit_intersections(
-        &a.verts,
-        &pick(&ia, fa),
-        &b.verts,
-        &pick(&ib, fb),
-        CAP,
-        |x, y| {
-            found_a.insert(ia[x]);
-            found_b.insert(ib[y]);
-            list.push([ia[x], ib[y]]);
-        },
-    );
+    let (pairs, capped) = visit_intersections(&a.verts, fa, &b.verts, fb, CAP, |x, y| {
+        found_a.insert(x);
+        found_b.insert(y);
+        list.push([x, y]);
+    });
     (hits.pairs, hits.capped) = (pairs, capped);
     hits
 }
@@ -139,10 +116,13 @@ struct Gear<'a> {
     section: bool,
     /// How much solid material has to pass where this lies.
     material_mm: f64,
+    /// Per skin vertex: lies inside this garment at rest. Where such skin
+    /// folds onto itself, two layers of the garment meet.
+    covers: Vec<bool>,
 }
 
 impl<'a> Gear<'a> {
-    fn new(slot: &'a str, mesh: &'a ExtraSkinnedMesh, material_mm: f64) -> Self {
+    fn new(slot: &'a str, mesh: &'a ExtraSkinnedMesh, material_mm: f64, skin: &[P]) -> Self {
         let verts: Vec<_> = mesh
             .positions_canonical_m
             .iter()
@@ -175,11 +155,14 @@ impl<'a> Gear<'a> {
             .into_iter()
             .filter(|&v| find(&mut root, v) == v)
             .collect();
+        let rest = canonical_to_mm(&verts);
+        let covers = covered(&rest, &faces, skin);
         Self {
             slot,
             mesh,
-            rest: canonical_to_mm(&verts),
+            rest,
             faces,
+            covers,
             parts,
             fitted: mesh.extras["component_geometry"] == "fitted_plate",
             section: mesh.extras["plate_section"].is_string(),
@@ -191,6 +174,25 @@ impl<'a> Gear<'a> {
     fn may_touch(&self, o: &Gear) -> bool {
         self.slot == o.slot && !(self.section && o.section) && !(self.fitted && o.fitted)
     }
+}
+
+/// Skin points close beneath a resting garment, away from its open edges.
+fn covered(verts: &[P], faces: &[[u32; 3]], skin: &[P]) -> Vec<bool> {
+    const NEAR_MM: f64 = 40.;
+    let topology = SurfaceTopology::new(faces.to_vec());
+    let surface = SignedSurface::new(&topology, verts);
+    let mut near = Bounds::of(verts.iter().copied());
+    for k in 0..3 {
+        near.lo[k] -= NEAR_MM;
+        near.hi[k] += NEAR_MM;
+    }
+    let below = |p: &P| {
+        near.holds(*p)
+            && surface
+                .query(*p)
+                .is_some_and(|h| !h.rim && (-NEAR_MM..0.).contains(&h.distance))
+    };
+    skin.iter().map(below).collect()
 }
 
 /// A hand prop that rides on one joint.
@@ -312,7 +314,7 @@ pub fn sweep_only(
                 let info = cp.output.components.iter().find(own);
                 let info = info.and_then(|c| c.body_aware.as_ref());
                 let material = info.and_then(|i| i["thickness_mm"].as_f64());
-                Gear::new(&p.slot, m, material.unwrap_or(1.))
+                Gear::new(&p.slot, m, material.unwrap_or(1.), &body.positions_mm)
             })
         })
         .collect();
@@ -398,7 +400,13 @@ pub fn sweep_only(
                         skin[*s].map(|v| flesh.verts[v as usize]),
                         g.faces[*f].map(|v| p.verts[v as usize]),
                     );
-                    !ruled().has_space_at(idx, &p.verts, g.faces[*f], at, g.material_mm)
+                    // Both walls of a fold wear the garment.
+                    let layers = if skin[*s].iter().all(|&v| g.covers[v as usize]) {
+                        2.
+                    } else {
+                        1.
+                    };
+                    !ruled().has_space_at(idx, &p.verts, g.faces[*f], at, layers * g.material_mm)
                 });
                 let own = own.count();
                 no_space += own;

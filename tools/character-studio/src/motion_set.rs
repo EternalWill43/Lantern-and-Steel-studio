@@ -309,9 +309,7 @@ pub fn timeline_turns(
     let gap = config.skin_clearance_mm;
     let core = build_character_clips(pack, &state, &fitted, false)?;
     let gaits = uncarried_gaits(pack, &fitted, vec![source_clip(&core, "walk")?.clone()])?;
-    let (empty, _) = gaits.size(config, gap, &fitted, &body, &[], &[])?;
-    let (mut armed, report_armed) = gaits.size(config, gap, &fitted, &body, &[], &held)?;
-    limit_looks(&mut armed, &empty);
+    let [_, (armed, report_armed)] = gaits.size(config, gap, &fitted, &body, &[], &held)?;
 
     let skeleton = &action_library()?.skeleton;
     let mut clip_turns = BTreeMap::new();
@@ -323,7 +321,7 @@ pub fn timeline_turns(
             gaits: Motion::sample(pack, &fitted, &[posed(id)?])?.samples,
             ..Default::default()
         };
-        let (carriage, report) = walk.size(config, gap, &fitted, &body, &[], &[])?;
+        let [(carriage, report), _] = walk.size(config, gap, &fitted, &body, &[], &[])?;
         let arms: Vec<_> = carriage_joints(skeleton, &carriage.arms)
             .iter()
             .zip(&carriage.arms)
@@ -352,14 +350,6 @@ pub fn timeline_turns(
     }
     Ok(json!({"arm_carriage":armed,"clip_turns":clip_turns,
         "walks":walks,"report_armed":report_armed,"clearances":clearances}))
-}
-
-/// A sword would ask for far more than looks natural while glancing round.
-fn limit_looks(armed: &mut CarriageConfig, bare: &CarriageConfig) {
-    let max = armed.max_out_deg;
-    for (a, b) in armed.arms.iter_mut().zip(&bare.arms) {
-        a.look_out_deg = b.look_out_deg.min(max - a.out_deg);
-    }
 }
 
 /// Joint of a clearance and its axis in that joint's bind frame.
@@ -452,6 +442,7 @@ pub fn uncarried_gaits(
 }
 
 impl Uncarried {
+    /// The carriage with empty hands, then with everything `held`.
     pub fn size(
         &self,
         config: &CarriageConfig,
@@ -460,9 +451,9 @@ impl Uncarried {
         body: &BodySurfaceContext,
         worn: &[Worn<'_>],
         held: &[Worn<'_>],
-    ) -> Result<(CarriageConfig, Value)> {
+    ) -> Result<[(CarriageConfig, Value); 2]> {
         let gaps = [skin_gap_mm, config.gear_clearance_mm];
-        let dress = Dress {
+        let mut dress = Dress {
             fitted,
             body,
             worn,
@@ -473,21 +464,28 @@ impl Uncarried {
             looks: &self.looks,
             look_amounts: &self.look_amounts,
         };
-        let mut out = config.clone();
-        let arms = arm_carriage::measure(&config.arms, config.max_out_deg, gaps, &dress, &sizing)?;
+        let normal =
+            arm_carriage::measure(&config.arms, config.max_out_deg, gaps, &dress, &sizing)?;
         let sizing = Sizing {
             poses: &self.guards,
             looks: &self.guard_looks,
             look_amounts: &self.guard_look_amounts,
         };
-        let empty = Dress { held: &[], ..dress };
-        let guard =
-            arm_carriage::measure(&config.guard, config.max_guard_deg, gaps, &empty, &sizing)?;
-        (out.arms, out.guard) = (arms.0, guard.0);
-        let report = json!({"arms": arms.1, "guard": guard.1, "skin_gap_mm": skin_gap_mm,
-            "gear_gap_mm": config.gear_clearance_mm, "worn_pieces": worn.len(),
-            "held_items": held.len(), "samples": self.gaits.len(), "guard_samples": self.guards.len()});
-        Ok((out, report))
+        // The guard is about the arms and what they wear. Sword and shield
+        // are held out in front of it.
+        dress.held = &[];
+        let [guard, _] =
+            arm_carriage::measure(&config.guard, config.max_guard_deg, gaps, &dress, &sizing)?;
+        let mut items = [0, held.len()].into_iter();
+        Ok(normal.map(|normal| {
+            let mut out = config.clone();
+            (out.arms, out.guard) = (normal.arms, guard.arms.clone());
+            let report = json!({"arms": normal.report, "guard": guard.report,
+                "skin_gap_mm": skin_gap_mm, "gear_gap_mm": config.gear_clearance_mm,
+                "worn_pieces": worn.len(), "held_items": items.next(),
+                "samples": self.gaits.len(), "guard_samples": self.guards.len()});
+            (out, report)
+        }))
     }
 }
 
@@ -507,7 +505,7 @@ pub fn fit_motion(
 ) -> Result<FitMotion> {
     let uncarried = uncarried_gaits(pack, fitted, vec![source_clip(core, "walk")?.clone()])?;
     let config = &action_library()?.model.arm_carriage;
-    let (carriage, _) = uncarried.size(config, config.fit_clearance_mm, fitted, body, &[], &[])?;
+    let [(carriage, _), _] = uncarried.size(config, config.fit_clearance_mm, fitted, body, &[], &[])?;
     let (cleared, _) = clear_sources(pack, fitted, body, core, &[], true)?;
     let set = clip_set()?;
     let clips: Vec<_> = build_clips(pack, fitted, core, &carriage, &carriage, &cleared)?
@@ -627,14 +625,10 @@ pub fn dressed(pack: &AssetPack, session: &EquipmentSession) -> Result<Arc<Dress
     }
     let config = &action_library()?.model.arm_carriage;
     let (worn, held) = (worn(session), held(&ch.weapons));
-    let size = |held: &[Worn<'_>]| {
-        let gap = config.skin_clearance_mm;
+    let gap = config.skin_clearance_mm;
+    let [(carriage, report), (armed, armed_report)] =
         ch.uncarried
-            .size(config, gap, &ch.fitted, &ch.body_surface, &worn, held)
-    };
-    let (carriage, report) = size(&[])?;
-    let (mut armed, armed_report) = size(&held)?;
-    limit_looks(&mut armed, &carriage);
+            .size(config, gap, &ch.fitted, &ch.body_surface, &worn, &held)?;
     let (cleared, clearances) =
         clear_sources(pack, &ch.fitted, &ch.body_surface, &ch.clips, &worn, false)?;
     let built = Arc::new(Dressed {
