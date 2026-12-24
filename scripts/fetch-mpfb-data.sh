@@ -21,7 +21,7 @@ echo "Downloading MPFB 2.0.18 (about 46 MB)..."
 curl -fL "$URL" -o "$TMP/mpfb.zip"
 echo "$SHA  $TMP/mpfb.zip" | sha256sum -c -
 mkdir -p "$DEST"
-unzip -q "$TMP/mpfb.zip" 'data/*' -d "$DEST"
+unzip -q "$TMP/mpfb.zip" 'data/**' -d "$DEST"
 test -f "$DEST/data/3dobjs/base.obj"
 echo "MPFB data ready: $DEST/data"
 echo "Set CHARACTER_STUDIO_MPFB_DATA=$DEST/data or use scripts/run-studio.sh."
