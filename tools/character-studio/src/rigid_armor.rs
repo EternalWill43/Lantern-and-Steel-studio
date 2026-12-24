@@ -2,16 +2,15 @@
 //! refitting after edits, and rigidity measurements for the clip sweep.
 use crate::assets::AssetPack;
 use crate::equipment_studio::{CharacterData, CompiledPiece, PieceRecord, compile_piece_within};
-use crate::fighter::FighterClip;
 use crate::glb::ExtraSkinnedMesh;
 use crate::rig::{FittedRig, RigSolve};
 use anyhow::{Context, Result, ensure};
-use glam::{DMat4, DVec3};
+use glam::DMat4;
 use las_assetgen::generator::GenerationOutput;
 use las_assetgen::las66_hierarchy::EQUIPMENT_PIVOTS;
 use las_assetgen::recipe::GeometrySpec;
 use las_assetgen::rigid_armor::{
-    FitWorld, OccupiedLayer, Rigid, SweptPoses, edge_strain, rigid_deviation,
+    FitWorld, OccupiedLayer, SweptPoses, edge_strain, rigid_deviation,
 };
 use serde_json::{Value, json};
 use std::collections::{BTreeMap, BTreeSet};
@@ -85,49 +84,6 @@ pub(crate) fn palette(pack: &AssetPack) -> Vec<String> {
         .collect()
 }
 
-/// Joint transforms of every stored sample in the generator's mm frame.
-pub(crate) fn swept_poses(
-    pack: &AssetPack,
-    fitted: &FittedRig,
-    clips: &[FighterClip],
-) -> Result<SweptPoses> {
-    // Canonical metres (x, y, z) are generator millimetres (-x, z, y).
-    let canonical = |p: DVec3| DVec3::new(-p.x, p.z, p.y) * 0.001;
-    let convert = |m: DMat4| -> Rigid {
-        let at = |p: DVec3| {
-            let q = m.transform_point3(canonical(p)) * 1000.;
-            DVec3::new(-q.x, q.z, q.y)
-        };
-        let o = at(DVec3::ZERO);
-        let axes = [DVec3::X, DVec3::Y, DVec3::Z].map(|a| at(a * 1000.) - o);
-        std::array::from_fn(|r| {
-            [
-                axes[0][r] * 0.001,
-                axes[1][r] * 0.001,
-                axes[2][r] * 0.001,
-                o[r],
-            ]
-        })
-    };
-    let mut samples = Vec::new();
-    for state in clips.iter().flat_map(|c| &c.states) {
-        let solve = pack
-            .rig
-            .solve_pose(fitted, state)
-            .map_err(|e| anyhow::anyhow!(e))?;
-        samples.push(
-            skin_matrices(fitted, &solve)
-                .into_iter()
-                .map(convert)
-                .collect(),
-        );
-    }
-    Ok(SweptPoses {
-        joints: palette(pack),
-        samples,
-    })
-}
-
 /// Stacking order of a piece containing fitted plates.
 fn stack(record: &PieceRecord) -> Result<Option<u32>> {
     // Keep ordinary pieces free of a second full parse.
@@ -152,6 +108,22 @@ fn stack(record: &PieceRecord) -> Result<Option<u32>> {
         "keep fitted_plate and tailored garments in separate pieces"
     );
     Ok(order)
+}
+
+/// Joints the plates of a piece ride on.
+fn plate_joints(record: &PieceRecord) -> Result<Vec<String>> {
+    let raw: Value = serde_json::from_str(&record.recipe_text)?;
+    let joint = |c: &Value| Some(c["rig"]["joint"].as_str()?.to_owned());
+    let mut joints: Vec<_> = raw["components"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter(|c| c["geometry"]["type"] == "fitted_plate")
+        .filter_map(joint)
+        .collect();
+    joints.sort();
+    joints.dedup();
+    Ok(joints)
 }
 
 /// Stacking order a compiled piece was fitted with.
@@ -212,7 +184,7 @@ pub(crate) fn refit_plates(
     plates.sort_by_key(|(order, r)| (*order, r.slot.clone()));
     let slots: BTreeSet<_> = plates.iter().map(|(_, r)| &r.slot).collect();
     let mut world = FitWorld {
-        poses: character.swept.clone(),
+        poses: SweptPoses::default(),
         layers: vec![],
     };
     for r in records
@@ -251,7 +223,21 @@ pub(crate) fn refit_plates(
             }
             continue;
         }
-        let cp = compile_piece_within(character, r, None, Some(&world))
+        let joints = plate_joints(r)?;
+        let mut fit = |count, basic| {
+            world.poses = crate::motion_set::plate_poses(character, &joints, count, basic);
+            compile_piece_within(character, r, None, Some(&world))
+        };
+        // Cutting an edge clear of every pose can stop it just where the body
+        // touches it at rest, which rejects the plate. Fewer poses ask for less;
+        // `swept_samples` in the report tells how many were used.
+        let most = crate::motion_set::FIT_POSES;
+        let cp = fit(most, true)
+            .or_else(|e| {
+                fit(most / 2, false)
+                    .or_else(|_| fit(most / 4, false))
+                    .map_err(|_| e)
+            })
             .with_context(|| format!("fit rigid slot '{}'", r.slot))?;
         if r.equipped {
             occupy(&cp, &mut world.layers);

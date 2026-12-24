@@ -141,12 +141,50 @@ The state's `aim_weight` and the `aim` layer weight scale the whole effect.
 ### Walking
 
 Two gait sets with eight directions each, plus an idle and a step on the spot for
-turning. `normal` uses the existing tracked Mixamo walk, unchanged, for straight
-forward and original clips for the rest. `guarded` is a lower, wider stance with
+turning. `normal` uses the existing tracked Mixamo walk (with the arm carriage
+below added on top) for straight forward and original clips for the rest. `guarded` is a lower, wider stance with
 shorter steps that keep the lead foot in front: about half the normal speed
 forward and 80–85% of it sideways. `stance`
 blends between them on a spring over a shared foot phase, so the change happens
 mid-stride. Neighbouring directions blend by angle.
+
+### Arms clear of the body
+
+The stored walk swings the hands through the hips of most bodies, and the stored
+attack brings the bare right arm through the head. Both are corrected on top of
+the clip. The stored files are never changed.
+
+* **Arm carriage** (walks). The `arm_carriage` layer turns each upper arm outward
+  by one fixed angle for a given body and outfit, so the swing, its timing and the
+  loop stay exactly as recorded. The angle is the smallest that leaves
+  `skin_clearance_mm` between arm and body and `gear_clearance_mm` between worn
+  pieces, in every sample of every normal gait. Looking far to the side twists the
+  chest into the arms, so `look_out_deg` adds a little more as the look nears its
+  limit. Guarded gaits hold the arms up already and do not use it.
+* **Arm clearance** (attack). The right upper arm turns away from the head only
+  around the moments it needs to, easing over 0.2 s.
+
+Only the upper arm joints turn. Clavicles, spine, legs and feet are untouched, so
+shoulders do not hunch and feet do not slide.
+
+| Body, no outfit | Carriage left, right | Attack, right arm |
+|---|---:|---:|
+| Owner | 2.6°, 5.1° | 13.0° |
+| Female presets | 5.3°, 6.8° | 5.9° (human), 9.7° (dark elf) |
+| Male presets | 1.0°, 5.2° | 26.1° (human), 27.4° (dark elf) |
+| Heavy female | 6.0°, 7.5° | 5.9° |
+| Heavy female in plate | 11.8°, 10.0° | 11.0° |
+
+**In Animation Studio** this is on by default. The timeline adds the turns when it
+samples a walk or `authored_sword_attack_v1`. Untick **Arms clear of body** to play
+the clips as stored; editing a clip always shows it as stored. `POST
+/api/studio/arm-clearance` measures the angles once per change of body (about
+2 s), never per frame. They are sized on the bare body, not on the page's own loose
+blouse and hair, and the timeline does not steer the sword or shield clear.
+Runtime and exported configurations carry the turns as `clip_turns`.
+
+The code is `src/arm_carriage.rs` (measuring) and `src/motion_set.rs` (which clips),
+with the turn itself in `crates/pose-compose` and mirrored in `pose_compose.js`.
 
 ### Clip library
 
@@ -171,10 +209,10 @@ start it. Any press name works in sequences; for a key, add it to `KEYS` in
 `combat_layers.js`.
 
 For contact sweeps and export, `action_library::build_combat_clips(pack, fitted,
-apply_grip)` returns the library as full-body `FighterClip`s, the type
+carriage, apply_grip)` returns the library as full-body `FighterClip`s, the type
 `fighter::build_character_clips` returns: every gait cycle, then every sequence
-as `seq_<id>`. Together they play every action clip. Equipment Studio's sweep
-does not call it yet.
+as `seq_<id>`. Together they play every action clip. Equipment Studio lists, fits
+against and sweeps them; see [Clips and the arms](procedural-tailoring.md#clips-and-the-arms).
 
 ### API
 
@@ -182,6 +220,7 @@ does not call it yet.
 |---|---|
 | `GET /api/studio/layers` | Model, baked clips, declarations, skeleton, limits. Fetched once when the preview opens. |
 | `POST /api/studio/layers/validate` | Model in, `{"errors": []}` out |
+| `POST /api/studio/arm-clearance` | `{state}` to the arm turns for that body. Once per body change. |
 | `POST /api/studio/layers/simulate` | `{sequence_id, times_s, move?, model?}` to reference poses from Rust |
 
 Nothing is requested per frame. Composing one frame takes about 16 µs in Rust and
@@ -189,6 +228,10 @@ Nothing is requested per frame. Composing one frame takes about 16 µs in Rust a
 buffers.
 
 ### Checks
+
+`cargo test -p character-studio --test clip_sweep` covers the arm turns: no contact
+on seven bodies, small and smooth turns, unchanged sources, and Rust/JavaScript
+parity of turned clips.
 
 `cargo test -p character-studio --test combat_layers` covers masks, declarations,
 validation, determinism, joint limits, loop seams, foot contact, aim identity and

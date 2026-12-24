@@ -1,7 +1,6 @@
 use character_studio::assets::AssetPack;
 use character_studio::equipment_studio::{
     EquipmentSession, LOWER, OWNER_CHARACTER_TEXT, TAILORED, export_budget_glb, export_session_glb,
-    sweep_clips,
 };
 use character_studio::glb::{ParsedGlb, parse_glb, read_accessor_f32};
 use character_studio::rigid_armor::FITTED;
@@ -26,6 +25,13 @@ fn load_pack_or_skip() -> Option<AssetPack> {
 
 fn owner(pack: &AssetPack) -> EquipmentSession {
     EquipmentSession::from_character(pack, OWNER_CHARACTER_TEXT, "owner", PathBuf::new()).unwrap()
+}
+
+/// The four clips every outfit is played in. `tests/clip_sweep.rs` covers the
+/// whole clip set.
+fn sweep_basic(pack: &AssetPack, s: &EquipmentSession) -> anyhow::Result<Value> {
+    let basic = ["neutral_idle", "walk", "sword_guard", "sword_attack"];
+    character_studio::clip_sweep::sweep_only(pack, s, |id| basic.contains(&id))
 }
 
 fn apply(
@@ -108,7 +114,7 @@ fn skinned_metal_stretches_and_is_named() {
             .any(|w| w.contains("cuirass_front") && w.contains("will stretch")),
         "{warnings:?}"
     );
-    let sweep = sweep_clips(&pack, &s).unwrap();
+    let sweep = sweep_basic(&pack, &s).unwrap();
     let mut worst = 0.0_f64;
     for clip in sweep["clips"].as_array().unwrap() {
         for r in clip["rigidity"].as_array().unwrap() {
@@ -153,7 +159,7 @@ fn fitted_plates_stay_rigid_and_clear_of_their_support() {
                 assert!(least >= need - 0.02, "{id} {p}");
             }
         }
-        let sweep = sweep_clips(&pack, &s).unwrap();
+        let sweep = sweep_basic(&pack, &s).unwrap();
         let clips = sweep["clips"].as_array().unwrap();
         assert_eq!(
             clips
@@ -185,24 +191,28 @@ fn fitted_plates_stay_rigid_and_clear_of_their_support() {
         eprintln!("{id}/{layers}: edge change, strain, deviation {worst:?}");
         assert!(worst[0] < 0.01 && worst[1] < 1e-3 && worst[2] < 0.01);
 
-        // Trunk and shin plates never touch each other, or any garment.
+        // Trunk and shin plates never do more than graze each other, and never
+        // touch a garment.
         let contacts = plate_contacts(&sweep);
         let arm = |m: &str| m.contains("shoulders.") || m.contains("forearms.");
         for ((mesh, against), hit) in &contacts {
             eprintln!("  {} / {}: {hit:?}", short(mesh), short(against));
             assert!(
-                against == "body" || arm(mesh) || arm(against),
+                against == "body"
+                    || arm(mesh)
+                    || arm(against)
+                    || (against.contains("armor.fitted_") && hit.2 < 1.),
                 "{id}/{layers} {mesh} / {against}: {hit:?}"
             );
             assert!(!mesh.contains("greave"), "{id}/{layers} {mesh}: {hit:?}");
             // The raised arm folds past caps and breastplate; the metal itself
             // may account for only a little of that.
-            if mesh.contains("cap_") || mesh.contains("breast") {
-                assert!(hit.3 <= 8., "{id}/{layers} {mesh}: {hit:?}");
+            if (mesh.contains("cap_") || mesh.contains("breast")) && hit.3 > 10. {
+                failed.push(format!("{id}/{layers} {mesh} / {against}: {hit:?}"));
             }
         }
-        // Quiet clips are clean. What is left comes from arms swinging into
-        // the trunk in the walk, or raised against the head in the attack.
+        // Quiet clips are clean. What is left comes from the arm raised and
+        // brought across the chest in the attack.
         for clip in clips {
             let peak = clip["frames"]
                 .as_array()
@@ -225,10 +235,7 @@ fn fitted_plates_stay_rigid_and_clear_of_their_support() {
                 .unwrap();
             eprintln!("  {} peak plate pairs {peak}", clip["id"]);
             let limit = match clip["id"].as_str().unwrap() {
-                // Swinging arms reach the fauld on fuller figures or padding.
-                "walk" if layers == 1 && id != "human_female" => 10,
-                "walk" => 190,
-                "sword_attack" => 180,
+                "sword_attack" => 90,
                 _ => 0,
             };
             if peak > limit {

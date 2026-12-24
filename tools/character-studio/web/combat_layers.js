@@ -20,7 +20,7 @@
     node.append(...children);
     return node;
   };
-  const COLORS = { locomotion: '#5fb36a', torso: '#d8a24a', off_hand: '#4aa8d8', main_hand: '#d8604a', aim: '#b98be0' };
+  const COLORS = { locomotion: '#5fb36a', arm_carriage: '#c9c36a', torso: '#d8a24a', off_hand: '#4aa8d8', main_hand: '#d8604a', aim: '#b98be0' };
   const color = (id) => COLORS[id] || '#9fb3c8';
   const KEYS = {
     Digit1: 'attack_light', Digit2: 'attack_heavy', Digit3: 'attack_thrust',
@@ -41,6 +41,14 @@
 
   /** Masks and buffers, rebuilt when the model or the fitted skeleton changes. */
   function work() {
+    // Arm angles measured for this body replace the reference ones, once.
+    const arms = studio.armTurns;
+    if (arms && L.armsFrom !== arms) {
+      L.armsFrom = arms;
+      L.model.arm_carriage = clone(arms.arm_carriage);
+      L.work = null;
+      syncJson();
+    }
     if (L.work && L.workBind === studio.bind) return L.work;
     const joints = studio.bind.joints;
     L.workBind = studio.bind;
@@ -230,12 +238,19 @@
     host.requestStudioFrame();
   }
 
+  const isNormalGait = (id) => {
+    const set = L.model.locomotion.normal;
+    return [set.idle_clip_id, set.step_clip_id, ...set.slots.map((s) => s.clip_id)].includes(id);
+  };
+
   /** The pose for this frame, in the shape `solveLocal` expects. */
   function frame() {
     const w = Q.evaluateLayers(work(), L.model, L.data.clips, L.rt);
     if (L.clip?.locomotion) {
       const f = Q.flatClip(L.data.clips, L.clip.id);
       Q.sampleFlat(f, L.clip.phase * f.length, true, w.pose);
+      const layer = L.model.layers.find((l) => l.kind === 'carriage' && l.enabled !== false);
+      if (layer && isNormalGait(L.clip.id)) Q.carryArms(w, L.model, layer.weight ?? 1, w.pose.q, 0);
       w.claims.fill(-1);
     }
     for (let j = 0; j < w.n; j++) {
@@ -343,6 +358,7 @@
   const layerChip = (id) => el('span', { className: 'cl-chip', textContent: id, style: `--chip:${color(id)}` });
   function layerBones(layer) {
     if (layer.kind === 'aim') return L.model.aim.bones.length;
+    if (layer.kind === 'carriage') return L.model.arm_carriage.arms.length;
     return Q.layerMask(L.model, layer, L.data.joints).filter((w) => w > 0).length;
   }
 
@@ -575,7 +591,9 @@
       const n = document.querySelector(`[data-layer="${l.id}"]`);
       const clip = state.tracks?.[l.id]?.clip_id;
       const what = clip ? ` · ${clip} ${o.state_time_s.toFixed(2)}s` : l.kind === 'base' ? ` · phase ${L.rt.phase_cycles.toFixed(2)}` : '';
-      if (n) n.textContent = `${(w.activity[i] * 100).toFixed(0)}%${what}`;
+      const arms = l.kind === 'carriage'
+        ? L.model.arm_carriage.arms.map((a) => ` · ${a.joint.replace('mixamorig:', '')} ${a.out_deg.toFixed(1)}°`).join('') : '';
+      if (n) n.textContent = `${(w.activity[i] * 100).toFixed(0)}%${what}${arms}`;
     });
     const aim = {};
     for (const a of w.aim.slice(0, w.aimCount)) aim[L.data.joints[a.joint]] = a;
@@ -641,8 +659,9 @@
     $('cl-json-apply').addEventListener('click', applyJson);
     $('cl-json-reset').addEventListener('click', () => {
       L.model = clone(L.shipped);
+      L.armsFrom = null;
       restart(); renderAll();
-      $('cl-json-status').textContent = 'Back to the shipped model.';
+      $('cl-json-status').textContent = 'Back to the shipped model, with the arms measured for this body.';
     });
     $('cl-json-download').addEventListener('click', () => {
       const blob = new Blob([`${JSON.stringify(cleanModel(), null, 2)}\n`], { type: 'application/json' });

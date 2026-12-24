@@ -113,7 +113,8 @@ const SHEETS = [
   { name: 'guarded-strafe', sequence: 'look_sweep', move: [1, 0], views: [0, SIDE], times: [0.2, 0.3, 0.4, 4.5, 4.6, 4.7] },
 ];
 
-(async () => {
+module.exports = { launch, url, out };
+if (require.main === module) (async () => {
   const page = await launch();
   const { send } = page;
   const checks = [];
