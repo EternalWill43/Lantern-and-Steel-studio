@@ -1,0 +1,3 @@
+# Recipes, targets and web files are hashed byte for byte. Check them out with
+# the same line endings on every platform.
+* text=auto eol=lf
