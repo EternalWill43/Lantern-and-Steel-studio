@@ -14,7 +14,7 @@
 use anyhow::{Context, Result, anyhow, ensure};
 use glam::{DMat3, DQuat, DVec3};
 use pose_compose::layers::{
-    CarriageConfig, ClipDeclaration, LayerModel, LayerSkeleton, carriage_turn,
+    AimConfig, CarriageConfig, ClipDeclaration, LayerModel, LayerSkeleton, carriage_turn,
 };
 use pose_compose::{InterpolationMode, PoseClip, PoseFrame};
 use serde::{Deserialize, Serialize};
@@ -1048,7 +1048,7 @@ pub fn carriage_joints(sk: &LayerSkeleton, c: &CarriageConfig) -> Vec<(usize, DV
 pub fn carriage_turns(sk: &LayerSkeleton, c: &CarriageConfig) -> Vec<(usize, pose_compose::Quat)> {
     let arms = c.arms.iter().filter_map(|a| {
         let j = sk.joints.iter().position(|n| *n == a.joint)?;
-        Some((j, carriage_turn(a, bind_world(sk, j).to_array(), 1.0)))
+        Some((j, carriage_turn(a, bind_world(sk, j).to_array(), 1.0, 0.0)))
     });
     arms.collect()
 }
@@ -1150,17 +1150,10 @@ pub fn build_combat_clips(
     Ok(out)
 }
 
-/// Clips that hold a stance while the look travels round the edge of its yaw
-/// and pitch limits, through every corner. Settled looks, no spring lag.
-pub fn build_look_clips(
-    pack: &crate::assets::AssetPack,
-    fitted: &FittedRig,
-    carriage: &CarriageConfig,
-    looks: &[crate::motion_set::LookClip],
-) -> Result<Vec<FighterClip>> {
-    use pose_compose::layers::{LayerInput, LayerRuntime, LayerWork, SEQUENCE_DT, advance};
+/// Yaw and pitch of a look clip, frame by frame: once round the edge of the
+/// limits, through every corner, for each of its rings.
+pub fn look_path(aim: &AimConfig, look: &crate::motion_set::LookClip) -> Vec<[f64; 2]> {
     const FRAMES_PER_STOP: usize = 12;
-    const STEPS_PER_FRAME: usize = 8;
     const STOPS: [[f64; 2]; 8] = [
         [1.0, 0.0],
         [1.0, 1.0],
@@ -1171,6 +1164,34 @@ pub fn build_look_clips(
         [0.0, -1.0],
         [1.0, -1.0],
     ];
+    let mut out = Vec::new();
+    for ring in &look.rings {
+        for frame in 0..=STOPS.len() * FRAMES_PER_STOP {
+            let k = frame / FRAMES_PER_STOP;
+            let x = (frame % FRAMES_PER_STOP) as f64 / FRAMES_PER_STOP as f64;
+            let (a, b) = (STOPS[k % STOPS.len()], STOPS[(k + 1) % STOPS.len()]);
+            let [yaw, pitch] = [0, 1].map(|i| ring * (a[i] + (b[i] - a[i]) * x));
+            let max_pitch = if pitch > 0.0 {
+                aim.max_pitch_up_deg
+            } else {
+                aim.max_pitch_down_deg
+            };
+            out.push([yaw * aim.max_yaw_deg, pitch * max_pitch]);
+        }
+    }
+    out
+}
+
+/// Clips that hold a stance while the look travels round the edge of its yaw
+/// and pitch limits, through every corner. Settled looks, no spring lag.
+pub fn build_look_clips(
+    pack: &crate::assets::AssetPack,
+    fitted: &FittedRig,
+    carriage: &CarriageConfig,
+    looks: &[crate::motion_set::LookClip],
+) -> Result<Vec<FighterClip>> {
+    use pose_compose::layers::{LayerInput, LayerRuntime, LayerWork, SEQUENCE_DT, advance};
+    const STEPS_PER_FRAME: usize = 8;
     let lib = action_library()?;
     let mut model = lib.model.clone();
     model.arm_carriage = carriage.clone();
@@ -1188,19 +1209,10 @@ pub fn build_look_clips(
             advance(&model, &mut rt, &input, SEQUENCE_DT);
         }
         let (mut times, mut states) = (Vec::new(), Vec::new());
-        for frame in 0..=STOPS.len() * FRAMES_PER_STOP {
-            let k = frame / FRAMES_PER_STOP;
-            let x = (frame % FRAMES_PER_STOP) as f64 / FRAMES_PER_STOP as f64;
-            let (a, b) = (STOPS[k % STOPS.len()], STOPS[(k + 1) % STOPS.len()]);
-            let at = [a[0] + (b[0] - a[0]) * x, a[1] + (b[1] - a[1]) * x];
+        for (frame, [yaw, pitch]) in look_path(&model.aim, look).into_iter().enumerate() {
             let mut held = rt.clone();
-            held.look_yaw.x = held.body_yaw.x + at[0] * model.aim.max_yaw_deg;
-            held.look_pitch.x = at[1]
-                * if at[1] > 0.0 {
-                    model.aim.max_pitch_up_deg
-                } else {
-                    model.aim.max_pitch_down_deg
-                };
+            held.look_yaw.x = held.body_yaw.x + yaw;
+            held.look_pitch.x = pitch;
             work.evaluate(&model, &lib.skeleton, &lib.clips, &held)
                 .map_err(|e| anyhow!(e))?;
             times.push((frame * STEPS_PER_FRAME) as f64 * SEQUENCE_DT);

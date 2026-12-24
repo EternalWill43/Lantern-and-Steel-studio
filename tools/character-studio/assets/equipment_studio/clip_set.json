@@ -66,7 +66,7 @@
     {"id": "look_guard", "label": "Guard, looking to every limit", "stance": true},
     {"id": "look_block", "label": "Block, looking to every limit", "stance": true, "block": true},
     {"id": "look_guard_walk", "label": "Guarded walk, looking to every limit", "stance": true, "move": [0, 1]},
-    {"id": "look_walk", "label": "Normal walk, looking to every limit", "move": [0, 1]}
+    {"id": "look_walk", "label": "Normal walk, looking to every limit", "move": [0, 1], "rings": [1.0, 0.6]}
   ],
   "clearances": [
     {

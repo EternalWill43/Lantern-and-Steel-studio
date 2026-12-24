@@ -9,6 +9,6 @@ fn main(){
    for c in r["components"].as_array_mut().unwrap(){ if c["geometry"]["type"].as_str().is_some_and(|t|t.starts_with("tailored_")){c["geometry"]["motion_fit"]=json!({"mode":mode});}}
    let t=Instant::now(); s.set_piece(&pack,serde_json::from_value(json!({"slot":slot,"recipe_text":r.to_string(),"equipped":true})).unwrap()).unwrap();
    eprintln!("{mode} {slot} {:.2}s",t.elapsed().as_secs_f64()); s.compiled[slot].validation["motion_fit"].clone()};
-  for (slot,text) in TAILORED[..3].iter().chain(&LOWER){ let r=put(slot,text); eprintln!("   {r}"); }
+  for (slot,text) in TAILORED[..1].iter().chain(&LOWER).chain(&ARMS){ let r=put(slot,text); eprintln!("   {r}"); }
   if mode=="clips" && std::env::var_os("PL").is_some(){ for (slot,text) in FITTED{ put(slot,text);} for (slot,_) in FITTED{ for c in &s.compiled[slot].output.components{ eprintln!("{} {}",c.id,c.body_aware.as_ref().map(|b|b.to_string()).unwrap_or_default()); }}}
  }}

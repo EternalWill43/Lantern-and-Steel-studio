@@ -5,6 +5,7 @@
 //! Work is one flat list of samples spread over all cores. Each sample poses
 //! everything once, then tests only faces inside the overlap of two bounding
 //! boxes, so clean pairs cost a box test.
+use crate::arm_carriage::below;
 use crate::assets::AssetPack;
 use crate::equipment_studio::EquipmentSession;
 use crate::glb::ExtraSkinnedMesh;
@@ -223,11 +224,8 @@ pub fn weapons(
                 .map(|p| [p[0], p[1], p[2]].map(f64::from))
                 .collect();
             let limb = format!("mixamorig:{limb}");
-            let mut carried_by = vec![false; fitted.joints.len()];
-            for (j, joint) in fitted.joints.iter().enumerate() {
-                carried_by[j] =
-                    joint.name == limb || joint.parent_index.is_some_and(|p| carried_by[p]);
-            }
+            let limb = fitted.joints.iter().position(|j| j.name == limb);
+            let carried_by = below(fitted, limb.context("weapon joint missing")?);
             ensure!(
                 verts.len() == asset.weights.len(),
                 "part '{id}' has {} vertices but {} weights",

@@ -360,7 +360,7 @@ pub struct CharacterData {
     /// Every pose garments and plates are fitted against.
     pub motion: crate::motion_fit::Motion,
     /// Normal gaits before the arm carriage, for sizing it.
-    pub gaits: Vec<crate::motion_fit::MotionSample>,
+    pub uncarried: crate::motion_set::Uncarried,
     /// Sword and shield that armed clips are sized and swept with.
     pub weapons: Vec<crate::clip_sweep::Weapon>,
     pub(crate) dressed: std::sync::Mutex<Option<std::sync::Arc<crate::motion_set::Dressed>>>,
@@ -526,7 +526,7 @@ pub fn build_character_data(
         rig_joint_names: crate::rigid_armor::palette(pack),
         clips,
         motion: fit.motion,
-        gaits: fit.gaits,
+        uncarried: fit.uncarried,
         weapons,
         dressed: Default::default(),
         anatomy,

@@ -70,14 +70,18 @@ pub struct LayerDef {
     pub notes: String,
 }
 
-/// A constant turn of one arm in its parent's frame. Being constant, it keeps
-/// the timing, smoothness and loop of whatever swing it is applied to.
-#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+/// A steady turn of one arm in its parent's frame. It does not depend on the
+/// gait phase, so the timing, smoothness and loop of the swing stay as they are.
+#[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq)]
 pub struct CarriageArm {
     pub joint: String,
     /// Actor-space axis at bind; a positive turn moves the arm outward.
     pub axis: [f64; 3],
     pub out_deg: f64,
+    /// Added while the look is at its limits, where the bent spine takes the
+    /// hands to the hips. See [`look_amount`].
+    #[serde(default)]
+    pub look_out_deg: f64,
 }
 
 /// How far the arms are carried from the body. The shipped angles suit the
@@ -372,9 +376,10 @@ impl LayerModel {
             if !((len - 1.0).abs() < 1e-3) {
                 errors.push(format!("arm_carriage axis of '{}' must be unit", arm.joint));
             }
-            if !(arm.out_deg >= 0.0 && arm.out_deg <= c.max_out_deg) {
+            let widest = arm.out_deg + arm.look_out_deg;
+            if !(arm.out_deg >= 0.0 && arm.look_out_deg >= 0.0 && widest <= c.max_out_deg) {
                 errors.push(format!(
-                    "arm_carriage out_deg of '{}' must be 0..max_out_deg",
+                    "arm_carriage angles of '{}' must add up to 0..max_out_deg",
                     arm.joint
                 ));
             }
@@ -830,10 +835,25 @@ struct PreparedLayer {
     mask: Vec<(usize, f64)>,
 }
 
+/// How far a look has gone towards its limits: 0 ahead, 1 at any edge, and
+/// flat around straight ahead so nothing kinks there.
+pub fn look_amount(aim: &AimConfig, yaw_deg: f64, pitch_deg: f64) -> f64 {
+    let max_pitch = if pitch_deg > 0.0 {
+        aim.max_pitch_up_deg
+    } else {
+        aim.max_pitch_down_deg
+    };
+    let part = |v: f64, max: f64| if max > 0.0 { v / max } else { 0.0 };
+    let (y, p) = (part(yaw_deg, aim.max_yaw_deg), part(pitch_deg, max_pitch));
+    (y * y + p * p).min(1.0)
+}
+
 /// Local rotation that applies a carriage turn: premultiply the joint's own.
-/// `bind` is the joint's bind orientation in actor space.
-pub fn carriage_turn(arm: &CarriageArm, bind: Quat, weight: f64) -> Quat {
-    let turn = quat_axis_angle(arm.axis, (arm.out_deg * weight).to_radians());
+/// `bind` is the joint's bind orientation in actor space, `look` a
+/// [`look_amount`].
+pub fn carriage_turn(arm: &CarriageArm, bind: Quat, weight: f64, look: f64) -> Quat {
+    let out = arm.out_deg + arm.look_out_deg * look;
+    let turn = quat_axis_angle(arm.axis, (out * weight).to_radians());
     quat_mul(quat_inv(bind), quat_mul(turn, bind))
 }
 
@@ -1046,6 +1066,9 @@ impl LayerWork {
             sample_gait_set(&loco.guarded, clips, rt, &gait, &mut self.base, spare)?;
         }
 
+        let limit = model.aim.max_yaw_deg;
+        let yaw = (rt.look_yaw.x - rt.body_yaw.x).clamp(-limit, limit);
+        let pitch = rt.look_pitch.x;
         self.claims.fill(-1);
         self.activity.fill(0.0);
         // Guarded gaits hold the hands in front and need no extra room.
@@ -1060,6 +1083,7 @@ impl LayerWork {
                 &model.arm_carriage,
                 &self.carriage,
                 w,
+                look_amount(&model.aim, yaw, pitch),
                 &mut self.base.rotations,
             );
         }
@@ -1111,9 +1135,6 @@ impl LayerWork {
         }
 
         // 3. AIM
-        let limit = model.aim.max_yaw_deg;
-        let yaw = (rt.look_yaw.x - rt.body_yaw.x).clamp(-limit, limit);
-        let pitch = rt.look_pitch.x;
         for (i, l) in model.layers.iter().enumerate() {
             match l.kind {
                 LayerKind::Base => self.activity[i] = 1.0,
@@ -1207,12 +1228,18 @@ impl LayerWork {
     }
 }
 
-fn carry_arms(cfg: &CarriageConfig, arms: &[(usize, Quat)], weight: f64, rotations: &mut [Quat]) {
+fn carry_arms(
+    cfg: &CarriageConfig,
+    arms: &[(usize, Quat)],
+    weight: f64,
+    look: f64,
+    rotations: &mut [Quat],
+) {
     if weight <= 0.0 {
         return;
     }
     for (arm, &(j, bind)) in cfg.arms.iter().zip(arms) {
-        rotations[j] = quat_mul(carriage_turn(arm, bind, weight), rotations[j]);
+        rotations[j] = quat_mul(carriage_turn(arm, bind, weight, look), rotations[j]);
     }
 }
 

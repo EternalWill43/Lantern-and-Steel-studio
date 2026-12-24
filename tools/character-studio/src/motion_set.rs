@@ -8,6 +8,7 @@
 //! measured for the current outfit.
 use crate::action_library::{
     action_library, build_combat_clips, build_look_clips, carriage_joints, carriage_turns,
+    look_path,
 };
 use crate::arm_carriage::{self, Clearance, Worn};
 use crate::assets::AssetPack;
@@ -21,7 +22,7 @@ use glam::DVec3;
 use las_assetgen::body_surface::BodySurfaceContext;
 use las_assetgen::las66_hierarchy::EQUIPMENT_PIVOTS;
 use las_assetgen::rigid_armor::SweptPoses;
-use pose_compose::layers::{CarriageArm, CarriageConfig};
+use pose_compose::layers::{CarriageArm, CarriageConfig, look_amount};
 use pose_compose::{IDENTITY_Q, Quat, quat_mul};
 use serde::Deserialize;
 use serde_json::{Value, json};
@@ -70,6 +71,13 @@ pub struct LookClip {
     pub block: bool,
     #[serde(default, rename = "move")]
     pub movement: [f64; 2],
+    /// One lap of the look for each, as a share of its limits.
+    #[serde(default = "full_ring")]
+    pub rings: Vec<f64>,
+}
+
+fn full_ring() -> Vec<f64> {
+    vec![1.0]
 }
 
 pub fn clip_set() -> Result<&'static ClipSet> {
@@ -211,6 +219,7 @@ fn clear_sources(
                 joint: spec.joint.clone(),
                 axis: spec.axis,
                 out_deg,
+                look_out_deg: 0.0,
             }],
             ..Default::default()
         };
@@ -247,11 +256,18 @@ fn turn_arms(pack: &AssetPack, state: &mut RigState, turns: &[(usize, Quat)]) {
 }
 
 /// Samples of the normal gaits before any carriage: what sizing works from.
+pub struct Uncarried {
+    pub gaits: Vec<MotionSample>,
+    /// The normal walk at look limits, and how far each look has gone.
+    pub looks: Vec<MotionSample>,
+    pub look_amounts: Vec<f64>,
+}
+
 pub fn uncarried_gaits(
     pack: &AssetPack,
     fitted: &FittedRig,
     core: &[FighterClip],
-) -> Result<Vec<MotionSample>> {
+) -> Result<Uncarried> {
     let mut off = action_library()?.model.arm_carriage.clone();
     off.arms.clear();
     let normal = clip_set()?
@@ -265,14 +281,53 @@ pub fn uncarried_gaits(
             .into_iter()
             .filter(|c| normal.clips.contains(&c.id)),
     );
-    Ok(Motion::sample(pack, fitted, &clips)?.samples)
+    let aim = &action_library()?.model.aim;
+    let looks: Vec<_> = clip_set()?
+        .looks
+        .iter()
+        .filter(|l| !l.stance && !l.block)
+        .cloned()
+        .collect();
+    let look_clips = build_look_clips(pack, fitted, &off, &looks)?;
+    Ok(Uncarried {
+        gaits: Motion::sample(pack, fitted, &clips)?.samples,
+        looks: Motion::sample(pack, fitted, &look_clips)?.samples,
+        look_amounts: looks
+            .iter()
+            .flat_map(|l| look_path(aim, l))
+            .map(|[yaw, pitch]| look_amount(aim, yaw, pitch))
+            .collect(),
+    })
+}
+
+impl Uncarried {
+    pub fn size(
+        &self,
+        config: &CarriageConfig,
+        skin_gap_mm: f64,
+        fitted: &FittedRig,
+        body: &BodySurfaceContext,
+        worn: &[Worn<'_>],
+        held: &[Worn<'_>],
+    ) -> Result<(CarriageConfig, Value)> {
+        arm_carriage::measure(
+            config,
+            skin_gap_mm,
+            fitted,
+            body,
+            worn,
+            held,
+            &self.gaits,
+            (&self.looks, &self.look_amounts),
+        )
+    }
 }
 
 /// Poses garments are fitted to, and the gaits needed to size the carriage of
 /// an outfit later.
 pub struct FitMotion {
     pub motion: Motion,
-    pub gaits: Vec<MotionSample>,
+    pub uncarried: Uncarried,
     pub carriage: CarriageConfig,
 }
 
@@ -282,10 +337,10 @@ pub fn fit_motion(
     body: &BodySurfaceContext,
     core: &[FighterClip],
 ) -> Result<FitMotion> {
-    let gaits = uncarried_gaits(pack, fitted, core)?;
+    let uncarried = uncarried_gaits(pack, fitted, core)?;
     let config = &action_library()?.model.arm_carriage;
     let (carriage, _) =
-        arm_carriage::measure(config, config.fit_clearance_mm, fitted, body, &[], &[], &gaits)?;
+        uncarried.size(config, config.fit_clearance_mm, fitted, body, &[], &[])?;
     let (cleared, _) = clear_sources(pack, fitted, body, core, &[], true)?;
     let set = clip_set()?;
     let clips: Vec<_> = build_clips(pack, fitted, core, &carriage, &carriage, &cleared)?
@@ -294,7 +349,7 @@ pub fn fit_motion(
         .collect();
     Ok(FitMotion {
         motion: Motion::sample(pack, fitted, &clips)?,
-        gaits,
+        uncarried,
         carriage,
     })
 }
@@ -406,18 +461,16 @@ pub fn dressed(pack: &AssetPack, session: &EquipmentSession) -> Result<Arc<Dress
     let config = &action_library()?.model.arm_carriage;
     let (worn, held) = (worn(session), held(&ch.weapons));
     let size = |held: &[Worn<'_>]| {
-        arm_carriage::measure(
-            config,
-            config.skin_clearance_mm,
-            &ch.fitted,
-            &ch.body_surface,
-            &worn,
-            held,
-            &ch.gaits,
-        )
+        let gap = config.skin_clearance_mm;
+        ch.uncarried
+            .size(config, gap, &ch.fitted, &ch.body_surface, &worn, held)
     };
     let (carriage, report) = size(&[])?;
-    let (armed, armed_report) = size(&held)?;
+    let (mut armed, armed_report) = size(&held)?;
+    // A sword would ask for far more than looks natural while glancing round.
+    for (a, bare) in armed.arms.iter_mut().zip(&carriage.arms) {
+        a.look_out_deg = bare.look_out_deg.min(config.max_out_deg - a.out_deg);
+    }
     let (cleared, clearances) =
         clear_sources(pack, &ch.fitted, &ch.body_surface, &ch.clips, &worn, false)?;
     let built = Arc::new(Dressed {
@@ -547,7 +600,7 @@ pub fn plate_poses(character: &CharacterData, joints: &[String]) -> SweptPoses {
         }
     }
     let samples: Vec<_> = character.motion.samples.iter().collect();
-    let kept = representatives(&samples, &points, &weights, std::env::var("FP").ok().and_then(|v|v.parse().ok()).unwrap_or(FIT_POSES));
+    let kept = representatives(&samples, &points, &weights, FIT_POSES);
     SweptPoses {
         joints: character.rig_joint_names.clone(),
         samples: kept

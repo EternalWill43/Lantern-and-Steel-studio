@@ -54,7 +54,7 @@ struct Turning {
 }
 
 /// Skinning palette entries moved by `top`, equipment pivots included.
-fn below(fitted: &FittedRig, top: usize) -> Vec<bool> {
+pub(crate) fn below(fitted: &FittedRig, top: usize) -> Vec<bool> {
     let mut out = vec![false; fitted.joints.len()];
     for (j, joint) in fitted.joints.iter().enumerate() {
         out[j] = j == top || joint.parent_index.is_some_and(|p| out[p]);
@@ -236,7 +236,10 @@ fn least_turns(
 
 /// Smallest outward turn per arm. `held` moves with the arms like a vambrace
 /// does but never stands in their way. `gaits` are the uncorrected samples; the
-/// result is `config` with new angles, plus a report naming the deciding pose.
+/// `looks` the uncorrected normal walk at look limits, each with its look
+/// amount, which decide what is added there. The result is `config` with new
+/// angles, plus a report naming the deciding poses.
+#[allow(clippy::too_many_arguments)]
 pub fn measure(
     config: &CarriageConfig,
     skin_gap_mm: f64,
@@ -245,6 +248,7 @@ pub fn measure(
     worn: &[Worn<'_>],
     held: &[Worn<'_>],
     gaits: &[MotionSample],
+    looks: (&[MotionSample], &[f64]),
 ) -> Result<(CarriageConfig, Value)> {
     let lib = action_library()?;
     let joints = carriage_joints(&lib.skeleton, config);
@@ -275,6 +279,7 @@ pub fn measure(
         widest: config.max_out_deg.to_radians(),
     };
     let found = least_turns(&arms, &still, &gaps, fitted, gaits, true);
+    let looked = least_turns(&arms, &still, &gaps, fitted, looks.0, false);
     let mut out = config.clone();
     let mut report = Vec::new();
     for (a, arm) in arms.iter().enumerate() {
@@ -286,14 +291,23 @@ pub fn measure(
         }
         // Round up so the stored number never gives clearance away.
         let deg = ((worst.0.to_degrees() * 100.0).ceil() / 100.0).min(config.max_out_deg);
+        // Every look has to be covered by its own share of the addition.
+        let more = looked
+            .iter()
+            .zip(looks.1)
+            .map(|(need, amount)| ((need[a].0.to_degrees() - deg) / amount.max(0.05)).max(0.0))
+            .fold(0f64, f64::max);
+        let more = ((more * 100.0).ceil() / 100.0).min(config.max_out_deg - deg);
         out.arms[a].out_deg = deg;
+        out.arms[a].look_out_deg = more;
         report.push(json!({
             "joint": fitted.joints[arm.joint].name,
             "out_deg": deg,
+            "look_out_deg": more,
             "decided_by": gaits.get(worst.2).filter(|_| worst.0 > 0.0)
                 .map(|g| json!({"clip": g.clip, "time_s": g.time_s})),
             // Even the widest carriage touches: the body leaves no room.
-            "blocked": worst.1,
+            "blocked": worst.1 || looked.iter().any(|n| n[a].1),
         }));
     }
     Ok((

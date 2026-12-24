@@ -1204,16 +1204,23 @@
 
   /** Local rotation that applies one carriage turn: premultiply the joint's own.
    *  `bind` is the joint's bind orientation in actor space. */
-  function carriageTurn(arm, bind, weight) {
-    const turn = quatAxisAngle(arm.axis, arm.out_deg * weight * RAD);
+  function carriageTurn(arm, bind, weight, look) {
+    const out = arm.out_deg + (arm.look_out_deg || 0) * (look || 0);
+    const turn = quatAxisAngle(arm.axis, out * weight * RAD);
     return quatMul(quatInv(bind), quatMul(turn, bind));
   }
+  /** How far a look has gone towards its limits: 0 ahead, 1 at any edge. */
+  function lookAmount(aim, yawDeg, pitchDeg) {
+    const part = (v, max) => (max > 0 ? v / max : 0);
+    const y = part(yawDeg, aim.max_yaw_deg), p = part(pitchDeg, pitchDeg > 0 ? aim.max_pitch_up_deg : aim.max_pitch_down_deg);
+    return Math.min(y * y + p * p, 1);
+  }
   /** Hold the arms of flat pose `q` away from the body. */
-  function carryArms(work, model, weight, q) {
+  function carryArms(work, model, weight, q, look) {
     if (weight <= 0 || !model.arm_carriage) return;
     model.arm_carriage.arms.forEach((arm, i) => {
       const { joint, bind } = work.carriage[i];
-      work.tmp.set(carriageTurn(arm, bind, weight));
+      work.tmp.set(carriageTurn(arm, bind, weight, look));
       mulAt(q, joint * 4, work.tmp, 0, q, joint * 4);
     });
   }
@@ -1290,7 +1297,8 @@
     if (carried >= 0) {
       const w = clamp(orOne(model.layers[carried].weight), 0, 1) * (1 - g);
       activity[carried] = w;
-      carryArms(work, model, w, work.base.q);
+      const limit = model.aim.max_yaw_deg;
+      carryArms(work, model, w, work.base.q, lookAmount(model.aim, clamp(rt.look_yaw.x - rt.body_yaw.x, -limit, limit), rt.look_pitch.x));
     }
     let aimWeight = 0;
     for (let k = 0; k < rt.history.length; k++) {
