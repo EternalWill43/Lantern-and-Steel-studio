@@ -657,6 +657,20 @@ fn equipment_studio_http_routes_preserve_previous_state_on_failures() {
     let index: Value = serde_json::from_slice(&body).unwrap();
     assert_eq!(index["schema"], "las.equipment_studio.index");
     assert_eq!(index["character"]["name"], "Dark elf female");
+    // The clip list comes from the server; samples of one clip on demand.
+    let (status, _, body) = http_get(addr, "/api/equipment-studio/clips");
+    assert_eq!(status, 200);
+    let list: Value = serde_json::from_slice(&body).unwrap();
+    let groups = list["groups"].as_array().unwrap();
+    assert_eq!(groups[0]["id"], "basic");
+    assert!(groups.len() >= 5);
+    let (status, _, body) = http_get(addr, "/api/equipment-studio/clip?id=seq_bash_combo");
+    assert_eq!(status, 200);
+    let clip: Value = serde_json::from_slice(&body).unwrap();
+    assert!(clip.to_string().contains("seq_bash_combo"));
+    let (status, _, _) = http_get(addr, "/api/equipment-studio/clip?id=no_such_clip");
+    assert_eq!(status, 404);
+
     // Trade the default outfit for the single tunic these routes are checked on.
     let (_, _, body) = http_get(addr, "/api/equipment-studio/preview");
     let preview: Value = serde_json::from_slice(&body).unwrap();

@@ -252,10 +252,11 @@ fn round2(v: f64) -> f64 {
 }
 
 pub fn sweep(pack: &AssetPack, session: &EquipmentSession) -> Result<Value> {
-    sweep_only(pack, session, |_| true)
+    let set = clip_set()?;
+    sweep_only(pack, session, |id| set.group(id).is_some_and(|g| g.sweep))
 }
 
-/// The same for the clips whose id is `wanted`.
+/// The same for whichever clips are `wanted`, the source ones included.
 pub fn sweep_only(
     pack: &AssetPack,
     session: &EquipmentSession,
@@ -327,7 +328,7 @@ pub fn sweep_only(
         .clips
         .iter()
         .filter(|c| wanted(&c.id))
-        .filter_map(|c| Some((c, set.group(&c.id).filter(|g| g.sweep)?)))
+        .filter_map(|c| Some((c, set.group(&c.id)?)))
         .collect();
     let list: Vec<_> = clips.iter().map(|(c, _)| (*c).clone()).collect();
     let samples = Motion::sample(pack, &ch.fitted, &list)?.samples;
