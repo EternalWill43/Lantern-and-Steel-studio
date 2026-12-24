@@ -3275,6 +3275,7 @@ mod tests {
             d.velocity_interpolation = "step".into();
             d.direction_transition_ms = ms;
             CompositionConfig {
+                clip_turns: BTreeMap::new(),
                 joint_count: n,
                 locomotion_clip_id: "base".into(),
                 locomotion_looped: true,

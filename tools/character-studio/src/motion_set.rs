@@ -701,7 +701,7 @@ pub fn representatives(
 
 /// Poses for plates riding on `joints`: chosen by how the skin around those
 /// joints moves.
-pub fn plate_poses(character: &CharacterData, joints: &[String]) -> SweptPoses {
+pub fn plate_poses(character: &CharacterData, joints: &[String], count: usize) -> SweptPoses {
     let rig = &character.fitted.joints;
     // A plate on an equipment pivot follows the joint that drives it.
     let joints: Vec<_> = joints
@@ -736,16 +736,17 @@ pub fn plate_poses(character: &CharacterData, joints: &[String]) -> SweptPoses {
         }
     }
     let samples: Vec<_> = character.motion.samples.iter().collect();
-    let kept = representatives(&samples, &points, &weights, FIT_POSES);
+    let kept = representatives(&samples, &points, &weights, count);
+    let rows = |m: &glam::DMat4| std::array::from_fn(|r| std::array::from_fn(|c| m.col(c)[r]));
+    // Rest is not among the chosen, being the pose they are farthest from, but
+    // a plate has to be cut clear of it as well.
+    let rest = vec![glam::DMat4::IDENTITY; character.rig_joint_names.len()];
+    let kept = kept.iter().map(|&i| &samples[i].matrices);
     SweptPoses {
         joints: character.rig_joint_names.clone(),
-        samples: kept
-            .into_iter()
-            .map(|i| {
-                let rows =
-                    |m: &glam::DMat4| std::array::from_fn(|r| std::array::from_fn(|c| m.col(c)[r]));
-                samples[i].matrices.iter().map(rows).collect()
-            })
+        samples: std::iter::once(&rest)
+            .chain(kept)
+            .map(|joints| joints.iter().map(rows).collect())
             .collect(),
     }
 }

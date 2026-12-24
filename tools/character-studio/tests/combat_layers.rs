@@ -341,7 +341,8 @@ fn aim_clamps_hold_at_any_look() {
         assert_eq!(work.aim.len(), l.model.aim.bones.len());
         for (a, b) in work.aim.iter().zip(&l.model.aim.bones) {
             assert!(a.yaw_deg.abs() <= b.max_yaw_deg && a.pitch_deg.abs() <= b.max_pitch_deg);
-            assert!(a.clamped);
+            // Arms turn against a downward look, by too little to reach a limit.
+            assert!(a.clamped || b.pitch_down.is_some());
         }
         assert_limits(&work.pose, "extreme aim");
     }
@@ -623,7 +624,7 @@ fn library_exports_as_full_body_clips_on_a_fitted_character() {
     let body = evaluate(&pack, &state).unwrap();
     let base = body.pre_rig_positions.unwrap_or(body.positions);
     let fitted = pack.rig.fit(&base).unwrap();
-    let clips = build_combat_clips(&pack, &fitted, false).unwrap();
+    let clips = build_combat_clips(&pack, &fitted, &lib().model.arm_carriage, false).unwrap();
     let l = lib();
     let gaits = l.declarations.iter().filter(|d| d.drives == ["locomotion"]);
     assert_eq!(clips.len(), gaits.count() + l.model.sequences.len());

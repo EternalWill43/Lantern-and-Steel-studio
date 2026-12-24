@@ -252,6 +252,15 @@ fn round2(v: f64) -> f64 {
 }
 
 pub fn sweep(pack: &AssetPack, session: &EquipmentSession) -> Result<Value> {
+    sweep_only(pack, session, |_| true)
+}
+
+/// The same for the clips whose id is `wanted`.
+pub fn sweep_only(
+    pack: &AssetPack,
+    session: &EquipmentSession,
+    wanted: impl Fn(&str) -> bool,
+) -> Result<Value> {
     let ch = &session.character;
     let set = clip_set()?;
     let dressed = dressed(pack, session)?;
@@ -317,6 +326,7 @@ pub fn sweep(pack: &AssetPack, session: &EquipmentSession) -> Result<Value> {
     let clips: Vec<_> = dressed
         .clips
         .iter()
+        .filter(|c| wanted(&c.id))
         .filter_map(|c| Some((c, set.group(&c.id).filter(|g| g.sweep)?)))
         .collect();
     let list: Vec<_> = clips.iter().map(|(c, _)| (*c).clone()).collect();
